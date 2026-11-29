@@ -30,3 +30,7 @@ or only slot 0? What are the offsets `+0x683f8` to `+0x683ff` and the storage be
 tried: every access to `+0x68000` to `+0x69fff` in the PROM, the kernel objects and the diagnostic program. Next: the diagnostic
 program's per-engine tests (`gr2_GeBusTest`, `gr2_GeFifoTest`, `gr2_GeSeqTest`, `gr2_FloatOpsTest`, `gr2_Ram12Test`, `gr2_ShramTest`,
 `gr2_SeedRomTest`, `gr2_SqRomTest`) read in full: their names suggest the per-engine RAM, FIFO and ROMs they exercise.
+
+## 5. Fog: the open points
+
+[fog.md](../platforms/express/fog.md) traces the token, the stored words and the per-vertex block. Left open: the sign and origin of the eye distance (what fills state words `0xb9` to `0xbc`), the squaring and scaling of word 1 for EXP2 (needs the multiplier selects of [microcode.md](microcode.md) item 1), which of the three dispatch branches at GE7 4143 to 4145 is which mode, why no point routine reads the fog words, and whether RE3's own fog stage can be driven. Routes tried: both GL core builds' `PassFog` and `EnableFog`, a scan of every GE7 word that loads the fog state addresses, the stepper on GE7 2753. Next: a run of GE7 4135 to 4210 on a vertex with the fog state loaded, once select 4 and MPYA 4, 6, 7 are fixed, or a board scene with linear fog.
