@@ -25,8 +25,9 @@ not yet read.
 
 ## Pixel DMA: which path `Gr2PixelDma` takes (IP20 `gr2_dma.o`)
 
-`Gr2PixelDma` branches to `Gr2MCPixDma` when a stack word, copied from a value loaded at 0x1034 from 0(sp), is zero (0x1204). No store
-in the function writes that 0(sp) local, so its source is unknown. The `mcgdma` semaphore has no definer in the shipped set (io.a, gr2.a,
+`Gr2PixelDma` branches to `Gr2MCPixDma` when a stack word at 0xb0(sp) is zero (0x1204). Three stores write that word (0x1098, 0x115c,
+0x13f8). The 0x1098 store copies a value loaded from 0(sp) (0x1034); no store in the function writes that 0(sp) local, so its source is
+unknown. Which store reaches the load at 0x1200 is untraced. The `mcgdma` semaphore has no definer in the shipped set (io.a, gr2.a,
 os.a, kernel.o, lg1.a). Routes tried: the disassembly of `Gr2PixelDma` (`gr2_dma.o`), a search of every store to that frame, and the symbol
 tables of the members of gr2.a, io.a, os.a, kernel.o, lg1.a and the other kernel objects. Next: find the caller of `Gr2PixelDma` in the kernel objects to see what its frame holds, or a shipped object
 that defines `mcgdma` (the GL core or the MC library, not yet in the evidence).
