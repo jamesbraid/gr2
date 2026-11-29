@@ -23,7 +23,7 @@ Ratings are the repository's three: **established** (read in full from a binary 
 | Order of logic op, pattern, WID | TR: pixel operations (blend or logic op, fog, dither) come before the four update tests, which pass or fail together. Logic op code is a 4-bit field of `0x63`. Pattern and WID order: unknown. | established [public] for the stages; unknown for pattern and WID |
 | Update tests on flat primitives | No flat-primitive routine writes the depth or stencil mode word; the GL core sends bitmaps and pixel rows to the board with the tests enabled (depth test excluded for DrawPixels). Model the tests uniformly for every command. RE3's own gating by command word: unknown. [flat-primitives.md](flat-primitives.md) | established (microcode, driver conditions), inferred (uniform), unknown (RE3 internals) |
 | Edge rules | The GE7 corrects every start value to a pixel centre (TR). The ownership rule at edges is in RE3: unknown. | unknown |
-| Blending | RE3 does have a blend stage (TR), and the GE7 programs it: blend enable and two 3-bit factors sit in `0x63`. Arithmetic and rounding: unknown. The premise "RE3 has no blend unit" does not hold. | established [public], inferred (fields), arithmetic unknown |
+| Blending | RE3 does have a blend stage (TR), and the GE7 programs it: two 3-bit factor codes in `0x63` bits 6:4 and 9:7 and bit 21. The codes are read from the GL core in [blend factor codes](#blend-factor-codes): 0 ZERO, 1 ONE, 2 the other colour, 3 its complement, 4 source alpha, 5 its complement; destination alpha is sent as ONE or ZERO because the framebuffer has none. Bit 21 is set only for SRC_ALPHA with ONE_MINUS_SRC_ALPHA. Rounding and the 8-bit multiply: unknown. The premise "RE3 has no blend unit" does not hold. | established (codes, [binary]), established [public] (stage), unknown (arithmetic) |
 | GE7 number format | IEEE binary32 layout; add, subtract and multiply agree with the host's single-precision result to within one unit of the last place. Division and square root come from 7-bit seed tables plus iteration. Fog and spot tables: a 63-entry exponential table, the fog table ([fog.md](fog.md)). | established (layout, tolerance), inferred (iteration), unknown (rounding mode, spot evaluation) |
 | Clipping | TR: six planes plus user planes, Cohen-Sutherland, fast accept or reject. Microcode: device coordinates are clamped to plus or minus 2047. No guard band found. | established [public]; guard band unknown |
 | Set-up and hand-off | RE3 walks edges; the GE7 writes one parameter set per primitive: start values, then four banks of six registers, then a command word. Fixed-point formats of the slopes: unknown. | established (order), inferred (roles), unknown (slope formats) |
@@ -62,8 +62,8 @@ State tokens do not write RE3 from scratch: each routine reads a stored copy of 
 |---|---|---|---|
 | `0x62` | SetPixWritemask (3, 1607) | whole operand | the pixel write mask |
 | `0x63` | PassLogicOp (26, 1655) | bits 3:0 | the GL core sends the low four bits of the GL logic-op enum (CLEAR 0 to SET 15), and 3 (COPY) when logic ops are off. Host side: inferred (source build not located). |
-| `0x63` | PassBlendFunc (37, 2720) | bits 6:4, bits 9:7 | source and destination factor codes, 3 bits each |
-| `0x63` | PassBlendFunc (38, 2736) | bit 21 | blend enable; the core sends blend state to the hardware only when the blend equation is the plain add (it takes a software path for MIN, MAX, subtract and reverse subtract, enums `0x8007`, `0x8008`, `0x800a`, `0x800b`); inferred from the first comparisons of `__glExpPassBlendFunc`, the factor encodings were not read. Host side: inferred (source build not located). |
+| `0x63` | PassBlendFunc (37, 2720) | bits 6:4, bits 9:7 | source and destination factor codes, 3 bits each; the code tables are under [blend factor codes](#blend-factor-codes). Operand 0 is a flag whose role is unknown: the stepper's RE3 write does not depend on it. |
+| `0x63` | PassBlendFunc (38, 2736) | bit 21 | the core sends 1 only for SRC_ALPHA with ONE_MINUS_SRC_ALPHA on a plain add equation, and 0 otherwise. So bit 21 is an alpha-over case bit; whether RE3 blends other factor pairs from the codes alone is unknown ([blend factor codes](#blend-factor-codes)). |
 | `0x63` | EnableDither (17, 1662) | bit 19 | the core writes 0 before and 1 after each clear. Host side: inferred (source build not located). |
 | `0x63` | PassShadeModel (19, 1587) | bit 15 | set for GL_FLAT (host sends 0), clear for GL_SMOOTH (host sends 1). Host side: inferred (source build not located). |
 | `0x65` | PassDepthFunc (36, 1736) | bits 2:0 | GL compare enum minus `0x200` (NEVER 0 to ALWAYS 7): the core sends `enum & 7`. Host side: inferred (source build not located). |
@@ -78,6 +78,36 @@ Consequences for a model:
 - **Order.** The TR places blend or logic op, fog and dither in the pixel-operations block ahead of the update tests; screen masks, clipping ID, Z and stencil are evaluated together and all must pass [public]. So the read-modify-write result is computed before the write is gated.
 - **Dither is the pack.** "Incoming 24-bit pixel values are dithered into 4-bit red, 4-bit green, 4-bit blue" [public]: there is no separate pack stage to place the dither before or after. The 253 constants in the GE7 image contain no matrix, so the matrix and its anchor are internal to RE3: unknown, and only a pixel read-back from a board in a dithered mode can give them.
 - **Stencil.** The TR lists clear, write, increment and decrement [public]; the microcode and the GL core also carry an invert code, and which of RE3 or the GE7 runs it is unknown. Inferred: the stencil planes are the low bits of Z, and the mask is limited to the plane count.
+
+## Blend factor codes
+
+`__glExpPassBlendFunc` (o32 `libGLcore.so`, `usr/gfx/arch/IP12GR2`, SHA-256 `db8d0331...3487`, `0x0da5623c` to `0x0da564e8`, read in full; the two jump tables decode with [tools/elf-words.py](../../tools/elf-words.py)) sends two tokens: one word to slot 38 (`+0x42098`), then three words to slot 37 (`+0x42094`) in the order flag, source code, destination code. The routine at GE7 2720 puts the source code in `0x63` bits 6:4 and the destination code in bits 9:7 (`selftest`). Established [binary].
+
+| GL factor | As source (bits 6:4) | As destination (bits 9:7) |
+|---|---|---|
+| GL_ZERO | 0 | 0 |
+| GL_ONE | 1 | 1 |
+| GL_DST_COLOR | 2 | not accepted |
+| GL_ONE_MINUS_DST_COLOR | 3 | not accepted |
+| GL_SRC_COLOR | not accepted | 2 |
+| GL_ONE_MINUS_SRC_COLOR | not accepted | 3 |
+| GL_SRC_ALPHA | 4 | 4 |
+| GL_ONE_MINUS_SRC_ALPHA | 5 | 5 |
+| GL_DST_ALPHA | 1 (sent as ONE) | 1 (sent as ONE) |
+| GL_ONE_MINUS_DST_ALPHA | 0 (sent as ZERO) | 0 (sent as ZERO) |
+| GL_SRC_ALPHA_SATURATE | 0 (sent as ZERO) | not accepted |
+
+Codes 6 and 7 are never sent. The destination-alpha rows follow from a framebuffer with no alpha planes (destination alpha is 1; saturate is then min(As, 0)); that reading is inferred, the substitution is established. The constant-colour factors (`0x8001` to `0x8004`) and any other value make the routine return without sending anything, leaving the board's previous blend words in place.
+
+What is sent:
+
+- The routine returns first, sending nothing, when the byte at context offset `+3104` is 0 (meaning not traced).
+- Hardware blending needs the blend enable bit (`0x2` in the word at `+1696`) and a blend equation (`+1736`) that is none of MIN (`0x8007`), MAX (`0x8008`), SUBTRACT (`0x800a`), REVERSE_SUBTRACT (`0x800b`) and `0xbf1`. Otherwise it sends slot 38 = 0 and slot 37 = 0, ONE, ZERO (flag 0, source 1, destination 0): the identity blend, the same words as the reset value of `0x63` (`0x402413` has codes 1 and 0).
+- When hardware blending applies, operand 0 of slot 37 is 1 unless the factors are ONE and ZERO; slot 38's word is 1 only for GL_SRC_ALPHA with GL_ONE_MINUS_SRC_ALPHA, else 0.
+
+The n32 build (`8dd07de0...`) has the same store order (slot 38 first, then slot 37's three words) and the same code range 0 to 5; its compare chains were not mapped case by case.
+
+Blend rounding and Z compare precision are not in any of these words: unknown, see [the table at the end](#what-is-still-unknown-and-what-would-settle-it).
 
 ## Set-up and the hand-off
 
@@ -105,7 +135,7 @@ The host sequence is established and lives in [host-contract.md](host-contract.m
 |---|---|
 | Colour step interval, final iterator value, wrap or saturate in RE3 | capture of RE3 inputs and a pixel read-back for crafted slopes; no shipped program sets them |
 | Dither matrix and anchor | pixel read-back in a dithered mode on a board; the TR and microcode do not give it |
-| Blend rounding and the factor codes | read the rest of `__glExpPassBlendFunc`; a blend read-back on a board |
+| Blend rounding, the 8-bit multiply, what bit 21 gates for other factor pairs | a blend read-back on a board with known source and destination values; RE3 internals |
 | Edge ownership, Z compare precision, pattern and WID order | RE3 internals; board capture |
 | Slope and edge fixed-point formats | decode the select 4 and MPYA 4, 6, 7 questions in [questions/microcode.md](../../questions/microcode.md), then run GE7 3157 on a full triangle |
 | FIXA rounding, denormals, NaN | board test; no known answer exercises them |
