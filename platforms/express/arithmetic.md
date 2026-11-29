@@ -17,7 +17,7 @@ Ratings are the repository's three: **established** (read in full from a binary 
 |---|---|---|
 | RE3 iterator formats | Console and DMA routines write x, y as `(v + 0x800) << 11`, colour as `v << 11`: 12-bit biased integer and 11 fraction bits for coordinates, 8.11 for colour (12.11 for index mode). Z limits are the signed 24-bit range. Wrap or saturate inside RE3: unknown. | inferred (coordinates, colour); Z format unknown |
 | FLAT interval and final iterator value | Not fixed by any microcode. The console routines never write a colour slope, and no constant 3 is ever written to the command address, so the microcode cannot discriminate 5 from 20. | unknown |
-| Dither | Enable is bit 19 of RE3 mode word `0x63`. Stage: dithering is the 24-to-4-4-4 reduction itself, in the pixel-operations block before the update tests. Matrix and anchor: not in the microcode. | enable inferred, stage established [public], matrix unknown |
+| Dither | Enable is bit 19 of RE3 mode word `0x63`. Stage: dithering is the 24-to-4-4-4 reduction itself, in the pixel-operations block before the update tests. Matrix and anchor of the board: not in the microcode and not in any shipped program. The one dither table in the shipped binaries is the GL core's software dither, a 4x4 ordered matrix indexed by the low two bits of x and y ([below](#the-software-dither-matrix)); that the board uses it is not shown. | enable inferred, stage established [public], board matrix unknown, software matrix established |
 | Z and stencil | Z is 24-bit [public]; its limit constants read as a signed range (inferred). Stencil mode word `0x66`: 3-bit compare function, three 3-bit ops, two 4-bit operands, enable bit 23; stencil mask is clipped to the plane count. Compare precision and packing inside RE3: unknown. | inferred (fields), unknown (internals) |
 | Fog | Per vertex in the GE7, on the vertex colours, before RE3 and before blending; six-word token with mode, two numbers and the colour; table index and interpolation as in [fog.md](fog.md). RE3's own fog stage is never programmed by the GL core. | inferred (placement), established (token layout, constants) |
 | Order of logic op, pattern, WID | TR: pixel operations (blend or logic op, fog, dither) come before the four update tests, which pass or fail together. Logic op code is a 4-bit field of `0x63`. Pattern and WID order: unknown. | established [public] for the stages; unknown for pattern and WID |
@@ -76,7 +76,7 @@ Consequences for a model:
 
 - **Blend is hardware, with mode bits.** The TR's pixel-operations block "reads the destination pixel value at the address of the incoming pixel" for blending or raster operations [public], and the GE7 routines above load its factor and enable bits. A model that blends in the geometry path is not the board's structure; the arithmetic (rounding, the 8-bit multiply) is still unknown. The TR recommends blending into a 24-bit, single-buffered RGB framebuffer (established [public]). That this fits the blend fields, a blend of the stored 4-4-4 values in double-buffered mode, is inferred: the TR does not say so.
 - **Order.** The TR places blend or logic op, fog and dither in the pixel-operations block ahead of the update tests; screen masks, clipping ID, Z and stencil are evaluated together and all must pass [public]. So the read-modify-write result is computed before the write is gated.
-- **Dither is the pack.** "Incoming 24-bit pixel values are dithered into 4-bit red, 4-bit green, 4-bit blue" [public]: there is no separate pack stage to place the dither before or after. The 253 constants in the GE7 image contain no matrix, so the matrix and its anchor are internal to RE3: unknown, and only a pixel read-back from a board in a dithered mode can give them.
+- **Dither is the pack.** "Incoming 24-bit pixel values are dithered into 4-bit red, 4-bit green, 4-bit blue" [public]: there is no separate pack stage to place the dither before or after. The 253 constants in the GE7 image contain no matrix, so the matrix and its anchor are internal to RE3: unknown, and only a pixel read-back from a board in a dithered mode can give them. The generic software dither in the GL core is the only matrix in the shipped set; see [the software dither matrix](#the-software-dither-matrix).
 - **Stencil.** The TR lists clear, write, increment and decrement [public]; the microcode and the GL core also carry an invert code, and which of RE3 or the GE7 runs it is unknown. Inferred: the stencil planes are the low bits of Z, and the mask is limited to the plane count.
 
 ## Blend factor codes
@@ -109,6 +109,21 @@ The n32 build (`8dd07de0...`) has the same store order (slot 38 first, then slot
 
 Blend rounding and Z compare precision are not in any of these words: unknown, see [the table at the end](#what-is-still-unknown-and-what-would-settle-it).
 
+## The software dither matrix
+
+`libGLcore.so` (o32, `usr/gfx/arch/IP12GR2`, SHA-256 `db8d0331...3487`) carries `__glDitherRGBASpan` (`0x0dac595c`), `__glDitherRGBAStippledSpan` and the colour-index pair `__glDitherCISpan`, `__glDitherCIStippledSpan`. They are referenced only from `__glGenericPickSpanProcs`, the generic software path. The RGBA span routine takes each channel as a float already scaled to its integer range, multiplies it by 16.0, adds the context's rounding constant (`+3280`, read as 0.5 here: inferred), truncates, adds a signed byte from a 16-entry table indexed by `(y & 3) * 4 + (x & 3)`, shifts right by 4 and clamps to the channel maximum. x counts up one per pixel from the span's start x and y is fixed per span. The table, in `.rodata` at `0x0db1f520` (the GOT slot `gp - 23056`, read with [tools/elf-words.py](../../tools/elf-words.py)), is:
+
+```
+ 0  8  2 10
+12  4 14  6
+ 3 11  1  9
+15  7 13  5
+```
+
+The n32 build has the same bytes at file offset `0x10d2f8` (o32 at `0x10f520`); no other binary searched (the o32 and n32 cores, IrisGL `libgl.so`, the X driver `gr2.so`, `gfxinit`, the IP20 kernel archive and the ide programs) holds this 16-byte sequence, a row-reversed or column-reversed form, or a 32-bit or 16-bit word form of it. Established [binary].
+
+What this does not give: the board's dither. No microcode word or host token supplies a matrix to RE3, and the GL core's dithered clears and spans go through the hardware's own stage (`EnableDither` sets only bit 19). A matrix on the board could differ in values, size (the RE3 pipeline's 4-4-4 packing may use an 8x8 or a 4x4), and phase (whether x and y are window or screen coordinates, and whether the low bits come from the pixel address or from the iterator's fraction). Unknown. The software table is a candidate to test, nothing more. Experiment: clear a double-buffered RGB window to a flat grey at a non-integer 4-bit level (24 of 255 is 1.41 steps), read an 8 by 8 block back, and compare the pattern of 1s and 2s with the table above (the software rule gives a 2 where the entry is 9 or more, 7 of 16 pixels), then repeat at several window origins to see the phase.
+
 ## Set-up and the hand-off
 
 - **Who walks edges.** The TR gives the walk to RE3's DDAs, which iterate "in full-pixel steps" from start values and slopes loaded by the geometry subsystem; the GE7 computes the bottom pixel centre of a triangle, the edge slopes and the parameter slopes in floating point and corrects every colour and depth component to the first pixel centre [public]. The microcode agrees: the polygon set-up is one parameter set followed by one command, not a loop of spans (GE7 3157 to 3305). Inferred for the command, since the routine's own command word (GE7 3304) is computed.
@@ -134,7 +149,7 @@ The host sequence is established and lives in [host-contract.md](host-contract.m
 | Unknown | Route |
 |---|---|
 | Colour step interval, final iterator value, wrap or saturate in RE3 | capture of RE3 inputs and a pixel read-back for crafted slopes; no shipped program sets them |
-| Dither matrix and anchor | pixel read-back in a dithered mode on a board; the TR and microcode do not give it |
+| Dither matrix and anchor of the board | pixel read-back in a dithered mode on a board; the TR and microcode do not give it; the software table above is the candidate |
 | Blend rounding, the 8-bit multiply, what bit 21 gates for other factor pairs | a blend read-back on a board with known source and destination values; RE3 internals |
 | Edge ownership, Z compare precision, pattern and WID order | RE3 internals; board capture |
 | Slope and edge fixed-point formats | decode the select 4 and MPYA 4, 6, 7 questions in [questions/microcode.md](../../questions/microcode.md), then run GE7 3157 on a full triangle |
