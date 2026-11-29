@@ -146,7 +146,7 @@ the token names in the GL core and the report's text; the operand formats are in
    RGBA or a 12-bit index; depth is 24 bits. Shading mode (flat or Gouraud) is the shade-model token.
 2. **Pixel operations.** Blend factors (two tokens), logic op (one), fog (an enable and a six-word parameter token), dither (one),
    texture-environment and a texture span token (the GR2 GL core has texture fallback span code that writes through its own tokens).
-3. **Update tests.** Scissor, the window tests (screen masks and clipping ID, set up by the window system through other tokens), depth
+3. **Update tests.** (Flat primitives meet them like any other; [flat-primitives.md](../../platforms/express/flat-primitives.md).) Scissor, the window tests (screen masks and clipping ID, set up by the window system through other tokens), depth
    test (enable, function, mask) and stencil (enable, function, mask, operation).
 4. **Write.** The pixel write mask token masks the framebuffer planes; the draw and read buffer tokens select front or back and
    the colour or Z or overlay set.

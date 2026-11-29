@@ -37,3 +37,7 @@ that prints the count (`print_hinv`) for the string it chooses, and the board re
 
 The diagnostic program writes and reads this range heavily (NetBSD labels two chips "Kaleidoscope" there); no other shipped program touches
 it. Recorded for the XMAP5 and board pages; not an RE3 register.
+
+## 6. Does RE3 apply its update tests to every command word?
+
+The microcode of no flat primitive (point, rectangle, span, bitmap, DrawPixels row) writes the depth or stencil mode word, and the GL core sends bitmaps and pixel rows to the board with the tests enabled ([flat-primitives.md](../platforms/express/flat-primitives.md)). Whether RE3 itself ignores a test for a command word (`0x5f` = 0, 2, `0x200000`) or for the pixel-transfer address mode (`0x67`) is an RE3 property that no shipped program shows. Routes tried: the reach of every GE7 routine that starts a flat primitive, the hardware-path conditions of the GL core's bitmap and pixel pickers, the X server's reset values. Next: a board read-back with the depth function NEVER (experiment in the page above), or the RE3 sheet of the GR4 schematic; what the bitmap routine puts in `0x63` around its draw (GE7 24015) needs the multiplier selects of [microcode.md](microcode.md) item 1.
