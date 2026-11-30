@@ -202,7 +202,8 @@
 {"doc":"references/name-provenance.md#reading-it","grade":"named-only","row":580,"section":"Reading it","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":604,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#blend-factor-codes","grade":"named-only","row":605,"section":"Blend factor codes","state":"To do"}
-{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":606,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":606,"section":"What bit 21 gates","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":607,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":609,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":610,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":611,"section":"2.3 What a lit triangle changes after that","state":"To do"}
@@ -213,6 +214,8 @@
 {"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":680,"section":"Mode-word fields","state":"To do"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":686,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":746,"section":"FIFO token encoding","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":754,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":755,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":761,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":770,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":771,"section":"Where `d` comes from","state":"To do"}
@@ -227,8 +230,10 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":1383,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#61-in-the-gl-core","grade":"named-only","row":1384,"section":"6.1 In the GL core","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":1500,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"platforms/express/pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders","grade":"named-only","row":1548,"section":"Slots 303 and 354: operands, RE3 writes, flags and senders","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1743,"section":"The software dither matrix","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":1752,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":1756,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1839,"section":"The software dither matrix","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1840,"section":"The software dither matrix","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1841,"section":"The software dither matrix","state":"To do"}
@@ -243,6 +248,7 @@
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2949,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2962,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":3042,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":3050,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3057,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3082,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3083,"section":"2.3 What a lit triangle changes after that","state":"To do"}
@@ -255,6 +261,8 @@
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3199,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/fog.md#what-stays-unknown","grade":"named-only","row":3202,"section":"What stays unknown","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3211,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":3692,"section":"What bit 21 gates","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":3693,"section":"What bit 21 gates","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3762,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3764,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3985,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
@@ -276,6 +284,7 @@
 {"doc":"","grade":"named-only","row":5550,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":5564,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":5640,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5656,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":5676,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":5706,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":5716,"section":"","state":"To do"}
@@ -350,8 +359,9 @@
 {"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":7688,"section":"The IRIX 5.3 images","state":"To do"}
 {"doc":"references/name-provenance.md#reading-it","grade":"named-only","row":7692,"section":"Reading it","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":7716,"section":"Enable word bits","state":"To do"}
-{"doc":"","grade":"named-only","row":7717,"section":"","state":"To do"}
-{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":7718,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":7717,"section":"What bit 21 gates","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":7718,"section":"What bit 21 gates","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":7719,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7721,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7722,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":7723,"section":"2.3 What a lit triangle changes after that","state":"To do"}
@@ -362,6 +372,8 @@
 {"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":7792,"section":"Mode-word fields","state":"To do"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7798,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":7858,"section":"FIFO token encoding","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":7866,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":7867,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":7873,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7882,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7883,"section":"Where `d` comes from","state":"To do"}
@@ -376,8 +388,10 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":8495,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#61-in-the-gl-core","grade":"named-only","row":8496,"section":"6.1 In the GL core","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":8612,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"platforms/express/pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders","grade":"named-only","row":8660,"section":"Slots 303 and 354: operands, RE3 writes, flags and senders","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8855,"section":"The software dither matrix","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":8864,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":8868,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8951,"section":"The software dither matrix","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8952,"section":"The software dither matrix","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8953,"section":"The software dither matrix","state":"To do"}
@@ -392,6 +406,7 @@
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10061,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10074,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10154,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":10162,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10169,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10194,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10195,"section":"2.3 What a lit triangle changes after that","state":"To do"}
@@ -404,6 +419,8 @@
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10311,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/fog.md#what-stays-unknown","grade":"named-only","row":10314,"section":"What stays unknown","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10323,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":10850,"section":"What bit 21 gates","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":10851,"section":"What bit 21 gates","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":10920,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":10922,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":11143,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
@@ -425,6 +442,7 @@
 {"doc":"","grade":"named-only","row":12708,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12722,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12798,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12814,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12834,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12864,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12874,"section":"","state":"To do"}
@@ -467,7 +485,6 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14897,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14898,"section":"X driver tokens","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":14905,"section":"Cursor","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":14908,"section":"Thirteen tokens, per command","state":"To do"}
 {"doc":"platforms/express/x-server-tokens.md#wait-for-idle","grade":"named-only","row":14909,"section":"Wait for idle","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14910,"section":"X driver tokens","state":"To do"}
 {"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":14911,"section":"Mode word","state":"To do"}

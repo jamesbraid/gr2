@@ -10,7 +10,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":9,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":10,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":11,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/pipeline.md#the-pixel-effect-of-slots-303-and-354","grade":"named-only","row":12,"section":"The pixel effect of slots 303 and 354","state":"To do"}
+{"doc":"platforms/express/pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders","grade":"named-only","row":12,"section":"Slots 303 and 354: operands, RE3 writes, flags and senders","state":"To do"}
 {"doc":"platforms/express/pipeline.md#the-console-tokens","grade":"named-only","row":13,"section":"The console tokens","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":14,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/microcode.md#hq2-words-beyond-the-console-set","grade":"named-only","row":16,"section":"HQ2 words beyond the console set","state":"To do"}
@@ -150,7 +150,7 @@
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":150,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":151,"section":"GL bitmaps","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":152,"section":"1.2 First make-current","state":"To do"}
-{"doc":"platforms/express/host-contract.md#modifier-bits","grade":"named-only","row":153,"section":"Modifier bits","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":153,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":154,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":155,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":156,"section":"What the GL core pushes","state":"To do"}
@@ -162,8 +162,8 @@
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":162,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":163,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":164,"section":"What the GL core pushes","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":165,"section":"2.4 The primitive","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":166,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":165,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":166,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":167,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":168,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/host-contract.md#modifier-bits","grade":"named-only","row":169,"section":"Modifier bits","state":"To do"}
@@ -171,9 +171,9 @@
 {"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":171,"section":"FIFO token encoding","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":172,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":173,"section":"FIFO token encoding","state":"To do"}
-{"doc":"platforms/express/host-contract.md#modifier-bits","grade":"named-only","row":174,"section":"Modifier bits","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":175,"section":"2.4 The primitive","state":"To do"}
-{"doc":"platforms/express/ip22-slot-comparison.md#result","grade":"named-only","row":176,"section":"Result","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":174,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":175,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":176,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":177,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":178,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#3-clear","grade":"named-only","row":179,"section":"3. Clear","state":"To do"}
