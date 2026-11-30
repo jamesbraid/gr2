@@ -1,0 +1,220 @@
+{
+  "family": "Express (GR2)",
+  "siblings": {
+    "newport": "../newport",
+    "kona": "../kona"
+  },
+  "docs": {
+    "prose": [
+      "platforms/express/*.md",
+      "devices/*/README.md",
+      "questions/*.md",
+      "references/*.md",
+      "README.md"
+    ],
+    "headers": [
+      "generated/c/*.h"
+    ],
+    "index": [
+      "AGENTS.md",
+      "README.md",
+      "IRIX_FILES.md",
+      "references/binaries.md",
+      "questions/README.md",
+      "devices/README.md",
+      "platforms/README.md"
+    ],
+    "skip": [
+      "generated/inventory/*",
+      "devices/*/registers.md"
+    ]
+  },
+  "binaries": [
+    {
+      "group": "kernel",
+      "role": "board-kernel",
+      "paths": [
+        "usr/cpu/sysgen/IP20boot/gr2.a",
+        "usr/cpu/sysgen/IP22boot/gr2.a"
+      ]
+    },
+    {
+      "group": "kernel-shared",
+      "role": "shared-kernel",
+      "paths": [
+        "usr/cpu/sysgen/IP20boot/gfx.o",
+        "usr/cpu/sysgen/IP20boot/rrm.o"
+      ]
+    },
+    {
+      "group": "kernel-config",
+      "role": "shared-data",
+      "paths": [
+        "var/sysgen/master.d/gr2"
+      ]
+    },
+    {
+      "group": "libraries",
+      "role": "board-library",
+      "paths": [
+        "usr/gfx/arch/IP12GR2/libGLcore.so",
+        "usr/gfx/arch/IP12GR232/libGLcore.so"
+      ]
+    },
+    {
+      "group": "shared-libraries",
+      "role": "shared-library",
+      "paths": [
+        "usr/gfx/arch/IP12GR2/libgl.so",
+        "usr/gfx/arch/IP12GR232/libgl.so"
+      ]
+    },
+    {
+      "group": "x-module",
+      "role": "board-x-module",
+      "paths": [
+        "usr/lib/X11/dyDDX/gr2.so"
+      ]
+    },
+    {
+      "group": "tools",
+      "role": "shared-tool",
+      "paths": [
+        "usr/gfx/gfxinit"
+      ]
+    },
+    {
+      "group": "microcode",
+      "role": "board-microcode",
+      "paths": [
+        "usr/gfx/ucode/ge7.bin",
+        "usr/gfx/ucode/hq2.bin"
+      ]
+    },
+    {
+      "group": "video-formats",
+      "role": "board-data",
+      "paths": [
+        "usr/gfx/ucode/GR2/vof"
+      ]
+    },
+    {
+      "group": "firmware",
+      "role": "prom",
+      "paths": [
+        "firmware/*"
+      ]
+    }
+  ],
+  "exclude": [],
+  "windows": [
+    {
+      "name": "board",
+      "size": "0x400000",
+      "physical": "0x1f000000",
+      "docs": [
+        "devices/*/README.md",
+        "platforms/express/*.md",
+        "generated/c/*.h"
+      ],
+      "regions": [
+        {
+          "name": "shared-ram",
+          "lo": "0x0",
+          "hi": "0x20000"
+        },
+        {
+          "name": "fifo",
+          "lo": "0x40000",
+          "hi": "0x60000"
+        },
+        {
+          "name": "hq2-ucode",
+          "lo": "0x60000",
+          "hi": "0x68000"
+        },
+        {
+          "name": "ge7-slots",
+          "lo": "0x68000",
+          "hi": "0x6a000"
+        },
+        {
+          "name": "hq2-regs",
+          "lo": "0x6a000",
+          "hi": "0x6c000"
+        },
+        {
+          "name": "board-ports",
+          "lo": "0x6c000",
+          "hi": "0x6d000"
+        }
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "type": "argument",
+      "reg": 4,
+      "window": "board",
+      "label": "board base argument",
+      "function": "Gr2Probe|_Gr2ProbeGEs|_Gr2ProbeChipRev|Gr2ProbeVC1|Gr2StartClock|Gr2LoadVC1SRAM|_Gr2XMAPInit1|_Gr2XMAPInit2|_Gr2XMAPInit3|_Gr2RegisterInit|_Gr2HQ2RegInit|Gr2DownloadGE7|Gr2DownloadHQ2|Gr2BlankScreen|Gr2Init|Gr2TpSetup",
+      "binaries": [
+        "usr/cpu/sysgen/IP*boot/gr2.a*"
+      ],
+      "why": "the kernel's init and download routines take the mapped board address as their first argument (platforms/express/README.md, The GIO window and the PROM probe)"
+    },
+    {
+      "type": "field",
+      "disp": 124,
+      "loads": [
+        "lw"
+      ],
+      "window": "board",
+      "label": "board record +0x7c",
+      "binaries": [
+        "usr/cpu/sysgen/IP*boot/gr2.a*"
+      ],
+      "why": "the interrupt, DMA and retrace routines load the board address from word 0x7c of the board record (gr2.o, Gr2FIFOHandler)"
+    },
+    {
+      "type": "constant",
+      "lo": "0x40000",
+      "hi": "0x60000",
+      "offset": "0x40000",
+      "window": "board",
+      "label": "FIFO address in the user mapping",
+      "binaries": [
+        "usr/gfx/arch/IP12GR2*/libGLcore.so"
+      ],
+      "why": "libGLcore forms every FIFO token address as an absolute 0x40000 to 0x5ffff constant, the offset within the board window (platforms/express/pipeline.md, What the GL core pushes)"
+    }
+  ],
+  "tokens": {
+    "value_width": 8,
+    "docs": [
+      "platforms/express/pipeline.md",
+      "platforms/express/hq2-slot-table.md",
+      "platforms/express/icd-sequences.md",
+      "platforms/express/x-server-tokens.md",
+      "platforms/express/microcode.md",
+      "platforms/express/console-microcode-ip22.md",
+      "generated/c/hq2.h"
+    ],
+    "window": "board",
+    "sources": [
+      {
+        "type": "stores",
+        "label": "FIFO store",
+        "kind": "fifo store",
+        "window": "board",
+        "lo": "0x40000",
+        "hi": "0x60000",
+        "register": true,
+        "binaries": [
+          "usr/gfx/arch/IP12GR2*/libGLcore.so",
+          "usr/cpu/sysgen/IP*boot/gr2.a*"
+        ]
+      }
+    ]
+  }
+}
