@@ -331,6 +331,15 @@ is withdrawn. Tool: [tools/ge7-step.py](../../tools/ge7-step.py), whose `selftes
   with the bit clear have SHFTSRC = 3, against 108 of 20619 with it set. The correlation is not exact, so the bit is not simply
   derived from SHFTSRC. A model should treat `0x16`/`0x17` and `0x36`/`0x37` as the same control value; no test distinguishes them.
 
+### Calls and returns
+
+Read from the 6.5 `ge7.bin` while tracing the fog block ([fog.md](fog.md)); inferred, and in conflict with the diagnostic-image rule that conditions 2 and 6 are never taken, which this pass did not re-run (the diagnostic image is not held here).
+
+- **Condition 9 is a return, with one delay word.** The subroutine at 1053 (a 4 x 4 inverse) ends with a cond 9 word at 1174 and the word after it, 1175, writes the last register; the fog block at 4135 ends with cond 9 at 4190 and its delay word 4191 writes the third vertex's blue back to RAM2; the linear fog ending is FMAX at 4208 (cond 9) and FMIN at 4209. Each delay word does work the caller needs.
+- **Conditions 2, 6 and 8 are calls.** Of the 152 distinct targets of the 413 cond 2 and cond 6 words, 148 reach a cond 9 word before any stall by walking straight on (following only cond 1 and 5 jumps); the same walk from 361 of the 373 targets of cond 8 words does, against 237 of 500 random words and 417 of the 811 targets of cond 3, 4 and 7 words, which look like plain branches. Cond 6 has no delay word (the word after the call at 316 reads the register the callee returns); cond 2 has one (the word after the call at 350 loads the last register the callee uses). Cond 8 is a call taken when its flag line is high: the fog block is reached by it at 3804 and the three fog modes at 4143, 4144 and 4145.
+- **Consequence.** The old reading of the GeSeqTest words 1394 and 1396 as "never taken" would make them calls to the cond 9 tails at 1442 and 1444, which return. Whether the passing-path analysis below survives that is open.
+- **Pointer and tap rules the fog trace needed**, beyond the data path above: one address pointer shared by reads and stores, advanced by words whose control ends in 7 (`0x37`, `0x17`); a read uses the pointer as it stood before the word; a store happens only on control words with bit 5 clear (a `0x37` word carrying SHFTSRC = 3 is a read); and a RAM0 destination (RAM0DEST = 3) writes the result of two words back at GE7 3080 to 3092, not one. The vertex transform at 3074 to 3092 then gives the right four rows; the stepper still has the old rules.
+
 ### GeSeqTest as a known answer
 
 The routine is GE7 1354 to 1455 in the diagnostic image (HQ2 slot 12 starts it at 1354). The host (`gr2_GeSeqTest`) checks nine RAM0 words of each
