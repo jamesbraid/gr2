@@ -84,4 +84,5 @@ def main():
             if cond: notes.append(f'{lab}: conditional branch on the walk')
         print(f'| {s} | `+0x{0x40000 + 4 * s:05x}` | ' + ' | '.join(cells) + ' | ' + '; '.join(notes) + ' |')
 
-main()
+if __name__ == '__main__':
+    main()

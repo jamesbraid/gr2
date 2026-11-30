@@ -29,6 +29,16 @@
       "devices/*/registers.md"
     ]
   },
+  "prepare": [
+    [
+      "python3",
+      "tools/ucode-prepare.py",
+      "tools/hq2-slots.py",
+      "{root}/usr/gfx/ucode/hq2.bin",
+      "{root}/usr/gfx/ucode/ge7.bin",
+      "{tmp}"
+    ]
+  ],
   "binaries": [
     {
       "group": "kernel",
@@ -216,5 +226,38 @@
         ]
       }
     ]
-  }
+  },
+  "ucode": [
+    {
+      "type": "table",
+      "program": "hq2.bin",
+      "kind": "fifo slot",
+      "file": "{tmp}/hq2_slots.tsv",
+      "pointer": true,
+      "columns": {
+        "address": "slot",
+        "name": "name",
+        "detail": [
+          "words",
+          "ge7",
+          "conditional"
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "program": "ge7.bin",
+      "kind": "routine",
+      "file": "{tmp}/ge7_routines.tsv",
+      "pointer": true,
+      "columns": {
+        "address": "address",
+        "name": "name",
+        "detail": [
+          "slots",
+          "record"
+        ]
+      }
+    }
+  ]
 }
