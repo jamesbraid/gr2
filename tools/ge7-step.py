@@ -10,7 +10,7 @@
   ge7-step.py run IMG START [--slot N=V,..] [--state N=V,..] [--advance] [--regalu] [--steps N] [--bus V] [--unknown-lines low|high]
                                                            data-flow run of one engine: RAM0 input slots, state words, the image's constants block,
                                                            branches resolved from the decoded flags; prints RE writes, shared stores and changed RAM0 words.
-                                                           --advance applies the pointer, store and RAM0-destination rules of microcode.md "Calls and returns";
+                                                           --advance applies the pointer, store and RAM0-destination rules of microcode.md "Calls and returns" (inferred);
                                                            --regalu makes a register write keep the ALU result, not the BUSEL bus value (inferred, see pipeline.md)
                                                            A branch on a flag line no known answer fixes stops the run with an error unless --unknown-lines
                                                            assumes the line low or high
@@ -144,8 +144,8 @@ class Engine:
     HELD = False                                   # select 4 as a register held by RESEN (a reading the known answers do not exclude)
     ZERO4 = False                                  # select 4 as the constant zero (likewise)
     MPYB6 = 'alu'                                  # multiplier B select 6: 'alu' the previous ALU result, 'mult' the previous multiplier output
-    REGALU = False                                 # a register write keeps the ALU result of the word before, not what BUSEL put on the bus
-    ADVANCE = False                                # the fog trace's rules: control xx7 words advance the state pointer, stores only on bit-5-clear words, RAM0DEST = 3 writes the result two words back
+    REGALU = False                                 # inferred: a register write keeps the ALU result, not the BUSEL bus value
+    ADVANCE = False                                # inferred (fog trace): pointer, store and RAM0DEST rules
 
     def __init__(self, M, const, slots=None, bus=0):
         self.M, self.sh, self.ram0, self.ram1, self.bus = M, dict(enumerate(const)), dict(slots or {}), {}, bus

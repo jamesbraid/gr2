@@ -128,7 +128,9 @@ Reading all writers of RE3 `0x63` in the 6.5 `ge7.bin` (36 words, listed by `too
 
 | State | Slot 38 | Slot 37 (flag, source code, destination code) |
 |---|---|---|
+| byte at `+3104` is 0 (not traced) | nothing sent | nothing sent: the routine returns first |
 | GL_BLEND off, or equation MIN, MAX, SUBTRACT, REVERSE_SUBTRACT, or the logic-op marker `0xbf1` | 0 | 0, 1, 0 (ONE, ZERO) |
+| on, the identity pair ONE over ZERO | 0 | 0, 1, 0 (ONE, ZERO) |
 | on, SRC_ALPHA over ONE_MINUS_SRC_ALPHA | 1 | 1, 4, 5 |
 | on, any other pair the codes cover (for example SRC_ALPHA over ONE, DST_COLOR over ZERO) | 0 | 1, source code, destination code |
 | on, a constant-colour factor | nothing sent | nothing sent: `__glGenericPickAllProcs` sets bit 19 of context word `+30440`, and the hardware paths are skipped |
