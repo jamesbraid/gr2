@@ -7,9 +7,11 @@
   ge7-step.py step IMG START [--take A,B,..] [--limit N]   walk from START; one line per branch, RE3 write, immediate or stall
   ge7-step.py paths IMG FROM TO --avoid A,B,..             every taken/not-taken assignment of the cond 1-8 branches that
                                                            reaches TO from FROM without executing an --avoid word
-  ge7-step.py run IMG START [--slot N=V,..] [--steps N] [--bus V] [--unknown-lines low|high]
-                                                           data-flow run of one engine: RAM0 input slots, the image's constants block,
-                                                           branches resolved from the decoded flags; prints RE writes and shared stores.
+  ge7-step.py run IMG START [--slot N=V,..] [--state N=V,..] [--advance] [--regalu] [--steps N] [--bus V] [--unknown-lines low|high]
+                                                           data-flow run of one engine: RAM0 input slots, state words, the image's constants block,
+                                                           branches resolved from the decoded flags; prints RE writes, shared stores and changed RAM0 words.
+                                                           --advance applies the pointer, store and RAM0-destination rules of microcode.md "Calls and returns";
+                                                           --regalu makes a register write keep the ALU result, not the BUSEL bus value (inferred, see pipeline.md)
                                                            A branch on a flag line no known answer fixes stops the run with an error unless --unknown-lines
                                                            assumes the line low or high
   ge7-step.py selftest IDE [PROM [GE7 [HQ2 [PROM4.0.5G [GE7-5.3 [HQ2-5.3 [IDE-IP12 [IDE-5.3 [GR2_TPUCODE.O]]]]]]]]
@@ -142,11 +144,14 @@ class Engine:
     HELD = False                                   # select 4 as a register held by RESEN (a reading the known answers do not exclude)
     ZERO4 = False                                  # select 4 as the constant zero (likewise)
     MPYB6 = 'alu'                                  # multiplier B select 6: 'alu' the previous ALU result, 'mult' the previous multiplier output
+    REGALU = False                                 # a register write keeps the ALU result of the word before, not what BUSEL put on the bus
+    ADVANCE = False                                # the fog trace's rules: control xx7 words advance the state pointer, stores only on bit-5-clear words, RAM0DEST = 3 writes the result two words back
 
     def __init__(self, M, const, slots=None, bus=0):
         self.M, self.sh, self.ram0, self.ram1, self.bus = M, dict(enumerate(const)), dict(slots or {}), {}, bus
         self.state, self.held = {}, 0
         self.regs, self.hist, self.re, self.stores, self.addr = [0] * 16, [], [], [], 0
+        self.alus = []
 
     @staticmethod
     def rom(sel, rb):
@@ -177,7 +182,7 @@ class Engine:
             d.update(ram0=field(w, 24, 7), ram1=field(w, 31, 6), regc=field(w, 8, 4), regd=field(w, 12, 4), rega=field(w, 0, 4), regb=field(w, 4, 4),
                      regwr=field(w, 20, 4), regf=field(w, 86, 2), brc=field(w, 51, 8), shft=field(w, 84, 2), busel=field(w, 71, 1),
                      mop=field(w, 43, 2), mpya=field(w, 59, 3), mpyb=field(w, 62, 3), alua=field(w, 65, 3), alub=field(w, 68, 3),
-                     ram1dest=field(w, 77, 3), resen=field(w, 73, 1))
+                     ram1dest=field(w, 77, 3), resen=field(w, 73, 1), ram0dest=field(w, 74, 3))
             h = self.hist
             if d['ctl'] in ADDR and d['tgt']: self.addr = d['tgt']
             A, B = self.src(d, d['alua'], 'A'), self.src(d, d['alub'], 'B')
@@ -190,11 +195,15 @@ class Engine:
             mb = {0: self.ram0.get(d['ram0'], 0), 1: self.ram1.get(d['ram1'], 0), 3: rb, 4: self.rom(4, rb), 5: self.rom(5, rb),
                   6: (h[-1][0] if self.MPYB6 == 'alu' else h[-1][2]) if h else 0, 7: h[-1][2] if h else 0}.get(d['mpyb'], 0)
             mr, mf = mult(d['mop'], ma, mb); fl.update(mf)
+            self.alus.append(r)
             if d['busel']: r = mr if d['mpya'] or d['mpyb'] else self.bus
-            if d['regf'] == 3 and h: self.regs[d['regwr']] = h[-1][0]
+            if d['regf'] == 3 and h: self.regs[d['regwr']] = self.alus[-2] if self.REGALU else h[-1][0]
             if d['re'] is not None and len(h) > 1: self.re.append((a, d['re'], h[-2][0]))
-            if d['shft'] == 3 and len(h) > 1: self.stores.append((a, self.addr, h[-2][0])); self.state[self.addr] = h[-2][0]; self.addr += 1
+            if d['shft'] == 3 and len(h) > 1 and not (self.ADVANCE and d['ctl'] & 0x20):
+                self.stores.append((a, self.addr, h[-2][0])); self.state[self.addr] = h[-2][0]; self.addr += not self.ADVANCE
+            if self.ADVANCE and d['ctl'] & 0xf == 7: self.addr += 1
             if d['ram1dest'] == 1: self.ram1[d['ram1']] = self.ram0.get(d['ram0'], 0)
+            if self.ADVANCE and d['ram0dest'] == 3 and len(h) > 1: self.ram0[d['ram0']] = h[-2][0]
             h.append((r, fl, mr)); self.seq.append(a)
             if d['resen']: self.held = r
             if stalled: return
@@ -683,10 +692,16 @@ def main():
     opt = lambda k, dflt='': a[a.index(k) + 1] if k in a else dflt
     if cmd == 'run':
         if opt('--unknown-lines'): Engine.UNKNOWN = opt('--unknown-lines') == 'high'
-        e = Engine(M, constants(open(a[0], 'rb').read()), {int(k, 0): int(v, 0) for k, v in (x.split('=') for x in opt('--slot').split(',') if x)}, int(opt('--bus', '0'), 0))
+        Engine.ADVANCE, Engine.REGALU = '--advance' in a, '--regalu' in a
+        kv = lambda s: {int(k, 0): int(v, 0) for k, v in (x.split('=') for x in s.split(',') if x)}
+        e = Engine(M, constants(open(a[0], 'rb').read()), kv(opt('--slot')), int(opt('--bus', '0'), 0))
+        e.state.update(kv(opt('--state')))
+        first = dict(e.ram0)
         e.run(int(a[1]), int(opt('--steps', 400)))
         for w, ad, v in e.re: print('%d re %#04x %#010x' % (w, ad, v))
         for w, ad, v in e.stores: print('%d store %#06x %#010x' % (w, ad, v))
+        for ad, v in sorted(e.ram0.items()):
+            if first.get(ad) != v: print('ram0 %#04x %#010x' % (ad, v))
         return
     if cmd == 'step':
         e, end = step(M, int(a[1]), ints(opt('--take')), int(opt('--limit', 400)))
