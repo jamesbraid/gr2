@@ -31,6 +31,7 @@ first operand where the sender stores a value there).
 | 303 | `+0x404bc` | point list | token 0; then (x, y) pairs; closed by slot 490 | Established |
 | 301 | `+0x404b4` | line, fewer than 5 engines | token 0; 4 data words per segment | Established for the choice; word roles inferred |
 | 355 | `+0x4058c` | line, 5 or more engines | token 0 | Established for the choice; layout not read |
+| 354 | `+0x40588` | line with a stipple pattern (`expFastLineSD`; also the pattern restore in `expInitHW`) | token 0, then pattern, x1, y1, x2, y2 per segment; the list ends with `0xffff`, 0, 0, 0, 0, closed by slot 490 | Established stores, roles inferred |
 | 309 | `+0x404d4` | plane-bit select for small windows | one word: 0, or the plane mask limited to the window's plane bits | Established values, role inferred |
 | 331 | `+0x4052c` | pixel mode | one word: the window code, usually with `0x1000` set | Established values, role inferred |
 | 332 | `+0x40530` | draw state | token = colour; data = plane mask (24 bits), raster op, display-ID word | Established stores, roles inferred |
@@ -75,7 +76,7 @@ are copy, image write and image read (slot 337), and clip-ID draw (slot 336).
 - **Spans** (`expSolidSpans`): preamble, `[S305 <- 0]`, then **three words per span: x, y (signed 16-bit) and the span width (a 32-bit word from a separate
   array)**, then `[S490 <- -1]`.
 - **Points** (`expDrawPoints`): preamble with the fill colour, `[S303 <- 0]`, then **x and y of each point, with the drawable's origin added**, then `[S490 <- 0]`.
-  Slot 303's operand count in the microcode is 2, which matches one pair.
+  Slot 303 reads 2 words in the microcode: the pair, with the token word dropped ([pipeline.md](pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders)).
 - **Clears at start-up** (`expInitHW` `0x5ef567b0`, and the first block of `expValidateVisual`): `[S300 <- 0]` first (role unknown), then box fills in the layout above: pixel mode 8 with
   309 = `0xf` and display-ID word 1 for the four-bit planes, then pixel mode 4 for 24-bit RGB with plane mask `0xffffff` and a box from (0, 0) to the screen size, each with colour 0
   and raster op 3 and closed by 490, then a clip-ID clear (`[S336 <- value]`, one box, `[S490 <- 0]`, `[S336 <- 0]`) and the slot 354 call described in [pipeline.md](pipeline.md#thirteen-tokens-per-command). The boxes of the four-bit and clip-ID clears were not read.
