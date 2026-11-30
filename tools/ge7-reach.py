@@ -7,6 +7,7 @@
   ge7-reach.py IMG --selftest             checks the 6.5 base ge7.bin (085d9e92...) against the lists quoted in platforms/express
 
 Over-approximates: conditions 2, 3, 4, 6, 7 and 8 are followed both ways, 5 is a plain jump and 1 a jump whose next word still runs, so it lists what a routine can write, not what one run writes.
+Conditions 2, 6 and 8 are calls that return (platforms/express/microcode.md, "Calls and returns"), which supersedes the old rule that 2 and 6 never branch; the walk does not model the return.
 """
 import sys, re
 from pathlib import Path

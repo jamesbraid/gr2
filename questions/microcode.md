@@ -17,7 +17,7 @@ REGFDEST = 3, the constants block behind ALUA = 5, the result taps, RAM0DEST = 3
 
 ## 2. How is control flow resolved in the GE7 routines?
 
-Mostly answered in microcode.md: conditions 1 and 5 always branch and 2 and 6 never; conditions 3, 4, 7 and 8 branch on a flag line two words behind, the lines `0x62`, `0x63`, `0x64`, `0x68`, `0x69`, `0x6b` are decoded; `0x31`, `0x32` and `0x33` carry a
+Mostly answered in microcode.md: conditions 1 and 5 always branch and 2 and 6 never (superseded: conditions 2, 6 and 8 are calls, see [calls and returns](../platforms/express/microcode.md#calls-and-returns)); conditions 3, 4, 7 and 8 branch on a flag line two words behind, the lines `0x62`, `0x63`, `0x64`, `0x68`, `0x69`, `0x6b` are decoded; `0x31`, `0x32` and `0x33` carry a
 shared-RAM address (`0x32` does not jump); the stall ends a routine, with the finish-flag evidence. Still open:
 
 - **The senses of conditions 4 and 8 (and the `0x60` sites).** Seventh pass: no second known answer exists in the held programs; the cond 8 routine at GE7 1042 is started by slot 51, which no host function of `ide.IP20` or PROM 4.0.5D sends (only the interactive `gr2_wrFIFO` could). Shown, under the passing-path outcomes, that no line truth value and per-condition polarity fits GeSeqTest's six `0x60` / `0x62` sites of conditions 3, 4 and 8, whose ALU flags are identical at every stage ([microcode.md](../platforms/express/microcode.md#the-data-path)). Either conds 4 and 8 read another flag source or one of the six outcomes

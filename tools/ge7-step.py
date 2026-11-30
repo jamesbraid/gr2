@@ -136,7 +136,8 @@ class Engine:
     control, 7 the multiplier output of the previous word (MPASSA of RAM0[RAM0AD] when the word does not multiply). Multiplier selects MPYA: 0 RAM0,
     1 RAM1, 3 REGA, 4 the same word as ALUA = 5; MPYB: 0, 1, 3 REGB, 4 the seed ROM and 5 the square-root ROM, addressed by the value of REGB.
     Writes: REGWR takes the previous word's result, a store (SHFTSRC = 3) and an RE write (FIFOEN) take the result two words back. Branches:
-    conditions 1 and 5 always, 2 and 6 never, 3, 4, 7 and 8 when the selected line (LINES) of the word two back is high.
+    conditions 1 and 5 always, 3, 4, 7 and 8 when the selected line (LINES) of the word two back is high. The old rule that 2 and 6
+    never branch is superseded: conditions 2, 6 and 8 are calls (platforms/express/microcode.md, "Calls and returns").
     """
     HELD = False                                   # select 4 as a register held by RESEN (a reading the known answers do not exclude)
     ZERO4 = False                                  # select 4 as the constant zero (likewise)
