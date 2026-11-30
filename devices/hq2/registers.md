@@ -1,7 +1,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cba5637da661ab8b8f3e475b328cfed1722aba88cfb3d1a80e1228cd43c13f30 -->
+<!-- input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5 -->
 
 # HQ2 command engine: FIFO window, microstore and host registers
 
@@ -70,7 +70,7 @@ Status word. The diagnostic program names it the HQ2 version register and prints
 | 12:6 | `fifo_count` | established |  |  | ide FIFO count. Words in the FIFO. The kernel compares it with 35, 36, 40, 41 and 63. [binary] |
 | 5 | `fifo_overflow` | established |  |  | ide FIFO overflow. The kernel interrupt handler prints 'FIFO overflowed, data is destroyed - Reset graphics' when set, then calls gr2_error, which logs the low 16 bits of the hq_gepc register as the GE PC, flags the board, kills the graphics clients and resets the board (Gr2Reset, Gr2StartClock). No shipped code writes a clear for it, so the graphics reset is the inferred clear. [binary] Gr2FIFOHandler 0x2a0, gr2_error 0x0. |
 | 4:3 | `dma_sync_src` | established |  |  | ide dma_sync source: 0 vertical interrupt, 1 video sync, 2 clear, 3 set. A read-back of the DMASYNC register; the kernel stores 2 before every DMA and 0 at early init. [binary] |
-| 2 | `finish_flag1` | established |  |  | ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the 4.0.5G PROM's pixel-DMA completion flag; cleared by a store of 0 to the fin1 register. [binary] |
+| 2 | `finish_flag1` | established |  |  | ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the pixel-DMA completion flag of the 4.0.5G PROM and of the R3000 Indigo PROM (slot 417); cleared by a store of 0 to the fin1 register. [binary] |
 | 1 | `finish_flag2` | established |  |  | ide finflag2. The kernel's microcode-ready and DMA-done flag: _Gr2UcodeReady and both DMA triggers poll it; cleared by a store of 0 to the fin2 register. [binary] |
 | 0 | `finish_flag3` | established |  |  | ide finflag3. Set by microcode on a finish command; read by Gr2SetMonitor, Gr2PcxSwap, Gr2DestroyDDRN and the X server image paths; cleared (or restored) by a store to the finish3 register. [binary] |
 
@@ -80,7 +80,7 @@ Number of geometry engines. [binary] The kernel and PROM write the probed count 
 
 ### Register `fin1`
 
-Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value; the diagnostic program writes 0 before each DMA test and 1 or 0 from its menu, the 4.0.5G PROM writes 0 before a pixel DMA. Whether bit 2 of the status follows the stored bit 0 is inferred. [binary]
+Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value; the diagnostic program writes 0 before each DMA test and 1 or 0 from its menu, the 4.0.5G and R3000 Indigo PROMs write 0 before a pixel DMA. Whether bit 2 of the status follows the stored bit 0 is inferred. [binary]
 
 ### Register `fin2`
 

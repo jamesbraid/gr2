@@ -1,7 +1,7 @@
 """generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 cba5637da661ab8b8f3e475b328cfed1722aba88cfb3d1a80e1228cd43c13f30
+input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5
 HQ2 command engine: FIFO window, microstore and host registers"""
 
 UNIT = 'hq2'

@@ -47,7 +47,7 @@ doc = """Status word. The diagnostic program names it the HQ2 version register a
 [registers.status.fields]
 finish_flag3 = { bits = [0, 0], grade = "established", doc = "ide finflag3. Set by microcode on a finish command; read by Gr2SetMonitor, Gr2PcxSwap, Gr2DestroyDDRN and the X server image paths; cleared (or restored) by a store to the finish3 register. [binary]" }
 finish_flag2 = { bits = [1, 1], grade = "established", doc = "ide finflag2. The kernel's microcode-ready and DMA-done flag: _Gr2UcodeReady and both DMA triggers poll it; cleared by a store of 0 to the fin2 register. [binary]" }
-finish_flag1 = { bits = [2, 2], grade = "established", doc = "ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the 4.0.5G PROM's pixel-DMA completion flag; cleared by a store of 0 to the fin1 register. [binary]" }
+finish_flag1 = { bits = [2, 2], grade = "established", doc = "ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the pixel-DMA completion flag of the 4.0.5G PROM and of the R3000 Indigo PROM (slot 417); cleared by a store of 0 to the fin1 register. [binary]" }
 dma_sync_src = { bits = [4, 3], grade = "established", doc = "ide dma_sync source: 0 vertical interrupt, 1 video sync, 2 clear, 3 set. A read-back of the DMASYNC register; the kernel stores 2 before every DMA and 0 at early init. [binary]" }
 fifo_overflow = { bits = [5, 5], grade = "established", doc = "ide FIFO overflow. The kernel interrupt handler prints 'FIFO overflowed, data is destroyed - Reset graphics' when set, then calls gr2_error, which logs the low 16 bits of the hq_gepc register as the GE PC, flags the board, kills the graphics clients and resets the board (Gr2Reset, Gr2StartClock). No shipped code writes a clear for it, so the graphics reset is the inferred clear. [binary] Gr2FIFOHandler 0x2a0, gr2_error 0x0." }
 fifo_count = { bits = [12, 6], grade = "established", doc = "ide FIFO count. Words in the FIFO. The kernel compares it with 35, 36, 40, 41 and 63. [binary]" }
@@ -69,7 +69,7 @@ offset = 0x6a048
 access = "w"
 width = 32
 grade = "established"
-doc = """Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value; the diagnostic program writes 0 before each DMA test and 1 or 0 from its menu, the 4.0.5G PROM writes 0 before a pixel DMA. Whether bit 2 of the status follows the stored bit 0 is inferred. [binary]"""
+doc = """Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value; the diagnostic program writes 0 before each DMA test and 1 or 0 from its menu, the 4.0.5G and R3000 Indigo PROMs write 0 before a pixel DMA. Whether bit 2 of the status follows the stored bit 0 is inferred. [binary]"""
 
 [registers.fin2]
 offset = 0x6a04c

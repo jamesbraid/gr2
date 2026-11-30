@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cba5637da661ab8b8f3e475b328cfed1722aba88cfb3d1a80e1228cd43c13f30 */
+/* input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5 */
 /* HQ2 command engine: FIFO window, microstore and host registers */
 #ifndef HQ2_GEN_H
 #define HQ2_GEN_H
@@ -108,8 +108,8 @@
 /*
  * Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value;
  * the diagnostic program writes 0 before each DMA test and 1 or 0 from its
- * menu, the 4.0.5G PROM writes 0 before a pixel DMA. Whether bit 2 of the
- * status follows the stored bit 0 is inferred. [binary]
+ * menu, the 4.0.5G and R3000 Indigo PROMs write 0 before a pixel DMA. Whether
+ * bit 2 of the status follows the stored bit 0 is inferred. [binary]
  */
 /* fin1: w32, reset unknown */
 #define HQ2_FIN1_OFFSET                              0x6a048u /* established */
