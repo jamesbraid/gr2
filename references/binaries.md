@@ -36,6 +36,8 @@ Local PROM copies used by the microcode passes (hashes of the files read; the 4.
 
 PROMs that probe the board: Indigo R4000 `070-8116-004` (4.0.5D) and `070-8116-005` (4.0.5G); the probe is described in the chips repository's `platforms/ip20/gio.md`.
 
+R3000 Indigo PROMs, read for the pixel-transfer token ([slot 417](../platforms/express/pipeline.md#slot-417-the-console-images-pixel-transfer)): `070-8088-xxx` 4.0.1 Rev C `00b9565112db09e5d5d8a9592152bdf5bd9207dcc1986dc807e0d3b802754c01` (HQ2 console image at file offset `0x3ab84`, 3542 bytes, `3b411762...121b`; GE7 image at `0x38880`, 8960 bytes, `03153b4f...ceee`) and `070-8088-002` 4.0.1 Rev D (the byte-swapped dump's swapped image, `3d1abc6a2f82bea43948b62d0b7c9b38834a1c1b2c0869e60f47f50e40bda294`). The kernel's built-in pair is in `gr2_tpucode.o` of the IRIX 5.3 `IP12boot/gr2.a` (`58b655c8...3e73`; the GE7 image at `0x310`, the HQ2 image at `0x26d4`).
+
 ## IRIX 5.3 install disc (round 9)
 
 A second release, read from the reader's copy of the IRIX 5.3 install disc image (SGI disk label, EFS partition; the disc the chips repository's `references/ip12-binaries.md` describes and extracts the same way). Install paths are those of the disc's `dist/eoe1.idb` and `dist/x_eoe.idb`. The disc carries the Express kernel archives for the R3000 Indigo (`IP12boot`) and the R4000 Indigo (`IP20boot`), the GL and IrisGL libraries, the X server's GR2 display modules, the loader `gfxinit`, and the two microcode images as files under `usr/gfx/ucode` (the IP22 NG1 libraries were extracted and not read). Nothing is committed. All are [binary] sources; the disc is held, but the Library's text search does not index installation media, so the lookup was by hash.
