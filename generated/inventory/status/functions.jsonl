@@ -1,0 +1,478 @@
+{"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":18,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#summary-by-topic","grade":"named-only","row":38,"section":"Summary by topic","state":"To do"}
+{"doc":"references/binaries.md#shipped-binaries-read-for-the-express-survey","grade":"named-only","row":50,"section":"Shipped binaries read for the Express survey","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":56,"section":"The status word (`status` at +0x6a040)","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":57,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/host-contract.md#d-full-images-from-user-space-gfxinit-gr2download-gr2start","grade":"named-only","row":58,"section":"D. Full images, from user space (`gfxinit`, `Gr2Download`, `Gr2Start`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears","grade":"named-only","row":59,"section":"What raises the FIFO interrupt and how it clears","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears","grade":"named-only","row":60,"section":"What raises the FIFO interrupt and how it clears","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":61,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":62,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":63,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#the-family","grade":"named-only","row":64,"section":"The family","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":65,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":66,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":67,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":69,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/host-contract.md#finish-flag-2-status-bit-1-when-it-rises-and-what-clears-it","grade":"named-only","row":70,"section":"Finish flag 2 (status bit 1): when it rises, and what clears it","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":71,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":72,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":75,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":78,"section":"What the context operands are","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":79,"section":"The status word (`status` at +0x6a040)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":80,"section":"What the context operands are","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":82,"section":"What the context operands are","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":83,"section":"What the context operands are","state":"Done"}
+{"doc":"devices/vc1-express/README.md#display-ids","grade":"named-only","row":84,"section":"Display IDs","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":85,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":87,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":88,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel","grade":"named-only","row":90,"section":"The HQ2 revision: PROM or kernel?","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":99,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":100,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":101,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#operand-layouts-packing-and-the-read-back","grade":"named-only","row":102,"section":"Operand layouts, packing and the read-back","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":103,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"devices/ge7/README.md#probe","grade":"understood","row":104,"section":"Probe","state":"Done"}
+{"doc":"platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel","grade":"named-only","row":105,"section":"The HQ2 revision: PROM or kernel?","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-other-revision-read-backs-gfxinfo-prints","grade":"named-only","row":106,"section":"The other revision read-backs gfxinfo prints","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":107,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":108,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":109,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":110,"section":"Ports (established)","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":111,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":112,"section":"Initialisation as shipped","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":113,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":114,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":115,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":116,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":117,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":118,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":120,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":121,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":122,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"devices/xmap5/README.md#the-address-pair-and-the-three-data-ports","grade":"named-only","row":123,"section":"The address pair and the three data ports","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":125,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":128,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":130,"section":"Ports (established)","state":"To do"}
+{"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":133,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":134,"section":"Cursor","state":"To do"}
+{"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":135,"section":"Identity and count","state":"To do"}
+{"doc":"devices/xmap5/README.md#addressing-five-windows-and-a-broadcast-window","grade":"named-only","row":137,"section":"Addressing: five windows and a broadcast window","state":"To do"}
+{"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":138,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":141,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":145,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":146,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":147,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":219,"section":"Clock and timing tables per monitor code","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":220,"section":"The status word (`status` at +0x6a040)","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":221,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/host-contract.md#d-full-images-from-user-space-gfxinit-gr2download-gr2start","grade":"named-only","row":222,"section":"D. Full images, from user space (`gfxinit`, `Gr2Download`, `Gr2Start`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears","grade":"named-only","row":223,"section":"What raises the FIFO interrupt and how it clears","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears","grade":"named-only","row":224,"section":"What raises the FIFO interrupt and how it clears","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":225,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":226,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":227,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#the-family","grade":"named-only","row":228,"section":"The family","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":229,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":230,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":231,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":233,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/host-contract.md#finish-flag-2-status-bit-1-when-it-rises-and-what-clears-it","grade":"named-only","row":234,"section":"Finish flag 2 (status bit 1): when it rises, and what clears it","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":235,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":236,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":239,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":242,"section":"What the context operands are","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":243,"section":"The status word (`status` at +0x6a040)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":244,"section":"What the context operands are","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":246,"section":"What the context operands are","state":"To do"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":247,"section":"What the context operands are","state":"Done"}
+{"doc":"devices/vc1-express/README.md#display-ids","grade":"named-only","row":248,"section":"Display IDs","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":249,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":251,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":252,"section":"Reading plan","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel","grade":"named-only","row":254,"section":"The HQ2 revision: PROM or kernel?","state":"To do"}
+{"doc":"platforms/express/ip22-startup.md#which-host-and-the-addresses","grade":"named-only","row":256,"section":"Which host, and the addresses","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":264,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":265,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":266,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/host-contract.md#operand-layouts-packing-and-the-read-back","grade":"named-only","row":267,"section":"Operand layouts, packing and the read-back","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":268,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"devices/ge7/README.md#probe","grade":"understood","row":269,"section":"Probe","state":"Done"}
+{"doc":"platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel","grade":"named-only","row":270,"section":"The HQ2 revision: PROM or kernel?","state":"To do"}
+{"doc":"platforms/express/host-contract.md#the-other-revision-read-backs-gfxinfo-prints","grade":"named-only","row":271,"section":"The other revision read-backs gfxinfo prints","state":"To do"}
+{"doc":"platforms/express/ip22-startup.md#the-probe","grade":"named-only","row":272,"section":"The probe","state":"To do"}
+{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":274,"section":"The GIO window and the PROM probe","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":275,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":276,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":277,"section":"Ports (established)","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":278,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":279,"section":"Initialisation as shipped","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":280,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":281,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":282,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":283,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":284,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":285,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":287,"section":"Chips and what is known","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":288,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":289,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"devices/xmap5/README.md#the-address-pair-and-the-three-data-ports","grade":"named-only","row":290,"section":"The address pair and the three data ports","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":292,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":295,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":297,"section":"Ports (established)","state":"To do"}
+{"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":300,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":301,"section":"Cursor","state":"To do"}
+{"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":302,"section":"Identity and count","state":"To do"}
+{"doc":"devices/xmap5/README.md#addressing-five-windows-and-a-broadcast-window","grade":"named-only","row":304,"section":"Addressing: five windows and a broadcast window","state":"To do"}
+{"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":305,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":308,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":312,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":313,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":314,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/ip22-slot-comparison.md#kernel-gr2a-and-the-0x6c1c0-window","grade":"named-only","row":318,"section":"Kernel gr2.a and the +0x6c1c0 window","state":"To do"}
+{"doc":"platforms/express/ip22-startup.md#the-probe","grade":"named-only","row":319,"section":"The probe","state":"To do"}
+{"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":327,"section":"Clock and timing tables per monitor code","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":396,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":397,"section":"GL bitmaps","state":"To do"}
+{"doc":"","grade":"named-only","row":398,"section":"","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":399,"section":"What the GL core pushes","state":"To do"}
+{"doc":"","grade":"named-only","row":400,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":401,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":402,"section":"","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#3-clear","grade":"named-only","row":409,"section":"3. Clear","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":410,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":411,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":412,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":414,"section":"1.2 First make-current","state":"To do"}
+{"doc":"","grade":"named-only","row":416,"section":"","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":420,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":421,"section":"1.2 First make-current","state":"To do"}
+{"doc":"","grade":"named-only","row":423,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":424,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":425,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":427,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":428,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":429,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":430,"section":"","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#11-create","grade":"located","row":431,"section":"1.1 Create","state":"Partial"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":432,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":461,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/fog.md#the-host-side","grade":"named-only","row":462,"section":"The host side","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":471,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":474,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":477,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":478,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":479,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":480,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":482,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":483,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":484,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":486,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":487,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":488,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":492,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":493,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":494,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":498,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":502,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":513,"section":"7. Unknowns, and what would settle each","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":514,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":518,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":519,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":520,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":521,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":527,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":529,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":530,"section":"5.3 Read-back","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":531,"section":"5.3 Read-back","state":"To do"}
+{"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":533,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":539,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":541,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":543,"section":"1.2 First make-current","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":544,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":545,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":547,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":551,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":567,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":568,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":573,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":575,"section":"The IRIX 5.3 images","state":"To do"}
+{"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":576,"section":"The IRIX 5.3 images","state":"To do"}
+{"doc":"references/name-provenance.md#reading-it","grade":"named-only","row":580,"section":"Reading it","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":604,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#blend-factor-codes","grade":"named-only","row":605,"section":"Blend factor codes","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":606,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":609,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":610,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":611,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":620,"section":"What the GL core pushes","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":621,"section":"7. Unknowns, and what would settle each","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":622,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":678,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":680,"section":"Mode-word fields","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":686,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":746,"section":"FIFO token encoding","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":761,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":770,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":771,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":772,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":776,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":951,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":969,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":1224,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#11-create","grade":"named-only","row":1372,"section":"1.1 Create","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":1373,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":1381,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":1383,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#61-in-the-gl-core","grade":"named-only","row":1384,"section":"6.1 In the GL core","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":1500,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1743,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":1752,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1839,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1840,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1841,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":1842,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":2028,"section":"What the GL core pushes","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":2030,"section":"What the GL core pushes","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"located","row":2324,"section":"1.2 First make-current","state":"Partial"}
+{"doc":"platforms/express/host-contract.md#operand-layouts-packing-and-the-read-back","grade":"named-only","row":2898,"section":"Operand layouts, packing and the read-back","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2913,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/pipeline.md#slot-261-the-raster-position-token","grade":"named-only","row":2914,"section":"Slot 261: the raster position token","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2919,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2949,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2962,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":3042,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3057,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3082,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3083,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3120,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3121,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#other-heads","grade":"named-only","row":3122,"section":"Other heads","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":3163,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3194,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3195,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3199,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/fog.md#what-stays-unknown","grade":"named-only","row":3202,"section":"What stays unknown","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3211,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3762,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3764,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3985,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":4735,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"","grade":"named-only","row":5018,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5086,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5112,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5138,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5140,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5144,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5200,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5330,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5402,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5412,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5484,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5492,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5510,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5518,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5550,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5564,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5640,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5676,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5706,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5716,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5718,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5724,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":5782,"section":"","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":7508,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":7509,"section":"GL bitmaps","state":"To do"}
+{"doc":"","grade":"named-only","row":7510,"section":"","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":7511,"section":"What the GL core pushes","state":"To do"}
+{"doc":"","grade":"named-only","row":7512,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":7513,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":7514,"section":"","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#3-clear","grade":"named-only","row":7521,"section":"3. Clear","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":7522,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":7523,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7524,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7526,"section":"1.2 First make-current","state":"To do"}
+{"doc":"","grade":"named-only","row":7528,"section":"","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7532,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7533,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":7535,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":7536,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":7537,"section":"4. Swap, flush and finish","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#61-in-the-gl-core","grade":"named-only","row":7539,"section":"6.1 In the GL core","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7540,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7541,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7542,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#11-create","grade":"located","row":7543,"section":"1.1 Create","state":"Partial"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":7544,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":7573,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/fog.md#the-host-side","grade":"named-only","row":7574,"section":"The host side","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":7583,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":7586,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":7589,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":7590,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":7591,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7592,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7594,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7595,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":7596,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7598,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7599,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7600,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":7604,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":7605,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":7606,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":7610,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7614,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":7625,"section":"7. Unknowns, and what would settle each","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7626,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":7630,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":7631,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7632,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":7633,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":7639,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":7641,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":7642,"section":"5.3 Read-back","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":7643,"section":"5.3 Read-back","state":"To do"}
+{"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":7645,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":7651,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":7653,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":7655,"section":"1.2 First make-current","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":7656,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":7657,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":7659,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7663,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":7679,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":7680,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":7685,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":7687,"section":"The IRIX 5.3 images","state":"To do"}
+{"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":7688,"section":"The IRIX 5.3 images","state":"To do"}
+{"doc":"references/name-provenance.md#reading-it","grade":"named-only","row":7692,"section":"Reading it","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":7716,"section":"Enable word bits","state":"To do"}
+{"doc":"","grade":"named-only","row":7717,"section":"","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":7718,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7721,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7722,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":7723,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":7732,"section":"What the GL core pushes","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":7733,"section":"7. Unknowns, and what would settle each","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":7734,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":7790,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":7792,"section":"Mode-word fields","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":7798,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":7858,"section":"FIFO token encoding","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":7873,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7882,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7883,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7884,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7888,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":8063,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":8081,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":8336,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#11-create","grade":"named-only","row":8484,"section":"1.1 Create","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":8485,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":8493,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":8495,"section":"1.2 First make-current","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#61-in-the-gl-core","grade":"named-only","row":8496,"section":"6.1 In the GL core","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":8612,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8855,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":8864,"section":"GL DrawPixels and CopyPixels","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8951,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8952,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8953,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#the-software-dither-matrix","grade":"named-only","row":8954,"section":"The software dither matrix","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":9140,"section":"What the GL core pushes","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":9142,"section":"What the GL core pushes","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"located","row":9436,"section":"1.2 First make-current","state":"Partial"}
+{"doc":"platforms/express/host-contract.md#operand-layouts-packing-and-the-read-back","grade":"named-only","row":10010,"section":"Operand layouts, packing and the read-back","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10025,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/pipeline.md#slot-261-the-raster-position-token","grade":"named-only","row":10026,"section":"Slot 261: the raster position token","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10031,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10061,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10074,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10154,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10169,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10194,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10195,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10232,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10233,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#other-heads","grade":"named-only","row":10234,"section":"Other heads","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":10275,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10306,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10307,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10311,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/fog.md#what-stays-unknown","grade":"named-only","row":10314,"section":"What stays unknown","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10323,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":10920,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":10922,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":11143,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":11893,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
+{"doc":"","grade":"named-only","row":12176,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12244,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12270,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12296,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12298,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12302,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12358,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12488,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12560,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12570,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12642,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12650,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12668,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12676,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12708,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12722,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12798,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12834,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12864,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12874,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12876,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12882,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":12940,"section":"","state":"To do"}
+{"doc":"AGENTS.md#branches-and-the-upstream-files","grade":"named-only","row":14595,"section":"Branches and the upstream files","state":"To do"}
+{"doc":"platforms/express/README.md#the-family","grade":"named-only","row":14599,"section":"The family","state":"To do"}
+{"doc":"platforms/express/host-contract.md#monitor-codes-the-kernel-refusal-and-gfxinfos-names","grade":"named-only","row":14600,"section":"Monitor codes: the kernel refusal and gfxinfo's names","state":"To do"}
+{"doc":"platforms/express/host-contract.md#13-what-a-driver-loads-in-order-and-who-loads-what","grade":"named-only","row":14601,"section":"13. What a driver loads, in order, and who loads what","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14825,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14827,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/x-server-tokens.md#wait-for-idle","grade":"named-only","row":14831,"section":"Wait for idle","state":"To do"}
+{"doc":"questions/xmap5.md#1-mode-word-what-the-alternate-video-popup-and-overlay-bits-do","grade":"named-only","row":14835,"section":"1. Mode word: what the alternate-video, popup and overlay bits do","state":"To do"}
+{"doc":"questions/xmap5.md#1-mode-word-what-the-alternate-video-popup-and-overlay-bits-do","grade":"named-only","row":14836,"section":"1. Mode word: what the alternate-video, popup and overlay bits do","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14841,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14842,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14843,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14844,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14847,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14850,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14853,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#x-tokens-and-0x63","grade":"named-only","row":14854,"section":"X tokens and `0x63`","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14855,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14856,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14857,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/x-server-tokens.md#image-read","grade":"located","row":14858,"section":"Image read","state":"Partial"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14859,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14860,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14861,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14864,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14865,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14866,"section":"X driver tokens","state":"To do"}
+{"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":14870,"section":"Mode word","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14875,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/flat-primitives.md#what-each-routine-can-write","grade":"named-only","row":14881,"section":"What each routine can write","state":"To do"}
+{"doc":"platforms/express/host-contract.md#13-what-a-driver-loads-in-order-and-who-loads-what","grade":"named-only","row":14886,"section":"13. What a driver loads, in order, and who loads what","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14894,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14896,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14897,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14898,"section":"X driver tokens","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":14905,"section":"Cursor","state":"To do"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":14908,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/x-server-tokens.md#wait-for-idle","grade":"named-only","row":14909,"section":"Wait for idle","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14910,"section":"X driver tokens","state":"To do"}
+{"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":14911,"section":"Mode word","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14912,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14913,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14914,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":14915,"section":"X driver tokens","state":"To do"}
+{"doc":"platforms/express/x-server-tokens.md#rectangles-spans-points","grade":"named-only","row":15027,"section":"Rectangles, spans, points","state":"To do"}

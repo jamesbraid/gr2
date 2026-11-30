@@ -1,0 +1,662 @@
+{"_names":[],"_pointer":["hq2.bin","0","",false],"address":"0","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","1","",false],"address":"1","detail":"words=1 ge7=30 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","2","",false],"address":"2","detail":"words=2 ge7=2804 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","3","",false],"address":"3","detail":"words=1 ge7=1607 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","4","",false],"address":"4","detail":"words=1 ge7=1628 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","5","",false],"address":"5","detail":"words=1 ge7=1600 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","6","",false],"address":"6","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","8","",false],"address":"8","detail":"words=2 ge7=2050 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","9","",false],"address":"9","detail":"words=1 ge7=1953 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","10","",false],"address":"10","detail":"words=1 ge7=1752 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","13","",false],"address":"13","detail":"words=1 ge7=1778 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","14","",false],"address":"14","detail":"words=1 ge7=2115 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","15","",false],"address":"15","detail":"words=7 ge7=2137 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","16","",false],"address":"16","detail":"words=1 ge7=2169 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","17","",false],"address":"17","detail":"words=1 ge7=1662 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","18","",false],"address":"18","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","19","",false],"address":"19","detail":"words=1 ge7=1587 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","20","",false],"address":"20","detail":"words=1 ge7=1713 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","21","",false],"address":"21","detail":"words=1 ge7=2232 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","22","",false],"address":"22","detail":"words=2 ge7=2580 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","23","",false],"address":"23","detail":"words=2 ge7=2620 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","24","",false],"address":"24","detail":"words=1 ge7=2599 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","25","",false],"address":"25","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","26","",false],"address":"26","detail":"words=1 ge7=1655 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","27","",false],"address":"27","detail":"words=1 ge7=2216 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","28","",false],"address":"28","detail":"words=1 ge7=2201 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","29","",false],"address":"29","detail":"words=1 ge7=2224 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","30","",false],"address":"30","detail":"words=1 ge7=2242 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","31","",false],"address":"31","detail":"words=32 ge7=2249 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","32","",false],"address":"32","detail":"words=1 ge7=1669 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","33","",false],"address":"33","detail":"words=1 ge7=2665 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","34","",false],"address":"34","detail":"words=1 ge7=2632 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","35","",false],"address":"35","detail":"words=1 ge7=2692 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","36","",false],"address":"36","detail":"words=1 ge7=1736 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","37","",false],"address":"37","detail":"words=3 ge7=2720 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","38","",false],"address":"38","detail":"words=1 ge7=2736 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","39","",false],"address":"39","detail":"words=1 ge7=2743 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","40","",false],"address":"40","detail":"words=6 ge7=2753 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","41","",false],"address":"41","detail":"words=6 ge7=31234 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","42","",false],"address":"42","detail":"words=4 ge7=31242 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","43","",false],"address":"43","detail":"words=7 ge7=31268 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","44","",false],"address":"44","detail":"words=4 ge7=31285 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","45","",false],"address":"45","detail":"words=1 ge7=31242 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","46","",false],"address":"46","detail":"words=2 ge7=993 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","47","",false],"address":"47","detail":"words=5 ge7=1012 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","48","",false],"address":"48","detail":"words=4 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","50","",false],"address":"50","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","51","",false],"address":"51","detail":"words=8 ge7=2562 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","52","",false],"address":"52","detail":"words=4 ge7=2562 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","53","",false],"address":"53","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","54","",false],"address":"54","detail":"words=16 ge7=258 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","55","",false],"address":"55","detail":"words=16 ge7=355 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","56","",false],"address":"56","detail":"words=16 ge7=298 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","57","",false],"address":"57","detail":"words=9 ge7=480 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","58","",false],"address":"58","detail":"words=16 ge7=492 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","59","",false],"address":"59","detail":"words=7 ge7=501 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","60","",false],"address":"60","detail":"words=4 ge7=879 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","61","",false],"address":"61","detail":"words=3 ge7=860 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","62","",false],"address":"62","detail":"words=1 ge7=812 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","65","",false],"address":"65","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","66","",false],"address":"66","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","67","",false],"address":"67","detail":"words=1 ge7=1565 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","68","",false],"address":"68","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","69","",false],"address":"69","detail":"words=4 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","70","",false],"address":"70","detail":"words=4 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","71","",false],"address":"71","detail":"words=1 ge7=30210 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","72","",false],"address":"72","detail":"words=1 ge7=30210 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","73","",false],"address":"73","detail":"words=2 ge7=30210 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","74","",false],"address":"74","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","75","",false],"address":"75","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","76","",false],"address":"76","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","77","",false],"address":"77","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","78","",false],"address":"78","detail":"words=1 ge7=28674 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","79","",false],"address":"79","detail":"words=1 ge7=28674 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","80","",false],"address":"80","detail":"words=1 ge7=28674 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","81","",false],"address":"81","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","82","",false],"address":"82","detail":"words=4 ge7=23556 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","83","",false],"address":"83","detail":"words=4 ge7=23556 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","84","",false],"address":"84","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","86","",false],"address":"86","detail":"words=3 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","87","",false],"address":"87","detail":"words=5 ge7=15362 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","88","",false],"address":"88","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","89","",false],"address":"89","detail":"words=3 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","90","",false],"address":"90","detail":"words=1 ge7=15620 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","91","",false],"address":"91","detail":"words=3 ge7=15362 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","92","",false],"address":"92","detail":"words=3 ge7=15362 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","93","",false],"address":"93","detail":"words=3 ge7=15362 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","94","",false],"address":"94","detail":"words=3 ge7=15362 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","98","",false],"address":"98","detail":"words=1 ge7=13636 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","100","",false],"address":"100","detail":"words=4 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","101","",false],"address":"101","detail":"words=4 ge7=7940 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","102","",false],"address":"102","detail":"words=4 ge7=24324 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","104","",false],"address":"104","detail":"words=1 ge7=1351 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","105","",false],"address":"105","detail":"words=13 ge7=23854 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","106","",false],"address":"106","detail":"words=16 ge7=23854 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","107","",false],"address":"107","detail":"words=16 ge7=23854 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","108","",false],"address":"108","detail":"words=13 ge7=23974 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","109","",false],"address":"109","detail":"words=16 ge7=23974 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","110","",false],"address":"110","detail":"words=16 ge7=23974 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","111","",false],"address":"111","detail":"words=1 ge7=24164 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","112","",false],"address":"112","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","113","",false],"address":"113","detail":"words=16 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","114","",false],"address":"114","detail":"words=1 ge7=24164 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","115","",false],"address":"115","detail":"words=2 ge7=24248 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","116","",false],"address":"116","detail":"words=16 ge7=16268 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","117","",false],"address":"117","detail":"words=3 ge7=16212 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","118","",false],"address":"118","detail":"words=3 ge7=16218 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","119","",false],"address":"119","detail":"words=3 ge7=16224 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","120","",false],"address":"120","detail":"words=3 ge7=16230 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","121","",false],"address":"121","detail":"words=3 ge7=16236 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","122","",false],"address":"122","detail":"words=4 ge7=16242 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","123","",false],"address":"123","detail":"words=4 ge7=16249 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","124","",false],"address":"124","detail":"words=3 ge7=16256 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","125","",false],"address":"125","detail":"words=3 ge7=16262 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","126","",false],"address":"126","detail":"words=3 ge7=16398 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","127","",false],"address":"127","detail":"words=4 ge7=16312 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","128","",false],"address":"128","detail":"words=2 ge7=15694 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","129","",false],"address":"129","detail":"words=2 ge7=15948 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","130","",false],"address":"130","detail":"words=1 ge7=2187 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","131","",false],"address":"131","detail":"words=1 ge7=16460 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","132","",false],"address":"132","detail":"words=3 ge7=16418 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","133","",false],"address":"133","detail":"words=2 ge7=16145 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","134","",false],"address":"134","detail":"words=16 ge7=16291 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","135","",false],"address":"135","detail":"words=1 ge7=27906 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","136","",false],"address":"136","detail":"words=7 ge7=27911 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","137","",false],"address":"137","detail":"words=1 ge7=27932 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","138","",false],"address":"138","detail":"words=1 ge7=27932 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","139","",false],"address":"139","detail":"words=1 ge7=27932 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","140","",false],"address":"140","detail":"words=1 ge7=27932 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","141","",false],"address":"141","detail":"words=1 ge7=27946 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","142","",false],"address":"142","detail":"words=1 ge7=28418 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","143","",false],"address":"143","detail":"words=1 ge7=27957 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","144","",false],"address":"144","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","145","",false],"address":"145","detail":"words=1 ge7=28510 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","146","",false],"address":"146","detail":"words=1 ge7=28510 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","147","",false],"address":"147","detail":"words=1 ge7=28510 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","148","",false],"address":"148","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","149","",false],"address":"149","detail":"words=1 ge7=28170 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","150","",false],"address":"150","detail":"words=1 ge7=28170 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","151","",false],"address":"151","detail":"words=3 ge7=28170 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","152","",false],"address":"152","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","153","",false],"address":"153","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","154","",false],"address":"154","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","155","",false],"address":"155","detail":"words=1 ge7=28257 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","156","",false],"address":"156","detail":"words=1 ge7=28257 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","157","",false],"address":"157","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","158","",false],"address":"158","detail":"words=1 ge7=25090 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","159","",false],"address":"159","detail":"words=1 ge7=25141 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","160","",false],"address":"160","detail":"words=5 ge7=25145 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","161","",false],"address":"161","detail":"words=2 ge7=25322 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","162","",false],"address":"162","detail":"words=2 ge7=2797 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","163","",false],"address":"163","detail":"words=1 ge7=2770 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","164","",false],"address":"164","detail":"words=1 ge7=2774 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","165","",false],"address":"165","detail":"words=5 ge7=27538 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","166","",false],"address":"166","detail":"words=5 ge7=27582 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","167","",false],"address":"167","detail":"words=1 ge7=27253 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","168","",false],"address":"168","detail":"words=1 ge7=27267 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","169","",false],"address":"169","detail":"words=1 ge7=27274 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","170","",false],"address":"170","detail":"words=1 ge7=27288 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","171","",false],"address":"171","detail":"words=1 ge7=27295 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","172","",false],"address":"172","detail":"words=7 ge7=26408 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","173","",false],"address":"173","detail":"words=7 ge7=26475 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","174","",false],"address":"174","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","175","",false],"address":"175","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","176","",false],"address":"176","detail":"words=1 ge7=27158 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","177","",false],"address":"177","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","178","",false],"address":"178","detail":"words=5 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","179","",false],"address":"179","detail":"words=1 ge7=26667 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","181","",false],"address":"181","detail":"words=7 ge7=26812 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","182","",false],"address":"182","detail":"words=7 ge7=26766 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","183","",false],"address":"183","detail":"words=6 ge7=26866 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","184","",false],"address":"184","detail":"words=7 ge7=26919 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","185","",false],"address":"185","detail":"words=2 ge7=27138 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","186","",false],"address":"186","detail":"words=6 ge7=26537 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","187","",false],"address":"187","detail":"words=2 ge7=27281 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","188","",false],"address":"188","detail":"words=1 ge7=27323 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","189","",false],"address":"189","detail":"words=1 ge7=27302 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","190","",false],"address":"190","detail":"words=1 ge7=27336 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","191","",false],"address":"191","detail":"words=1 ge7=27343 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","192","",false],"address":"192","detail":"words=1 ge7=27350 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","193","",false],"address":"193","detail":"words=1 ge7=27357 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","194","",false],"address":"194","detail":"words=1 ge7=27364 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","195","",false],"address":"195","detail":"words=1 ge7=27371 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","196","",false],"address":"196","detail":"words=2 ge7=27614 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","197","",false],"address":"197","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","198","",false],"address":"198","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","199","",false],"address":"199","detail":"words=1 ge7=27624 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","201","",false],"address":"201","detail":"words=7 ge7=27707 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","202","",false],"address":"202","detail":"words=64 ge7=27394 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","203","",false],"address":"203","detail":"words=32 ge7=27463 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","204","",false],"address":"204","detail":"words=16 ge7=27501 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","205","",false],"address":"205","detail":"words=1 ge7=1284 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","206","",false],"address":"206","detail":"words=1 ge7=1386 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","207","",false],"address":"207","detail":"words=1 ge7=1291 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","208","",false],"address":"208","detail":"words=3 ge7=1397 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","209","",false],"address":"209","detail":"words=1 ge7=27330 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","210","",false],"address":"210","detail":"words=1 ge7=27316 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","211","",false],"address":"211","detail":"words=7 ge7=27754 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","212","",false],"address":"212","detail":"words=2 ge7=16145 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","213","",false],"address":"213","detail":"words=7 ge7=27835 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","214","",false],"address":"214","detail":"words=1 ge7=27309 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","215","",false],"address":"215","detail":"words=4 ge7=26370 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","216","",false],"address":"216","detail":"words=64 ge7=24602 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","217","",false],"address":"217","detail":"words=20 ge7=24845 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","218","",false],"address":"218","detail":"words=1 ge7=24602 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","219","",false],"address":"219","detail":"words=2 ge7=16145 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","226","",false],"address":"226","detail":"words=1 ge7=2699 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","227","",false],"address":"227","detail":"words=1 ge7=2194 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","228","",false],"address":"228","detail":"words=2 ge7=2713 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","229","",false],"address":"229","detail":"words=3 ge7=15859 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","230","",false],"address":"230","detail":"words=1 ge7=206 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","233","",false],"address":"233","detail":"words=1 ge7=1336 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","234","",false],"address":"234","detail":"words=1 ge7=1345 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","235","",false],"address":"235","detail":"words=3 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","236","",false],"address":"236","detail":"words=3 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","237","",false],"address":"237","detail":"words=1 ge7=30210 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","238","",false],"address":"238","detail":"words=1 ge7=30210 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","239","",false],"address":"239","detail":"words=1 ge7=30210 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","240","",false],"address":"240","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","241","",false],"address":"241","detail":"words=1 ge7=4610 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","242","",false],"address":"242","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","243","",false],"address":"243","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","244","",false],"address":"244","detail":"words=1 ge7=5122 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","245","",false],"address":"245","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","246","",false],"address":"246","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","247","",false],"address":"247","detail":"words=4 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","248","",false],"address":"248","detail":"words=2 ge7=3074 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","249","",false],"address":"249","detail":"words=1 ge7=3074 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","250","",false],"address":"250","detail":"words=3 ge7=3074 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","251","",false],"address":"251","detail":"words=2 ge7=3074 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","252","",false],"address":"252","detail":"words=1 ge7=3074 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","253","",false],"address":"253","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","254","",false],"address":"254","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","257","",false],"address":"257","detail":"words=3 ge7=16398 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","258","",false],"address":"258","detail":"words=3 ge7=16408 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","260","",false],"address":"260","detail":"words=3 ge7=25115 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","261","",false],"address":"261","detail":"words=4 ge7=24366 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","262","",false],"address":"262","detail":"words=10 ge7=1361 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","263","",false],"address":"263","detail":"words=1 ge7=1374 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","264","",false],"address":"264","detail":"words=1 ge7=2209 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","265","",false],"address":"265","detail":"words=3 ge7=15847 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","266","",false],"address":"266","detail":"words=2 ge7=2062 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","267","",false],"address":"267","detail":"words=2 ge7=1614 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","269","",false],"address":"269","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","270","",false],"address":"270","detail":"words=4 ge7=16145 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","275","",false],"address":"275","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","276","",false],"address":"276","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","277","",false],"address":"277","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","278","",false],"address":"278","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","279","",false],"address":"279","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","280","",false],"address":"280","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","281","",false],"address":"281","detail":"words=3 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","282","",false],"address":"282","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","283","",false],"address":"283","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","284","",false],"address":"284","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","285","",false],"address":"285","detail":"words=1 ge7=13711 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","286","",false],"address":"286","detail":"words=1 ge7=13711 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","287","",false],"address":"287","detail":"words=1 ge7=13711 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","288","",false],"address":"288","detail":"words=1 ge7=13711 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","289","",false],"address":"289","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","290","",false],"address":"290","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","291","",false],"address":"291","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","292","",false],"address":"292","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","293","",false],"address":"293","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","294","",false],"address":"294","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","295","",false],"address":"295","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","296","",false],"address":"296","detail":"words=1 ge7=32811 conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","297","",false],"address":"297","detail":"words=1 ge7=32811 conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","298","",false],"address":"298","detail":"words=1 ge7=32811 conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","299","",false],"address":"299","detail":"words=1 ge7=32811 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","300","",false],"address":"300","detail":"words=1 ge7=32811 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","301","",false],"address":"301","detail":"words=5 ge7=31746 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","302","",false],"address":"302","detail":"words=3 ge7=31746 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","303","",false],"address":"303","detail":"words=2 ge7=32514 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","304","",false],"address":"304","detail":"words=4 ge7=33026 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","305","",false],"address":"305","detail":"words=3 ge7=33282 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","306","",false],"address":"306","detail":"words=3 ge7=33296 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","307","",false],"address":"307","detail":"words=7 ge7=31835 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","308","",false],"address":"308","detail":"words=1 ge7=33596 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","309","",false],"address":"309","detail":"words=1 ge7=33603 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","310","",false],"address":"310","detail":"words=1 ge7=33582 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","311","",false],"address":"311","detail":"words=1 ge7=33656 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","312","",false],"address":"312","detail":"words=1 ge7=33640 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","313","",false],"address":"313","detail":"words=1 ge7=33589 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","314","",false],"address":"314","detail":"words=5 ge7=33672 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","315","",false],"address":"315","detail":"words=20 ge7=33715 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","316","",false],"address":"316","detail":"words=20 ge7=33786 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","317","",false],"address":"317","detail":"words=16 ge7=33825 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","318","",false],"address":"318","detail":"words=8 ge7=33848 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","319","",false],"address":"319","detail":"words=6 ge7=33863 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","320","",false],"address":"320","detail":"words=6 ge7=33977 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","321","",false],"address":"321","detail":"words=6 ge7=34110 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","322","",false],"address":"322","detail":"words=6 ge7=34175 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","323","",false],"address":"323","detail":"words=12 ge7=34967 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","324","",false],"address":"324","detail":"words=16 ge7=34562 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","325","",false],"address":"325","detail":"words=16 ge7=34562 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","326","",false],"address":"326","detail":"words=16 ge7=34562 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","327","",false],"address":"327","detail":"words=6 ge7=35357 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","328","",false],"address":"328","detail":"words=1 ge7=33610 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","329","",false],"address":"329","detail":"words=4 ge7=33624 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","330","",false],"address":"330","detail":"words=4 ge7=33632 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","331","",false],"address":"331","detail":"words=1 ge7=33545 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","332","",false],"address":"332","detail":"words=4 ge7=33552 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","334","",false],"address":"334","detail":"words=2 ge7=33538 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","335","",false],"address":"335","detail":"words=7 ge7=35074 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","336","",false],"address":"336","detail":"words=1 ge7=33617 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","337","",false],"address":"337","detail":"words=2 ge7=33681 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","338","",false],"address":"338","detail":"words=6 ge7=35330 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","339","",false],"address":"339","detail":"words=1 ge7=33708 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","340","",false],"address":"340","detail":"words=8 ge7=35400 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","341","",false],"address":"341","detail":"words=1 ge7=33688 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","342","",false],"address":"342","detail":"words=20 ge7=35514 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","344","",false],"address":"344","detail":"words=5 ge7=35485 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","345","",false],"address":"345","detail":"words=5 ge7=31795 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","346","",false],"address":"346","detail":"words=4 ge7=33310 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","347","",false],"address":"347","detail":"words=4 ge7=33333 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","348","",false],"address":"348","detail":"words=6 ge7=33921 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","349","",false],"address":"349","detail":"words=8 ge7=35842 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","350","",false],"address":"350","detail":"words=12 ge7=35842 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","351","",false],"address":"351","detail":"words=16 ge7=35881 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","352","",false],"address":"352","detail":"words=16 ge7=35881 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","353","",false],"address":"353","detail":"words=12 ge7=32770 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","354","",false],"address":"354","detail":"words=6 ge7=32002 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","355","",false],"address":"355","detail":"words=5 ge7=32258 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","356","",false],"address":"356","detail":"words=5 ge7=32309 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","357","",false],"address":"357","detail":"words=3 ge7=32258 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","360","",false],"address":"360","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","361","",false],"address":"361","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","362","",false],"address":"362","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","363","",false],"address":"363","detail":"words=1 ge7=13570 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","364","",false],"address":"364","detail":"words=1 ge7=13719 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","365","",false],"address":"365","detail":"words=1 ge7=13719 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","366","",false],"address":"366","detail":"words=1 ge7=13719 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","367","",false],"address":"367","detail":"words=1 ge7=13719 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","368","",false],"address":"368","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","369","",false],"address":"369","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","370","",false],"address":"370","detail":"words=3 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","371","",false],"address":"371","detail":"words=2 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","372","",false],"address":"372","detail":"words=1 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","373","",false],"address":"373","detail":"words=1 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","374","",false],"address":"374","detail":"words=1 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","375","",false],"address":"375","detail":"words=1 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","376","",false],"address":"376","detail":"words=1 ge7=14338 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","377","",false],"address":"377","detail":"words=2 ge7=ends conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","378","",false],"address":"378","detail":"words=2 ge7=ends conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","379","",false],"address":"379","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","380","",false],"address":"380","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","381","",false],"address":"381","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","382","",false],"address":"382","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","383","",false],"address":"383","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","384","",false],"address":"384","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","385","",false],"address":"385","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","386","",false],"address":"386","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","387","",false],"address":"387","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","388","",false],"address":"388","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","389","",false],"address":"389","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","390","",false],"address":"390","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","391","",false],"address":"391","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","392","",false],"address":"392","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","393","",false],"address":"393","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","396","",false],"address":"396","detail":"words=15 ge7=24072 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","397","",false],"address":"397","detail":"words=16 ge7=24072 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","398","",false],"address":"398","detail":"words=16 ge7=24072 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","399","",false],"address":"399","detail":"words=1 ge7=2684 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","401","INIT",false],"address":"401","detail":"words=1 ge7=35931 conditional=no","kind":"fifo slot","name":"INIT","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","402","COLOR",false],"address":"402","detail":"words=1 ge7=35979 conditional=no","kind":"fifo slot","name":"COLOR","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","404","PNT2I",false],"address":"404","detail":"words=2 ge7=35986 conditional=no","kind":"fifo slot","name":"PNT2I","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","405","RECTI2D",false],"address":"405","detail":"words=4 ge7=35997 conditional=no","kind":"fifo slot","name":"RECTI2D","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","406","CMOV2I",false],"address":"406","detail":"words=2 ge7=36035 conditional=no","kind":"fifo slot","name":"CMOV2I","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","407","LINE2I",false],"address":"407","detail":"words=4 ge7=36017 conditional=no","kind":"fifo slot","name":"LINE2I","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","408","DRAWCHAR",false],"address":"408","detail":"words=25 ge7=36043 conditional=no","kind":"fifo slot","name":"DRAWCHAR","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","420","",false],"address":"420","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","421","",false],"address":"421","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","422","",false],"address":"422","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","423","",false],"address":"423","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","424","",false],"address":"424","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","425","",false],"address":"425","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","426","",false],"address":"426","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","427","",false],"address":"427","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","428","",false],"address":"428","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","430","",false],"address":"430","detail":"words=2 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","431","",false],"address":"431","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","432","",false],"address":"432","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","433","",false],"address":"433","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","434","",false],"address":"434","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","435","",false],"address":"435","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","436","",false],"address":"436","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","437","",false],"address":"437","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","438","",false],"address":"438","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","439","",false],"address":"439","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","440","",false],"address":"440","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","441","",false],"address":"441","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","448","",false],"address":"448","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","449","",false],"address":"449","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","450","",false],"address":"450","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","451","",false],"address":"451","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","452","",false],"address":"452","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","453","",false],"address":"453","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","456","",false],"address":"456","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","457","",false],"address":"457","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","458","",false],"address":"458","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","459","",false],"address":"459","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","464","",false],"address":"464","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","465","",false],"address":"465","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","466","",false],"address":"466","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","467","",false],"address":"467","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","468","",false],"address":"468","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","469","",false],"address":"469","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","470","",false],"address":"470","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","471","",false],"address":"471","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","472","",false],"address":"472","detail":"words=1 ge7=20996 conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","473","",false],"address":"473","detail":"words=1 ge7=20996 conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","474","",false],"address":"474","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","475","",false],"address":"475","detail":"words=1 ge7=20996 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","476","",false],"address":"476","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","477","",false],"address":"477","detail":"words=1 ge7=ends conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","479","",false],"address":"479","detail":"words=34 ge7=2 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","480","",false],"address":"480","detail":"words=4 ge7=12765 conditional=yes","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","481","",false],"address":"481","detail":"words=1 ge7=13183 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","482","",false],"address":"482","detail":"words=1 ge7=13197 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","483","",false],"address":"483","detail":"words=1 ge7=13314 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","484","",false],"address":"484","detail":"words=2 ge7=13316 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","485","",false],"address":"485","detail":"words=15 ge7=13376 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","486","",false],"address":"486","detail":"words=1 ge7=13058 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","487","",false],"address":"487","detail":"words=1 ge7=13406 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["hq2.bin","496","",false],"address":"496","detail":"words=1 ge7=26344 conditional=no","kind":"fifo slot","name":"","program":"hq2.bin"}
+{"_names":[],"_pointer":["ge7.bin","2","",false],"address":"2","detail":"slots=479 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","30","",false],"address":"30","detail":"slots=1 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","206","",false],"address":"206","detail":"slots=230 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","258","",false],"address":"258","detail":"slots=54 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","298","",false],"address":"298","detail":"slots=56 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","355","",false],"address":"355","detail":"slots=55 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","480","",false],"address":"480","detail":"slots=57 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","492","",false],"address":"492","detail":"slots=58 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","501","",false],"address":"501","detail":"slots=59 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","812","",false],"address":"812","detail":"slots=62 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","860","",false],"address":"860","detail":"slots=61 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","879","",false],"address":"879","detail":"slots=60 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","993","",false],"address":"993","detail":"slots=46 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1012","",false],"address":"1012","detail":"slots=47 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1284","",false],"address":"1284","detail":"slots=205 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1291","",false],"address":"1291","detail":"slots=207 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1336","",false],"address":"1336","detail":"slots=233 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1345","",false],"address":"1345","detail":"slots=234 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1351","",false],"address":"1351","detail":"slots=104 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1361","",false],"address":"1361","detail":"slots=262 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1374","",false],"address":"1374","detail":"slots=263 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1386","",false],"address":"1386","detail":"slots=206 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1397","",false],"address":"1397","detail":"slots=208 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1565","",false],"address":"1565","detail":"slots=67 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1587","",false],"address":"1587","detail":"slots=19 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1600","",false],"address":"1600","detail":"slots=5 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1607","",false],"address":"1607","detail":"slots=3 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1614","",false],"address":"1614","detail":"slots=267 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1628","",false],"address":"1628","detail":"slots=4 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1655","",false],"address":"1655","detail":"slots=26 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1662","",false],"address":"1662","detail":"slots=17 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1669","",false],"address":"1669","detail":"slots=32 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1713","",false],"address":"1713","detail":"slots=20 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1736","",false],"address":"1736","detail":"slots=36 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1752","",false],"address":"1752","detail":"slots=10 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1778","",false],"address":"1778","detail":"slots=13 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","1953","",false],"address":"1953","detail":"slots=9 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2050","",false],"address":"2050","detail":"slots=8 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2062","",false],"address":"2062","detail":"slots=266 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2115","",false],"address":"2115","detail":"slots=14 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2137","",false],"address":"2137","detail":"slots=15 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2169","",false],"address":"2169","detail":"slots=16 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2187","",false],"address":"2187","detail":"slots=130 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2194","",false],"address":"2194","detail":"slots=227 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2201","",false],"address":"2201","detail":"slots=28 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2209","",false],"address":"2209","detail":"slots=264 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2216","",false],"address":"2216","detail":"slots=27 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2224","",false],"address":"2224","detail":"slots=29 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2232","",false],"address":"2232","detail":"slots=21 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2242","",false],"address":"2242","detail":"slots=30 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2249","",false],"address":"2249","detail":"slots=31 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2562","",false],"address":"2562","detail":"slots=51,52 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2580","",false],"address":"2580","detail":"slots=22 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2599","",false],"address":"2599","detail":"slots=24 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2620","",false],"address":"2620","detail":"slots=23 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2632","",false],"address":"2632","detail":"slots=34 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2665","",false],"address":"2665","detail":"slots=33 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2684","",false],"address":"2684","detail":"slots=399 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2692","",false],"address":"2692","detail":"slots=35 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2699","",false],"address":"2699","detail":"slots=226 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2713","",false],"address":"2713","detail":"slots=228 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2720","",false],"address":"2720","detail":"slots=37 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2736","",false],"address":"2736","detail":"slots=38 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2743","",false],"address":"2743","detail":"slots=39 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2753","",false],"address":"2753","detail":"slots=40 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2770","",false],"address":"2770","detail":"slots=163 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2774","",false],"address":"2774","detail":"slots=164 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2797","",false],"address":"2797","detail":"slots=162 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","2804","",false],"address":"2804","detail":"slots=2 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","3074","",false],"address":"3074","detail":"slots=248,249,250,251,252 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","4610","",false],"address":"4610","detail":"slots=241 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","5122","",false],"address":"5122","detail":"slots=244 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","7940","",false],"address":"7940","detail":"slots=101 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","12765","",false],"address":"12765","detail":"slots=480 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13058","",false],"address":"13058","detail":"slots=486 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13183","",false],"address":"13183","detail":"slots=481 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13197","",false],"address":"13197","detail":"slots=482 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13314","",false],"address":"13314","detail":"slots=483 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13316","",false],"address":"13316","detail":"slots=484 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13376","",false],"address":"13376","detail":"slots=485 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13406","",false],"address":"13406","detail":"slots=487 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13570","",false],"address":"13570","detail":"slots=291,292,293,294,295,360,361,362,363 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13636","",false],"address":"13636","detail":"slots=98 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13711","",false],"address":"13711","detail":"slots=285,286,287,288 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","13719","",false],"address":"13719","detail":"slots=364,365,366,367 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","14338","",false],"address":"14338","detail":"slots=86,89,235,236,370,371,372,373,374,375,376 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","15362","",false],"address":"15362","detail":"slots=87,91,92,93,94 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","15620","",false],"address":"15620","detail":"slots=90 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","15694","",false],"address":"15694","detail":"slots=128 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","15847","",false],"address":"15847","detail":"slots=265 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","15859","",false],"address":"15859","detail":"slots=229 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","15948","",false],"address":"15948","detail":"slots=129 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16145","",false],"address":"16145","detail":"slots=133,212,219,270 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16212","",false],"address":"16212","detail":"slots=117 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16218","",false],"address":"16218","detail":"slots=118 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16224","",false],"address":"16224","detail":"slots=119 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16230","",false],"address":"16230","detail":"slots=120 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16236","",false],"address":"16236","detail":"slots=121 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16242","",false],"address":"16242","detail":"slots=122 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16249","",false],"address":"16249","detail":"slots=123 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16256","",false],"address":"16256","detail":"slots=124 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16262","",false],"address":"16262","detail":"slots=125 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16268","",false],"address":"16268","detail":"slots=116 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16291","",false],"address":"16291","detail":"slots=134 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16312","",false],"address":"16312","detail":"slots=127 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16398","",false],"address":"16398","detail":"slots=126,257 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16408","",false],"address":"16408","detail":"slots=258 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16418","",false],"address":"16418","detail":"slots=132 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","16460","",false],"address":"16460","detail":"slots=131 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","20996","",false],"address":"20996","detail":"slots=450,451,467,468,469,470,471,472,473,474,475 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","23556","",false],"address":"23556","detail":"slots=82,83 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","23854","",false],"address":"23854","detail":"slots=105,106,107 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","23974","",false],"address":"23974","detail":"slots=108,109,110 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24072","",false],"address":"24072","detail":"slots=396,397,398 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24164","",false],"address":"24164","detail":"slots=111,114 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24248","",false],"address":"24248","detail":"slots=115 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24324","",false],"address":"24324","detail":"slots=102 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24366","",false],"address":"24366","detail":"slots=261 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24602","",false],"address":"24602","detail":"slots=216,218 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","24845","",false],"address":"24845","detail":"slots=217 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","25090","",false],"address":"25090","detail":"slots=158 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","25115","",false],"address":"25115","detail":"slots=260 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","25141","",false],"address":"25141","detail":"slots=159 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","25145","",false],"address":"25145","detail":"slots=160 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","25322","",false],"address":"25322","detail":"slots=161 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26344","",false],"address":"26344","detail":"slots=496 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26370","",false],"address":"26370","detail":"slots=215 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26408","",false],"address":"26408","detail":"slots=172 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26475","",false],"address":"26475","detail":"slots=173 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26537","",false],"address":"26537","detail":"slots=186 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26667","",false],"address":"26667","detail":"slots=179 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26766","",false],"address":"26766","detail":"slots=182 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26812","",false],"address":"26812","detail":"slots=181 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26866","",false],"address":"26866","detail":"slots=183 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","26919","",false],"address":"26919","detail":"slots=184 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27138","",false],"address":"27138","detail":"slots=185 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27158","",false],"address":"27158","detail":"slots=176 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27253","",false],"address":"27253","detail":"slots=167 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27267","",false],"address":"27267","detail":"slots=168 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27274","",false],"address":"27274","detail":"slots=169 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27281","",false],"address":"27281","detail":"slots=187 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27288","",false],"address":"27288","detail":"slots=170 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27295","",false],"address":"27295","detail":"slots=171 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27302","",false],"address":"27302","detail":"slots=189 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27309","",false],"address":"27309","detail":"slots=214 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27316","",false],"address":"27316","detail":"slots=210 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27323","",false],"address":"27323","detail":"slots=188 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27330","",false],"address":"27330","detail":"slots=209 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27336","",false],"address":"27336","detail":"slots=190 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27343","",false],"address":"27343","detail":"slots=191 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27350","",false],"address":"27350","detail":"slots=192 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27357","",false],"address":"27357","detail":"slots=193 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27364","",false],"address":"27364","detail":"slots=194 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27371","",false],"address":"27371","detail":"slots=195 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27394","",false],"address":"27394","detail":"slots=202 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27463","",false],"address":"27463","detail":"slots=203 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27501","",false],"address":"27501","detail":"slots=204 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27538","",false],"address":"27538","detail":"slots=165 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27582","",false],"address":"27582","detail":"slots=166 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27614","",false],"address":"27614","detail":"slots=196 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27624","",false],"address":"27624","detail":"slots=199 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27707","",false],"address":"27707","detail":"slots=201 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27754","",false],"address":"27754","detail":"slots=211 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27835","",false],"address":"27835","detail":"slots=213 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27906","",false],"address":"27906","detail":"slots=135 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27911","",false],"address":"27911","detail":"slots=136 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27932","",false],"address":"27932","detail":"slots=137,138,139,140 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27946","",false],"address":"27946","detail":"slots=141 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","27957","",false],"address":"27957","detail":"slots=143 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","28170","",false],"address":"28170","detail":"slots=149,150,151 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","28257","",false],"address":"28257","detail":"slots=155,156 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","28418","",false],"address":"28418","detail":"slots=142 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","28510","",false],"address":"28510","detail":"slots=145,146,147 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","28674","",false],"address":"28674","detail":"slots=78,79,80 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","30210","",false],"address":"30210","detail":"slots=71,72,73,237,238,239 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31234","",false],"address":"31234","detail":"slots=41 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31242","",false],"address":"31242","detail":"slots=42,45 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31268","",false],"address":"31268","detail":"slots=43 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31285","",false],"address":"31285","detail":"slots=44 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31746","",false],"address":"31746","detail":"slots=301,302 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31795","",false],"address":"31795","detail":"slots=345 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","31835","",false],"address":"31835","detail":"slots=307 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","32002","",false],"address":"32002","detail":"slots=354 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","32258","",false],"address":"32258","detail":"slots=355,357 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","32309","",false],"address":"32309","detail":"slots=356 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","32514","",false],"address":"32514","detail":"slots=303 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","32770","",false],"address":"32770","detail":"slots=353 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","32811","",false],"address":"32811","detail":"slots=296,297,298,299,300 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33026","",false],"address":"33026","detail":"slots=304 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33282","",false],"address":"33282","detail":"slots=305 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33296","",false],"address":"33296","detail":"slots=306 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33310","",false],"address":"33310","detail":"slots=346 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33333","",false],"address":"33333","detail":"slots=347 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33538","",false],"address":"33538","detail":"slots=334 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33545","",false],"address":"33545","detail":"slots=331 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33552","",false],"address":"33552","detail":"slots=332 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33582","",false],"address":"33582","detail":"slots=310 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33589","",false],"address":"33589","detail":"slots=313 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33596","",false],"address":"33596","detail":"slots=308 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33603","",false],"address":"33603","detail":"slots=309 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33610","",false],"address":"33610","detail":"slots=328 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33617","",false],"address":"33617","detail":"slots=336 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33624","",false],"address":"33624","detail":"slots=329 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33632","",false],"address":"33632","detail":"slots=330 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33640","",false],"address":"33640","detail":"slots=312 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33656","",false],"address":"33656","detail":"slots=311 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33672","",false],"address":"33672","detail":"slots=314 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33681","",false],"address":"33681","detail":"slots=337 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33688","",false],"address":"33688","detail":"slots=341 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33708","",false],"address":"33708","detail":"slots=339 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33715","",false],"address":"33715","detail":"slots=315 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33786","",false],"address":"33786","detail":"slots=316 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33825","",false],"address":"33825","detail":"slots=317 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33848","",false],"address":"33848","detail":"slots=318 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33863","",false],"address":"33863","detail":"slots=319 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33921","",false],"address":"33921","detail":"slots=348 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","33977","",false],"address":"33977","detail":"slots=320 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","34110","",false],"address":"34110","detail":"slots=321 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","34175","",false],"address":"34175","detail":"slots=322 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","34562","",false],"address":"34562","detail":"slots=324,325,326 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","34967","",false],"address":"34967","detail":"slots=323 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35074","",false],"address":"35074","detail":"slots=335 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35330","",false],"address":"35330","detail":"slots=338 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35357","",false],"address":"35357","detail":"slots=327 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35400","",false],"address":"35400","detail":"slots=340 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35485","",false],"address":"35485","detail":"slots=344 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35514","",false],"address":"35514","detail":"slots=342 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35842","",false],"address":"35842","detail":"slots=349,350 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35881","",false],"address":"35881","detail":"slots=351,352 record=yes","kind":"routine","name":"","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35931","INIT",false],"address":"35931","detail":"slots=401 record=yes","kind":"routine","name":"INIT","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35979","COLOR",false],"address":"35979","detail":"slots=402 record=yes","kind":"routine","name":"COLOR","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35986","PNT2I",false],"address":"35986","detail":"slots=404 record=yes","kind":"routine","name":"PNT2I","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","35997","RECTI2D",false],"address":"35997","detail":"slots=405 record=yes","kind":"routine","name":"RECTI2D","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","36017","LINE2I",false],"address":"36017","detail":"slots=407 record=yes","kind":"routine","name":"LINE2I","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","36035","CMOV2I",false],"address":"36035","detail":"slots=406 record=yes","kind":"routine","name":"CMOV2I","program":"ge7.bin"}
+{"_names":[],"_pointer":["ge7.bin","36043","DRAWCHAR",false],"address":"36043","detail":"slots=408 record=yes","kind":"routine","name":"DRAWCHAR","program":"ge7.bin"}

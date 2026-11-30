@@ -52,6 +52,15 @@ No hardware is available. Do not plan, request or wait for measurements on a rea
 
 Shared tooling is the `retools/` submodule. Change it there and move the pin here. `tools/` holds only this repository's scripts, and `tools/config/` its data and config. Run tools from the repository root. Clone setup: `tools/setup-clone.sh`.
 
+## Inventory status
+
+- Never edit anything under `generated/inventory/`, nor the `inventory:` and `re-status:` blocks of `COVERAGE.md` and `README.md`. They are generated. Fix the page or header, then regenerate.
+- Before pushing a change to a page or header, run `retools/tools/re-run python3 retools/tools/inventory.py status` (no `root/` needed) and commit what it changes in the same commit as the page.
+- Rebuild the checklist with `retools/tools/re-run python3 retools/tools/inventory.py checklist` (needs `root/`) only when `inventory.py checklist --check` says it is stale: you changed the binaries, the inventory config, a header or table the config names, a family block's pattern, or retools' `inventory.py`. Commit the rebuilt files with that change.
+- To do: no entry explains the row, or an entry only names it. Partial: an entry says where it is but not what it does. Done: an entry states its role and effect with a derivation of its own, or says no shipped software depends on it.
+- The README block is produced by `inventory.py status` from `generated/inventory/summary.json`, between `<!-- re-status:begin -->` and `<!-- re-status:end -->`. If a README has no markers, status inserts them after the first paragraph.
+- When CI fails the status check: run `inventory.py status` locally and commit the result. If it says the checklist is stale, run `inventory.py checklist --check` to see which part changed and rebuild the checklist. A sibling pinned at a commit with no `roles.json` is skipped and named in the README; once that sibling has landed one, run `inventory.py status --update-pins` to turn the cross-check on. Never rebase around a generated file: take either side and regenerate.
+
 ## Where new work goes
 
 There is no `evidence/` directory. File each page by what it is about:

@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""Write the microcode tables the inventory config's ucode sources read, from hq2.bin and ge7.bin.
-
-  ucode-prepare.py HQ2_SLOTS_PY HQ2_BIN GE7_BIN OUTDIR
-
-hq2_slots.tsv has one row per FIFO slot with a first-level HQ2 word, ge7_routines.tsv one per GE7 routine
-an HQ2 walk starts. HQ2_SLOTS_PY is tools/hq2-slots.py, whose walk this reuses; it is an argument so that
-the inventory key covers it. Names are NetBSD's console token names, the only names for these routines
-that a public source gives.
+"""Writes the HQ2 and GE7 microcode tables that the inventory config's ucode sources read.
+Names are NetBSD's console token names, the only names a public source gives these routines.
 """
+import argparse
 import importlib.util
 import os
 import sys
@@ -17,7 +12,17 @@ CONSOLE = {401: 'INIT', 402: 'COLOR', 403: 'FINISH', 404: 'PNT2I', 405: 'RECTI2D
 
 
 def main(argv):
-    hq2_slots, hq2_bin, ge7_bin, out = argv
+    p = argparse.ArgumentParser(
+        description=__doc__,
+        epilog='hq2_slots.tsv has one row per FIFO slot with a first-level HQ2 word; ge7_routines.tsv has one per '
+               'GE7 routine an HQ2 walk starts.')
+    p.add_argument('hq2_slots_py',
+                   help='tools/hq2-slots.py, whose walk this reuses (an argument, so the key covers it)')
+    p.add_argument('hq2_bin')
+    p.add_argument('ge7_bin')
+    p.add_argument('outdir')
+    args = p.parse_args(argv)
+    hq2_slots, hq2_bin, ge7_bin, out = args.hq2_slots_py, args.hq2_bin, args.ge7_bin, args.outdir
     spec = importlib.util.spec_from_file_location('hq2_slots', hq2_slots)
     hs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hs)
