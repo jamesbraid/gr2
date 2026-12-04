@@ -110,7 +110,7 @@ What is sent:
 
 The n32 build (`8dd07de0...`) has the same store order (slot 38 first, then slot 37's three words) and the same code range 0 to 5; its compare chains were not mapped case by case.
 
-Blend rounding and Z compare precision are not in any of these words: unknown, see [the table at the end](#what-is-still-unknown-and-what-would-settle-it).
+Blend rounding and Z compare precision are not in any of these words: unknown, see [the table at the end](#still-unknown-and-what-would-settle-it).
 
 ## What bit 21 gates
 
@@ -123,6 +123,13 @@ Reading all writers of RE3 `0x63` in the 6.5 `ge7.bin` (36 words, listed by `too
 - Not resolved: the routines of slots 159 and 160 (GE7 25141 and 25145, the depth and combined clears) copy a host word into the shadow near their start and write RAM0 word `0x12` to `0x63` at their end, and the stepper, given a word with bit 21 there, writes it to RE3. Which host words land in those RAM0 slots is not decoded (the HQ2 code reads five words for slot 160, the GL core sends fewer, [pipeline.md](pipeline.md#what-the-gl-core-pushes)), so a route from a clear's operands to bit 21 is not excluded. The words the GL core sends are 0 and the scaled clear depth.
 - The exception is operand width, not a path: no routine masks its operand, so a value wider than the field spills into the next bits. With `0xffffffff` as the operand the stepper sets bit 21 from slots 4, 9, 17, 19, 26, 37, 38, 159, 160, 310, 313, 331 and 332; the shipped senders send masked values (the logic-op nibble is `andi 0xf`, the others 0 or 1), so none does. The one operand that could reach bit 21 by value is slot 9 (GE7 1953, a one-bit field at bit 20) with 2 or 3: slot 9 has no sender in the GL cores or the X driver, and the IP20 PROM test that stores to it sends 0 or 1 ([microcode.md](microcode.md#the-pixel-dma-routines-as-known-answers)).
 - Host senders of slot 38 (`+0x42098`): the o32 and n32 OpenGL cores in `__glExpPassBlendFunc` only (the n32 build's one store at `0xda66ea8` sends the same way; its compare chains were not mapped case by case). The IrisGL `libgl.so` (o32 `gl_i_afunction` `0x0f09102c` and its display-list form `gl_c_afunction` `0x0f091060`; n32 `0x0f0929c8`) sends 1 when its function argument is 5, 0 when it is 7 and nothing for any other value, and never sends its reference value. Under the zero-based compare numbering the GL core uses elsewhere (NEVER 0 to ALWAYS 7, as for the depth function) those are NOTEQUAL and ALWAYS; IrisGL's own header was not read, so the names are inferred. The OpenGL core has no alpha-function sender: GL_ALPHA_TEST sends bitmaps and pixel rows to the software path ([flat-primitives.md](flat-primitives.md)).
+
+**IrisGL `afunction`, read again for the reference value** (o32 `gl_i_afunction` `0x0f09102c` and its display-list replay at `0x0f0910f4`, n32 `gl_i_afunction` `0x0f0929c8` and its replay at `0x0f092a8c`; `usr/gfx/arch/IP12GR2/libgl.so` and `IP12GR232/libgl.so`, both functions read in full).
+- **The numbering.** The installed IrisGL header numbers the alpha functions from zero as the depth functions are: NEVER 0, LESS 1, EQUAL 2, LEQUAL 3, GREATER 4, NOTEQUAL 5, GEQUAL 6, ALWAYS 7. So 5 is `AF_NOTEQUAL` and 7 is `AF_ALWAYS`. Established, from the IRIX source of the installed header (used as evidence, in these words).
+- **What is sent.** Function 5 stores 1 and function 7 stores 0 to slot 38 (`+0x42098`); every other function returns without a store. The reference value (the first argument) is spilled to the stack and never read, in the immediate form and in the display-list replay, which takes only the function word from its record. No other sender turned up: the list above stands (IrisGL, and `__glExpPassBlendFunc` in both OpenGL cores). A search of the X driver `gr2.so`, `gfxinit` and the kernel objects (`gr2.o`, `gfx.o`, `rrm.o`, `gr2_init.o`, `gr2_dma.o`, `gr2_tport.o`) for the displacement 8344, the constant `0x2098` and the address `0x42098` found none; a store through a `0x42000` base register with displacement 152 cannot be told from stack spills by that search, so it is not exhaustive for those objects. Established for the two IrisGL builds and the o32 and n32 replay forms read; inferred for the absence of other senders.
+- **What the board gets.** One word, 1 or 0, with no slot 37 before it and no reference. GE7 2736 turns it into bit 21 of the mode word RE3 `0x63` (`ge7-step.py run 2736 --advance --slot 0=1 --state 5=0x402413` gives `0x00602413`, operand 0 gives `0x00402413`) and nothing else is written. The slot 37 words of any earlier `blendfunction` stay in place (the same shadow word keeps bits 6:4 and 9:7). Established for the routine.
+- **So the reference has no source.** Nothing in the host-visible interface carries it: `afunction(ref, AF_NOTEQUAL)` sets the same bit for every `ref`, and the other six functions do not reach the board at all. If RE3 tests source alpha at all when bit 21 is set, the test is fixed in the RE3 logic with a built-in operand (inferred: 0, since `AF_ALWAYS` is the state that clears it and the driver offers no way to change the operand). For a program that calls `afunction` with a reference other than 0, or with a function other than the two, the board's picture then differs from IrisGL's definition. Software expectation for the driver's sends; inferred for the board's fixed test. Bit 21 stays at most an alpha-0 reject, not a blend enable, as above.
+
 
 **What the driver sends when blending is off or on.** `__glExpPassBlendFunc` is called from `__glExpEnableBlendFunc` (which also calls `__glExpPassLogicOp`), so enabling or disabling GL_BLEND resends both tokens. [binary], read in full for the o32 build.
 
@@ -176,7 +183,11 @@ What this does not give: the board's dither. No microcode word or host token sup
 
 The host sequence is established and lives in [host-contract.md](host-contract.md#finish-flags-and-the-finish--sync-mechanism): clear a finish flag, queue the command, poll the status bit; read results from shared RAM (`+0x12088`, `+0x1b000`) after the flag rises; the FIFO interrupt line follows a fill count against a threshold of 40, with a 63-word limit. New from the GE7 side: the image-read token (slot 344, GE7 27522) sends two RE3 writes (`0x5f = 1`, `0x4b = 1`) with a cond 11 word between them, which the existing notes read as a wait on the RE3 output FIFO (unverified), so a flag may be raised only after the RE3 pipe has taken the preceding commands. Inferred from the routine's shape, not from the HQ2 word that sets the flag, which is not decoded. For a model: a guest must wait for (a) FIFO room, (b) a finish flag after any command whose result it reads, (c) the shared-RAM result; a GPU back end lengthens (b) and (c), not (a).
 
-## What is still unknown, and what would settle it
+## Checks
+
+`ge7-step.py selftest` passes, including two checks added with this page (mode-word fields, the Clear colour scale). The page leans on the model's open points listed under the sources; a value that depends on one says so.
+
+## Still unknown, and what would settle it
 
 | Unknown | Route |
 |---|---|
@@ -186,11 +197,7 @@ The host sequence is established and lives in [host-contract.md](host-contract.m
 | Edge ownership, Z compare precision, pattern and WID order | RE3 internals; board capture |
 | Slope and edge fixed-point formats | decode the select 4 and MPYA 4, 6, 7 questions in [questions/microcode.md](../../questions/microcode.md), then run GE7 3157 on a full triangle |
 | FIXA rounding, denormals, NaN, infinity, division by zero | board test with the operands listed under [GE7 number format](#ge7-number-format); no known answer exercises them |
-| Spot-light evaluation; EXP2 scaling and point fog ([fog.md](fog.md#what-stays-unknown)) | trace the lighting table readers; decode the multiplier selects; compare against real-board scenes |
+| Spot-light evaluation; EXP2 scaling and point fog ([fog.md](fog.md#still-unknown-and-what-would-settle-it)) | trace the lighting table readers; decode the multiplier selects; compare against real-board scenes |
 | Guard band and clip-plane arithmetic | trace GE7 4610 and 14338 |
 | Work division and RE3 output order | decode the HQ2 `0x80` operands and the cond 11 word |
 | Which microcode sets which finish flag | decode the HQ2 control operands |
-
-## Checks
-
-`ge7-step.py selftest` passes, including two checks added with this page (mode-word fields, the Clear colour scale). The page leans on the model's open points listed under the sources; a value that depends on one says so.
