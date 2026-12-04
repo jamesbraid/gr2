@@ -688,6 +688,13 @@ def main():
     cmd, a = sys.argv[1], sys.argv[2:]
     if cmd == 'selftest':
         sys.exit(0 if selftest(*[Path(x) for x in a[:10]]) else 1)
+    flags, valued = {'run': ({'--advance', '--regalu'}, {'--slot', '--state', '--steps', '--bus', '--unknown-lines'}),
+                     'step': (set(), {'--take', '--limit'}), 'paths': (set(), {'--avoid'})}.get(cmd, (set(), set()))
+    skip = False
+    for x in a[1:]:                                # a misspelt or space-joined option must not silently run as "no option"
+        if skip: skip = False
+        elif x in valued: skip = True
+        elif x.startswith('-') and x not in flags: sys.exit('ge7-step: unknown option %r for %s (one option per argument)' % (x, cmd))
     M = load(open(a[0], 'rb').read())
     opt = lambda k, dflt='': a[a.index(k) + 1] if k in a else dflt
     if cmd == 'run':
