@@ -1,4 +1,4 @@
-{"doc":"platforms/express/microcode.md#the-hq2-instruction-word","grade":"understood","row":0,"section":"The HQ2 instruction word","state":"Done"}
+{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":0,"section":"Microcode image format","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":1,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":2,"section":"The GIO window and the PROM probe","state":"To do"}
 {"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":3,"section":"The GIO window and the PROM probe","state":"To do"}
@@ -28,8 +28,8 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":28,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":29,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/ip22-slot-comparison.md#kernel-gr2a-and-the-0x6c1c0-window","grade":"named-only","row":30,"section":"Kernel gr2.a and the +0x6c1c0 window","state":"To do"}
-{"doc":"devices/hq2/README.md#regions","grade":"understood","row":31,"section":"Regions","state":"Done"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":32,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":31,"section":"Microcode image format","state":"Done"}
+{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"located","row":32,"section":"Thirteen tokens, per command","state":"Partial"}
 {"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":33,"section":"Set-up and the hand-off","state":"To do"}
 {"doc":"platforms/express/hq2-slot-table.md#publishing-it-as-generated-data","grade":"named-only","row":34,"section":"Publishing it as generated data","state":"To do"}
 {"doc":"platforms/express/hq2-slot-table.md#publishing-it-as-generated-data","grade":"named-only","row":35,"section":"Publishing it as generated data","state":"To do"}
@@ -189,10 +189,10 @@
 {"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":189,"section":"4. Probe answers per Indigo variant","state":"To do"}
 {"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":190,"section":"4. Probe answers per Indigo variant","state":"To do"}
 {"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":191,"section":"4. Probe answers per Indigo variant","state":"To do"}
-{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":192,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
+{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":192,"section":"Microcode image format","state":"Done"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":193,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":194,"section":"Set-up and the hand-off","state":"To do"}
-{"doc":"platforms/express/host-contract.md#review-2026-11-23","grade":"located","row":195,"section":"Review (2026-11-23)","state":"Partial"}
+{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":195,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
 {"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":196,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":197,"section":"What the context operands are","state":"Done"}
 {"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":198,"section":"Set-up and the hand-off","state":"To do"}
@@ -200,7 +200,7 @@
 {"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":200,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":201,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":202,"section":"Review (2026-11-23)","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":203,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":203,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":204,"section":"What the context operands are","state":"To do"}
 {"doc":"devices/hq2/README.md#review-2026-11-23-host-contract","grade":"located","row":205,"section":"Review (2026-11-23, host contract)","state":"Partial"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":206,"section":"What the shipped software gives, and where","state":"To do"}
@@ -208,7 +208,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":208,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":209,"section":"The GIO window and the PROM probe","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#x-tokens-and-0x63","grade":"named-only","row":210,"section":"X tokens and `0x63`","state":"To do"}
-{"doc":"platforms/express/microcode.md#the-hq2-instruction-word","grade":"understood","row":211,"section":"The HQ2 instruction word","state":"Done"}
+{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":211,"section":"Microcode image format","state":"Done"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":212,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":213,"section":"Set-up and the hand-off","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":214,"section":"What the context operands are","state":"To do"}

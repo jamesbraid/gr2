@@ -16,7 +16,7 @@
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":69,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flag-2-status-bit-1-when-it-rises-and-what-clears-it","grade":"named-only","row":70,"section":"Finish flag 2 (status bit 1): when it rises, and what clears it","state":"To do"}
 {"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":71,"section":"Bring-up order as shipped (established)","state":"To do"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":72,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"understood","row":72,"section":"What the shipped software gives, and where","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":75,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":78,"section":"What the context operands are","state":"To do"}
 {"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":79,"section":"The status word (`status` at +0x6a040)","state":"To do"}
@@ -80,7 +80,7 @@
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":233,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flag-2-status-bit-1-when-it-rises-and-what-clears-it","grade":"named-only","row":234,"section":"Finish flag 2 (status bit 1): when it rises, and what clears it","state":"To do"}
 {"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":235,"section":"Bring-up order as shipped (established)","state":"To do"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":236,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"understood","row":236,"section":"What the shipped software gives, and where","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":239,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":242,"section":"What the context operands are","state":"To do"}
 {"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":243,"section":"The status word (`status` at +0x6a040)","state":"To do"}
@@ -252,7 +252,7 @@
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":3052,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3057,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3082,"section":"2.3 What a lit triangle changes after that","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3083,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"understood","row":3083,"section":"2.3 What a lit triangle changes after that","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3120,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3121,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#other-heads","grade":"named-only","row":3122,"section":"Other heads","state":"To do"}
@@ -262,7 +262,7 @@
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":3196,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3199,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/fog.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":3202,"section":"Still unknown, and what would settle it","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3211,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"understood","row":3211,"section":"2.3 What a lit triangle changes after that","state":"Done"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":3692,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":3693,"section":"What bit 21 gates","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":3762,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
@@ -413,7 +413,7 @@
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":10164,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10169,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10194,"section":"2.3 What a lit triangle changes after that","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10195,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"understood","row":10195,"section":"2.3 What a lit triangle changes after that","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10232,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10233,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#other-heads","grade":"named-only","row":10234,"section":"Other heads","state":"To do"}
@@ -423,7 +423,7 @@
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":10308,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10311,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/fog.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":10314,"section":"Still unknown, and what would settle it","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10323,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"understood","row":10323,"section":"2.3 What a lit triangle changes after that","state":"Done"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":10850,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":10851,"section":"What bit 21 gates","state":"To do"}
 {"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":10920,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
