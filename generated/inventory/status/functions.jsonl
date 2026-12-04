@@ -218,7 +218,7 @@
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":755,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":761,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":770,"section":"Where `d` comes from","state":"To do"}
-{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":771,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":771,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":772,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":776,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":951,"section":"GL DrawPixels and CopyPixels","state":"To do"}
@@ -249,6 +249,7 @@
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2962,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":3042,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":3050,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":3052,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3057,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3082,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3083,"section":"2.3 What a lit triangle changes after that","state":"To do"}
@@ -258,8 +259,9 @@
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":3163,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3194,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3195,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":3196,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3199,"section":"2.3 What a lit triangle changes after that","state":"To do"}
-{"doc":"platforms/express/fog.md#what-stays-unknown","grade":"named-only","row":3202,"section":"What stays unknown","state":"To do"}
+{"doc":"platforms/express/fog.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":3202,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":3211,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":3692,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":3693,"section":"What bit 21 gates","state":"To do"}
@@ -377,7 +379,7 @@
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":7867,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":7873,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7882,"section":"Where `d` comes from","state":"To do"}
-{"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7883,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":7883,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7884,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":7888,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":8063,"section":"GL DrawPixels and CopyPixels","state":"To do"}
@@ -408,6 +410,7 @@
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10074,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":10154,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":10162,"section":"Lighting, fog and w","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":10164,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10169,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10194,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10195,"section":"2.3 What a lit triangle changes after that","state":"To do"}
@@ -417,8 +420,9 @@
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":10275,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10306,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10307,"section":"2.3 What a lit triangle changes after that","state":"To do"}
+{"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":10308,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10311,"section":"2.3 What a lit triangle changes after that","state":"To do"}
-{"doc":"platforms/express/fog.md#what-stays-unknown","grade":"named-only","row":10314,"section":"What stays unknown","state":"To do"}
+{"doc":"platforms/express/fog.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":10314,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":10323,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":10850,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":10851,"section":"What bit 21 gates","state":"To do"}
