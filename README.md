@@ -11,14 +11,14 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 42 | 40 | 0 | 2 | 4.8 | - |
-| functions | 14821 | 14811 | 5 | 5 | 0.0 | 15523 (10) |
+| functions | 16734 | 16724 | 5 | 5 | 0.0 | 17440 (10) |
 | mmio | 218 | 205 | 2 | 11 | 5.0 | - |
 | tokens | 122 | 122 | 0 | 0 | 0.0 | - |
 | ioctls | 0 | 0 | 0 | 0 | 0.0 | - |
 | ucode | 662 | 661 | 0 | 1 | 0.2 | - |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 | - |
 
-Checklist key `bb931d243c26` (42 files in scope); cross-workspace check: kona 4f7b988ce39e, newport 99a085c15f09.
+Checklist key `3d94f6fbdd89` (42 files in scope); cross-workspace check: kona 4f7b988ce39e, newport 99a085c15f09.
 <!-- re-status:end -->
 
 This is the `origami-re` branch of techomancer's [gr2](https://github.com/techomancer/gr2). The upstream files (the `*.h` headers, `docs/`, the decompiled trees) are kept as they were and are treated as notes from another project.

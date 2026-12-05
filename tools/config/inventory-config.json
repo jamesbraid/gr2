@@ -109,6 +109,17 @@
       ]
     },
     {
+      "group": "prom-ip20",
+      "role": "prom",
+      "arch": "mips",
+      "layout": "flat",
+      "load": "0xbfc00000",
+      "paths": [
+        "firmware/ip20prom-070-8116-004-4.0.5D.bin",
+        "firmware/ip20prom-070-8116-005-4.0.5G.bin"
+      ]
+    },
+    {
       "group": "firmware",
       "role": "prom",
       "paths": [
