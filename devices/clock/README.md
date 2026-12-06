@@ -30,9 +30,14 @@ NetBSD. Which the hardware does is **unknown**; the model rule and the full list
 NetBSD agrees on the slot and depth tables [public] but treats the Z buffer as present only when both of `port1` bits 3:2 are
 clear (`!(rd1 & 0xc)`), the opposite polarity of the binary. The kernel, both PROMs and the diagnostic program all use both-set as
 absent (the IRIX source's diagnostic decode labels a field value of 3 "not installed" for every board slot), so for software the
-polarity is settled; NetBSD's reading is the odd one and is unexplained. The super video field (`port2` bits 5:4, inverted, the
-record byte at offset 56) is nonzero after inversion only when a super video board is fitted, and then gfxinfo prints a
-"Video board revision" line, so an Indigo with none fitted reads 3 there.
+polarity is settled; NetBSD's reading is the odd one and is unexplained. The option-board field, the record byte at offset 56, is the
+inverted two-bit revision of an optional video board: `~(port2 >> 4) & 3` below revision 4 and `~(port1 >> 2) & 3` from
+revision 4 up (`Gr2Probe`, `gr2_init.o`, read in the decompiled listing `gr2_kernel/decomp/gr2_init.c`). **Established.** The
+IRIX diagnostic header labels both fields the super video board option revision, 3 meaning not installed (`GR2.h`); gfxinfo
+prints a "Video board revision" line when the inverted value is nonzero ([host contract](../../platforms/express/host-contract.md)), so a board
+with none fitted reads 3 on the wires and 0 in the record. The IP22 kernel's `gr2.a` stores the same byte under the name
+`corona_rev` (flat-panel Corona revision), and its retrace routine calls `ev1_dropevent` on every retrace when it is nonzero, so a model of an
+Indigo2 must leave the field at 3 on the wires unless it models that board (**established** as software behaviour, `gr2_retrace.c`).
 
 The rest of `Gr2Probe`'s record (HQ2 and GE7 revisions) is in [hq2](../hq2/README.md).
 
