@@ -57,7 +57,7 @@ typedef union {
 /*
  * VC1 SYSTEM CONTROL REGISTER (SYSCTL - 0x18)
  */
-#define VC1_SYSCTL_INTERRUPT        0x01    /* Video interrupt enable */
+#define VC1_SYSCTL_INTERRUPT        0x01    /* Video interrupt DISABLE when set (inferred; the old name says enable) */
 #define VC1_SYSCTL_VTG              0x02    /* Video Timing Generator enable */
 #define VC1_SYSCTL_VC1              0x04    /* VC1 core logic enable */
 #define VC1_SYSCTL_DID              0x08    /* Display ID generation enable */
@@ -149,10 +149,10 @@ typedef union {
  *   0x0A00  cursor glyph, 128 words (PROM: 16x16 arrow, plane 0 in words
  *           0..31, outline plane in words 64..95; kernel: all zero)
  *   0x0B00  DID frame table: ysize words. Rows 0..ysize-2 = 0x1400; the LAST
- *           row = 0x1404 ("HACK, bug in VC1. 4 dummy DID needed")
+ *           row = 0x1404 (the VC1 needs four dummy DID entries on the last row)
  *   0x1400  DID line table, 8 words: {1, did, 5, did, 0, 0, 0, 0} with
- *           did = 0 ("same DID for whole line"). Word [2] = word [0] + 4
- *           ("4 dummy DID with the previous scanline entry needed at the end").
+ *           did = 0 (one DID covers the whole line). Word [2] = word [0] + 4
+ *           (the line ends with four dummy DID entries repeating the previous scanline's).
  * The PROM, the kernel and the kernel decomp all agree on these values.
  * Read with the line-table format below ([count, (x << 5 | did) * count]):
  *   0x1400 = count 1, DID `did` from x 0 (the whole line);
@@ -175,8 +175,10 @@ typedef union {
  *   kernel: 0x0C = VC1 | DID. The retrace handler turns CURSOR_DISPLAY (0x20)
  *           on and off.
  * Neither final value sets bit 0, yet retrace interrupts keep arriving in
- * IRIX. So bit 0 is probably NOT a retrace-interrupt enable; the old
- * VC1_SYSCTL_INTERRUPT name is (unverified).
+ * IRIX, and the PROM comment and the diagnostics call 0x1 and 0x3 "disable
+ * interrupt". So bit 0 is an active-high disable of the VC1's vertical
+ * interrupt (inferred; devices/vc1-express/README.md). The old
+ * VC1_SYSCTL_INTERRUPT name reads as an enable and is kept for callers.
  * Revision: addrhi = 0, addrlo = 5, then VC1Rev = testreg & 7
  * (Gr2ProbeChipRev).
  */
