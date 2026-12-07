@@ -32,7 +32,7 @@ clear (`!(rd1 & 0xc)`), the opposite polarity of the binary. The kernel, both PR
 absent (the IRIX source's diagnostic decode labels a field value of 3 "not installed" for every board slot), so for software the
 polarity is settled; NetBSD's reading is the odd one and is unexplained. The option-board field, the record byte at offset 56, is the
 inverted two-bit revision of an optional video board: `~(port2 >> 4) & 3` below revision 4 and `~(port1 >> 2) & 3` from
-revision 4 up (`Gr2Probe`, `gr2_init.o`, read in the decompiled listing `gr2_kernel/decomp/gr2_init.c`). The byte is forced to 0 when the I2C probe succeeds, and on Indy ELAN (`Gr2Probe`, `gr2_kernel/decomp/gr2_init.c` around lines 245-256). **Established.** The
+revision 4 up (`Gr2Probe`, `gr2_init.o`, read in the decompiled listing `gr2_kernel/decomp/gr2_init.c`). The byte is forced to 0 when the I2C probe succeeds, and on Indy ELAN (`Gr2Probe`, `gr2_kernel/decomp/gr2_init.c` around lines 245-256) (established, Gr2Probe). **Established.** The
 IRIX diagnostic header labels both fields the super video board option revision, 3 meaning not installed (`GR2.h`); gfxinfo
 prints a "Video board revision" line when the inverted value is nonzero ([host contract](../../platforms/express/host-contract.md)), so a board
 with none fitted reads 3 on the wires and 0 in the record. The IP22 kernel's `gr2.a` stores the same byte under the name
