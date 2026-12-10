@@ -63,7 +63,7 @@ Offsets from the board base (`0x1f000000` on the Indigo). Slot `n` (0 to 7) is `
 that order. A failing slot does not end the loop: slots 1 to 7 are all tried, and each slot that returns all five rewrites the count
 byte to its index plus one, so the count is the highest responding slot plus one (equal to one plus the run of responding slots
 only when the responding slots are contiguous). Established [binary], whole routine read. The diagnostic program's `Gr2ProbeGEs` (`ide.IP20` `0x8852ef84`) uses the same five addresses. Each slot
-therefore has at least 0x200 bytes of ordinary read/write storage. An absent slot answers with a bus error or other data: unknown
+therefore has at least 0x200 bytes of ordinary read/write storage. An absent slot must not fault the kernel's probe, and must not echo what was written: a slot that echoed would be counted present (software expectation, [host-contract.md](../../platforms/express/host-contract.md)). What an absent slot returns on a load, and which byte lane a narrow probe read takes: unknown
 (plain loads, no fault catcher). qtest discriminator: slot `n` returns what was written at the five offsets when it is present and not when it is absent, and
 the reported count is the highest present slot plus one.
 
@@ -135,7 +135,7 @@ data field instead of twenty.
 
 **Record layout** (length is `((u16 at 0xf8) + 6) rounded down to even`, 26 bytes here): a u16 microstore address; a u16 the loader
 never reads (value 1 in every record of both images); five 32-bit words at record offsets 4, 8, 12, 16 and 20; a u16 the loader never
-reads: a checksum, the sum modulo 65536 of the record's address, its second half-word and every byte of its five data words (holds for every record of both PROM images, `hq2.bin` and `ge7.bin`; established [binary], `tools/ucode-decode.py info`; see [microcode.md](../../platforms/express/microcode.md)). Each 32-bit word is two half-words, high first. The
+reads: a checksum, the sum modulo 65536 of the record's address, its second half-word and every byte of its five data words (holds for every record of both PROM images, `hq2.bin` and `ge7.bin`; established [binary], `tools/ucode-decode.py info`; see [microcode.md](../../platforms/express/microcode.md)). The two files hold one image each: 5,642 HQ2 records and 23,429 GE7 records, 29,071 in all (established [binary], the same tool). Each 32-bit word is two half-words, high first. The
 words go to `+0x6a064` (offset 4), `+0x683ec` (8), `+0x683e8` (12), `+0x683e4` (16) and `+0x683e0` (20). Established [binary].
 The loader then walks the table a second time, sets the address, and compares all five registers with the table under the masks
 above, counting mismatches.
