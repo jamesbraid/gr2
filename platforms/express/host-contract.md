@@ -228,7 +228,7 @@ engine count. They differ in how the engine count is found, which is the only pl
   match, else 1** (`0xbfc0ec74` and `0xbfc0ec90` store it in record byte `0x36`). Slot 1 answers on an XZ (slots 0 and 1) as well as on an Elan, so both count as 4. The naming code is in the function that starts at `0xbfc0f764` (the plane, engine and Z tests run at `0xbfc0f838` to `0xbfc0f8d8`; `0xbfc0f7a0` is only its prologue):
   24 planes and 4 engines "-Elan"; 24 planes and 1 engine "-XS24"; fewer planes and 4 engines "-XSM"; fewer planes and 1 engine "-XS"; then " with Z-buffer" when the Z flag is set and the count is not 4 (an Elan never
   carries it). The image holds no "-XZ" string. So under 4.0.5D an XZ prints "GR2-Elan" and an XS24 prints "GR2-XS24 with Z-buffer"; the model's run agrees.
-- **4.0.5G (070-8116-005) can.** Its probe (`0xbfc1190c` to `0xbfc11a10`) runs the same five-word test on slots 1 to 7 and keeps the highest slot that answers plus one, as the kernel does. The name
+- **4.0.5G (070-8116-005) can.** Its probe (`0xbfc1190c` to `0xbfc11a10`) runs the same five-word test on slots 1 to 7 and keeps the highest slot that answers plus one, as the kernel does. So an XZ, answering on slots 0 and 1, must leave slots 2 to 7 unanswering (inferred from this rule). The name
   is chosen by a jump table on the count (`0xbfc454f0`, code `0xbfc12604` onward): 8 "-8GE24Z" (the source says "-Extreme"); 4 "-Elan" with 24 planes, else "-XSM"; 2 "-XZ", with " missing bitplanes" and " missing Z" added when 24 planes or Z are
   absent; 1 "-XS24" with 24 planes, else "-XS", with "Z" appended when the Z flag is set; 3, 5, 6 and 7 " unknown GE configuration".
 
