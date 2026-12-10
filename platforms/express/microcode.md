@@ -674,7 +674,7 @@ Points this page raised or met in the 2026-12-04 pass on slots 303, 354 and 38; 
 
 | Unknown | What would settle it |
 |---|---|
-| The shift count of SLRREG, SARREG and SLLREG (ALU functions 44 to 46): a register, the constants-index field of the word, or the low bits of B. The stepper has no entry for them and returns 0 | the diagnostic program's FpuCondTest tests for those three functions (Diagnostics 5.2 `ide.IP20`, not held here), or a routine with a host-checked output that uses one |
+| The shift count of SLRREG, SARREG and SLLREG (ALU functions 44 to 46). Inferred, strong: register B (all 264 such words in `ge7.bin` have ALUB = 3, and slot 354's words 32047 to 32055 only make sense as a rotate under it, [pipeline.md](pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders)); slot 354's words 32016 and 32017 do not fit it. The stepper has no entry for them and returns 0 | a routine with a host-checked output that uses one: the diagnostic GE7 image of the newport re-root's `ide.IP20` has no word with those functions |
 | Multiplier B select 2 (read at GE7 32037, paired with the RAM2 store at 32034) and RAM2 destination 3 | a known answer through RAM2; the paired store and read is the only evidence |
 | Cond 4: the sense of flag line `0x60`, and whether a call has a delay word | a routine with a host-checked output that takes a cond 4 call |
 | Whether IMINABS and IMAXABS return the selected operand or its magnitude | the diagnostic tests for functions 49 and 51 |
