@@ -198,10 +198,15 @@ big-endian word first (data port stores, lines 620 to 642), then writes register
 foreground) and the next 64 are plane B (pixels where it shows its background); the two planes never overlap, so the code 3 combination never
 appears. Rows run top to bottom and column 0 of a 32-wide cursor is bit 31 of the row word (the mask keeps the high bits). The hardware plane
 order is **inferred**: plane A is taken to be code bit 0 and plane B code bit 1, so foreground is code 1 and background is code 2. That pairs
-with `expDisplayCursor` (line 103), which writes the cursor's foreground colour to colour-table index `0x1c01`, the background to `0x1c02` and a third
-entry (a colour read through a pointer in the cursor's per-screen record, which `expRealizeCursor` leaves zero, so black unless something else sets it) to `0x1c03` (indices at lines 202 to 206; the colour bytes are the high
-bytes of the X cursor's 16-bit colour components, `lhu` then `sra` 8). **Established** for what the server writes; **inferred** for the chip's
-plane-to-code and code-to-index order. The PROM's own glyph at SRAM `0x200` (256 half-words, twice the kernel's size) was not decoded.
+with `expDisplayCursor` (lines 103 to 593; the colour-table constants are only at lines 202 to 208 of that routine), which builds a three-entry
+record on its stack: the count at offset 0, the index words `0x1c01`, `0x1c02` and `0x1c03` at offsets 2, 8 and 14, the X cursor's foreground RGB bytes at 4 to 6,
+the background RGB at 10 to 12 and the third entry's RGB at 16 to 18 (lines 156 to 208), then a loop (lines 259 onward) writes each entry to the XMAP5 colour
+table by reading the index word at `+2` and the three colour bytes at `+4` to `+6` of each 6-byte step. So the server writes the foreground colour to colour-table
+index `0x1c01`, the background to `0x1c02` and a third
+entry (a colour read through a pointer in the cursor's per-screen record, which `expRealizeCursor` leaves zero, so black unless something else sets it) to `0x1c03` (the colour bytes are the high
+bytes of the X cursor's 16-bit colour components, `lhu` then `sra` 8). **Established** for what the server writes. Which glyph pixels pick
+which entry is **inferred**, not read: the `GR2_SETCURSOR_HOTSPOT` ioctl (15003) only carries the hot spot (kernel `Gr2SetCursorHotspot`, above), so no
+shipped consumer reads the colours or the plane order, and the plane-to-code and code-to-index order are the chip's. The PROM's own glyph at SRAM `0x200` (256 half-words, twice the kernel's size) was not decoded.
 
 The cursor appears when `sysctl` bit 5 is set; the retrace handler sets or clears it at vertical retrace from pending flags. Cursor
 colours are three entries in the XMAP5s: foreground at colour-table index `0x1c01`, background at `0x1c02`, a third at `0x1c03`

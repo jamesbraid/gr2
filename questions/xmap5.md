@@ -13,7 +13,7 @@ not yet read, `expInstallOverlayMap` and `expInstallPupMap` (which write overlay
 ## 2. Pointer advance after a misc access, and the cursor colours' role
 
 The mode port advance is only the diagnostic's expectation (+4 after a write); misc auto-increments (five writes to one address). The three cursor colour
-entries at CLUT `0x1c01` to `0x1c03` are written by the X server (`0x1c01` foreground, `0x1c02` background, settled 2026-12-10: see the VC1 page);
+entries at CLUT `0x1c01` to `0x1c03` are written by the X server (`0x1c01` foreground, `0x1c02` background as written by the server, 2026-12-10, see the VC1 page; which pixels use which entry stays inferred);
 that the XMAP uses exactly those as its cursor table is inferred. Next: `ide.IP20`'s XMAP test, for the table's role.
 
 ## 3. `crc` port; the sixth `misc` byte
