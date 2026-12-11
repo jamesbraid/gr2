@@ -474,6 +474,7 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16761,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16764,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16767,"section":"X driver tokens","state":"To do"}
+{"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":16769,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16770,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#x-tokens-and-0x63","grade":"named-only","row":16771,"section":"X tokens and `0x63`","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16772,"section":"X driver tokens","state":"To do"}
@@ -486,14 +487,18 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16781,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16782,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16783,"section":"X driver tokens","state":"To do"}
+{"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":16786,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":16787,"section":"Mode word","state":"To do"}
+{"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":16789,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16792,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#what-each-routine-can-write","grade":"named-only","row":16798,"section":"What each routine can write","state":"To do"}
 {"doc":"platforms/express/host-contract.md#13-what-a-driver-loads-in-order-and-who-loads-what","grade":"named-only","row":16803,"section":"13. What a driver loads, in order, and who loads what","state":"To do"}
+{"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":16804,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16811,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16813,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16814,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16815,"section":"X driver tokens","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":16821,"section":"Cursor","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":16822,"section":"Cursor","state":"To do"}
 {"doc":"platforms/express/x-server-tokens.md#wait-for-idle","grade":"named-only","row":16826,"section":"Wait for idle","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16827,"section":"X driver tokens","state":"To do"}

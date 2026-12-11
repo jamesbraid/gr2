@@ -188,8 +188,24 @@ handler applies it, so the frame-table switch lands in vertical blanking (the re
 under 1026 wide, are written immediately. Established [binary] for the branches, [source] for the PROM's split; the retrace handler's
 own cursor code was not read in full.
 
+**What the X server puts in the glyph (established [binary]; `gr2_ddx/asm/exp_cursor.s`, IRIX 6.5 `gr2.so`).** `expRealizeCursor` (line 676)
+builds a 256-byte buffer from the X cursor's source and mask bitmaps. For each of up to 32 rows it takes one 32-bit word of each, keeps the
+columns inside the cursor's width (a left-justified mask, `-1 << (32 - width)`), and writes two words: `source & mask` at byte offset `4 * row` and
+`~source & mask` at `128 + 4 * row` (lines 769 to 795 and 851; the second store lands 128 bytes after the first, with the destination pointer advanced 4 between them). A cursor 16 columns or narrower is
+shifted right by 16 first, so its columns sit in the low half-word of each row word. `expInstallCursor` (line 597) sets the SRAM address to
+`0xa00` (address pair 0x0a and 0, lines 612 to 618) and streams the buffer out as 128 half-words in memory order, high half-word of each
+big-endian word first (data port stores, lines 620 to 642), then writes register `0x26` = 0 and register `0x20` = `0xa00` (lines 643 to 648). So the first 64 half-words are plane A (pixels where the X cursor shows its
+foreground) and the next 64 are plane B (pixels where it shows its background); the two planes never overlap, so the code 3 combination never
+appears. Rows run top to bottom and column 0 of a 32-wide cursor is bit 31 of the row word (the mask keeps the high bits). The hardware plane
+order is **inferred**: plane A is taken to be code bit 0 and plane B code bit 1, so foreground is code 1 and background is code 2. That pairs
+with `expDisplayCursor` (line 103), which writes the cursor's foreground colour to colour-table index `0x1c01`, the background to `0x1c02` and a third
+entry (a colour read through a pointer in the cursor's per-screen record, which `expRealizeCursor` leaves zero, so black unless something else sets it) to `0x1c03` (indices at lines 202 to 206; the colour bytes are the high
+bytes of the X cursor's 16-bit colour components, `lhu` then `sra` 8). **Established** for what the server writes; **inferred** for the chip's
+plane-to-code and code-to-index order. The PROM's own glyph at SRAM `0x200` (256 half-words, twice the kernel's size) was not decoded.
+
 The cursor appears when `sysctl` bit 5 is set; the retrace handler sets or clears it at vertical retrace from pending flags. Cursor
-colours are three entries in the XMAP5s, where is **unknown** ([xmap5](../xmap5/README.md)).
+colours are three entries in the XMAP5s: foreground at colour-table index `0x1c01`, background at `0x1c02`, a third at `0x1c03`
+([xmap5](../xmap5/README.md)).
 
 **Where a mode smaller than 1280 by 1024 sits: unknown.** What the code shows: width and height come from the timing file (a 1024-wide
 file is recorded as 1025) or from monitor code 6 (1024 by 768, [clock](../clock/README.md)); the kernel moves the display-ID frame table

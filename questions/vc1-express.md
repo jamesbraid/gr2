@@ -19,8 +19,10 @@ but no obvious 72 Hz 1024 by 768 or stereo file. Next: search other IRIX media s
 
 ## 5. Cursor glyph encoding and colours
 
-Kernel loads zeros; the PROM glyph (256 half-words at SRAM `0x200`) is not decoded. Next: decode the PROM's cursor data; X server cursor
-loader; XMAP5 questions 3.
+Kernel loads zeros; the PROM glyph (256 half-words at SRAM `0x200`) is not decoded. The X server's layout (two 32-word planes, foreground then
+background) and its colours (`0x1c01` foreground, `0x1c02` background) were read 2026-12-10 and are on the VC1 page, "Cursor". Still open: which plane
+the chip treats as code bit 0 and which pixel order the half-words take inside a row, and the PROM glyph's layout. Next: decode the PROM's cursor data
+(a 32-by-32 console arrow would show the plane and row order if the PROM image is read with the X server's layout).
 
 ## 6. VC1 revision values and `testreg` semantics
 
@@ -33,3 +35,11 @@ Modes below 1280 by 1024 (the 1024 by 768 and the interlaced and video files) ha
 `0x1300`, and a cursor y term of `pointer y + height - 1024`, clamped at zero, that cannot be right for a pointer y counted from the top. Routes tried:
 `Gr2PositionCursor`, `Gr2SetCursorHotspot`, `Gr2SetMonitor`, `_Gr2CreateDummyDID`, the PROM text port, the X server cursor code. Next: the
 callers of `Gr2PositionCursor` in `gfx.o` and `rrm.o`, and the line programs of the 768-line timing files once the encoding is known.
+
+## 8. Which display IDs the X server gives double-buffered windows
+
+The mechanism is settled: XMAP5 pixel modes 4 and 5 are the 12-bit double-buffered modes, a swap is one mode-word write per window at address `id * 4` applied at
+retrace, and the VC1 line tables carry the id as `(x << 5) | id` ([xmap5](../devices/xmap5/README.md)). Not traced: which of the 32 ids a window of each visual
+receives, and whether ids are shared by windows of one visual. Routes tried (2026-12-10): located `expvc1ComputeDIDTable` (`gr2_ddx/asm/exp_vc1.s` line 396),
+`expValidateSwapbuf` (`exp_window.s` line 2122) and `expInitiateBufferSwap` (line 6571); `expDrawCID` and `expNeedCID` (lines 7539 and 7630) are clip-id
+routines, not the display-id allocator. None of these was read in full. Next: read `expvc1ComputeDIDTable` and the id allocation in `rrm.s`.
