@@ -3,7 +3,7 @@
 {"doc":"devices/vc1-express/README.md#init-kernel-_gr2registerinit-gr2_inito-0x7a8-prom-0xbfc0ed5c","grade":"named-only","row":230,"section":"Init (kernel `_Gr2RegisterInit`, `gr2_init.o` `0x7a8`; PROM `0xbfc0ed5c`)","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":238,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":1935,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
-{"doc":"questions/vc1-express.md#7-where-a-short-mode-sits-on-the-screen-and-which-way-cursor-y-runs","grade":"named-only","row":1946,"section":"7. Where a short mode sits on the screen and which way cursor y runs","state":"To do"}
+{"doc":"questions/vc1-express.md#7-which-way-the-pointer-y-runs-for-a-short-mode","grade":"named-only","row":1946,"section":"7. Which way the pointer y runs for a short mode","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#summary-by-topic","grade":"named-only","row":1955,"section":"Summary by topic","state":"To do"}
 {"doc":"references/binaries.md#shipped-binaries-read-for-the-express-survey","grade":"named-only","row":1967,"section":"Shipped binaries read for the Express survey","state":"To do"}
 {"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":1973,"section":"The status word (`status` at +0x6a040)","state":"To do"}
@@ -63,9 +63,11 @@
 {"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2050,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2051,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":2052,"section":"Identity and count","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2053,"section":"Cursor","state":"To do"}
 {"doc":"devices/xmap5/README.md#addressing-five-windows-and-a-broadcast-window","grade":"named-only","row":2054,"section":"Addressing: five windows and a broadcast window","state":"To do"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2055,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2058,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2059,"section":"Cursor","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2062,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2063,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2064,"section":"What the shipped software gives, and where","state":"To do"}
@@ -131,9 +133,11 @@
 {"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2217,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2218,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":2219,"section":"Identity and count","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2220,"section":"Cursor","state":"To do"}
 {"doc":"devices/xmap5/README.md#addressing-five-windows-and-a-broadcast-window","grade":"named-only","row":2221,"section":"Addressing: five windows and a broadcast window","state":"To do"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2222,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2225,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2226,"section":"Cursor","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2229,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2230,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2231,"section":"What the shipped software gives, and where","state":"To do"}

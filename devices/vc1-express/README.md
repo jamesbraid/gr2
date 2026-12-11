@@ -212,16 +212,30 @@ The cursor appears when `sysctl` bit 5 is set; the retrace handler sets or clear
 colours are three entries in the XMAP5s: foreground at colour-table index `0x1c01`, background at `0x1c02`, a third at `0x1c03`
 ([xmap5](../xmap5/README.md)).
 
-**Where a mode smaller than 1280 by 1024 sits: unknown.** What the code shows: width and height come from the timing file (a 1024-wide
-file is recorded as 1025) or from monitor code 6 (1024 by 768, [clock](../clock/README.md)); the kernel moves the display-ID frame table
-for a short screen so that it ends at SRAM `0x1300`, the same end as a 1024-line table (`0x1300 - 2 * height` start); and the y register
-carries the `pointer y + height - 1024` term above, clamped at zero. For a 768-line screen the term is zero until pointer y reaches 256, so
-the cursor y register stops following the pointer in the top 256 lines, which cannot be what the hardware does, so the sign or the origin of the pointer y that reaches the
-driver is not what this page assumes. Which screen lines the picture occupies in the 1024-line frame (top, bottom or centre) and which
-way the pointer y runs are **unknown**. A model that supports only the 1280 by 1024 modes is unaffected. What would settle it: the
-frame table and line programs of `iris3k.u` or `presenter.u` against `60hz.u` (the line-program encoding is itself unknown,
-[questions](../../questions/vc1-express.md) 1), or the callers of `Gr2PositionCursor` in the common graphics layer (`gfx.o`, `rrm.o`), which
-were not read.
+**What the clamped y term is for, and where a mode smaller than 1280 by 1024 sits (inferred).** All offsets are in IRIX 6.5 IP22
+`gr2_retrace.o`, `gr2.o` and `gr2_tport.o`, read to the end of each function.
+
+- **The rule, established.** `Gr2PositionCursor` (`0xaac` to `0xd7c`) writes the y register as the timing file's y adjustment, minus the hot spot,
+  plus `max(0, pointer y + height - 1024)` (`0xb04` to `0xb38`). When the board's monitor code is `0x82` (a flat panel found on the I2C window) the
+  term is `max(0, pointer y)` instead (the test at `0xaf0` to `0xafc`, the move at `0xd24`). Nothing earlier on the path changes y ([questions](../../questions/vc1-express.md) 7).
+- **Where short pictures sit, established constants.** Four places agree that a 1024-row bottom-origin space is the frame of reference and that the
+  picture is offset inside it. (1) `Gr2SetMonitor` queues HQ2 token slot 2 with `0x6c` and then a top-row value: height minus 1, or for a
+  panel with a timing height of at most 768, height plus 255 (`0x2f08` to `0x2f34`, `0x3378` to `0x3390`). (2) It starts the display-ID frame table (register `0x40`) at
+  `0x1300 - 2 * height`, or for such a panel at `0xb00 + 2 * (768 - height)` (`0x31d8` to `0x3204`, `0x3384`). (3) `Gr2PcxSwap`
+  limits the y of a window's bounding box to height minus 1, plus 256 for such a panel (`0x179c` to `0x17b8`, `0x1a1c` to `0x1a30`), and `Gr2ValidateClip` flips window y with the constants 1024
+  and 1023 (`0x2814`, `0x2844`). (4) The kernel text port adds 256 to the y of CMOV2I, SBOXFI and PNT2I when the monitor code is `0x82` (`Gr2TpInit` `0x3c` to `0x58`;
+  `Gr2TpCmov2i` `0x808` to `0x820`), and the IP22 PROM does the same (`0xbfc3d984`, `0xbfc3db84` to `0xbfc3db8c`).
+- **Reading, inferred.** Nothing adds half the missing lines, so no mode is centred. A 768-line flat panel is the **top** 768 rows of the 1024-row space
+  (rows 256 to 1023, bottom-origin; top-aligned), and the cursor term needs no correction for it. A short CRT mode is rows 0 to height minus 1: the **bottom**
+  `height` rows of the space, which in a top-origin 1024-line pointer space (the space the flip by 1024 implies) starts at line `1024 - height`.
+  That is exactly what the clamped term undoes: it subtracts `1024 - height` from the pointer y to get the picture's own line number, and clamps
+  at 0 for a pointer above the picture. So **pointer y is top-origin and counted in the 1024-line space**, and the term is the conversion to the
+  VC1's per-picture line count (register `0x40` starts the line table at the picture's first line in both cases). Each constant above is established; that they
+  mean this is a reading, and the X server's input code, which fills the queue (`Xsgi`), was not traced to confirm the pointer space.
+- **A datum that does not fit.** The IP22 PROM's RECTCOPY (`0xbfc3e1a0`) flips y with 768 on a panel and with 1024 otherwise and adds no 256; if the
+  panel picture is rows 256 to 1023 the copy routine must add the offset itself (GE routine 201, not decoded for this), and for a short CRT the PROM's 1024 would be wrong.
+  The PROM does not use the cursor term at all (its cursor routine `0xbfc3e0cc` only adds the timing file's adjustments). A model that supports
+  only the 1280 by 1024 modes is unaffected.
 
 ## Retrace interrupt
 
