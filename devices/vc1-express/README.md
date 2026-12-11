@@ -212,8 +212,11 @@ The cursor appears when `sysctl` bit 5 is set; the retrace handler sets or clear
 colours are three entries in the XMAP5s: foreground at colour-table index `0x1c01`, background at `0x1c02`, a third at `0x1c03`
 ([xmap5](../xmap5/README.md)).
 
-**What the clamped y term is for, and where a mode smaller than 1280 by 1024 sits (inferred).** All offsets are in IRIX 6.5 IP22
-`gr2_retrace.o`, `gr2.o` and `gr2_tport.o`, read to the end of each function.
+**What the clamped y term is for, and where a mode smaller than 1280 by 1024 sits (inferred).** All offsets are in the IRIX 6.5 base
+set's IP22 `gr2_retrace.o`, `gr2.o` and `gr2_tport.o` (archive and member hashes in the
+[start-up page](../../platforms/express/ip22-startup.md#sources)), read to the end of each function. The 6.5.22 update's archive (SHA-256
+`6e4dde1c...0aa2`) has the same logic at other offsets: `Gr2PositionCursor` `0xad0` to `0xd78` (monitor-code test `0xb18` to `0xb24`, clamp `0xb2c` to `0xb38`),
+and in `Gr2SetMonitor` (`0x2bdc`) the 769 test at `0x3164`, height plus 255 at `0x3174` and the register `0x40` stores at `0x2fc8` and `0x2fdc`.
 
 - **The rule, established.** `Gr2PositionCursor` (`0xaac` to `0xd7c`) writes the y register as the timing file's y adjustment, minus the hot spot,
   plus `max(0, pointer y + height - 1024)` (`0xb04` to `0xb38`). When the board's monitor code is `0x82` (a flat panel found on the I2C window) the
@@ -221,7 +224,7 @@ colours are three entries in the XMAP5s: foreground at colour-table index `0x1c0
 - **Where short pictures sit, established constants.** Four places agree that a 1024-row bottom-origin space is the frame of reference and that the
   picture is offset inside it. (1) `Gr2SetMonitor` queues HQ2 token slot 2 with `0x6c` and then a top-row value: height minus 1, or for a
   panel with a timing height of at most 768, height plus 255 (`0x2f08` to `0x2f34`, `0x3378` to `0x3390`). (2) It starts the display-ID frame table (register `0x40`) at
-  `0x1300 - 2 * height`, or for such a panel at `0xb00 + 2 * (768 - height)` (`0x31d8` to `0x3204`, `0x3384`). (3) `Gr2PcxSwap`
+  `0x1300 - 2 * height`, or for such a panel at `0xb00 + 2 * (768 - height)` (`0x31d8` to `0x3204`: the store is the half-word write at `0x3204` after register `0x40` is selected at `0x31ec`; `0x3384`). (3) `Gr2PcxSwap`
   limits the y of a window's bounding box to height minus 1, plus 256 for such a panel (`0x179c` to `0x17b8`, `0x1a1c` to `0x1a30`), and `Gr2ValidateClip` flips window y with the constants 1024
   and 1023 (`0x2814`, `0x2844`). (4) The kernel text port adds 256 to the y of CMOV2I, SBOXFI and PNT2I when the monitor code is `0x82` (`Gr2TpInit` `0x3c` to `0x58`;
   `Gr2TpCmov2i` `0x808` to `0x820`), and the IP22 PROM does the same (`0xbfc3d984`, `0xbfc3db84` to `0xbfc3db8c`).
