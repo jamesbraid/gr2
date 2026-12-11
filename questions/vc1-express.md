@@ -38,11 +38,11 @@ Modes below 1280 by 1024 (the 1024 by 768 and the interlaced and video files) ha
 ## 8. Which display IDs the X server gives double-buffered windows
 
 The mechanism is settled: XMAP5 pixel modes 4 and 5 are the 12-bit double-buffered modes, a swap is one mode-word write per window at address `id * 4` applied at
-retrace, and the VC1 line tables carry the id as `(x << 5) | id` ([xmap5](../devices/xmap5/README.md)). **The kernel does not allocate display IDs** (established,
-read 2026-12-10): `RRM_LoadDisplayMode` in `rrm.o` (IP20 boot set, sha256 `9cfafdd10870873454d4df20163c350a768c61f3e4a8ae2ad6223573cd2554b4`, `0x2d40` to `0x2eb4`, the whole function) takes the display ID from word 2 of the
-request, refuses it when it is negative or not below the count at `+0x34` of the record that word 4 of its first argument points to (the board record, inferred), hands it to the board's load-mode entry with the mode word,
-and stores the request's flags word in a per-ID table at that record's `+0x38`. `rrmAllocPcxid` (`0x2fbc`) allocates rendering-context slots from a board table,
-not display IDs. So the choice of ID per window and per buffer is the X server's. Not traced: which of the 32 IDs a window of each visual receives, and whether
+retrace, and the VC1 line tables carry the id as `(x << 5) | id` ([xmap5](../devices/xmap5/README.md)). **The kernel takes display IDs from the request rather than allocating them** (inferred,
+read 2026-12-10; the two indirect calls below are not resolved): `RRM_LoadDisplayMode` in `rrm.o` (IP20 boot set, sha256 `9cfafdd10870873454d4df20163c350a768c61f3e4a8ae2ad6223573cd2554b4`, `0x2d40` to `0x2eb4`, the whole function) takes the display ID from word 2 of the
+request, refuses it when it is negative or not below the count at `+0x34` of the record that word 4 of its first argument points to (the board record, inferred), hands it to the board's load-mode entry with the mode word (indirect calls through record slots `+0x50` at `0x2dd4` and `+0x4c` at `0x2e9c`, targets not resolved),
+and stores the request's flags word in a per-ID table at that record's `+0x38`. `rrmAllocPcxid` (`0x2fbc`) takes the first free slot of a board pointer table and stores its index at record `+0x38`, which by
+its name is a rendering-context slot (inferred), not a display ID. So the choice of ID per window and per buffer is the X server's. Not traced: which of the 32 IDs a window of each visual receives, and whether
 IDs are shared by windows of one visual. Routes tried: `expvc1ComputeDIDTable` (`gr2_ddx/asm/exp_vc1.s` line 396) and `expValidateSwapbuf` (`exp_window.s` line 2122)
 located and not read in full (the decompiled `expvc1ComputeDIDTable` is about 1400 lines of unnamed fields); `expDrawCID` and `expNeedCID` (lines 7539 and 7630) are clip-id
 routines. Next: read `expvc1ComputeDIDTable` and the callers that pass it the window record's field at `0x54` less 3.
