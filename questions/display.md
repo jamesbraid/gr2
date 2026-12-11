@@ -21,8 +21,5 @@ that shows which board revision an Indy or Indigo2 reads.
 
 ## 6. What the flat-panel controller's I2C probe returns when no adapter is fitted
 
-The IP22 start-up code stores 0x00, 0x55 and 0xaa through `+0x6c1e0` to the controller at `+0x6c1c0` and `+0x6c1c4` and reads 0x55 and 0xaa back; a failed
-probe leaves board record byte `+0x39` at zero ([ip22-startup.md](../platforms/express/ip22-startup.md)). Nothing in a shipped object, a public driver or the Elan
-and board documents says what an empty board returns for those reads (all ones, zero, a bus error, or the last value written). Routes tried
-(2026-12-10): the IP22 kernel's probe, NetBSD `grtwo.c` (no panel code), the held GR4 and VB-3 schematics (the Indy board; no panel port drawn). Next from
-software: none.
+The IP22 start-up code stores 0x00, 0x55 and 0xaa through `+0x6c1e0` to the controller at `+0x6c1c0` and `+0x6c1c4` and reads 0x55 and 0xaa back; a failed probe leaves board record byte `+0x39` at zero ([ip22-startup.md](../platforms/express/ip22-startup.md)).
+**Partly answered (software expectation).** The empty-board answer is not a bus error: `gr2_i2cProbe` (IP22 `gr2.a`, `0x110`) issues those byte stores and loads, a dummy load first, with no bus-error guard on every start of an Indy or Indigo2 with Express graphics, and a board with no adapter is the usual configuration (inferred); the kernel treats a failed probe as the normal path (it computes the board byte from the port bits instead). The read-back is also not both of 0x55 and 0xaa, or the probe would succeed. Still unknown: the value itself (all ones, zero or the last value written) and whether the first read returns data at all. Unknown: no shipped binary or published specification decides it. Routes tried: the IP22 kernel's probe and its callers, the PROM's copy of it, NetBSD `grtwo.c` (no panel code), the held GR4 and VB-3 schematics (the Indy board; no panel port drawn).

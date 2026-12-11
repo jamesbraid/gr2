@@ -145,9 +145,22 @@ the record (`0x20`, `0x24`), the clip-rectangle count, and eight clip words**: f
 With zero rectangles or more than four it sends the window's bounding box instead. This is the 15-word operand set that slot 485's microcode walk shows. Here y is flipped to bottom-origin. See
 [host-contract.md](host-contract.md#2-context-save-and-swap-_gr2cxsaverestore-gr2pcxswap) for 480, 486 and 496.
 
+## Glyph and stipple tokens (323 to 326 and 346 to 352)
+
+Read in the same `gr2.so` (sha256 `eb5aa0c9...0fa2`): the senders are `expDrawMonoImage` (`0x5ef42304`, transparent bitmaps), `expDrawOpaqueMonoImage` (`0x5ef47ab8`, bitmaps with a background), `expStippledSpans` (`0x5ef356b4`) and `expStippledFillRects` (`0x5ef3add4`). No other function stores to these slots. Slots 323, 324, 325, 326 and 349, 350, 351, 352 are sent only by the two bitmap functions, each from several unrolled paths chosen by the box width and bit alignment; slots 346 and 347 only by `expStippledSpans`, slot 348 only by `expStippledFillRects`. **Established** (store search of the whole object, each sender's stores read).
+
+| What | Stores | Grade |
+|---|---|---|
+| Bitmap preamble, both functions | `[S331 <- window code \| 0x1000]`, `[S309 <- 0]`, `[S332 <- colour]`, then `D <-` plane mask `& 0xffffff`, raster op, display-ID word (`0x5ef423e4` to `0x5ef42418`); the colour is also stored to slot 312 (`+0x404e0`, `0x5ef4241c`). The opaque function additionally stores a word to slot 311 (`+0x404dc`, `0x5ef47b84`, inferred the background colour) and brackets its work with slot 313 (`+0x404e4`): a non-zero value at entry (`0x5ef47b00`), zero at exit (`0x5ef48e28`) | Established stores, roles inferred |
+| Bitmap token, every path | `[S3xx <- first operand]`, then exactly three header data words, then the bitmap words, then a run of zero data words (16 or 17 stores in the unrolled tails) and `[S490 <- 0]`. In the 325 path at `0x5ef42524` the operand is the box's left x (`lh 0(box)`), and the second header word is the box width (`right - left`, `0x5ef4234c`); the first and third words were not traced to their sources | Established for the shape; operand and width roles established for the 325 path only, the rest not traced |
+| 346 (`+0x40568`) and 347 (`+0x4056c`) | `[S346 <- 0]` or `[S347 <- 0]` once per run of spans (`0x5ef35828`, `0x5ef36114`), then four data words per group in the first path (`0x5ef358f0` to `0x5ef3590c`) | Established stores; word roles not decoded |
+| 348 (`+0x40570`) | `[S348 <- 0]` before each rectangle, then six data words: the stipple origin x (half-word at `+0x58` of a per-GC record), the box's x1, the stipple origin y (`+0x5a`), y1, x2, y2 (`0x5ef3bbf0` to `0x5ef3bc6c`; the last rectangle's six words follow the loop) | Established for the order and the sources; that `+0x58` and `+0x5a` are the stipple origin is inferred from the sender's name |
+
+Not decoded: the meaning of each bitmap path's choice of slot (323 to 326 against 349 to 352 look like the same four widths for the transparent and a second form, inferred only from the shared structure), the payload packing, and the 346, 347 and 350 to 352 words. What would settle them: read each unrolled path of `expDrawMonoImage` against the GE7 routine each slot starts ([hq2-slot-table.md](hq2-slot-table.md)) once the microcode data path is decoded, or a run that draws one glyph per width.
+
 ## Not decoded here
 
-Tokens 300, 302, 306 to 308, 310 to 330, 335, 338, 339, 345 to 353, 356 to 362 (stipples, tiles, glyph blits, mono images, the 12-bit read token 338, the clipped line forms) are catalogued by sender and data-store count in [host-contract.md](host-contract.md#x-driver-tokens)
+Tokens 300, 302, 306 to 308, 310 to 322, 327 to 330, 335, 338, 339, 345, 353, 356 to 362 (tiles, the 12-bit read token 338, the clipped line forms; the glyph and stipple tokens are in the section above) are catalogued by sender and data-store count in [host-contract.md](host-contract.md#x-driver-tokens)
 and not decoded. Unknowns:
 
 | Unknown | What would settle it |

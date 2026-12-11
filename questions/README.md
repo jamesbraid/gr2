@@ -14,7 +14,7 @@ and delete the entry.
 - [display.md](display.md): board configuration port byte lane, Z detect, clock chip, genlock, revision 4.
 
 Settled and removed: the layout of the HQ2 status word (see devices/hq2; which register carries the HQ2 revision is hq2.md 7), the GE7 revision register (`+0x683f4`, see devices/ge7),
-the XMAP5 window address, and the byte lane question, which is display.md 1.
+the XMAP5 window address, and the byte lane question, which is closed as unknown in [host contract section 12](../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus).
 
 ## Indigo2 Extreme and XZ
 
