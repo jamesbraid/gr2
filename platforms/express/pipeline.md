@@ -91,8 +91,8 @@ confirms the order [public]. The roles of the fifth and sixth words as advance v
 the PROM loads for them.
 
 **DRAWCHAR row words: bit order, padding and rows per token.** Read in the Indigo2 PROM 5.3 Rev E (SHA-256 `7b3eb338...cd8a`)
-text-port routine `0xbfc3dc58` to its return at `0xbfc3dff8`, and in the kernel's `Gr2TpDrawBitmap` (IRIX 6.5 IP22 `gr2_tport.o`
-`0x43c` to `0x7fc`, SHA-256 `e6b9d568...20b6`). Neither packs bits: each takes a glyph record (bitmap pointer, width, rows, x and y offset,
+text-port routine `0xbfc3dc58` to its return at `0xbfc3dff8`, and in the kernel's `Gr2TpDrawBitmap` (IRIX 6.5 base set, IP22 `gr2_tport.o`
+`0x43c` to `0x7fc`, SHA-256 `e6b9d568...20b6`, from the base set's `IP22boot/gr2.a` `19ef07c2...f228`; the 6.5.22 update's member is a different build with `Gr2TpDrawBitmap` at `0x404`). Neither packs bits: each takes a glyph record (bitmap pointer, width, rows, x and y offset,
 advance, and the row stride in halfwords) and sends the bitmap's own big-endian halfwords.
 - **Row word.** One halfword per row (`lhu`) is sent zero-extended: bits 15..0 of the data word, bits 31..16 zero (PROM `0xbfc3de08`,
   `0xbfc3df54`; kernel `0x4ac`). Two halfwords are sent as `(first << 16) | second` (PROM `0xbfc3ddcc` to `0xbfc3dddc`, `0xbfc3df1c` to `0xbfc3df28`), the
