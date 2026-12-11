@@ -33,13 +33,16 @@ from software.
 
 Modes below 1280 by 1024 (the 1024 by 768 and the interlaced and video files) have a different width and height, a display-ID table ending at
 `0x1300`, and a cursor y term of `pointer y + height - 1024`, clamped at zero, that cannot be right for a pointer y counted from the top. Routes tried:
-`Gr2PositionCursor`, `Gr2SetCursorHotspot`, `Gr2SetMonitor`, `_Gr2CreateDummyDID`, the PROM text port, the X server cursor code. Next: the
-callers of `Gr2PositionCursor` in `gfx.o` and `rrm.o`, and the line programs of the 768-line timing files once the encoding is known.
+`Gr2PositionCursor`, `Gr2SetCursorHotspot`, `Gr2SetMonitor`, `_Gr2CreateDummyDID`, the PROM text port, the X server cursor code. Added 2026-12-10: `gfx.o` and `rrm.o` contain no cursor symbol at all, and `gr2.o` refers to `Gr2PositionCursor` only through a data relocation at `0x50` of its board-operation table (the hotspot setter has one call), so the pointer y reaches the driver through a table entry and not a named call. Next: find the common-layer code that calls that table slot, and the line programs of the 768-line timing files once the encoding is known.
 
 ## 8. Which display IDs the X server gives double-buffered windows
 
 The mechanism is settled: XMAP5 pixel modes 4 and 5 are the 12-bit double-buffered modes, a swap is one mode-word write per window at address `id * 4` applied at
-retrace, and the VC1 line tables carry the id as `(x << 5) | id` ([xmap5](../devices/xmap5/README.md)). Not traced: which of the 32 ids a window of each visual
-receives, and whether ids are shared by windows of one visual. Routes tried (2026-12-10): located `expvc1ComputeDIDTable` (`gr2_ddx/asm/exp_vc1.s` line 396),
-`expValidateSwapbuf` (`exp_window.s` line 2122) and `expInitiateBufferSwap` (line 6571); `expDrawCID` and `expNeedCID` (lines 7539 and 7630) are clip-id
-routines, not the display-id allocator. None of these was read in full. Next: read `expvc1ComputeDIDTable` and the id allocation in `rrm.s`.
+retrace, and the VC1 line tables carry the id as `(x << 5) | id` ([xmap5](../devices/xmap5/README.md)). **The kernel does not allocate display IDs** (established,
+read 2026-12-10): `RRM_LoadDisplayMode` in `rrm.o` (IP20 boot set, sha256 `9cfafdd10870873454d4df20163c350a768c61f3e4a8ae2ad6223573cd2554b4`, `0x2d40` to `0x2eb4`, the whole function) takes the display ID from word 2 of the
+request, refuses it when it is negative or not below the count at `+0x34` of the record that word 4 of its first argument points to (the board record, inferred), hands it to the board's load-mode entry with the mode word,
+and stores the request's flags word in a per-ID table at that record's `+0x38`. `rrmAllocPcxid` (`0x2fbc`) allocates rendering-context slots from a board table,
+not display IDs. So the choice of ID per window and per buffer is the X server's. Not traced: which of the 32 IDs a window of each visual receives, and whether
+IDs are shared by windows of one visual. Routes tried: `expvc1ComputeDIDTable` (`gr2_ddx/asm/exp_vc1.s` line 396) and `expValidateSwapbuf` (`exp_window.s` line 2122)
+located and not read in full (the decompiled `expvc1ComputeDIDTable` is about 1400 lines of unnamed fields); `expDrawCID` and `expNeedCID` (lines 7539 and 7630) are clip-id
+routines. Next: read `expvc1ComputeDIDTable` and the callers that pass it the window record's field at `0x54` less 3.

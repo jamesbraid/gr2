@@ -68,6 +68,8 @@
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2062,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2063,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2064,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":2104,"section":"Mode word","state":"To do"}
+{"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":2108,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":2136,"section":"Clock and timing tables per monitor code","state":"To do"}
 {"doc":"platforms/express/host-contract.md#the-status-word-status-at-0x6a040","grade":"named-only","row":2137,"section":"The status word (`status` at +0x6a040)","state":"To do"}
 {"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":2138,"section":"The GIO window and the PROM probe","state":"To do"}
@@ -474,7 +476,6 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16761,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16764,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16767,"section":"X driver tokens","state":"To do"}
-{"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":16769,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16770,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#x-tokens-and-0x63","grade":"named-only","row":16771,"section":"X tokens and `0x63`","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16772,"section":"X driver tokens","state":"To do"}
