@@ -82,14 +82,37 @@ FIFO fill level (threshold register `+0x6a05c`, written 40 by the PROM and kerne
 that follows a clear status: 25 words for a full character strip. The interrupt-controller side is in the chips repository's INT2 page.
 
 **DRAWCHAR operands.** `+0x40660` <- width in pixels, at most 32 (a wider glyph is drawn in 32-pixel columns, `x` offset reduced by
-32 for each column); then, on the data port: rows in this strip (18 for a full strip; a final strip has fewer); words per row (1
-when the glyph is at most 16 pixels wide, else 2); x offset of the bitmap relative to the current position; y offset; a fifth word
-that is 0 in full strips and the glyph's advance in the last strip (NetBSD sends 0); 0; then the row words, one per row for one-word glyphs
-or the 32-bit row `(first half << 16) | second half` for two-word glyphs, padded with zero words to 18 rows. The bitmap bytes are
-drawn in the colour set by COLOR at the position set by CMOV2I, and the strip loop lowers the y offset by 18 per strip. Established
+32 for each column); then, on the data port: rows in this strip (18 for a full strip; a final strip has fewer); 16-bit pieces per row (1
+when at most one halfword column of the glyph is left, else 2); x offset of the bitmap relative to the current position; y offset; a fifth word
+that is 0 in full strips and the glyph's advance in the last strip (NetBSD sends 0); 0; then 18 row words. The bitmap is drawn
+in the colour set by COLOR at the position set by CMOV2I, and the strip loop lowers the y offset by 18 per strip. Established
 [binary] for the sequence (`0xbfc2ce5c`); NetBSD's call (`+0x40660` <- font width; data: font height, 2, 0, 0, 0, 0, then rows)
 confirms the order [public]. The roles of the fifth and sixth words as advance values are inferred from the glyph structure fields
 the PROM loads for them.
+
+**DRAWCHAR row words: bit order, padding and rows per token.** Read in the Indigo2 PROM 5.3 Rev E (SHA-256 `7b3eb338...cd8a`)
+text-port routine `0xbfc3dc58` to its return at `0xbfc3dff8`, and in the kernel's `Gr2TpDrawBitmap` (IRIX 6.5 IP22 `gr2_tport.o`
+`0x43c` to `0x7fc`, SHA-256 `e6b9d568...20b6`). Neither packs bits: each takes a glyph record (bitmap pointer, width, rows, x and y offset,
+advance, and the row stride in halfwords) and sends the bitmap's own big-endian halfwords.
+- **Row word.** One halfword per row (`lhu`) is sent zero-extended: bits 15..0 of the data word, bits 31..16 zero (PROM `0xbfc3de08`,
+  `0xbfc3df54`; kernel `0x4ac`). Two halfwords are sent as `(first << 16) | second` (PROM `0xbfc3ddcc` to `0xbfc3dddc`, `0xbfc3df1c` to `0xbfc3df28`), the
+  first being the lower-addressed, left-hand 16 pixels. So **bit 15 of a one-halfword row, or bit 31 of a two-halfword row, is the leftmost
+  pixel, and the last pixel of the strip is bit 0**; a glyph narrower than its halfwords is left-aligned and the unused low bits are
+  zero in the PROM's own glyphs. Established [binary] for what is sent. That the board takes the most significant bit as leftmost is a
+  software expectation: the same routine draws the PROM's "Silicon Graphics Computer Systems" banner (glyph table at `0x9fc7bad4`,
+  bitmaps at `0x9fc7b840`, string at `0x9fc7bb6c`, drawn by `0xbfc511f0`), and with the most significant bit leftmost the 33 glyphs
+  read as that text, with the stems and bowls of `G`, `p` and `a` the right way round (the other order mirrors them: `p` reads as `q`). The
+  Express routine hands the banner's bitmap on without reversing it, so this is a strong software expectation, not a measurement of the chip: **inferred**.
+- **Rows.** The first row word is the glyph's **bottom** row: the banner reads upright only when row 0 is the lowest (inferred, same
+  reading), which fits the y offset falling by 18 per strip (the PROM passes the font record's y offset negated; inferred meaning: how far
+  the strip's lowest row lies below the current position).
+- **Rows per token and padding.** At most 18 (the first data word is the row count, 18 or the remainder) and always 18 row words follow the
+  six header words. A last strip with one halfword per row is padded with zero words to 18 (PROM `0xbfc3df78` to `0xbfc3df8c`; kernel `0x4d0`
+  to `0x4e8`). A last strip with two halfwords per row is **not** padded: the PROM reads and sends 18 row words from the bitmap even
+  when fewer rows remain (`0xbfc3df1c` to `0xbfc3df3c`), so the words past the row count are whatever follows the glyph in memory; the count word
+  says how many are used. Established [binary] for the loops; "the board ignores the words past the count" is inferred from that PROM behaviour.
+- **Kernel difference.** The kernel's text port sends only one halfword per row: its width token is at most 16, the third word is always 1, and a wider
+  glyph is split into 16-pixel columns with the x offset reduced by 16 each (`0x4fc` to `0x51c`, `0x60c` to `0x61c`). The kernel's font itself was not read.
 
 **RECTCOPY operands.** `+0x40664` <- `(width + 3) >> 2`; data: `4864 / that` (the number of lines one pass may carry, 4864 being a
 budget in words), source x, source y, width, height, destination x, destination y. NetBSD sends the same eight words in the same order.
@@ -440,7 +463,7 @@ Independent check against `hq2.bin`, `ge7.bin`, the 4.0.5D PROM, `gr2_tpucode.o`
 - WRONG (flagged, not removable by this review): the row `+0x42000` (slot 0, "SwapToPipe4", GE 30). The function stores through a register holding `0x42000` only at displacements `+0x1c4` and `+0x77c`, never at displacement 0, and a constant-tracking scan of the whole n32 GL core finds no store to `+0x42000` at all. The row is the base of the `0x42000` window, so it is not an observed token; the same is probably true of `+0x4ec00` (no store found; a tracking miss in the o32-style path is possible). Both are now unverified, and "30 = buffer swap" is a name guess.
 - GRADE (gap, not changed): the same scan finds stores to `+0x40000` (`SlowRenderBitmap`), `+0x420f4` to `+0x42114` (the nine slots 61 to 69, written by `PassMatrix`, evidently the nine elements of a 3 by 3 matrix) and `+0x42218`, none of them in the table. Slots 63 and 64 have no `hq2.bin` word, 65, 66, 68 and 69 have a word that starts no GE routine, 61, 62, 67 start 860, 812, 1565, and `+0x42218` (slot 134) starts 16291. The table is therefore not complete, and "the 131 token addresses above" should not be read as all of them.
 - GRADE: "operand words" counts are inferred, as stated; not rechecked.
-- UNVERIFIED: the X server offsets list and the o32 build (neither object is held); PROM 4.0.5G INIT value by board revision; DRAWCHAR operand semantics beyond the order; the INT2 status-bit mapping (chips repository).
+- UNVERIFIED: the X server offsets list and the o32 build (neither object is held); PROM 4.0.5G INIT value by board revision; the meanings of DRAWCHAR's x offset, y offset and advance words (the row word's bit order is settled above); the INT2 status-bit mapping (chips repository).
 
 ## Still unknown, and what would settle it
 
