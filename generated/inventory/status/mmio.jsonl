@@ -3,12 +3,12 @@
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":2,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":3,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":4,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":5,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":6,"section":"Set-up and the hand-off","state":"To do"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":5,"section":"Every access to the five working ports","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":6,"section":"Every access to the five working ports","state":"Done"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":7,"section":"What the context operands are","state":"Done"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":8,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":9,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":10,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":8,"section":"Every access to the five working ports","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":9,"section":"Every access to the five working ports","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":10,"section":"Every access to the five working ports","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":11,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders","grade":"named-only","row":12,"section":"Slots 303 and 354: operands, RE3 writes, flags and senders","state":"To do"}
 {"doc":"platforms/express/pipeline.md#the-console-tokens","grade":"named-only","row":13,"section":"The console tokens","state":"To do"}
