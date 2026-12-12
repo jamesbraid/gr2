@@ -470,7 +470,7 @@ function entry points). "HQ2 walk words" is the operand count the slot's walk re
 | `+0x4348c` | 291 | 1 | The second begin token of a point list, one zero word. | `libGLcore.so` `__glExpBeginPoints` | inferred |
 | `+0x4498c` | 99 | none | One three-component vertex of floats: x, y, z. | `libGLcore.so` `__glexpim_Vertex3f` at `0x0da6b954` and the other Vertex3 forms | established |
 | `+0x4698c` | 99 | none | One two-component vertex of floats: x, y. | `libGLcore.so` `__glexpim_Vertex2f` and the other Vertex2 forms | established |
-| `+0x48608` | 386 | 1 | One RGB colour of floats: red, green, blue. | `libGLcore.so` `__glexpim_Color3f` at `0x0da6b2c4` | established |
+| `+0x48608` | 386 | 1 | One three-float colour: the three arguments or array elements in order, red, green, blue by the public `glColor3f` signature. The double forms convert to single precision. | `libGLcore.so` `__glexpim_Color3f` at `0x0da6b2c4` (stores `0x0da6b2cc` to `0x0da6b2d8`), `Color3fv` at `0x0da6b2dc`, `Color3d` at `0x0da6b270`, `Color3dv` at `0x0da6b294` | established for the stores, inferred for the component names |
 | `+0x4a608` | 386 | 1 | One RGBA colour of floats: red, green, blue, alpha, also the current colour that `PassColor` resends. | `libGLcore.so` `__glexpim_Color4f`, `__glExpPassColor` | established |
 | `+0x4e3f8` | 254 | 2 | One colour index, as a float, for a colour-index visual instead of an RGB colour. | `libGLcore.so` `__glExpPassIndex`, `__glexpim_Indexf` | inferred |
 | `+0x4e410` | 260 | 3 | The colour-index form of the colour clear, three words. | `libGLcore.so` `Clear` at `0x0da67a8c` | established for the store |
