@@ -9,14 +9,15 @@
 {"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":8,"section":"Every access to the five working ports","state":"Done"}
 {"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":9,"section":"Every access to the five working ports","state":"Done"}
 {"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":10,"section":"Every access to the five working ports","state":"Done"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":11,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/pipeline.md#slots-303-and-354-operands-re3-writes-flags-and-senders","grade":"named-only","row":12,"section":"Slots 303 and 354: operands, RE3 writes, flags and senders","state":"To do"}
-{"doc":"platforms/express/pipeline.md#the-console-tokens","grade":"named-only","row":13,"section":"The console tokens","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":14,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/microcode.md#hq2-words-beyond-the-console-set","grade":"named-only","row":16,"section":"HQ2 words beyond the console set","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":17,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":18,"section":"Bring-up order as shipped (established)","state":"To do"}
-{"doc":"platforms/express/pipeline.md#the-console-tokens","grade":"named-only","row":19,"section":"The console tokens","state":"To do"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":11,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":12,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":13,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":14,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":15,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":16,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":17,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":18,"section":"Every access to the three windows","state":"Done"}
+{"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":19,"section":"Every access to the three windows","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":20,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":21,"section":"Clock and timing tables per monitor code","state":"To do"}
 {"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":22,"section":"Clock and timing tables per monitor code","state":"To do"}

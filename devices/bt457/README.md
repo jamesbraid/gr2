@@ -36,6 +36,24 @@ Because the three chips have their own windows, the board works in the datasheet
 not RGB mode (three consecutive bytes to a shared chip): [binary] each palette store is one `sb` to one chip, and the three chips
 are written alternately in `Gr2SetGammaRamp`. The CE inputs are wired per chip. Established.
 
+## Every access to the three windows
+
+Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o` and `gr2_retrace.o`, `.text` offsets, whole routines). The three chips are written by identical code at
+three window bases, so the table lists the address, palette and control port of each. The colour names are those of the window table above; the kernel only
+passes the first, second and third table of a ramp to the first, second and third window.
+
+| Offset | Access | What is written, and when | Source | Grade |
+|---|---|---|---|---|
+| `+0x6c0a0` | byte write | Address register of the red chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1044, 0x1074`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1058`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
+| `+0x6c0a4` | byte write | Palette RAM of the red chip. `Gr2SetGammaRamp` stores the caller's 256-byte red table here, one byte per entry with the address left to advance by itself (`0x1070`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
+| `+0x6c0a8` | byte write | Control registers of the red chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1048`) and `0xff` to show it (`0x1078`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+| `+0x6c0c0` | byte write | Address register of the green chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x104c, 0x107c`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x105c`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
+| `+0x6c0c4` | byte write | Palette RAM of the green chip. `Gr2SetGammaRamp` stores the caller's 256-byte green table here, one byte per entry with the address left to advance by itself (`0x1084`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
+| `+0x6c0c8` | byte write | Control registers of the green chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1050`) and `0xff` to show it (`0x1080`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+| `+0x6c0e0` | byte write | Address register of the blue chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1054, 0x1084`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1060`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
+| `+0x6c0e4` | byte write | Palette RAM of the blue chip. `Gr2SetGammaRamp` stores the caller's 256-byte blue table here, one byte per entry with the address left to advance by itself (`0x1098`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
+| `+0x6c0e8` | byte write | Control registers of the blue chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1058`) and `0xff` to show it (`0x108c`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+
 ## Initialisation (`_Gr2DacInit`, established)
 
 Per chip, byte stores, in order:
