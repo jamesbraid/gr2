@@ -70,6 +70,43 @@ routines and by the diagnostic program's HQ2 register menu (which prints "Finish
 - `+0x683f4`: the kernel writes 0, reads the word back, and keeps bits 7:5 of the low byte (`_Gr2ProbeChipRev` `0x108`). Established
   that this happens; treated as the GE7 revision by inference. NetBSD instead reads a revision at `+0x680fc`; the two differ.
 
+## Every host access to the HQ2 registers, GE7 slots and shared RAM
+
+One row per offset, read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2.o`, `gr2_dma.o`; `.text` offsets, whole routines). The tables above give each register's
+name and meaning; these rows say which routine reaches it, with what value and when. The IP22 and 6.5.22 archives were not re-read per row.
+
+| Offset | Access | What is written or read, and when | Source | Grade |
+|---|---|---|---|---|
+| `+0x6a004` | word write | Word 1 of the 16-word attribute table. `Gr2DownloadHQ2` copies image bytes `0x100` to `+0x6a004` (`0xef8`) after it has checked that the image starts with the half-word `0x965e` (`0xeb4`) and before it writes any microstore word; the same store writes words 4, 7, 10 and 13 on later steps of the copy loop. | `gr2_init.o` | established |
+| `+0x6a008` | word write | Word 2 of the same table, from image bytes `0x104`: the third store of each three-word step of `Gr2DownloadHQ2`'s copy loop (`0xf14`), which also writes words 5, 8, 11 and 14 from image bytes `0x110`, `0x11c`, `0x128` and `0x134`. | `gr2_init.o` | established |
+| `+0x6a044` | word write | The geometry-engine count. `_Gr2HQ2RegInit` stores the probe record's count byte (`0xb8c`), or the count with bit 4 set when it is 8 (`0xbbc`), once at start-up. | `gr2_init.o` | established |
+| `+0x6a050` | word write | The DMA sync source. 0 in `gr2_earlyinit` (`0x6ec`); 2 before every board-to-memory or memory-to-board transfer in `_Gr2CXSaveRestore` (`0xc1c`), `_Gr2DMAtrigger` (`gr2_dma.o` `0x9d0`) and `_Gr2MCDMAtrigger` (`0xae4`, `0xc54`),. | `gr2.o`, `gr2_dma.o` | established |
+| `+0x6a054` | word write | The FIFO-full timeout. `_Gr2HQ2RegInit` stores 100 (`0xba0`); no other routine writes it. | `gr2_init.o` | established |
+| `+0x6a058` | word write | The FIFO-empty timeout. `_Gr2HQ2RegInit` stores 255 (`0xba4`); no other routine writes it. | `gr2_init.o` | established |
+| `+0x6a05c` | word write | The FIFO fill threshold. `_Gr2HQ2RegInit` stores 40 (`0xba8`); `Gr2FIFOPollLowater` stores 40 again when it finds the count below 35 (`0x1e0`); `Gr2FIFOHandler` stores 40 on one path (`0x50c`) and the count plus one, clamped to 40 to 63, on the others. | `gr2_init.o`, `gr2.o` | established for the values, inferred for the threshold role |
+| `+0x6a060` | word write | The FIFO-empty setting. `_Gr2HQ2RegInit` stores 1 (`0xbb0`); no other routine writes it. | `gr2_init.o` | established |
+| `+0x6a068` | word write | The GIO address of a graphics DMA. `_Gr2MCDMAtrigger` stores the transfer address here for each memory-controller DMA and, after a wait that exceeds its retry limit, zero twice (`gr2_dma.o` `0xc18`, `0xc20`). | `gr2_dma.o` | established for the zero stores, inferred for the address store |
+| `+0x6a06c` | word read | The GE program counter. `_Gr2ProbeChipRev` loads it (`0x124`) and keeps bits 23:16 as probe record byte 48 (`0x128`, `0x12c`); `gr2_error` logs its low 16 bits as the engine's counter, as the register table above says. That bits 23:16 are a revision is inferred from the use of the record byte, and nothing in the IP20 kernel contradicts it. | `gr2_init.o`, `gr2.o` | established for the reads, inferred for the revision meaning |
+| `+0x6a070` | word write | The GE7 microstore address. `Gr2DownloadGE7` counts it 0 to `0xffff` to clear the store (`0xcc0`), then stores each record's address before its words (`0xd18`, and `0xe4c` in the verify pass); `Gr2Start` stores 0 (`0x18ac`) so the engines start at address 0, and `Gr2TpSetup` stores 0 the same way (`gr2_tpucode.o` `0x114`). | `gr2_init.o`, `gr2.o` | established |
+| `+0x6a078` | word write | Releases the GE7 engines. `Gr2Start` stores 0 (`0x18b0`) right after the microstore address and before the finish-flag-2 clear (`0x18b4`) and the first command; `Gr2TpSetup` stores 0 the same way (`gr2_tpucode.o` `0x118`). | `gr2.o` | established for the store, inferred for the release role |
+| `+0x6a07c` | word read | The probe word. `Gr2Probe` checks the window with `badaddr` and then loads this word and compares it with `0xdeadbeef` (`0x1c0`); a different value ends the probe with no board. | `gr2_init.o` | established |
+| `+0x6a080` | word write | The refresh interval. `_Gr2HQ2RegInit` stores 16 (`0xb98`); no other routine writes it. | `gr2_init.o` | established |
+| `+0x6b000` | word write | Finish flag 3. `Gr2SetMonitor` stores 0 (`0x29e8`); `Gr2PcxSwap` (`0x15b0`) and `Gr2DestroyDDRN` (`0x22a0`) store back the flag value they saved from the outgoing context, 0 or 1. | `gr2.o` | established |
+| `+0x683e0` | word write and read | First word of the GE7 microcode record. `Gr2DownloadGE7` clears it for the whole store (`0xccc`), stores image half-words 20 and 22 for each record (`0xd2c`) and reads it back to compare (`0xdac`). | `gr2_init.o` | established |
+| `+0x683e4` | word write and read | Second word of the record: `Gr2DownloadGE7` stores half-words 16 and 18 here (`0xd40`), clears it for the whole store at `0xcd0` and compares it in the verify pass (`0xdcc`). | `gr2_init.o` | established |
+| `+0x683e8` | word write and read | Third word of the record: `Gr2DownloadGE7` stores half-words 12 and 14 here (`0xd54`), clears it for the whole store at `0xcd4` and compares it in the verify pass (`0xdec`). | `gr2_init.o` | established |
+| `+0x683ec` | word write and read | Fourth word of the record: `Gr2DownloadGE7` stores half-words 8 and 10 here (`0xd68`), clears it for the whole store at `0xcd8` and compares only its low 7 bits in the verify pass (`0xe04`). | `gr2_init.o` | established |
+| `+0x68400` | word write and read | The first probe word of GE slot 1 (the kernel probes slots 1 to 7 at a `0x400` stride; the 4.0.5D PROM probes slot 1 only). `_Gr2ProbeGEs` stores `0x1f1f1f1f` (`0xa8`) and reads it back (`0xbc`); a mismatch moves on to the next slot. | `gr2_init.o` | established |
+| `+0x6847c` | word write and read | The second probe word of slot 1: `_Gr2ProbeGEs` stores `0x2e2e2e2e` here (`0xac`) and reads it back (`0xc8`); a mismatch moves on to the next slot. | `gr2_init.o` | established |
+| `+0x684fc` | word write and read | The third probe word of slot 1: `_Gr2ProbeGEs` stores `0x3d3d3d3d` here (`0xb0`) and reads it back (`0xd4`); a mismatch moves on to the next slot. | `gr2_init.o` | established |
+| `+0x6857c` | word write and read | The fourth probe word of slot 1: `_Gr2ProbeGEs` stores `0x4c4c4c4c` here (`0xb4`) and reads it back (`0xe0`); a mismatch moves on to the next slot. | `gr2_init.o` | established |
+| `+0x685fc` | word write and read | The fifth probe word of slot 1: `_Gr2ProbeGEs` stores `0x5b5b5b5b` here (`0xb8`) and reads it back (`0xec`); when all five match it writes the slot's index plus one to the probe record (`0xfc`). | `gr2_init.o` | established |
+| `+0x4` | word write | Word 1 of the shared RAM image. `Gr2DownloadGE7` copies the first 512 words of the GE7 image (from image byte `0xfc`) to `+0x0` upward, three words per loop step (`0xc00`, `0xc18`, `0xc34`), then reads them back and counts differences (`0xc7c`). | `gr2_init.o` | established |
+| `+0x8` | word write | Word 2 of the same copy: `Gr2DownloadGE7` makes this the third store of each loop step (`0xc34`) and verifies it in the read-back pass. | `gr2_init.o` | established |
+| `+0xc08` | word read | The count, in words, of the initial image the microcode wants saved for a context. `Gr2PcxSwap` multiplies it by 4 to size the allocation (`0x1304`, `0x15ec`). | `gr2.o` | established for the reads, inferred for the count meaning |
+| `+0xc10` | word read | The word count of state buffer 0; `Gr2PcxSwap` reallocates the node's buffer when it grows (`0xf58`). | `gr2.o` | established for the read, inferred for the count meaning |
+| `+0x1fffc` | word write | The microcode-ready word. `Gr2Download` stores 0 when the image is rejected or loading fails (`0x1b18`, `0x1b5c`, `0x1bdc`); `Gr2TpSetup` stores 1 once the console image pair is loaded (`gr2_tpucode.o` `0x19c`) and 0 if loading fails (`0x1b4`, `0x1d4`); `Gr2Start` stores 2 after the engines are started (`0x1970`). | `gr2.o` | established for the stores, inferred for the ready role |
+
 ## What would settle the unknowns
 
 HQ2 reset values: none stated by the PROM, the kernel or the diagnostic program (which only writes and reads back). The sequencer ISA, the

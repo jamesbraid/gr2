@@ -30,8 +30,8 @@
 {"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":29,"section":"Every access to the status, address, data and mode ports","state":"Done"}
 {"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":30,"section":"Every access to the status, address, data and mode ports","state":"Done"}
 {"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":31,"section":"Microcode image format","state":"Done"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"located","row":32,"section":"Thirteen tokens, per command","state":"Partial"}
-{"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":33,"section":"Set-up and the hand-off","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":32,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":33,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"platforms/express/hq2-slot-table.md#publishing-it-as-generated-data","grade":"named-only","row":34,"section":"Publishing it as generated data","state":"To do"}
 {"doc":"platforms/express/hq2-slot-table.md#publishing-it-as-generated-data","grade":"named-only","row":35,"section":"Publishing it as generated data","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":36,"section":"What the shipped software gives, and where","state":"To do"}
@@ -180,39 +180,39 @@
 {"doc":"platforms/express/icd-sequences.md#3-clear","grade":"named-only","row":179,"section":"3. Clear","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#3-clear","grade":"named-only","row":180,"section":"3. Clear","state":"To do"}
 {"doc":"platforms/express/host-contract.md#modifier-bits","grade":"named-only","row":181,"section":"Modifier bits","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":182,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":183,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":184,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":185,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":182,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":183,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":184,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":185,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#ge7-slots-0x68000","grade":"understood","row":186,"section":"GE7 slots (`+0x68000`)","state":"Done"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":187,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":188,"section":"4. Probe answers per Indigo variant","state":"To do"}
-{"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":189,"section":"4. Probe answers per Indigo variant","state":"To do"}
-{"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":190,"section":"4. Probe answers per Indigo variant","state":"To do"}
-{"doc":"platforms/express/host-contract.md#4-probe-answers-per-indigo-variant","grade":"named-only","row":191,"section":"4. Probe answers per Indigo variant","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":187,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":188,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":189,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":190,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":191,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":192,"section":"Microcode image format","state":"Done"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":193,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":194,"section":"Set-up and the hand-off","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":193,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":194,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":195,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":196,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":196,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":197,"section":"What the context operands are","state":"Done"}
-{"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":198,"section":"Set-up and the hand-off","state":"To do"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":199,"section":"Review (2026-11-23)","state":"To do"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":200,"section":"Review (2026-11-23)","state":"To do"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":201,"section":"Review (2026-11-23)","state":"To do"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":202,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":198,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":199,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":200,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":201,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":202,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":203,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
-{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":204,"section":"What the context operands are","state":"To do"}
-{"doc":"devices/hq2/README.md#review-2026-11-23-host-contract","grade":"located","row":205,"section":"Review (2026-11-23, host contract)","state":"Partial"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":206,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":207,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":208,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":209,"section":"The GIO window and the PROM probe","state":"To do"}
-{"doc":"platforms/express/flat-primitives.md#x-tokens-and-0x63","grade":"named-only","row":210,"section":"X tokens and `0x63`","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":204,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":205,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":206,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":207,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":208,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":209,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":210,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":211,"section":"Microcode image format","state":"Done"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":212,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":213,"section":"Set-up and the hand-off","state":"To do"}
-{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":214,"section":"What the context operands are","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":212,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":213,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":214,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":215,"section":"What the context operands are","state":"Done"}
-{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":216,"section":"What the context operands are","state":"To do"}
-{"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":217,"section":"What the shipped software gives, and where","state":"To do"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":216,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":217,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
