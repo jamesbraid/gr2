@@ -113,6 +113,26 @@ which adds 4096 to the colour number exactly as `Gr2TpMapcolor` does. So after t
 whatever the power-on state was, plus the text port's colours. Mode entries 1 to 31 and CLUT entries below 4096 are unspecified
 after either path.
 
+## Every access to the status, address, data and mode ports
+
+Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o`) and, for the flat-panel rows, the base set's `IP22boot/gr2.a`
+(`gr2_init.o`, `gr2_corona_i2c.o`), `.text` offsets, whole routines. Window offsets `+0x1c`, `+0x10`, `+0x14` are the status, address-low and address-high registers.
+
+| Offset | Access | What is written or read, and when | Source | Grade |
+|---|---|---|---|---|
+| `+0x6c11c` | byte read | Chip 0's status. `_Gr2XMAPInit3` waits for bit 1 before each 256-entry block of colour table writes (`0x728`); `Gr2BlankScreen` (`0x100c`), `Gr2SetGammaRamp` (`0x101c`, `0x10f4`, `0x1110`, `0x1134`) and `Gr2RetraceHandler` (`0x130`, `0x458`) wait for bit 0 to clear before they touch the DACs, the address pair or the mode table. | `gr2_init.o`, `gr2_retrace.o` | established |
+| `+0x6c11c` | byte write | Flat panels only. The IP22 `_Gr2RegisterInit` stores 15 here at `0xee0`, after `_Gr2XMAPInit3`, when the monitor code is `0x82` or `0x83` (the branches at `0xc8c` and `0xc94` lead to the code that sets the flag that gates it, at `0xff4` and `0x1030`); no shipped code reads it back. | `gr2_init.o` (IP22) | established for the store, inferred for the condition |
+| `+0x6c13c` | byte write | Chip 1, flat panels only. `_Gr2RegisterInit` (IP22) stores 12 here, the sysctl value it has just written, at `0xee4`. | `gr2_init.o` (IP22) | established for the store |
+| `+0x6c15c` | byte write | Chip 2, flat panels only. `_Gr2RegisterInit` (IP22) stores 13 here at `0xee8`. | `gr2_init.o` (IP22) | established for the store |
+| `+0x6c17c` | byte write | Chip 3, flat panels only. `_Gr2RegisterInit` (IP22) stores 14 here at `0xeec`. | `gr2_init.o` (IP22) | established for the store |
+| `+0x6c19c` | byte write | Chip 4, flat panels only. The same IP22 block stores 15 at `0xef4`, in the delay slot of the call to `gr2_i2cPanelOn`. | `gr2_init.o` (IP22) | established for the store |
+| `+0x6c1a0` | byte write | Broadcast `misc` port. `_Gr2XMAPInit1` stores the five bytes 0, 0, 0, 14, 0 (`0x678` to `0x68c`), once in the Indigo object and once in the IP22 object (`0xa60` to `0xa74`). | `gr2_init.o` | established |
+| `+0x6c1a4` | word write | Broadcast `mode` port. `_Gr2XMAPInit1` stores `0x82000000` for mode entry 0 (`0x66c`); `Gr2RetraceHandler` (`0x1a4`) and `Gr2SetDisplayMode` (`0x500`) store the new mode word of a window when its buffer swap falls due. | `gr2_init.o`, `gr2_retrace.o` | established |
+| `+0x6c1a8` | byte write | Broadcast `clut` data port, three bytes per entry. `_Gr2XMAPInit2` stores the eight text-port colours (`0x6c8` to `0x6d4`); `_Gr2XMAPInit3` stores 7936 zero entries as 31 blocks of 256 (`0x740` to `0x75c`); `Gr2TpMapcolor` stores one console colour (`gr2_tport.o` `0x48` to `0x54`). | `gr2_init.o`, `gr2_tport.o` | established |
+| `+0x6c1b0` | byte write | Broadcast address-low port. Set to 0 by `_Gr2XMAPInit1` (`0x664`, `0x670`), `_Gr2XMAPInit2` (`0x6ac`) and `_Gr2XMAPInit3` (`0x714`); set to four times the window id by `Gr2RetraceHandler` (`0x198`) and `Gr2SetDisplayMode` (`0x4fc`), and to the low byte of the colour index plus 4096 by `Gr2TpMapcolor` (`0x44`). | `gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o` | established |
+| `+0x6c1b4` | byte write | Broadcast address-high port. Set to 0 by `_Gr2XMAPInit1` (`0x668`, `0x674`), to 16 by `_Gr2XMAPInit2` (`0x6a8`, colour table index 4096) and to 1 by `_Gr2XMAPInit3` (`0x70c`, index 256); set to 0 by `Gr2RetraceHandler` (`0x160`) and `Gr2SetDisplayMode` (`0x4f8`) before a mode write, and to the high byte of the colour index plus 4096 by `Gr2TpMapcolor` (`0x40`). | `gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o` | established |
+| `+0x6c1e0` | byte write and read | The flat-panel probe port, IP22 only. `gr2_i2cProbe` stores 0 (`0x130`) and then `0x55` (`0x148`), reads once to flush and again to compare (`0x158`, `0x16c`), and only when it reads `0x55` back stores `0xaa` (`0x198`) and reads `0xaa` back (`0x1ac`, `0x1c0`); a mismatch at either step returns 0 and leaves the panel marker clear. | `gr2_corona_i2c.o` (IP22) | established |
+
 ## Mode word
 
 One 32-bit word per display ID. The boot word for display ID 0 is `0x82000000`. Field boundaries and the value codes are **established** from the IRIX source:

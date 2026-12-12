@@ -18,17 +18,17 @@
 {"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":17,"section":"Every access to the three windows","state":"Done"}
 {"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":18,"section":"Every access to the three windows","state":"Done"}
 {"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":19,"section":"Every access to the three windows","state":"Done"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":20,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":21,"section":"Clock and timing tables per monitor code","state":"To do"}
-{"doc":"platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code","grade":"named-only","row":22,"section":"Clock and timing tables per monitor code","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":23,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":24,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":25,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":26,"section":"4. Swap, flush and finish","state":"To do"}
-{"doc":"platforms/express/host-contract.md#13-what-a-driver-loads-in-order-and-who-loads-what","grade":"named-only","row":27,"section":"13. What a driver loads, in order, and who loads what","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":28,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":29,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/ip22-slot-comparison.md#kernel-gr2a-and-the-0x6c1c0-window","grade":"named-only","row":30,"section":"Kernel gr2.a and the +0x6c1c0 window","state":"To do"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":20,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":21,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":22,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":23,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":24,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":25,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":26,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":27,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":28,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":29,"section":"Every access to the status, address, data and mode ports","state":"Done"}
+{"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":30,"section":"Every access to the status, address, data and mode ports","state":"Done"}
 {"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":31,"section":"Microcode image format","state":"Done"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"located","row":32,"section":"Thirteen tokens, per command","state":"Partial"}
 {"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":33,"section":"Set-up and the hand-off","state":"To do"}
