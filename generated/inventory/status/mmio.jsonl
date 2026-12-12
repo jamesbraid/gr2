@@ -1,8 +1,8 @@
 {"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":0,"section":"Microcode image format","state":"Done"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":1,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":2,"section":"The GIO window and the PROM probe","state":"To do"}
-{"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":3,"section":"The GIO window and the PROM probe","state":"To do"}
-{"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":4,"section":"Chips and what is known","state":"To do"}
+{"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":1,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
+{"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":2,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
+{"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":3,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
+{"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":4,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":5,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#set-up-and-the-hand-off","grade":"named-only","row":6,"section":"Set-up and the hand-off","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":7,"section":"What the context operands are","state":"Done"}
