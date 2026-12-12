@@ -310,6 +310,172 @@ from the function names for the reading of `+0x42044` as dither. **Pixels:** rea
 reads the framebuffer through a host window. [binary] `ReadColor` (colour index build). The poll reads `+0x6c040`, which NetBSD names the VC1
 command port: unresolved, see [questions/re3.md](../../questions/re3.md).
 
+### What each address carries in the GL core
+
+One row per FIFO address the GL core forms (the n32 `libGLcore.so` of the IRIX 6.5 base set's `IP12GR232`, addresses in the `0x0da5....` range are its
+function entry points). "HQ2 walk words" is the operand count the slot's walk reads in `hq2.bin`; the stores a sender makes are counted in the "Operand words" column of the table above and described in
+[icd-sequences.md](icd-sequences.md). The attribute bits of the offset are not repeated: the vertex, colour and index rows say which form they are.
+
+| Offset | Slot | HQ2 walk words | What the stores carry | Source | Grade |
+|---|---|---|---|---|---|
+| `+0x4200c` | 3 | 1 | The colour write mask. With auxiliary buffers the packed mask goes here and +0x4242c gets zeros; without them 0 is stored here and the front and back masks go to +0x4242c. | `libGLcore.so` `__glExpSetPixWritemask` at `0x0da58b58` | inferred |
+| `+0x42010` | 4 | 1 | The pixel-mode code from the context's visual: 4, 2 or 1 for an RGB visual whose component bits sum to 24, 12 or 8, 0xa, 9, 8 or 0xb for a colour-index width of 12, 8, 4 or 2, else 0. It selects the GE7 colour scale. | `libGLcore.so` `MakeCurrent` at `0x0da59a38`, `GetPixModeValue` at `0x0da588a4` | established for the value, inferred for the role |
+| `+0x42018` | 6 | 1 | A zero word, the whole of `Flush`; `SwapBuffers` and every `MakeCurrent` send it before the displayed-buffer index. Inferred role: a flush of queued state. | `libGLcore.so` `Flush` at `0x0da593e8`, `SwapBuffers` at `0x0da5920c` | inferred |
+| `+0x42028` | 10 | 1 | The depth write mask: the context's depth mask, or 0 when depth writes are off, resent after the depth test enable. | `libGLcore.so` `__glExpPassDepthMask` | inferred |
+| `+0x42038` | 14 | 1 | The stencil bit count of the board's visual, 0 when the context has no board stencil; sent once per make-current. | `libGLcore.so` `MakeCurrent` at `0x0da59a38` | inferred |
+| `+0x4203c` | 15 | 7 | The stencil state: `PassStencilMode` sends eight words and `EnableStencilTest` seven in one call each; the order of the words within a call has not been read. | `libGLcore.so` `__glExpPassStencilMode`, `__glExpEnableStencilTest` | inferred |
+| `+0x42040` | 16 | 1 | The stencil write mask, two words per update. | `libGLcore.so` `__glExpPassStencilMask` | inferred |
+| `+0x42044` | 17 | 1 | The dither switch: 0 before and 1 after a clear when dithering is on and the clear colour is exactly representable, and the enable state itself from `EnableDither`. | `libGLcore.so` `Clear` at `0x0da67a8c`, `CZClear` at `0x0da67b34` | inferred |
+| `+0x4204c` | 19 | 1 | The shade model: 1 for smooth, 0 for flat. | `libGLcore.so` `__glExpPassShadeModel` at `0x0da671c4` | established for the value, inferred for the effect |
+| `+0x42050` | 20 | 1 | The depth test enable: 1 only when the board has a Z buffer and the test is enabled, else 0. | `libGLcore.so` `__glExpEnableDepthTest` | inferred |
+| `+0x42058` | 22 | 2 | The line stipple: the 16-bit pattern, then a 1 or 0 flag that shares its condition with the line width flag of slot 23; with stipple off the core sends pattern 0xffff and 0. | `libGLcore.so` `__glExpPassLineStipple` | established for the senders and word count, inferred for the role |
+| `+0x4205c` | 23 | 2 | The line width truncated to an integer, then a 1 or 0 flag that selects the wide-line path (widths over 100 always, widths over 9 when the core's other tests pass). | `libGLcore.so` `__glExpPassLineWidth` | established for the senders and word count, inferred for the role |
+| `+0x42060` | 24 | 1 | The line stipple repeat factor; the core sends 1 when stipple is off. | `libGLcore.so` `__glExpPassLineStipple` | established for the senders and word count, inferred for the role |
+| `+0x42068` | 26 | 1 | The logic operation code, 3 (copy) when logic ops are off. | `libGLcore.so` `__glExpPassLogicOp` | inferred |
+| `+0x4206c` | 27 | 1 | The front-face cull setting, sent with the back-face word at +0x42070. | `libGLcore.so` `__glExpPassCullFace`, `__glExpEnableCullFace` | inferred |
+| `+0x42070` | 28 | 1 | The back-face cull setting, sent together with the front-face word at +0x4206c whenever culling changes. | `libGLcore.so` `__glExpPassCullFace`, `__glExpEnableCullFace` | inferred |
+| `+0x42078` | 30 | 1 | The polygon stipple enable: 0 when stippling is off. | `libGLcore.so` `__glExpEnablePolygonStipple` | inferred |
+| `+0x4207c` | 31 | 32 | The 32-by-32 polygon stipple pattern, one word per row. | `libGLcore.so` `__glExpPassPolygonStipple` | inferred |
+| `+0x42080` | 32 | 1 | The subpixel positioning flag, stored as 0 by `MakeCurrent` when it loads a context. | `libGLcore.so` `MakeCurrent` at `0x0da59a38` | established for the store, inferred for the role |
+| `+0x42084` | 33 | 1 | Point antialiasing on (1) or off (0); the core sends 1 only when smoothing is enabled, the point size is 1.0 and a context mode word is not 0x1102. | `libGLcore.so` `__glExpEnablePointSmooth` | established for the senders, inferred for the role |
+| `+0x42088` | 34 | 1 | Line antialiasing on (1) or off (0), sent under the same kind of condition as the point word at +0x42084. | `libGLcore.so` `__glExpEnableLineSmooth` | established for the senders, inferred for the role |
+| `+0x42090` | 36 | 1 | The depth comparison function, the GL function code masked with 7. | `libGLcore.so` `__glExpPassDepthFunc` | inferred |
+| `+0x42094` | 37 | 3 | The blend factors, three words sent when the blend function changes; the factor codes are listed with the mode word in arithmetic.md. | `libGLcore.so` `__glExpPassBlendFunc` | inferred |
+| `+0x42098` | 38 | 1 | The blend mode word, sent with the factors at +0x42094. | `libGLcore.so` `__glExpPassBlendFunc` | inferred |
+| `+0x420a0` | 40 | 6 | The fog parameters, six words: a mode, two numbers and the fog colour red, green and blue. | `libGLcore.so` `__glExpPassFog` | established for the layout |
+| `+0x420a4` | 41 | 6 | The texture span set-up, six words per span, sent in the n32 build only. | `libGLcore.so` `__glExpTextureSpan`, `__glExpTextureStippledSpan` | inferred |
+| `+0x420a8` | 42 | 4 | The texture span coordinates, four words per span. | `libGLcore.so` `__glExpTextureSpan`, `__glExpTextureStippledSpan` | inferred |
+| `+0x420b4` | 45 | 1 | A one-word stipple companion sent with a stippled texture span. | `libGLcore.so` `__glExpTextureStippledSpan` | inferred |
+| `+0x420b8` | 46 | 2 | The clip plane enable bits, two words. | `libGLcore.so` `__glExpEnableClipPlanes` | inferred |
+| `+0x420bc` | 47 | 5 | One clip plane's equation, five words per plane. | `libGLcore.so` `__glExpPassClipPlanes` | inferred |
+| `+0x420dc` | 55 | 16 | The modelview matrix as 16 floats, resent whenever the matrix or the matrix mode changes. | `libGLcore.so` `__glExpPassMatrix` at `0x0da6c064`, `__glExpUpdateMatrixState` | established |
+| `+0x420e0` | 56 | 16 | The projection matrix as 16 floats, resent whenever the matrix or the matrix mode changes. | `libGLcore.so` `__glExpPassMatrix` at `0x0da6c064`, `__glExpUpdateMatrixState` | established |
+| `+0x420e4` | 57 | 9 | The normal matrix (the inverse transpose of the modelview matrix), nine floats, sent only when the modelview matrix changes. | `libGLcore.so` `__glExpPassMatrix` at `0x0da6c064` | established |
+| `+0x420e8` | 58 | 16 | The texture matrix as 16 floats, resent whenever the matrix or the matrix mode changes. | `libGLcore.so` `__glExpPassMatrix` at `0x0da6c064`, `__glExpUpdateMatrixState` | established |
+| `+0x420ec` | 59 | 7 | The viewport: 1.0f, then x, x+w-1, y, y+h-1, the depth scale and the depth centre as floats. | `libGLcore.so` `__glExpUpdateViewport` at `0x0da589f0` | inferred |
+| `+0x420f0` | 60 | 4 | The scissor box: x0, y0, x1, y1, or 0 to 0x7ff when scissoring is off. | `libGLcore.so` `ApplyScissor` at `0x0da58af0` | established |
+| `+0x42118` | 70 | 4 | The begin token of a triangle strip or fan, one zero word. | `libGLcore.so` `__glExpBeginTStrip`, `__glExpBeginTFan` | inferred |
+| `+0x42128` | 74 | 3 | The end token of a triangle strip or fan, one zero word. | `libGLcore.so` `__glExpEndTStrip`, `__glExpEndTFan` | inferred |
+| `+0x42130` | 76 | 2 | The begin token of a quad strip, one zero word. | `libGLcore.so` `__glExpBeginQStrip` | inferred |
+| `+0x42144` | 81 | 2 | The end token of a quad strip, one zero word. | `libGLcore.so` `__glExpEndQStrip` | inferred |
+| `+0x4215c` | 87 | 5 | The end token of a line strip or of separate lines, one zero word. | `libGLcore.so` `__glExpEndLStrip`, `__glExpEndLines` | inferred |
+| `+0x42160` | 88 | 2 | The begin token of a line loop, one zero word. | `libGLcore.so` `__glExpBeginLLoop` | inferred |
+| `+0x42168` | 90 | 1 | The end token of a line loop, one zero word. | `libGLcore.so` `__glExpEndLLoop` | inferred |
+| `+0x421c4` | 113 | 16 | Pixel words for a draw: word 0 here and words 1 to 15 on the data port, repeated in 16-word groups. | `libGLcore.so` `__glExpCopyToPipe4` at `0x0da61878`, `__glExpSwapToPipe4` at `0x0db24268` | established |
+| `+0x421d0` | 116 | 16 | The specular exponent lookup table, 16 words per block. | `libGLcore.so` `__glExpLoadSpecLUT` | inferred |
+| `+0x421d4` | 117 | 3 | The scene ambient colour red, green and blue, plus the enabled lights' ambient when no positional light, local viewer or two-sided lighting applies. | `libGLcore.so` `__glExpLoadAmbientSum` | established |
+| `+0x421d8` | 118 | 3 | The front-face material emission, red, green and blue. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421dc` | 119 | 3 | The back-face material emission, red, green and blue. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421e0` | 120 | 3 | The front-face material ambient colour, red, green and blue. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421e4` | 121 | 3 | The back-face material ambient colour, red, green and blue. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421e8` | 122 | 4 | The front-face material diffuse colour, red, green, blue and alpha. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421ec` | 123 | 4 | The back-face material diffuse colour, red, green, blue and alpha. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421f0` | 124 | 3 | The front-face material specular colour, red, green and blue. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421f4` | 125 | 3 | The back-face material specular colour, red, green and blue. | `libGLcore.so` `__glExpValidateMaterial` at `0x0da5e990` | established |
+| `+0x421fc` | 127 | 4 | A light's eye-space position x, y, z, w (a directional light sends its transformed direction and w = 0). | `libGLcore.so` `__glExpLoadLightSource` at `0x0da5e5d4` | established |
+| `+0x42200` | 128 | 2 | The lighting control stream: (code, argument) float pairs such as 4.0 with the first enabled light and 10.0 with the light count, plus the material blocks and the light-source codes 5.0 and 31.0. | `libGLcore.so` `__glExpLoadLightSource`, `__glExpLoadSpotLUT`, `__glExpValidateLighting` at `0x0da5ee94` | established for the pairs, inferred for the stream role |
+| `+0x42204` | 129 | 2 | The colour material setting: parameter code (1 emission, 2 ambient, 3 diffuse, 4 specular, 5 ambient and diffuse), face (0 front, 1 back, 2 both) and an enable flag, or 0, 0, 0 when it is off. | `libGLcore.so` `__glExpValidateColorMaterial` at `0x0da5ed44` | established |
+| `+0x42208` | 130 | 1 | The normalise-normals switch, 0 or 1, sent with the word at +0x4238c. | `libGLcore.so` `__glExpEnableNormalize` at `0x0da6be7c` | established |
+| `+0x4220c` | 131 | 1 | A 0.0f word that closes a material block or a light-path sequence. | `libGLcore.so` `__glExpValidateMaterial`, `__glExpLoadLightPath` at `0x0da5e460` | established for the store |
+| `+0x42210` | 132 | 3 | A spot light's direction vector, three floats, sent once its cut-off and exponent table exists. | `libGLcore.so` `__glExpLoadLightSource` at `0x0da5e5d4` | established |
+| `+0x42214` | 133 | 2 | The light-path step stream: (step code, argument) float pairs, such as 6.0 with the local-viewer flag and the fixed 3.0, 4.0 and 5.0 sequences chosen by the light configuration; `InitLighting` sends 7.0, 1.0 and 2.0, 0.0. | `libGLcore.so` `__glExpLoadLightPath` at `0x0da5e460`, `__glExpInitLighting` at `0x0da5f37c` | established for the pairs, inferred for the stream role |
+| `+0x42218` | 134 | 16 | A spot light's cut-off and exponent lookup table, 16 words per block. | `libGLcore.so` `__glExpLoadSpotLUT` | inferred |
+| `+0x42280` | 160 | 5 | The combined colour and depth clear: red here, then green, blue, 0, the scaled clear depth and 0xffffffff on the data port. | `libGLcore.so` `CZClear` at `0x0da67b34` | established |
+| `+0x42284` | 161 | 2 | The stencil clear: the clear value, then a second word on the data port. | `libGLcore.so` `Clear` at `0x0da6adbc` | established |
+| `+0x4228c` | 163 | 1 | The finish and read-back token, one zero word: the core sends it and then polls bit 0 of +0x6c040 and acknowledges through +0x6d000. | `libGLcore.so` `SwapBuffers` at `0x0da5920c`, `Finish` at `0x0da59370` | established for the store, inferred for the role |
+| `+0x4229c` | 167 | 1 | A one-word pixel read parameter sent before a read-back or copy. | `libGLcore.so` `ReadColor`, `Fetch`, `__glExpFastReadPixels` | inferred |
+| `+0x422a0` | 168 | 1 | A second one-word pixel read parameter sent in the same sequences as +0x4229c. | `libGLcore.so` `ReadColor`, `Fetch`, `__glExpFastReadPixels` | inferred |
+| `+0x422b4` | 173 | 7 | The read-back request: origin x here, then seven words on the data port (origin y, source width, row count, words per row, two zeros). | `libGLcore.so` `__glExpReadPixelsPack1` at `0x0da62e44` | established for the stores, inferred for the word roles |
+| `+0x422c4` | 177 | 1 | The start of a draw-pixel strip, one zero word. | `libGLcore.so` `__glExpDrawPixelsUnpack4` at `0x0da62620`, `__glExpDrawPixelsUnpack1` at `0x0da628a0` | established |
+| `+0x422c8` | 178 | 5 | The per-row descriptor of a draw-pixel strip: x here, then y, width, width and a direction flag. | `libGLcore.so` `__glExpDrawPixelsUnpack4` at `0x0da62620` | established for the stores, inferred for the word roles |
+| `+0x422cc` | 179 | 1 | The end of a draw-pixel row, one zero word. | `libGLcore.so` `__glExpDrawPixelsUnpack4` at `0x0da62620` | established |
+| `+0x422e8` | 186 | 6 | The fast copy-pixels request, six words. | `libGLcore.so` `__glExpFastCopyPixels` | inferred |
+| `+0x422ec` | 187 | 2 | The pixel transfer zoom: 0.0f, the x zoom magnitude, then the y zoom magnitude (1.0f on the FIFO draw path and on read-back). | `libGLcore.so` `__glExpDrawPixelsKDMA` at `0x0da62b88`, `__glExpReadPixelsPack1` at `0x0da62e44` | established |
+| `+0x422f0` | 188 | 1 | The transfer direction word: 1 before a DMA draw, 0 before a read-back. | `libGLcore.so` `__glExpDrawPixelsKDMA` at `0x0da62b88`, `__glExpReadPixelsPack1` at `0x0da62e44` | established for the values, inferred for the role |
+| `+0x422f4` | 189 | 1 | The read-back end marker, one zero word sent after the rows are read from shared RAM. | `libGLcore.so` `__glExpReadPixelsPack1` at `0x0da62e44` | established for the store, inferred for the role |
+| `+0x42334` | 205 | 1 | The origin query sent by `GetOrigin`, one word. | `libGLcore.so` `__glExpGetOrigin` | inferred |
+| `+0x42350` | 212 | 2 | The two-sided lighting word of a light path: 1.0f, then the two-sided flag on the data port. | `libGLcore.so` `__glExpLoadLightPath` at `0x0da5e460` | established |
+| `+0x42388` | 226 | 1 | The polygon mode: 1 fill, 2 point, 3 line. | `libGLcore.so` `__glExpPassPolygonMode` | established for the codes |
+| `+0x4238c` | 227 | 1 | The second normalise word, 0 or 1, sent with +0x42208. | `libGLcore.so` `__glExpEnableNormalize` at `0x0da6be7c` | established |
+| `+0x42390` | 228 | 2 | The polygon offset: factor, then units times the depth scale, both 0.0f when the offset is off. | `libGLcore.so` `__glExpPassPolygonOffset` | established |
+| `+0x42394` | 229 | 3 | A light's ambient colour red, green and blue, sent by the n32 build. | `libGLcore.so` `__glExpLoadLightSource` at `0x0da5e5d4` | established |
+| `+0x42398` | 230 | 1 | A context-load step: `MakeCurrent` stores 0 here in every release, and what the board does with it is not visible. | `libGLcore.so` `MakeCurrent` at `0x0da59a38` | established for the store |
+| `+0x423a4` | 233 | 1 | The current colour or index query, one word. | `libGLcore.so` `__glExpGetColor`, `__glExpGetIndex` | inferred |
+| `+0x423a8` | 234 | 1 | The current normal query, one word. | `libGLcore.so` `__glExpGetNormal` | inferred |
+| `+0x423c0` | 240 | 1 | The begin token of a triangle list, one zero word, followed by +0x433c8. | `libGLcore.so` `__glExpBeginTriangles` at `0x0da64e58` | established |
+| `+0x423c4` | 241 | 1 | The end token of a triangle list, one zero word, followed by +0x43194. | `libGLcore.so` `__glExpEndTriangles` at `0x0da64e28` | established |
+| `+0x423cc` | 243 | 1 | The begin token of a quad list, one zero word. | `libGLcore.so` `__glExpBeginQuads` | inferred |
+| `+0x423d0` | 244 | 1 | The end token of a quad list, one zero word. | `libGLcore.so` `__glExpEndQuads` | inferred |
+| `+0x423d8` | 246 | 1 | The polygon edge flag, 0 or 1, for the vertices that follow; it matters in polygon modes that draw edges. | `libGLcore.so` `__glExpPassEdgeFlag` | established for the senders, inferred for the role |
+| `+0x423dc` | 247 | 4 | The begin token of a polygon, one zero word. | `libGLcore.so` `__glExpBeginPolygon` | inferred |
+| `+0x423f0` | 252 | 1 | The end token of a polygon, one zero word. | `libGLcore.so` `__glExpEndPolygon` | inferred |
+| `+0x423f4` | 253 | 2 | The second end token of a polygon, one zero word. | `libGLcore.so` `__glExpEndPolygon` | inferred |
+| `+0x42404` | 257 | 3 | A light's diffuse colour red, green and blue, sent by the n32 build. | `libGLcore.so` `__glExpLoadLightSource` at `0x0da5e5d4` | established |
+| `+0x42408` | 258 | 3 | A light's specular colour red, green and blue. | `libGLcore.so` `__glExpLoadLightSource` at `0x0da5e5d4` | established |
+| `+0x42410` | 260 | 3 | The colour clear: red here, then green, blue and alpha on the data port. | `libGLcore.so` `Clear` at `0x0da67a8c` | established |
+| `+0x42414` | 261 | 4 | The raster position: a valid flag here, then window x, y, z, eye z, clip w and four colour floats scaled by 0.99609375 on the data port. | `libGLcore.so` `__glexpim_RasterPos2f` and the 23 other `RasterPos` forms | established for the stores, inferred for the word roles |
+| `+0x42418` | 262 | 10 | The saved raster position data, ten words. | `libGLcore.so` `__glExpPassRasterPosData` | inferred |
+| `+0x4241c` | 263 | 1 | The raster position query, one word. | `libGLcore.so` `__glExpGetRasterPosData` | inferred |
+| `+0x42420` | 264 | 1 | The front face winding: 1 for counter-clockwise, 0 for clockwise. | `libGLcore.so` `__glExpPassFrontFace` | established for the values |
+| `+0x42424` | 265 | 3 | A light's attenuation: linear, quadratic and constant factors. | `libGLcore.so` `__glExpLoadLightSource` at `0x0da5e5d4` | established |
+| `+0x42428` | 266 | 2 | The read-buffer source selection, up to four words. | `libGLcore.so` `__glExpSetReadSource`, `__glExpSetReadBuffer`, `Fetch` | inferred |
+| `+0x4242c` | 267 | 2 | The draw-buffer write masks: the front and back masks, or two zeros when auxiliary buffers are in use. | `libGLcore.so` `__glExpSetPixWritemask` at `0x0da58b58` | established for the values, inferred for the role |
+| `+0x42434` | 269 | 1 | The current normal: nx, ny, nz. | `libGLcore.so` `__glExpPassNormal`, `__glexpim_Normal3f` at `0x0da6bb78` | established |
+| `+0x42438` | 270 | 4 | The light path enable: 0.0f, then 1 (lighting on) or 0 (off) on the data port. | `libGLcore.so` `__glExpLoadLightPath` at `0x0da5e460` | established |
+| `+0x42474` | 285 | 1 | The begin token of a point list, one zero word. | `libGLcore.so` `__glExpBeginPoints` | inferred |
+| `+0x425a0` | 360 | 1 | The end token of a point list, one zero word. | `libGLcore.so` `__glExpEndPoints` | inferred |
+| `+0x425f0` | 380 | 2 | The begin token of a line strip or of separate lines, one zero word. | `libGLcore.so` `__glExpBeginLStrip`, `__glExpBeginLines` | inferred |
+| `+0x4263c` | 399 | 1 | The point size, one word, resent whenever the application changes the point size. | `libGLcore.so` `__glExpPassPointSize` | inferred |
+| `+0x4277c` | 479 | 34 | The data port: every operand word after the first of a multi-word token goes here; 630 stores in 58 routines. | `libGLcore.so` `ApplyScissor`, `CZClear`, `Clear`, `ReadColor`, `Fetch` | established for the port, inferred for the role |
+| `+0x4279c` | 487 | 1 | The displayed-buffer index (0 or 1), sent after a swap or at make-current. | `libGLcore.so` `SwapBuffers` at `0x0da5920c`, `MakeCurrent` at `0x0da59a38` | established for the store |
+| `+0x4298c` | 99 | none | One four-component vertex of floats: x, y, z, w. | `libGLcore.so` `__glexpim_Vertex4f` and the other Vertex4 forms | established |
+| `+0x4311c` | 71 | 1 | The second begin token of a triangle strip, one zero word. | `libGLcore.so` `__glExpBeginTStrip` | inferred |
+| `+0x43134` | 77 | 1 | The second begin token of a quad strip, one zero word. | `libGLcore.so` `__glExpBeginQStrip` | inferred |
+| `+0x43158` | 86 | 3 | The second begin token of a line strip, one zero word. | `libGLcore.so` `__glExpBeginLStrip` | inferred |
+| `+0x43164` | 89 | 3 | The second begin token of a line loop, one zero word. | `libGLcore.so` `__glExpBeginLLoop` | inferred |
+| `+0x43194` | 101 | 4 | The generic end token every primitive sends after its own end token, one zero word. | `libGLcore.so` `__glExpEndTriangles` at `0x0da64e28`, `__glExpEndLines` | established |
+| `+0x433ac` | 235 | 3 | The second begin token of separate lines, one zero word. | `libGLcore.so` `__glExpBeginLines` | inferred |
+| `+0x433b4` | 237 | 1 | The second begin token of a triangle fan, one zero word. | `libGLcore.so` `__glExpBeginTFan` | inferred |
+| `+0x433c8` | 242 | 2 | The second begin token of a triangle list, one zero word, after +0x423c0. | `libGLcore.so` `__glExpBeginTriangles` at `0x0da64e58` | established |
+| `+0x433d4` | 245 | 2 | The second begin token of a quad list, one zero word. | `libGLcore.so` `__glExpBeginQuads` | inferred |
+| `+0x433e0` | 248 | 2 | The second begin token of a polygon, one zero word. | `libGLcore.so` `__glExpBeginPolygon` | inferred |
+| `+0x4348c` | 291 | 1 | The second begin token of a point list, one zero word. | `libGLcore.so` `__glExpBeginPoints` | inferred |
+| `+0x4498c` | 99 | none | One three-component vertex of floats: x, y, z. | `libGLcore.so` `__glexpim_Vertex3f` at `0x0da6b954` and the other Vertex3 forms | established |
+| `+0x4698c` | 99 | none | One two-component vertex of floats: x, y. | `libGLcore.so` `__glexpim_Vertex2f` and the other Vertex2 forms | established |
+| `+0x48608` | 386 | 1 | One RGB colour of floats: red, green, blue. | `libGLcore.so` `__glexpim_Color3f` at `0x0da6b2c4` | established |
+| `+0x4a608` | 386 | 1 | One RGBA colour of floats: red, green, blue, alpha, also the current colour that `PassColor` resends. | `libGLcore.so` `__glexpim_Color4f`, `__glExpPassColor` | established |
+| `+0x4e3f8` | 254 | 2 | One colour index, as a float, for a colour-index visual instead of an RGB colour. | `libGLcore.so` `__glExpPassIndex`, `__glexpim_Indexf` | inferred |
+| `+0x4e410` | 260 | 3 | The colour-index form of the colour clear, three words. | `libGLcore.so` `Clear` at `0x0da67a8c` | established for the store |
+| `+0x4e77c` | 479 | 34 | The data port with the colour-index attribute bit set; 24 stores, mostly in the material and raster position routines. | `libGLcore.so` `Store`, `__glExpValidateMaterial`, `__glExpPassRasterPosData` | established for the port, inferred for the role |
+| `+0x520ac` | 43 | 7 | A one-word texture environment value stored by the span store routines. | `libGLcore.so` `Store`, `Store_B`, `Store_ND` | inferred |
+| `+0x5277c` | 479 | 34 | The data port with attribute bit 16 set; 18 stores, one or two words each, from the span store routines. | `libGLcore.so` `Store`, `Store_B`, `Store_ND` | established for the port, inferred for the role |
+| `+0x5298c` | 99 | none | One four-component vertex of integers or shorts. | `libGLcore.so` `__glexpim_Vertex4i` and the other Vertex4 integer forms | established |
+| `+0x5498c` | 99 | none | One three-component vertex of integers or shorts. | `libGLcore.so` `__glexpim_Vertex3i` and the other Vertex3 integer forms | established |
+| `+0x5698c` | 99 | none | One two-component vertex of integers or shorts. | `libGLcore.so` `__glexpim_Vertex2i` and the other Vertex2 integer forms | established |
+| `+0x58608` | 386 | 1 | One RGB colour of bytes or integers, 0 to 255 per component. | `libGLcore.so` `__glexpim_Color3ub` and the other integer Color3 forms | established |
+| `+0x5a608` | 386 | 1 | One RGBA colour of bytes or integers, 0 to 255 per component. | `libGLcore.so` `__glexpim_Color4ub` and the other integer Color4 forms | established |
+| `+0x5c280` | 160 | 5 | The depth-only clear: 0 here, then the clear depth scaled by the depth range and 0 on the data port. | `libGLcore.so` `Clear` at `0x0da5a578` | established |
+| `+0x5e280` | 160 | 5 | The colour-index form of the combined colour and depth clear. | `libGLcore.so` `CZClear` at `0x0da67b34` | established for the store |
+| `+0x5e3f8` | 254 | 2 | One colour index as an integer, short or byte. | `libGLcore.so` `__glexpim_Indexi` and the other integer Index forms | established |
+
+### What the kernel stores to the FIFO window
+
+Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2.o` and `gr2_tpucode.o`, `.text` offsets, whole routines); the
+per-window and context rows are described further in [host-contract.md](host-contract.md#2-context-save-and-swap-_gr2cxsaverestore-gr2pcxswap). "HQ2 walk words" is the operand count the slot's walk reads in `hq2.bin`
+([the slot table](hq2-slot-table.md)); it can exceed what the sender stores, because the data port supplies the rest.
+
+| Offset | Slot | HQ2 walk words | What the stores carry | Source | Grade |
+|---|---|---|---|---|---|
+| `+0x40008` | 2 | 2 | The screen's top row for the geometry engines. `Gr2SetMonitor` stores 0x6c, then the timing file's height minus 1 (`0x2970`, `0x297c`) before it loads a new mode. | `gr2.o` `Gr2SetMonitor` | established for the stores, inferred for the role |
+| `+0x40018` | 6 | 1 | A zero word sent first by `Gr2ValidateClip` (`0x22e0`) before the per-window box; the same slot as the GL core's `+0x42018`. | `gr2.o` `Gr2ValidateClip` | established for the store, inferred for the role |
+| `+0x4028c` | 163 | 1 | The finish token: `Gr2SetMonitor` stores a zero (`0x29c4`) so the microcode reaches a known point before the timing change; the same slot as the GL core's `+0x4228c`. | `gr2.o` `Gr2SetMonitor` | established for the store, inferred for the role |
+| `+0x40644` | 401 | 1 | The console INIT token with the board class: 2 by default (`0x150`), 0 (`0x1c4`) or 1 (`0x1cc`) chosen from a table on the inverted board revision `~(+0x6c000) & 0xf` (`0x11c` to `0x130`). | `gr2_tpucode.o` `Gr2TpSetup` | established |
+| `+0x4077c` | 479 | 34 | The data port: second and later operand words of a kernel-issued token. `Gr2Start` stores the board class there, 2, 0 or 1 by the same revision table (`0x18e8`, `0x193c`, `0x1948`); `Gr2PcxSwap`, `Gr2ValidateClip`, `Gr2DestroyDDRN` and `_Gr2CXSaveRestore` store the window box and context words (42 stores in all). | `gr2.o` `Gr2Start`, `Gr2PcxSwap`, `Gr2ValidateClip` | established for the stores, inferred for the roles |
+| `+0x40780` | 480 | 4 | The per-window flag token: `Gr2DestroyDDRN` stores 1 at `0x2240` and 0 at `0x22b0`. | `gr2.o` `Gr2DestroyDDRN` | established for the stores, inferred for the role |
+| `+0x40794` | 485 | 15 | The per-window set-up token: `Gr2ValidateClip` stores the window's x here (`0x22e8`) and follows it on the data port with the box, the clip rectangle count and the clip words. | `gr2.o` `Gr2ValidateClip` | established for the store, inferred for the word roles |
+| `+0x40798` | 486 | 1 | The second per-window flag token, sent by `Gr2DestroyDDRN` with 1 (`0x22c0`) and 0 (`0x22cc`). | `gr2.o` `Gr2DestroyDDRN` | established for the stores, inferred for the role |
+| `+0x407c0` | 496 | 1 | The render-node tag: the node's byte distance from the start of the resource manager's node array, stored by `Gr2PcxSwap` (`0xec4`, `0x1194`) and `Gr2DestroyDDRN` (`0x2118`, `0x21b4`) before the context type and size class on the data port. | `gr2.o` `Gr2PcxSwap`, `Gr2DestroyDDRN` | established for the stores, inferred for the tag meaning |
+
 ### Slot 261: the raster position token
 
 Slot 261 is not texture or pixel-transfer state. The GL cores of all three releases use it only for raster-position work (`glRasterPos` and the state save and restore around it), and what the board keeps from it is, inferred, the colour that `glBitmap` and `glDrawPixels` later draw in. How many words it takes depends on the release of the microcode image the host loaded, because the operand count is whatever the HQ2 slot code reads. [binary] `libGLcore.so`, `hq2.bin` and `ge7.bin` of each release (hashes in [binaries.md](../../references/binaries.md)); the HQ2 walk is `tools/ucode-decode.py hq2 IMG 261`.

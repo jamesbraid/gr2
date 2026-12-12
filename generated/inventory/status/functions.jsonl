@@ -157,6 +157,9 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2329,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2331,"section":"1.2 First make-current","state":"To do"}
 {"doc":"","grade":"named-only","row":2333,"section":"","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2334,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2335,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2336,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":2337,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2338,"section":"1.2 First make-current","state":"To do"}
 {"doc":"","grade":"named-only","row":2340,"section":"","state":"To do"}
@@ -168,10 +171,15 @@
 {"doc":"","grade":"named-only","row":2347,"section":"","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#11-create","grade":"located","row":2348,"section":"1.1 Create","state":"Partial"}
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":2349,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2350,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2351,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"","grade":"named-only","row":2352,"section":"","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":2378,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/fog.md#the-host-side","grade":"named-only","row":2379,"section":"The host side","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":2388,"section":"2.2 Lighting and material","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":2391,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2392,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2393,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":2394,"section":"2.2 Lighting and material","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":2395,"section":"2.2 Lighting and material","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":2396,"section":"2.2 Lighting and material","state":"To do"}
@@ -180,8 +188,8 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2400,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":2401,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2403,"section":"1.2 First make-current","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":2404,"section":"Thirteen tokens, per command","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":2405,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2404,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2405,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":2409,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":2410,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":2411,"section":"8. Textures, display lists and the software paths","state":"To do"}
@@ -194,44 +202,88 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2437,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":2438,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":2444,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2445,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":2446,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":2447,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":2448,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":2450,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2454,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2455,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2456,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2458,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2460,"section":"1.2 First make-current","state":"To do"}
-{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":2461,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
-{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":2462,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
-{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":2464,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":2468,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2461,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2462,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2464,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2465,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2466,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2467,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2468,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2469,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2470,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2471,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2472,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2473,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2474,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2475,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2476,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2477,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2478,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2479,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2480,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2481,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2482,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2483,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2484,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2485,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2486,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2487,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2488,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2489,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2490,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":2492,"section":"The IRIX 5.3 images","state":"To do"}
 {"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":2493,"section":"The IRIX 5.3 images","state":"To do"}
-{"doc":"references/name-provenance.md#reading-it","grade":"named-only","row":2497,"section":"Reading it","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2497,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":2521,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#blend-factor-codes","grade":"named-only","row":2522,"section":"Blend factor codes","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":2523,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":2524,"section":"What bit 21 gates","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":2526,"section":"Thirteen tokens, per command","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":2527,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2526,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2527,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":2528,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":2537,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":2538,"section":"7. Unknowns, and what would settle each","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":2539,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":2595,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2596,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":2597,"section":"Mode-word fields","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":2603,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2600,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2601,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2602,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2603,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2604,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2605,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2606,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2610,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2616,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2626,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2632,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2643,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2644,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2655,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2656,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":2663,"section":"FIFO token encoding","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2664,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":2671,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":2672,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":2678,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2686,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":2687,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":2688,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":2689,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":2693,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2706,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2707,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2868,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2886,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":3141,"section":"GL bitmaps","state":"To do"}
@@ -317,7 +369,10 @@
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":9440,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9441,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9443,"section":"1.2 First make-current","state":"To do"}
-{"doc":"","grade":"named-only","row":9445,"section":"","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9445,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9446,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9447,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9448,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":9449,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9450,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":9452,"section":"4. Swap, flush and finish","state":"To do"}
@@ -329,10 +384,15 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9459,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#11-create","grade":"located","row":9460,"section":"1.1 Create","state":"Partial"}
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":9461,"section":"GL bitmaps","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9462,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9463,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"","grade":"named-only","row":9464,"section":"","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":9490,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/fog.md#the-host-side","grade":"named-only","row":9491,"section":"The host side","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":9500,"section":"2.2 Lighting and material","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":9503,"section":"2.2 Lighting and material","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9504,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9505,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":9506,"section":"2.2 Lighting and material","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":9507,"section":"2.2 Lighting and material","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#22-lighting-and-material","grade":"named-only","row":9508,"section":"2.2 Lighting and material","state":"To do"}
@@ -341,8 +401,8 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9512,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":9513,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9515,"section":"1.2 First make-current","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":9516,"section":"Thirteen tokens, per command","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":9517,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9516,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9517,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":9521,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":9522,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":9523,"section":"8. Textures, display lists and the software paths","state":"To do"}
@@ -355,44 +415,88 @@
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9549,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":9550,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":9556,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9557,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":9558,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":9559,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":9560,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":9562,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9566,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9567,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9568,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9570,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9572,"section":"1.2 First make-current","state":"To do"}
-{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":9573,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
-{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":9574,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
-{"doc":"questions/microcode.md#2-how-is-control-flow-resolved-in-the-ge7-routines","grade":"named-only","row":9576,"section":"2. How is control flow resolved in the GE7 routines?","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":9580,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9573,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9574,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9576,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9577,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9578,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9579,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9580,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9581,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9582,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9583,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9584,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9585,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9586,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9587,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9588,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9589,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9590,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9591,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9592,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9593,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9594,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9595,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":9596,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":9597,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9598,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9599,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9600,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9601,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":9602,"section":"2.4 The primitive","state":"To do"}
 {"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":9604,"section":"The IRIX 5.3 images","state":"To do"}
 {"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":9605,"section":"The IRIX 5.3 images","state":"To do"}
-{"doc":"references/name-provenance.md#reading-it","grade":"named-only","row":9609,"section":"Reading it","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9609,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":9633,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":9634,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":9635,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":9636,"section":"What bit 21 gates","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":9638,"section":"Thirteen tokens, per command","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":9639,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9638,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9639,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#23-what-a-lit-triangle-changes-after-that","grade":"named-only","row":9640,"section":"2.3 What a lit triangle changes after that","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":9649,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":9650,"section":"7. Unknowns, and what would settle each","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":9651,"section":"8. Textures, display lists and the software paths","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":9707,"section":"Enable word bits","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9708,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":9709,"section":"Mode-word fields","state":"To do"}
-{"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"named-only","row":9715,"section":"Thirteen tokens, per command","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9712,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9713,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9714,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9715,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9716,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9717,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9718,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9722,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9728,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9738,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9744,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9755,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9756,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9767,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9768,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/pipeline.md#fifo-token-encoding","grade":"named-only","row":9775,"section":"FIFO token encoding","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9776,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":9783,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":9784,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#24-the-primitive","grade":"named-only","row":9790,"section":"2.4 The primitive","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9798,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":9799,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#lighting-fog-and-w","grade":"named-only","row":9800,"section":"Lighting, fog and w","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":9801,"section":"Where `d` comes from","state":"To do"}
 {"doc":"platforms/express/fog.md#where-d-comes-from","grade":"named-only","row":9805,"section":"Where `d` comes from","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9818,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9819,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9980,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9998,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":10253,"section":"GL bitmaps","state":"To do"}
