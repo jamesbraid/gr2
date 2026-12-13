@@ -1,7 +1,7 @@
 # RE3: open questions
 
-Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
-where the answer is. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
+Each entry: the question, the routes tried, the next route. Answered questions move into [devices/re3](../devices/re3/README.md) and are
+deleted here. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
 
 ## 1. What is in the three register banks at `+0x6c200`, `+0x6c280` and `+0x6c600`?
 

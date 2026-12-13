@@ -1,7 +1,7 @@
 # GE7: open questions
 
-Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
-where the answer is. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
+Each entry: the question, the routes tried, the next route. Answered questions move into [devices/ge7](../devices/ge7/README.md) and are
+deleted here. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
 
 ## 1. What do the microword fields mean?
 

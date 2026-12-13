@@ -15,8 +15,3 @@ unknown (the XMAP5 emits 24 bits and the DAC overlay inputs may be tied low).
 
 The TR says the RAMDAC gives any 8-bit to 8-bit mapping on both RGB and colour index pixels; the driver's `Gr2SetGammaRamp` is the only
 palette writer. Whether a user-space path writes the DAC through a different interface: unknown. Next: `gr2.so`, `libGLcore.so`.
-
-## Answered
-
-- **Reset state of the palette and registers.** The datasheet leaves the command, read mask, blink mask and test registers
-  uninitialised and does not specify the palette; the model gives them no reset values. See [the Bt457 reset state](../devices/bt457/README.md#reset-state).

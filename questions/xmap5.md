@@ -1,7 +1,6 @@
 # Open questions: XMAP5
 
-Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
-where the answer is.
+Each entry: the question, the routes tried, the next route. Answered questions move into the owning page and the entry is deleted.
 
 ## 1. Mode word: what the alternate-video, popup and overlay bits do
 

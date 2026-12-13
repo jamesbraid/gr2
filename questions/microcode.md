@@ -1,7 +1,7 @@
 # Microcode: open questions
 
-Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
-where the answer is. Grades and provenance tags as in [AGENTS.md](../AGENTS.md). This continues item 1 and item 3 of [ge7.md](ge7.md); the
+Each entry: the question, the routes tried, the next route. Answered questions move into [platforms/express/microcode.md](../platforms/express/microcode.md)
+and are deleted here. Grades and provenance tags as in [AGENTS.md](../AGENTS.md). This continues item 1 and item 3 of [ge7.md](ge7.md); the
 coordinator merges the index.
 
 ## 1. What do the remaining GE7 fields select?

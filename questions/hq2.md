@@ -1,7 +1,7 @@
 # HQ2: open questions
 
-Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
-where the answer is. Provenance tags as in [AGENTS.md](../AGENTS.md).
+Each entry: the question, the routes tried, the next route. Answered questions move into [devices/hq2](../devices/hq2/README.md) or
+[host-contract](../platforms/express/host-contract.md) and are deleted here. Provenance tags as in [AGENTS.md](../AGENTS.md).
 
 ## 1. What do `ge_ctr`, `ge_ptr`, FIFO low water and `intr` do?
 
