@@ -35,3 +35,18 @@ program's per-engine tests (`gr2_GeBusTest`, `gr2_GeFifoTest`, `gr2_GeSeqTest`, 
 ## 5. Fog: the open points
 
 [fog.md](../platforms/express/fog.md) traces the token, the stored words, the per-vertex block, the sign and source of the eye distance (the inverse projection row at state `0xb9` to `0xbc`) and the EXP and EXP2 scaling. Left open: a numeric stepping run of the projection routine (GE7 298 and the inverse at 1053) and of the product at 376 to 479, which needs the select 4, RAM2 destination, register source and pointer rules of [microcode.md](microcode.md) item 1 and the [calls and returns](../platforms/express/microcode.md#calls-and-returns) reading; the multiplier selects 4 and 7 at GE7 2759; the polarity of flag line `0x60` and what flag line `0x95` tests; why no point routine reads the fog words; and whether RE3's own fog stage can be driven. Routes tried: both GL core builds' `PassFog`, `EnableFog`, `PassMatrix` and `UpdateMatrixState`, a scan of every GE7 word that loads or stores the fog and matrix state addresses, the stepping model on GE7 2753, 3074 and 298. Next: extend the stepping model with the rules in microcode.md and run 298 on a test projection; or a board scene with linear fog.
+
+## 6. HQ2 slots and GE7 routines with no documented role
+
+Of the 426 first-level HQ2 slots and 236 GE7 routines in the 6.5 microcode, 260 slots and 108 routines still have no role
+beyond their walk length and start. Of the slots, 86 end their walk without starting a routine and about 80 share one of
+22 routines with another undocumented slot. What is known for each is only the operand count, the GE7 start and the RE3
+addresses the routine can write ([hq2-slot-table.md](../platforms/express/hq2-slot-table.md)). Why they stay open: no shipped
+GL core, kernel object or X driver was found to send them, or the sender is listed without a role
+([host-contract.md](../platforms/express/host-contract.md)), and the microword fields that would say what a routine does
+are open ([microcode.md](microcode.md) section 1). A scan for stores at constant FIFO addresses does not settle that
+nothing sends a slot: `__glExpRenderBitmap` in the 6.5 n32 core builds the slot number (396, 397 or 398) in a register, which
+that scan missed, so a slot with no constant store is not shown unsent. Routes tried: constant-address stores in both GL
+cores and the kernel objects, the X driver's token list, the PROM console routines, and a scan of both GL cores for a slot
+number loaded and shifted left two. Next: the same scan on IrisGL's `libgl.so` and the 5.3 and 6.2 X drivers, then read each
+routine named in the table against the host's operand order once the microword fields are decoded.
