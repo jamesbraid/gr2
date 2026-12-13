@@ -203,12 +203,14 @@
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":2436,"section":"GL bitmaps","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2437,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":2438,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":2440,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":2444,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2445,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":2446,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":2447,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":2448,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":2450,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":2452,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2454,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2455,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2456,"section":"GL DrawPixels and CopyPixels","state":"To do"}
@@ -256,6 +258,7 @@
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":2537,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":2538,"section":"7. Unknowns, and what would settle each","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":2539,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":2540,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":2595,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2596,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":2597,"section":"Mode-word fields","state":"To do"}
@@ -363,9 +366,9 @@
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":9426,"section":"GL bitmaps","state":"To do"}
 {"doc":"","grade":"named-only","row":9427,"section":"","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":9428,"section":"What the GL core pushes","state":"To do"}
-{"doc":"","grade":"named-only","row":9429,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":9430,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":9431,"section":"","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9429,"section":"Constant words the host stores to each address","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9430,"section":"Constant words the host stores to each address","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9431,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#3-clear","grade":"named-only","row":9438,"section":"3. Clear","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":9439,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":9440,"section":"Sources and grades","state":"To do"}
@@ -418,12 +421,14 @@
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":9548,"section":"GL bitmaps","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9549,"section":"1.2 First make-current","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":9550,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9552,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#51-gldrawpixels-by-fifo-words","grade":"named-only","row":9556,"section":"5.1 `glDrawPixels` by FIFO words","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9557,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":9558,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":9559,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#53-read-back","grade":"named-only","row":9560,"section":"5.3 Read-back","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":9562,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9564,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9566,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9567,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9568,"section":"GL DrawPixels and CopyPixels","state":"To do"}
@@ -471,6 +476,7 @@
 {"doc":"platforms/express/pipeline.md#what-the-gl-core-pushes","grade":"named-only","row":9649,"section":"What the GL core pushes","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#7-unknowns-and-what-would-settle-each","grade":"named-only","row":9650,"section":"7. Unknowns, and what would settle each","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#8-textures-display-lists-and-the-software-paths","grade":"named-only","row":9651,"section":"8. Textures, display lists and the software paths","state":"To do"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9652,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":9707,"section":"Enable word bits","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9708,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#mode-word-fields","grade":"named-only","row":9709,"section":"Mode-word fields","state":"To do"}

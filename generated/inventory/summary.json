@@ -431,16 +431,16 @@
       "done": 2,
       "grades": {
         "located": 3,
-        "named-only": 179,
+        "named-only": 182,
         "no-software-dependency": 0,
         "understood": 2,
-        "undocumented": 3050
+        "undocumented": 3047
       },
       "multi_unit": 45,
       "out_of_scope": 0,
       "partial": 3,
       "pct_done": "0.1",
-      "pct_mentioned": "5.7",
+      "pct_mentioned": "5.8",
       "pct_partial_or_done": "0.2",
       "reused": 0,
       "rows": 3234,
@@ -481,16 +481,16 @@
       "done": 2,
       "grades": {
         "located": 2,
-        "named-only": 180,
+        "named-only": 183,
         "no-software-dependency": 0,
         "understood": 2,
-        "undocumented": 3096
+        "undocumented": 3093
       },
       "multi_unit": 45,
       "out_of_scope": 0,
       "partial": 2,
       "pct_done": "0.1",
-      "pct_mentioned": "5.6",
+      "pct_mentioned": "5.7",
       "pct_partial_or_done": "0.1",
       "reused": 0,
       "rows": 3280,
@@ -618,10 +618,10 @@
       "done": 5,
       "grades": {
         "located": 6,
-        "named-only": 555,
+        "named-only": 561,
         "no-software-dependency": 0,
         "understood": 5,
-        "undocumented": 16168
+        "undocumented": 16162
       },
       "multi_unit": 104,
       "out_of_scope": 0,
@@ -643,10 +643,10 @@
       "done": 5,
       "grades": {
         "located": 4,
-        "named-only": 334,
+        "named-only": 337,
         "no-software-dependency": 0,
         "understood": 5,
-        "undocumented": 9877
+        "undocumented": 9874
       },
       "out_of_scope": 0,
       "partial": 4,
@@ -680,30 +680,30 @@
       "table": "mmio",
       "templated": 0,
       "to_do": 0,
-      "understood_distinct": 212,
+      "understood_distinct": 214,
       "understood_with_open": 1,
       "unresolved_sites": 76
     },
     {
-      "done": 2,
+      "done": 122,
       "grades": {
         "located": 0,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 2,
-        "undocumented": 120
+        "understood": 122,
+        "undocumented": 0
       },
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "1.6",
-      "pct_mentioned": "1.6",
-      "pct_partial_or_done": "1.6",
+      "pct_done": "100.0",
+      "pct_mentioned": "100.0",
+      "pct_partial_or_done": "100.0",
       "reused": 0,
       "rows": 122,
       "table": "tokens",
       "templated": 0,
-      "to_do": 120,
-      "understood_distinct": 2,
+      "to_do": 0,
+      "understood_distinct": 121,
       "understood_with_open": 0
     },
     {

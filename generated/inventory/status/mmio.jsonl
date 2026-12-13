@@ -29,16 +29,16 @@
 {"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":28,"section":"Every access to the status, address, data and mode ports","state":"Done"}
 {"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":29,"section":"Every access to the status, address, data and mode ports","state":"Done"}
 {"doc":"devices/xmap5/README.md#every-access-to-the-status-address-data-and-mode-ports","grade":"understood","row":30,"section":"Every access to the status, address, data and mode ports","state":"Done"}
-{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":31,"section":"Microcode image format","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":32,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":31,"section":"Constant words the host stores to each address","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":32,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":33,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":34,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":35,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":36,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":37,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":38,"section":"What the kernel stores to the FIFO window","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":34,"section":"Constant words the host stores to each address","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":35,"section":"Constant words the host stores to each address","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":36,"section":"Constant words the host stores to each address","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":37,"section":"Constant words the host stores to each address","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":38,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":39,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":40,"section":"What the kernel stores to the FIFO window","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":40,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":41,"section":"What the kernel stores to the FIFO window","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":42,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":43,"section":"What each address carries in the GL core","state":"Done"}
