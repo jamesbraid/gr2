@@ -30,7 +30,7 @@ first operand where the sender stores a value there).
 | 305 | `+0x404c4` | span list | token 0; then 3-word spans; closed by slot 490 with -1 | Established | 3 | 33282 | `gr2.so` `expSolidSpans`; `hq2.bin` slot 305 |
 | 303 | `+0x404bc` | point list | token 0; then (x, y) pairs; closed by slot 490 | Established | 2 | 32514 | `gr2.so` `expDrawPoints`; `hq2.bin` slot 303 |
 | 301 | `+0x404b4` | line, fewer than 5 engines | token 0; 4 data words per segment | Established for the choice; word roles inferred | 5 | 31746 | `gr2.so` `expLineSS`; `hq2.bin` slot 301 |
-| 355 | `+0x4058c` | line, 5 or more engines | token 0 | Established for the choice; layout not read | 5 | 32258 | `gr2.so` `expLineSS`; `hq2.bin` slot 355 |
+| 355 | `+0x4058c` | line, 5 or more engines | token 0 | Established for the choice; the effect on the board and the operand layout are unknown | 5 | 32258 | `gr2.so` `expLineSS`; `hq2.bin` slot 355 |
 | 354 | `+0x40588` | line with a stipple pattern (`expFastLineSD`; also the pattern restore in `expInitHW`) | token 0, then pattern, x1, y1, x2, y2 per segment; the list ends with `0xffff`, 0, 0, 0, 0, closed by slot 490 | Established stores, roles inferred | 6 | 32002 | `gr2.so` `expFastLineSD`, `expInitHW`; `hq2.bin` slot 354 |
 | 309 | `+0x404d4` | plane-bit select for small windows | one word: 0, or the plane mask limited to the window's plane bits | Established values, role inferred | 1 | 33603 | `gr2.so` `expDrawCID`, the bitmap preamble; `hq2.bin` slot 309 |
 | 331 | `+0x4052c` | pixel mode | one word: the window code, usually with `0x1000` set | Established values, role inferred | 1 | 33545 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 331 |

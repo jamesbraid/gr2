@@ -38,15 +38,15 @@ program's per-engine tests (`gr2_GeBusTest`, `gr2_GeFifoTest`, `gr2_GeSeqTest`, 
 
 ## 6. HQ2 slots and GE7 routines with no documented role
 
-Of the 426 first-level HQ2 slots and 236 GE7 routines in the 6.5 microcode, 260 slots and 108 routines still have no role
-beyond their walk length and start. Of the slots, 86 end their walk without starting a routine and about 80 share one of
-22 routines with another undocumented slot. What is known for each is only the operand count, the GE7 start and the RE3
+Of the 426 first-level HQ2 slots and 236 GE7 routines in the 6.5 microcode, 266 slots and 111 routines still have no role
+beyond their walk length and start. Of the slots, 86 end their walk without starting a routine and 86 share one of
+24 routines with another undocumented slot. What is known for each is only the operand count, the GE7 start and the RE3
 addresses the routine can write ([hq2-slot-table.md](../platforms/express/hq2-slot-table.md)). Why they stay open: no shipped
 GL core, kernel object or X driver was found to send them, or the sender is listed without a role
 ([host-contract.md](../platforms/express/host-contract.md)), and the microword fields that would say what a routine does
 are open ([microcode.md](microcode.md) section 1). A scan for stores at constant FIFO addresses does not settle that
-nothing sends a slot: `__glExpRenderBitmap` in the 6.5 n32 core builds the slot number (396, 397 or 398) in a register, which
+nothing sends a slot: `__glExpRenderBitmap` in both 6.5 GL cores builds the slot number (396, 397 or 398) in a register, which
 that scan missed, so a slot with no constant store is not shown unsent. Routes tried: constant-address stores in both GL
 cores and the kernel objects, the X driver's token list, the PROM console routines, and a scan of both GL cores for a slot
-number loaded and shifted left two. Next: the same scan on IrisGL's `libgl.so` and the 5.3 and 6.2 X drivers, then read each
+number loaded as an immediate and shifted left two within twelve instructions (its two hits, in `__glim_SubdivPatchSGIX`, are not FIFO stores). Next: the same scan on IrisGL's `libgl.so` and the 5.3 and 6.2 X drivers, then read each
 routine named in the table against the host's operand order once the microword fields are decoded.

@@ -89,7 +89,7 @@
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":207,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":208,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":209,"section":"The same addresses by slot number","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":210,"section":"The same addresses by slot number","state":"Done"}
+{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"located","row":210,"section":"The same addresses by slot number","state":"Partial"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":211,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":212,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":213,"section":"The same addresses by slot number","state":"Done"}
@@ -120,10 +120,10 @@
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":244,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":255,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":261,"section":"The same addresses by slot number","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":266,"section":"The same addresses by slot number","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":267,"section":"The same addresses by slot number","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":268,"section":"The same addresses by slot number","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":269,"section":"The same addresses by slot number","state":"Done"}
+{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"located","row":266,"section":"The same addresses by slot number","state":"Partial"}
+{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"located","row":267,"section":"The same addresses by slot number","state":"Partial"}
+{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"located","row":268,"section":"The same addresses by slot number","state":"Partial"}
+{"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"located","row":269,"section":"The same addresses by slot number","state":"Partial"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":270,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/x-server-tokens.md#slot-map","grade":"understood","row":271,"section":"Slot map","state":"Done"}
 {"doc":"platforms/express/pipeline.md#thirteen-tokens-per-command","grade":"understood","row":273,"section":"Thirteen tokens, per command","state":"Done"}
@@ -144,7 +144,7 @@
 {"doc":"platforms/express/x-server-tokens.md#slot-map","grade":"understood","row":312,"section":"Slot map","state":"Done"}
 {"doc":"platforms/express/x-server-tokens.md#slot-map","grade":"understood","row":316,"section":"Slot map","state":"Done"}
 {"doc":"platforms/express/x-server-tokens.md#slot-map","grade":"understood","row":322,"section":"Slot map","state":"Done"}
-{"doc":"platforms/express/x-server-tokens.md#slot-map","grade":"understood","row":323,"section":"Slot map","state":"Done"}
+{"doc":"platforms/express/x-server-tokens.md#slot-map","grade":"located","row":323,"section":"Slot map","state":"Partial"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":326,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":346,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":352,"section":"The same addresses by slot number","state":"Done"}
@@ -165,8 +165,8 @@
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":423,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":424,"section":"The same addresses by slot number","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-same-addresses-by-slot-number","grade":"understood","row":425,"section":"The same addresses by slot number","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":426,"section":"The routines those slots start","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":428,"section":"The routines those slots start","state":"Done"}
+{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":426,"section":"The routines those slots start","state":"To do"}
+{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":428,"section":"The routines those slots start","state":"To do"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":430,"section":"The routines those slots start","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":431,"section":"The routines those slots start","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":432,"section":"The routines those slots start","state":"Done"}
@@ -268,7 +268,7 @@
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":603,"section":"The routines those slots start","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":605,"section":"The routines those slots start","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":608,"section":"The routines those slots start","state":"Done"}
-{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":609,"section":"The routines those slots start","state":"Done"}
+{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":609,"section":"The routines those slots start","state":"To do"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":611,"section":"The routines those slots start","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":613,"section":"The routines those slots start","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"understood","row":614,"section":"The routines those slots start","state":"Done"}

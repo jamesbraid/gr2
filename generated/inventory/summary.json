@@ -431,10 +431,10 @@
       "done": 2,
       "grades": {
         "located": 3,
-        "named-only": 182,
+        "named-only": 183,
         "no-software-dependency": 0,
         "understood": 2,
-        "undocumented": 3047
+        "undocumented": 3046
       },
       "multi_unit": 45,
       "out_of_scope": 0,
@@ -481,10 +481,10 @@
       "done": 2,
       "grades": {
         "located": 2,
-        "named-only": 183,
+        "named-only": 184,
         "no-software-dependency": 0,
         "understood": 2,
-        "undocumented": 3093
+        "undocumented": 3092
       },
       "multi_unit": 45,
       "out_of_scope": 0,
@@ -618,10 +618,10 @@
       "done": 5,
       "grades": {
         "located": 6,
-        "named-only": 561,
+        "named-only": 563,
         "no-software-dependency": 0,
         "understood": 5,
-        "undocumented": 16162
+        "undocumented": 16160
       },
       "multi_unit": 104,
       "out_of_scope": 0,
@@ -643,10 +643,10 @@
       "done": 5,
       "grades": {
         "located": 4,
-        "named-only": 337,
+        "named-only": 338,
         "no-software-dependency": 0,
         "understood": 5,
-        "undocumented": 9874
+        "undocumented": 9873
       },
       "out_of_scope": 0,
       "partial": 4,
@@ -730,26 +730,26 @@
     },
     {
       "computes": 0,
-      "done": 294,
+      "done": 285,
       "grades": {
-        "located": 1,
-        "named-only": 1,
+        "located": 7,
+        "named-only": 4,
         "no-software-dependency": 0,
-        "understood": 294,
+        "understood": 285,
         "undocumented": 366
       },
       "out_of_scope": 0,
-      "partial": 1,
-      "pct_done": "44.4",
+      "partial": 7,
+      "pct_done": "43.1",
       "pct_mentioned": "44.7",
-      "pct_partial_or_done": "44.6",
+      "pct_partial_or_done": "44.1",
       "reused": 0,
       "rows": 662,
       "table": "ucode",
       "templated": 0,
-      "to_do": 367,
-      "understood_distinct": 290,
-      "understood_with_open": 1
+      "to_do": 370,
+      "understood_distinct": 284,
+      "understood_with_open": 2
     },
     {
       "done": 0,
