@@ -586,7 +586,7 @@
 {"doc":"platforms/express/host-contract.md#13-what-a-driver-loads-in-order-and-who-loads-what","grade":"named-only","row":16518,"section":"13. What a driver loads, in order, and who loads what","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16742,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16744,"section":"X driver tokens","state":"To do"}
-{"doc":"platforms/express/x-server-tokens.md#wait-for-idle","grade":"named-only","row":16748,"section":"Wait for idle","state":"To do"}
+{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":16748,"section":"The routines those slots start","state":"To do"}
 {"doc":"questions/xmap5.md#1-mode-word-what-the-alternate-video-popup-and-overlay-bits-do","grade":"named-only","row":16752,"section":"1. Mode word: what the alternate-video, popup and overlay bits do","state":"To do"}
 {"doc":"questions/xmap5.md#1-mode-word-what-the-alternate-video-popup-and-overlay-bits-do","grade":"named-only","row":16753,"section":"1. Mode word: what the alternate-video, popup and overlay bits do","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16758,"section":"X driver tokens","state":"To do"}
@@ -620,7 +620,7 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16815,"section":"X driver tokens","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":16821,"section":"Cursor","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":16822,"section":"Cursor","state":"To do"}
-{"doc":"platforms/express/x-server-tokens.md#wait-for-idle","grade":"named-only","row":16826,"section":"Wait for idle","state":"To do"}
+{"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":16826,"section":"The routines those slots start","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16827,"section":"X driver tokens","state":"To do"}
 {"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":16828,"section":"Mode word","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16829,"section":"X driver tokens","state":"To do"}

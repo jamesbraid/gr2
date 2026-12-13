@@ -730,25 +730,25 @@
     },
     {
       "computes": 0,
-      "done": 16,
+      "done": 282,
       "grades": {
-        "located": 1,
-        "named-only": 0,
+        "located": 3,
+        "named-only": 1,
         "no-software-dependency": 0,
-        "understood": 16,
-        "undocumented": 645
+        "understood": 282,
+        "undocumented": 376
       },
       "out_of_scope": 0,
-      "partial": 1,
-      "pct_done": "2.4",
-      "pct_mentioned": "2.6",
-      "pct_partial_or_done": "2.6",
+      "partial": 3,
+      "pct_done": "42.6",
+      "pct_mentioned": "43.2",
+      "pct_partial_or_done": "43.1",
       "reused": 0,
       "rows": 662,
       "table": "ucode",
-      "templated": 0,
-      "to_do": 645,
-      "understood_distinct": 16,
+      "templated": 2,
+      "to_do": 377,
+      "understood_distinct": 282,
       "understood_with_open": 1
     },
     {

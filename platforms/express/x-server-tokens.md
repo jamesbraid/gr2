@@ -24,25 +24,29 @@ is written as the offset. "Window code" is the word at offset `0x14` of the X dr
 Offsets from the window base; slot = offset >> 2 & 0x1ff. Walk counts are from [hq2-slot-table.md](hq2-slot-table.md) (6.5 image; the token word counts as the
 first operand where the sender stores a value there).
 
-| Slot | Offset | Used for | Operands as sent | Grade |
-|---|---|---|---|---|
-| 304 | `+0x404c0` | rectangle list | token 0; then 4-word rectangles; list closed by slot 490 | Established |
-| 305 | `+0x404c4` | span list | token 0; then 3-word spans; closed by slot 490 with -1 | Established |
-| 303 | `+0x404bc` | point list | token 0; then (x, y) pairs; closed by slot 490 | Established |
-| 301 | `+0x404b4` | line, fewer than 5 engines | token 0; 4 data words per segment | Established for the choice; word roles inferred |
-| 355 | `+0x4058c` | line, 5 or more engines | token 0 | Established for the choice; layout not read |
-| 354 | `+0x40588` | line with a stipple pattern (`expFastLineSD`; also the pattern restore in `expInitHW`) | token 0, then pattern, x1, y1, x2, y2 per segment; the list ends with `0xffff`, 0, 0, 0, 0, closed by slot 490 | Established stores, roles inferred |
-| 309 | `+0x404d4` | plane-bit select for small windows | one word: 0, or the plane mask limited to the window's plane bits | Established values, role inferred |
-| 331 | `+0x4052c` | pixel mode | one word: the window code, usually with `0x1000` set | Established values, role inferred |
-| 332 | `+0x40530` | draw state | token = colour; data = plane mask (24 bits), raster op, display-ID word | Established stores, roles inferred |
-| 336 | `+0x40540` | clip-ID write value | one word: `(CID << 8) \| 0xf000`, or 0 to end | Established stores, role inferred |
-| 337 | `+0x40544` | pixel packing | token = packing code; one data word (alignment or 0) | Established stores, role inferred |
-| 340 | `+0x40550` | rectangle copy | token = words per row; 7 data words | Established |
-| 342 | `+0x40558` | image write by FIFO | token = x; 6 data words, then up to 16 payload words | Established |
-| 327 | `+0x4051c` | image write by DMA (board command) | token = x; 5 data words from the kernel | Established |
-| 344 | `+0x40560` | image read | token = words per row; 4 data words | Established |
-| 341 | `+0x40554` | wait for idle | one word, 0 | Established stores, role inferred |
-| 490 | `+0x407a8` | list terminator | one word: 0, or -1 after spans | Established stores, role inferred |
+| Slot | Offset | Used for | Operands as sent | Grade | Walk words | GE7 start | Source |
+|---|---|---|---|---|---|---|---|
+| 304 | `+0x404c0` | rectangle list | token 0; then 4-word rectangles; list closed by slot 490 | Established | 4 | 33026 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 304 |
+| 305 | `+0x404c4` | span list | token 0; then 3-word spans; closed by slot 490 with -1 | Established | 3 | 33282 | `gr2.so` `expSolidSpans`; `hq2.bin` slot 305 |
+| 303 | `+0x404bc` | point list | token 0; then (x, y) pairs; closed by slot 490 | Established | 2 | 32514 | `gr2.so` `expDrawPoints`; `hq2.bin` slot 303 |
+| 301 | `+0x404b4` | line, fewer than 5 engines | token 0; 4 data words per segment | Established for the choice; word roles inferred | 5 | 31746 | `gr2.so` `expLineSS`; `hq2.bin` slot 301 |
+| 355 | `+0x4058c` | line, 5 or more engines | token 0 | Established for the choice; layout not read | 5 | 32258 | `gr2.so` `expLineSS`; `hq2.bin` slot 355 |
+| 354 | `+0x40588` | line with a stipple pattern (`expFastLineSD`; also the pattern restore in `expInitHW`) | token 0, then pattern, x1, y1, x2, y2 per segment; the list ends with `0xffff`, 0, 0, 0, 0, closed by slot 490 | Established stores, roles inferred | 6 | 32002 | `gr2.so` `expFastLineSD`, `expInitHW`; `hq2.bin` slot 354 |
+| 309 | `+0x404d4` | plane-bit select for small windows | one word: 0, or the plane mask limited to the window's plane bits | Established values, role inferred | 1 | 33603 | `gr2.so` `expDrawCID`, the bitmap preamble; `hq2.bin` slot 309 |
+| 331 | `+0x4052c` | pixel mode | one word: the window code, usually with `0x1000` set | Established values, role inferred | 1 | 33545 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 331 |
+| 332 | `+0x40530` | draw state | token = colour; data = plane mask (24 bits), raster op, display-ID word | Established stores, roles inferred | 4 | 33552 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 332 |
+| 336 | `+0x40540` | clip-ID write value | one word: `(CID << 8) \| 0xf000`, or 0 to end | Established stores, role inferred | 1 | 33617 | `gr2.so` `expDrawCID`; `hq2.bin` slot 336 |
+| 337 | `+0x40544` | pixel packing | token = packing code; one data word (alignment or 0) | Established stores, role inferred | 2 | 33681 | `gr2.so` `expDrawImage`, `expReadImage`; `hq2.bin` slot 337 |
+| 340 | `+0x40550` | rectangle copy | token = words per row; 7 data words | Established | 8 | 35400 | `gr2.so` `expCopyRect`; `hq2.bin` slot 340 |
+| 342 | `+0x40558` | image write by FIFO | token = x; 6 data words, then up to 16 payload words | Established | 20 | 35514 | `gr2.so` `expDrawImage`, `expDrawImage24`; `hq2.bin` slot 342 |
+| 327 | `+0x4051c` | image write by DMA (board command) | token = x; 5 data words from the kernel | Established | 6 | 35357 | `gr2.so` `expDrawImage`, kernel `_Gr2MCDMAtrigger`; `hq2.bin` slot 327 |
+| 344 | `+0x40560` | image read | token = words per row; 4 data words | Established | 5 | 35485 | `gr2.so` `expReadImage`; `hq2.bin` slot 344 |
+| 341 | `+0x40554` | wait for idle | one word, 0 | Established stores, role inferred | 1 | 33688 | `gr2.so` `expDisplayCursor`, `expStoreNormalColors`; `hq2.bin` slot 341 |
+| 348 | `+0x40570` | stippled rectangle fill | token 0 before each rectangle, then six data words: stipple origin x, x1, stipple origin y, y1, x2, y2 | Established for the order and the sources; the origin reading is inferred from the sender's name | 6 | 33921 | `gr2.so` `expStippledFillRects`; `hq2.bin` slot 348 |
+| 312 | `+0x404e0` | bitmap foreground colour | one word: the drawing colour, which the bitmap preamble also gives slot 332 | Established stores, role inferred | 1 | 33640 | `gr2.so` `expDrawMonoImage`, `expDrawOpaqueMonoImage` (`0x5ef4241c`); `hq2.bin` slot 312 |
+| 311 | `+0x404dc` | bitmap background colour | one word stored only by the opaque bitmap function, before its bitmap words | Established stores, role inferred from the opaque form | 1 | 33656 | `gr2.so` `expDrawOpaqueMonoImage` (`0x5ef47b84`); `hq2.bin` slot 311 |
+| 313 | `+0x404e4` | opaque bitmap bracket | one word that is non-zero at entry (`0x5ef47b00`) and zero at exit (`0x5ef48e28`) of the opaque bitmap function | Established stores, role inferred | 1 | 33589 | `gr2.so` `expDrawOpaqueMonoImage`; `hq2.bin` slot 313 |
+| 490 | `+0x407a8` | list terminator | one word: 0, or -1 after spans | Established stores, role inferred | | | |
 
 Slot 490 has **no first-level HQ2 word** in the 6.5 `hq2.bin` (a walk of slot 490 in the HQ2 image finds none), yet every list above ends with a store to
 it: stores to a slot with no word are part of ordinary shipped operation (see [host-contract.md](host-contract.md#the-fifo-rules-a-driver-has-to-obey)).
