@@ -26,6 +26,7 @@ This is the `origami-re` branch of techomancer's [gr2](https://github.com/techom
 ## Start here
 
 - [platforms/express/README.md](platforms/express/README.md): the board variants, the chips on each, the GIO window and probe, what the shipped software tells us, per-chip grades and the reading plan.
+- [platforms/express/quick-answers.md](platforms/express/quick-answers.md): short rated answers, each linked to its evidence, for the questions asked most often.
 - [devices/hq2/README.md](devices/hq2/README.md): the host-visible HQ2 window the PROM and kernel touch.
 - [questions/README.md](questions/README.md): open questions, each with the routes tried and the next one.
 - [references/binaries.md](references/binaries.md): the shipped objects read so far, with SHA-256.

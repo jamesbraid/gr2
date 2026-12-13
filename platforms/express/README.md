@@ -4,6 +4,8 @@ What the Express family is, which chips each board carries, how the Indigo host 
 software can tell us about each chip. This is a survey and a reading plan, not a register map. The host-visible window the PROM
 and kernel touch is started in [devices/hq2](../../devices/hq2/README.md).
 
+[Quick answers](quick-answers.md) gives one short rated answer, with a link to its evidence, for each question people most often ask about the HQ2 status word and FIFO, finish flags, pixel DMA, tokens, VC1 and XMAP5, the probe, and RE3 and GE7 arithmetic.
+
 Labels follow [AGENTS.md](../../AGENTS.md): **established** (read in full, with object, address or page), **inferred** (reasoned,
 reasoning given), **unknown**. The upstream headers in this repository are notes from another project and are not cited as
 evidence; where one of them disagrees with a finding the disagreement is in [questions](../../questions/README.md).
