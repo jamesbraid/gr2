@@ -33,9 +33,9 @@ An earlier page ([ip22-slot-comparison.md](ip22-slot-comparison.md#microcode)) r
 1. Extract the member: `ar x gr2.a gr2_tpucode.o`. GNU `ar` reads these SGI archives.
 2. The member is a 32-bit big-endian MIPS ELF relocatable object. The images sit in its `.data` section (size `0x31c0`, file offset `0x7b8` in both 6.5 base objects, `0x678` in the 6.5.22 object). Two global data symbols name them: `ge_ucode_str` at `.data` + `0` (symbol size 9,168) and `hq_ucode_str` at `.data` + `0x23d0` (size 3,568). The routines that use them are `Gr2TpGEUcodeSetup`, `Gr2TpHQUcodeSetup` and `Gr2TpSetup`, in the same object.
 3. An image starts at the symbol and runs to its terminator record (a record whose address half-word is `0xffff`). That is 9,142 bytes for GE7 and 3,552 for HQ2, 26 and 16 bytes short of the symbol sizes; the loader stops at the terminator and the tail is not read. The 26 bytes after the GE7 image are not all zero (`00 00 48 00 00 02 00 00` then zeros); their purpose is unknown and nothing uses them.
-4. Or run `tools/ucode-decode.py ide gr2_tpucode.o OUTDIR`, which finds both by magic and writes `ge7-<offset>.bin` and `hq2-<offset>.bin` (offset is within the member: `0x7b8` and `0x2b88`, or `0x678` and `0x2a48` in 6.5.22).
+4. Or split the `gr2_tpucode.o` member of the IDE diagnostics into an output directory: both images are found by magic and written as `ge7-<offset>.bin` and `hq2-<offset>.bin` (offset is within the member: `0x7b8` and `0x2b88`, or `0x678` and `0x2a48` in 6.5.22).
 
-Image header (both images): half-word magic `0x966e` (GE7) or `0x965e` (HQ2), version 1, text offset `0x1c`, then the table offsets the loaders use; GE7 record length 26, HQ2 record length 10. Every record checksum verifies (`tools/ucode-decode.py info`: 0 mismatches in both). The attribute jump table at image offset `0xfc` and the loaders are in [microcode.md](microcode.md).
+Image header (both images): half-word magic `0x966e` (GE7) or `0x965e` (HQ2), version 1, text offset `0x1c`, then the table offsets the loaders use; GE7 record length 26, HQ2 record length 10. Every record checksum verifies (checked over every record: 0 mismatches in both). The attribute jump table at image offset `0xfc` and the loaders are in [microcode.md](microcode.md).
 
 | Image | Member offset | Offset in 6.5 base `IP20boot/gr2.a` | in `IP22boot/gr2.a` | in 6.5.22 `IP22boot/gr2.a` | Size | Records | SHA-256 |
 |---|---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Member offsets in parentheses are for 6.5.22. Established for all of it. The mem
 
 ### No `RECTCOPY`
 
-HQ2 slot walks (`tools/ucode-decode.py hq2 IMG 401 ... 419`), kernel pair: first-level words exist for 401, 402, 404 to 408 and 417 to 419; none for 403 and 409. Compared with the PROM pair below, the kernel images are the PROM images with slot 409's HQ2 words (the entry at 409 and 20 records at 630 to 649, 21 in all) and GE7 addresses 208 to 251 removed, and every later GE7 address lowered by 44: GE7 addresses 0 to 207 are word-for-word equal; kernel addresses 208 to 271 equal PROM addresses 252 to 315, except one word whose branch target moved by 44 (kernel address 235, target `0xf3` against `0x11f`); the start addresses of slots 417, 418 and 419 in HQ2 are 44 lower. Established. So the kernel pair is the PROM pair without `RECTCOPY`, not a different design.
+HQ2 slot walks (slots 401 through 419), kernel pair: first-level words exist for 401, 402, 404 to 408 and 417 to 419; none for 403 and 409. Compared with the PROM pair below, the kernel images are the PROM images with slot 409's HQ2 words (the entry at 409 and 20 records at 630 to 649, 21 in all) and GE7 addresses 208 to 251 removed, and every later GE7 address lowered by 44: GE7 addresses 0 to 207 are word-for-word equal; kernel addresses 208 to 271 equal PROM addresses 252 to 315, except one word whose branch target moved by 44 (kernel address 235, target `0xf3` against `0x11f`); the start addresses of slots 417, 418 and 419 in HQ2 are 44 lower. Established. So the kernel pair is the PROM pair without `RECTCOPY`, not a different design.
 
 ## The PROM pair
 
@@ -64,7 +64,7 @@ All images are 524,288 bytes. The offsets are file offsets. The cut images are t
 | IP26 Indigo2 `070-1361-003`, `-004` | 6.0.1 Rev A | `a7d146a3741e96c9c251605af53976864fae7878c4f4b20cc9f1089e4d4eb461`, `78693b05d31fea43876c19e8d399a4832d329bbb1dc1ce88b4ef169128388e40` | `0x543dc`, `0x544cc` | `0x552a0`, `0x55390` |
 | IP28 Indigo2 `070-1477-001`, `-002` | 6.2 Rev A | `272fe7de651977c9cfe6cdf36cf0da4147c2ef3bff17b09303c017c40a624970`, `a2c1cf6a8fcfe8e0bb8a82c77a0f3e4cb9b640fa995ee8a957069c993ede9246` | `0x5b8d0`, `0x5d2b0` | `0x5c798`, `0x5e178` |
 
-Established: the offsets, the sizes and the identity of the cut images. The `ip24prom.indy-5.3.d7ffc8e1adf5.bin` file is `070-9101-011` with each pair of bytes swapped (swapping them back reproduces its SHA-256 exactly); its source is not recorded. To cut an image from a PROM: `tools/ucode-decode.py cut PROM OFFSET OUT`. The file must be in the byte order of the part-number files (`0b f0 00 f0` at the start, a MIPS jump).
+Established: the offsets, the sizes and the identity of the cut images. The `ip24prom.indy-5.3.d7ffc8e1adf5.bin` file is `070-9101-011` with each pair of bytes swapped (swapping them back reproduces its SHA-256 exactly); its source is not recorded. To cut an image from a PROM, copy the bytes at the offset into a new file. The file must be in the byte order of the part-number files (`0b f0 00 f0` at the start, a MIPS jump).
 
 | Image | Size | Records | Addresses | SHA-256 |
 |---|---|---|---|---|

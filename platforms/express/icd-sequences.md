@@ -4,7 +4,7 @@ What the shipped IRIX OpenGL core writes to the Express board for a fresh contex
 
 ## Sources and grades
 
-- **GL core.** `usr/gfx/arch/IP12GR232/libGLcore.so` of the IRIX 6.5 base set (n32, SHA-256 `8dd07de07edd28b6fa0680e72026ba34847bb488f0ccbab1b0cc045c5e6fc741`, DWARF kept). Addresses below are its virtual addresses. The committed listing under `libglcore/asm/EXPRESS` and the m2c output under `libglcore/decomp/EXPRESS` are from this file: the function addresses and the instruction words checked here (`MakeCurrent`, `SwapBuffers`, `Finish`, `GetBoardInfo` and the slot sequences of the state, lighting, clear and pixel routines) agree with it. Both listings misname calls made through an offset from a global-table entry. The committed listing has `bal __glExpIoctl` for the `GetBoardInfo` call in `MakeCurrent` (step 4 below), whose target is `GetBoardInfo` at 0x0da58604, reached as `t9` = the word at gp-0x7fe8 (0x0da60000) plus -31228; m2c drops some of them. So every call target below was read from the machine code, and the store counts were taken with [tools/gl-fifo-stores.py](../../tools/gl-fifo-stores.py) over the same file.
+- **GL core.** `usr/gfx/arch/IP12GR232/libGLcore.so` of the IRIX 6.5 base set (n32, SHA-256 `8dd07de07edd28b6fa0680e72026ba34847bb488f0ccbab1b0cc045c5e6fc741`, DWARF kept). Addresses below are its virtual addresses. The committed listing under `libglcore/asm/EXPRESS` and the m2c output under `libglcore/decomp/EXPRESS` are from this file: the function addresses and the instruction words checked here (`MakeCurrent`, `SwapBuffers`, `Finish`, `GetBoardInfo` and the slot sequences of the state, lighting, clear and pixel routines) agree with it. Both listings misname calls made through an offset from a global-table entry. The committed listing has `bal __glExpIoctl` for the `GetBoardInfo` call in `MakeCurrent` (step 4 below), whose target is `GetBoardInfo` at 0x0da58604, reached as `t9` = the word at gp-0x7fe8 (0x0da60000) plus -31228; m2c drops some of them. So every call target below was read from the machine code, and the store counts were taken by counting the FIFO stores in the same file.
 - **Kernel.** `gr2.o` and `gr2_retrace.o` of the committed IP12 disassembly (`gr2_kernel/disasm`), offsets are `.text` offsets in those objects; the IP20 archive readings in [host-contract.md](host-contract.md) agree on every slot number used here. `rrm.o` and `gfx.o` are not read; their roles come from the shipped headers `sys/gfx.h` and `sys/rrm.h` (the board function table and the `RRM_*` request numbers).
 - **Microcode pair.** The 6.5 `hq2.bin` and `ge7.bin`. The 5.3 and 6.2 images take different operand counts for some slots ([pipeline.md](pipeline.md#slot-261-the-raster-position-token)); do not mix a core with another release's images.
 
@@ -188,8 +188,8 @@ What the board must provide for this: the microcode implements tokens 481 to 484
 | Unknown | What would settle it |
 |---|---|
 | What the import slots at context +0x20, +0x28, +0x2c, +0x34 and +0x38 are (the window query, the 0x2000 argument, the descriptor and board-index source, the first word of the board-info request) | read the code in `libGL.so` (`IP12GR232`) that fills the context's import table before `__glExpCreateContext` is called |
-| Meaning of the (code, argument) float pairs sent to `+0x42200` and `+0x42214` (codes 2 to 10, 18 to 23, 31) | step the GE7 routines at 15694 (slot 128) and 16145 (slot 133) with `tools/ge7-step.py` and read which register each code selects |
-| What slots 230 (`+0x42398`), 4, 32, 6 and 487 do beyond the scale and buffer-selection reading | the same stepper on GE7 206, 1628, 1669, 2797 and 13406; a capture of the RE3 writes each causes |
+| Meaning of the (code, argument) float pairs sent to `+0x42200` and `+0x42214` (codes 2 to 10, 18 to 23, 31) | step the GE7 routines at 15694 (slot 128) and 16145 (slot 133) through the GE7 program and read which register each code selects |
+| What slots 230 (`+0x42398`), 4, 32, 6 and 487 do beyond the scale and buffer-selection reading | the same stepping model on GE7 206, 1628, 1669, 2797 and 13406; a capture of the RE3 writes each causes |
 | What `+0x4228c`, `+0x6c040` bit 0 and `+0x6d000` are in the HQ2 | the HQ2 sequencer control operands, [questions/re3.md](../../questions/re3.md) |
 | Whether a fresh context needs the normal matrix (`+0x420e4`) before its first lit primitive | step GE7 355 to 502 with a zero normal-matrix store and see whether lighting output changes |
 | The three indirect calls in `UpdateHardwareState` (context offsets +0x3178, +0x2e8c and +0x2e90) | read the context's procedure table as `InitFnPtrs` (0x0da5958c) fills it |
@@ -198,7 +198,7 @@ What the board must provide for this: the microcode implements tokens 481 to 484
 | The slot 1 store in `Gr2PcxSwap` (IP12 object) | read the IP20 6.5 `gr2.a` member at the same place; trace the register's source at `.text` 0x301c |
 | Software-transform stream (`mips_*` routines) | not catalogued; read those routines with the same tool |
 | The two data-segment constants and the last integer of the texture span header (slot 41), and the enable masks `__glExpPickPrimDispatch` tests | read the core's `.rodata` words at the two global-pointer offsets named in `__glExpTextureSpan`, and the context's enable bit layout from the DWARF or a core that names them |
-| Argument words of the DMA board command (origin, size) | decode GE7 26475 to 27323 with the stepper ([microcode.md](microcode.md#the-pixel-dma-routines-as-known-answers)) |
+| Argument words of the DMA board command (origin, size) | decode GE7 26475 to 27323 with the stepping model ([microcode.md](microcode.md#the-pixel-dma-routines-as-known-answers)) |
 
 ## 8. Textures, display lists and the software paths
 
@@ -211,7 +211,7 @@ What the board is never asked to do, read from the same 6.5 n32 core. Stores cou
 - **Where the host falls back to software.** `__glExpPickPrimDispatch` (0x0da602f8, 1132 bytes) installs the generic (host) begin procedures instead of the `__glExpBegin*` ones for points, lines and filled primitives when any of these holds (named from the DWARF field names in the m2c output; the numeric enable masks it tests are not resolved to GL names here): the render mode is not `GL_RENDER` (feedback and selection run on the host); a depth test is enabled without a board Z buffer, or a stencil test without board stencil; colour-index mode with one particular enable; the draw buffer is front-and-back with two particular enables; point or line smoothing with a size or width other than 1.0 or a `GL_NICEST` hint; a polygon mode that is point or line with smoothing, or different for front and back faces; an evaluator or pixel-path enable. Software begins also take the `mips_*` routines (transform and light on the host, device coordinates to the board); that stream was not catalogued.
 - **What that says about missing features.** The hardware stream carries state and geometry for points, lines, strips, loops, triangles, strips and fans, quads and polygons, lighting and materials, fog, blending, logic ops, depth and stencil, polygon offset and stipple, clip planes, scissor, matrices and viewport, clears, and pixel draw, read and copy (the tokens above). Textured primitives, feedback, selection and evaluators do not use it. Whether accumulation buffer clears reach the board is not shown (step 2 of [the clear](#3-clear) calls a buffer procedure that was not resolved). Grade: the first sentence is established from the sequences above, the second inferred from the pick routine and the texture span code.
 
-Reproduce the counts: `uv run --script tools/gl-fifo-stores.py root/usr/gfx/arch/IP12GR232/libGLcore.so PROCS 64`, with `PROCS` built as in the last section, and read `__glExpTextureSpan` and `__glExpTextureStippledSpan` with any MIPS disassembler.
+Reproduce the counts: count the FIFO stores in `root/usr/gfx/arch/IP12GR232/libGLcore.so` for the procedure list `PROCS` with 64 as the second argument, with `PROCS` built as in the last section, and read `__glExpTextureSpan` and `__glExpTextureStippledSpan` with any MIPS disassembler.
 
 ## Other heads
 
@@ -219,11 +219,5 @@ The same questions for the two heads this repository does not cover are answered
 
 - VPro (Odyssey): the odsy repository, `devices/buzz/fresh-context.md` (what the kernel replays at a first switch-in, the save record and the complete validate order) and `devices/buzz/state-sequences.md` (the command words each GL state feature sends), at commit `ed2b34b`.
 - InfiniteReality (KONA): the kona repository, `platforms/ir/x-tokens-and-gl-contexts.md` (what happens when an X token arrives while a GL context is current, and across a switch between two GL contexts) and `software/opengl/gl-token-catalogue.md` (the tokens for the entry points the command map left located, in the order a first textured, lit triangle and `glFinish` need them), at commit `7c873b5`.
-
-## Reproducing the counts
-
-```
-uv run --script tools/gl-fifo-stores.py root/usr/gfx/arch/IP12GR232/libGLcore.so PROCS 64
-```
 
 with `PROCS` one `address<TAB>name` line per function built from the committed listings' `# Address:` headers. The tool groups stores to one token address into one command, in code order, which is not always execution order: the orders above come from reading the routines.

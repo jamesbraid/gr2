@@ -247,7 +247,7 @@
 {"doc":"platforms/express/microcode.md#the-irix-53-images","grade":"named-only","row":2493,"section":"The IRIX 5.3 images","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2497,"section":"What each address carries in the GL core","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#enable-word-bits","grade":"named-only","row":2521,"section":"Enable word bits","state":"To do"}
-{"doc":"platforms/express/arithmetic.md#blend-factor-codes","grade":"named-only","row":2522,"section":"Blend factor codes","state":"To do"}
+{"doc":"platforms/express/arithmetic.md#blend-factor-codes","grade":"located","row":2522,"section":"Blend factor codes","state":"Partial"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":2523,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":2524,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2526,"section":"What each address carries in the GL core","state":"To do"}

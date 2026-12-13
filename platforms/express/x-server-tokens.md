@@ -44,7 +44,7 @@ first operand where the sender stores a value there).
 | 341 | `+0x40554` | wait for idle | one word, 0 | Established stores, role inferred |
 | 490 | `+0x407a8` | list terminator | one word: 0, or -1 after spans | Established stores, role inferred |
 
-Slot 490 has **no first-level HQ2 word** in the 6.5 `hq2.bin` (`tools/ucode-decode.py hq2 IMG 490` prints none), yet every list above ends with a store to
+Slot 490 has **no first-level HQ2 word** in the 6.5 `hq2.bin` (a walk of slot 490 in the HQ2 image finds none), yet every list above ends with a store to
 it: stores to a slot with no word are part of ordinary shipped operation (see [host-contract.md](host-contract.md#the-fifo-rules-a-driver-has-to-obey)).
 
 ## The preamble every drawing function sends
