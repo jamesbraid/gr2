@@ -1,7 +1,7 @@
 # HQ2: open questions
 
-Each entry: the question, the routes tried, the next route. Answered questions move into [devices/hq2](../devices/hq2/README.md) or
-[host-contract](../platforms/express/host-contract.md) and are deleted here. Provenance tags as in [AGENTS.md](../AGENTS.md).
+Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
+where the answer is. Provenance tags as in [AGENTS.md](../AGENTS.md).
 
 ## 1. What do `ge_ctr`, `ge_ptr`, FIFO low water and `intr` do?
 
@@ -35,11 +35,11 @@ variant strings in the 4.0.5G PROM.
 
 ## 6. Other microcode releases
 
-Only the IRIX 6.5 base-set `hq2.bin` and `ge7.bin` are held. Next: IRIX 5.x and 6.2 media.
+**Partly answered.** The IRIX 5.3 and 6.2 discs are read and their `hq2.bin` and `ge7.bin` are identified by hash ([binaries](../references/binaries.md#irix-53-install-disc-round-9), [6.2](../references/binaries.md#irix-62-install-disc-round-10)). Still open: a comparison of those `hq2.bin` images and the 6.2 `ge7.bin` with the 6.5 images.
 
 ## 7. Which register is the hardware's HQ2 revision?
 
-The kernel's gfxinfo path reads `hq_gepc` bits 23:16 (0 = HQ2, 1 = HQ2.1), the PROMs and the diagnostic program read status bits 31:23, and
+**Partly answered.** Software reads two fields and both are 0 on every Indigo; which of them is the hardware's revision is not settled ([host contract section 1](../platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel)). The kernel's gfxinfo path reads `hq_gepc` bits 23:16 (0 = HQ2, 1 = HQ2.1), the PROMs and the diagnostic program read status bits 31:23, and
 both give 0 on every Indigo ([host contract section 1](../platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel)). Nothing
 in the Indigo model depends on the answer. The IP22 kernel reads the same register and never branches on it ([ip22-startup.md](../platforms/express/ip22-startup.md#hq21-and-gio64)). Next: a board that reads HQ2.1, which the Indy and Indigo2 boards are.
 

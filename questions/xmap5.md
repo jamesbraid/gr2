@@ -1,6 +1,7 @@
 # Open questions: XMAP5
 
-Each entry: the question, the routes tried, the next route. Answered questions move into the owning page and the entry is deleted.
+Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
+where the answer is.
 
 ## 1. Mode word: what the alternate-video, popup and overlay bits do
 
@@ -29,5 +30,6 @@ mark unknown, model never sets bit 0.
 
 ## 5. Chip count on XS, XS24 and XZ
 
-Five is established only for the Elan (TR). The Indy XZ video board schematic draws five channels (A to E) of a part its sheets label XMAP7, a later part
+**Partly answered.** Five is established for the Elan ([XMAP5 page](../devices/xmap5/README.md#what-it-is)); XS, XS24 and XZ are
+inferred to carry five too. Still open: a count for those variants. The Indy XZ video board schematic draws five channels (A to E) of a part its sheets label XMAP7, a later part
 than the XMAP5 of this board set. Next: board photographs in the Library cache for XMAP markings.

@@ -1,7 +1,7 @@
 # RE3: open questions
 
-Each entry: the question, the routes tried, the next route. Answered questions move into [devices/re3](../devices/re3/README.md) and are
-deleted here. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
+Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
+where the answer is. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
 
 ## 1. What is in the three register banks at `+0x6c200`, `+0x6c280` and `+0x6c600`?
 
@@ -30,7 +30,9 @@ pixel's planes live to check them; and the VB3 and GR4 schematics' RAM bank shee
 
 ## 4. What does bit 5 of the board's first revision byte mean for the RE3 count on older boards?
 
-The diagnostic program sets its RE3 count from that bit for revisions below 4. Routes tried: `gr2_boardvers`. Next: read the code
+**Partly answered.** The diagnostic program reads that bit as the render-engine count for revisions below 4: set means two RE3s, clear
+means one ([host contract section 4](../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant)). Still open: whether the board
+does what that code expects. Routes tried: `gr2_boardvers`. Next: read the code
 that prints the count (`print_hinv`) for the string it chooses, and the board revision byte description on the board page.
 
 ## 5. Adjacent: the chips at `+0x6c1c0` to `+0x6c1fc`

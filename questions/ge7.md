@@ -1,7 +1,7 @@
 # GE7: open questions
 
-Each entry: the question, the routes tried, the next route. Answered questions move into [devices/ge7](../devices/ge7/README.md) and are
-deleted here. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
+Each entry: the question, the routes tried, the next route. Open questions sit above; answered questions sit below, each with a link to
+where the answer is. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
 
 ## 1. What do the microword fields mean?
 
@@ -25,7 +25,8 @@ values against counts in the file (the `0x18` word matches the number of constan
 
 ## 4. Slots 1 to 7 and the unprobed offsets of slot 0
 
-Does an absent slot raise a bus error, read zero or echo? Do the load window and the revision register exist in each populated slot
+**Partly answered.** The shipped probe stores to and loads from absent slots with no bus-error guard, so the drivers rely on no fault
+(inferred; [host contract section 4](../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant)). Still open: does an absent slot read zero or echo a value? Do the load window and the revision register exist in each populated slot
 or only slot 0? What are the offsets `+0x683f8` to `+0x683ff` and the storage between the probed offsets and the window? Routes
 tried: every access to `+0x68000` to `+0x69fff` in the PROM, the kernel objects and the diagnostic program. Next: the diagnostic
 program's per-engine tests (`gr2_GeBusTest`, `gr2_GeFifoTest`, `gr2_GeSeqTest`, `gr2_FloatOpsTest`, `gr2_Ram12Test`, `gr2_ShramTest`,
