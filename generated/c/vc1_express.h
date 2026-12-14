@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f */
+/* input sha256 743a658d7dbed19b4d50a93e98f682e0a0df63b9ec86b09d3b51c8b9c17e6cd6 */
 /* VC1 video timing, cursor and display-ID controller on the Express board */
 #ifndef VC1X_GEN_H
 #define VC1X_GEN_H
@@ -19,7 +19,8 @@
  * pair reads back advanced by 4 (inferred).
  */
 /* command: rw16, reset unknown */
-#define VC1X_COMMAND_OFFSET                          0x6c040u /* established */
+/* software expectation */
+#define VC1X_COMMAND_OFFSET                          0x6c040u
 
 /*
  * Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit
@@ -40,7 +41,8 @@
  * [binary]
  */
 /* sram: rw16, reset unknown */
-#define VC1X_SRAM_OFFSET                             0x6c048u /* established */
+/* software expectation */
+#define VC1X_SRAM_OFFSET                             0x6c048u
 
 /*
  * Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored
@@ -50,7 +52,8 @@
  */
 /* testreg: r8, reset unknown */
 #define VC1X_TESTREG_OFFSET                          0x6c04cu /* established */
-#define VC1X_TESTREG_REVISION_SHIFT                  0 /* established */
+/* software expectation */
+#define VC1X_TESTREG_REVISION_SHIFT                  0
 #define VC1X_TESTREG_REVISION_MASK                   0x7u
 #define VC1X_TESTREG_REVISION_INPLACE (VC1X_TESTREG_REVISION_MASK << VC1X_TESTREG_REVISION_SHIFT)
 
@@ -60,13 +63,15 @@
  * interrupt-time use. [binary]
  */
 /* addrlo: rw8, reset unknown */
-#define VC1X_ADDRLO_OFFSET                           0x6c050u /* established */
+/* software expectation */
+#define VC1X_ADDRLO_OFFSET                           0x6c050u
 
 /*
  * High byte of the address pair. Readable. [binary]
  */
 /* addrhi: rw8, reset unknown */
-#define VC1X_ADDRHI_OFFSET                           0x6c054u /* established */
+/* software expectation */
+#define VC1X_ADDRHI_OFFSET                           0x6c054u
 
 /*
  * System control byte; readable (read-modify-write by the retrace handler and
@@ -81,14 +86,16 @@
  * with it clear one does.
  */
 /* sysctl: rw8, reset unknown */
-#define VC1X_SYSCTL_OFFSET                           0x6c058u /* established */
+/* software expectation */
+#define VC1X_SYSCTL_OFFSET                           0x6c058u
 #define VC1X_SYSCTL_VIDEO_SHIFT                      7 /* unknown */
 #define VC1X_SYSCTL_VIDEO_MASK                       0x1u
 #define VC1X_SYSCTL_VIDEO_INPLACE (VC1X_SYSCTL_VIDEO_MASK << VC1X_SYSCTL_VIDEO_SHIFT)
 #define VC1X_SYSCTL_GENLOCK_SHIFT                    6 /* inferred */
 #define VC1X_SYSCTL_GENLOCK_MASK                     0x1u
 #define VC1X_SYSCTL_GENLOCK_INPLACE (VC1X_SYSCTL_GENLOCK_MASK << VC1X_SYSCTL_GENLOCK_SHIFT)
-#define VC1X_SYSCTL_CURSOR_DISPLAY_SHIFT             5 /* established */
+/* software expectation */
+#define VC1X_SYSCTL_CURSOR_DISPLAY_SHIFT             5
 #define VC1X_SYSCTL_CURSOR_DISPLAY_MASK              0x1u
 #define VC1X_SYSCTL_CURSOR_DISPLAY_INPLACE (VC1X_SYSCTL_CURSOR_DISPLAY_MASK << VC1X_SYSCTL_CURSOR_DISPLAY_SHIFT)
 #define VC1X_SYSCTL_CURSOR_SHIFT                     4 /* inferred */
@@ -107,30 +114,43 @@
 #define VC1X_SYSCTL_INTERRUPT_MASK                   0x1u
 #define VC1X_SYSCTL_INTERRUPT_INPLACE (VC1X_SYSCTL_INTERRUPT_MASK << VC1X_SYSCTL_INTERRUPT_SHIFT)
 
-#define VC1X_CURSOR_X_THRESHOLD                      0x20u /* established */
+/* software expectation */
+#define VC1X_CURSOR_X_THRESHOLD                      0x20u
 #define VC1X_REG_AUXVIDEO_MAP                        0x62u /* inferred */
-#define VC1X_REG_BLACKOUT                            0x60u /* established */
-#define VC1X_REG_BLACKOUT_ODD                        0x61u /* established */
+/* software expectation */
+#define VC1X_REG_BLACKOUT                            0x60u
+/* software expectation */
+#define VC1X_REG_BLACKOUT_ODD                        0x61u
 #define VC1X_REG_CURSOR_BX                           0x27u /* inferred */
 #define VC1X_REG_CURSOR_CC                           0x2eu /* inferred */
-#define VC1X_REG_CURSOR_EP                           0x20u /* established */
+/* software expectation */
+#define VC1X_REG_CURSOR_EP                           0x20u
 #define VC1X_REG_CURSOR_LY                           0x28u /* inferred */
 #define VC1X_REG_CURSOR_MODE                         0x26u /* inferred */
 #define VC1X_REG_CURSOR_RC                           0x30u /* inferred */
-#define VC1X_REG_CURSOR_X                            0x22u /* established */
-#define VC1X_REG_CURSOR_Y                            0x24u /* established */
+/* software expectation */
+#define VC1X_REG_CURSOR_X                            0x22u
+/* software expectation */
+#define VC1X_REG_CURSOR_Y                            0x24u
 #define VC1X_REG_CURSOR_YC                           0x2au /* inferred */
-#define VC1X_REG_DID_DIV                             0x44u /* established */
-#define VC1X_REG_DID_END                             0x42u /* established */
-#define VC1X_REG_DID_EP                              0x40u /* established */
+/* software expectation */
+#define VC1X_REG_DID_DIV                             0x44u
+/* software expectation */
+#define VC1X_REG_DID_END                             0x42u
+/* software expectation */
+#define VC1X_REG_DID_EP                              0x40u
 #define VC1X_REG_DID_LP                              0x46u /* inferred */
 #define VC1X_REG_DID_LS_EP                           0x48u /* inferred */
-#define VC1X_REG_DID_MOD                             0x45u /* established */
+/* software expectation */
+#define VC1X_REG_DID_MOD                             0x45u
 #define VC1X_REG_DID_RC                              0x4cu /* inferred */
 #define VC1X_REG_DID_WC                              0x4au /* inferred */
-#define VC1X_REG_REVISION                            0x5u /* established */
-#define VC1X_REG_VID_ENABLE                          0x14u /* established */
-#define VC1X_REG_VID_EP                              0x0u /* established */
+/* software expectation */
+#define VC1X_REG_REVISION                            0x5u
+/* software expectation */
+#define VC1X_REG_VID_ENABLE                          0x14u
+/* software expectation */
+#define VC1X_REG_VID_EP                              0x0u
 #define VC1X_REG_VID_FC                              0x10u /* inferred */
 #define VC1X_REG_VID_LC                              0x2u /* inferred */
 #define VC1X_REG_VID_LP                              0x9u /* inferred */
@@ -140,18 +160,30 @@
 #define VC1X_REG_VID_TSA                             0x6u /* inferred */
 #define VC1X_REG_VID_TSB                             0x7u /* inferred */
 #define VC1X_REG_VID_TSC                             0x8u /* inferred */
-#define VC1X_SRAM_CURSOR_FRAME_TABLE                 0x900u /* established */
-#define VC1X_SRAM_CURSOR_GLYPH                       0xa00u /* established */
-#define VC1X_SRAM_CURSOR_LINE_LIST                   0x400u /* established */
-#define VC1X_SRAM_DID_FRAME_TABLE                    0xb00u /* established */
-#define VC1X_SRAM_DID_LINE_DEFAULT                   0x1400u /* established */
-#define VC1X_SRAM_FRAME_TABLE                        0x800u /* established */
-#define VC1X_SRAM_INTERLACED                         0x9f0u /* established */
-#define VC1X_SRAM_LINE_LIST                          0x0u /* established */
-#define VC1X_SRAM_SCREENWIDTH                        0x9f2u /* established */
-#define VC1X_SYSCTL_CURSOR_DISPLAY                   0x20u /* established */
+/* software expectation */
+#define VC1X_SRAM_CURSOR_FRAME_TABLE                 0x900u
+/* software expectation */
+#define VC1X_SRAM_CURSOR_GLYPH                       0xa00u
+/* software expectation */
+#define VC1X_SRAM_CURSOR_LINE_LIST                   0x400u
+/* software expectation */
+#define VC1X_SRAM_DID_FRAME_TABLE                    0xb00u
+/* software expectation */
+#define VC1X_SRAM_DID_LINE_DEFAULT                   0x1400u
+/* software expectation */
+#define VC1X_SRAM_FRAME_TABLE                        0x800u
+/* software expectation */
+#define VC1X_SRAM_INTERLACED                         0x9f0u
+/* software expectation */
+#define VC1X_SRAM_LINE_LIST                          0x0u
+/* software expectation */
+#define VC1X_SRAM_SCREENWIDTH                        0x9f2u
+/* software expectation */
+#define VC1X_SYSCTL_CURSOR_DISPLAY                   0x20u
 #define VC1X_SYSCTL_GENSYNC                          0x40u /* inferred */
-#define VC1X_SYSCTL_LOAD                             0x3u /* established */
-#define VC1X_SYSCTL_VC1_DID                          0xcu /* established */
+/* software expectation */
+#define VC1X_SYSCTL_LOAD                             0x3u
+/* software expectation */
+#define VC1X_SYSCTL_VC1_DID                          0xcu
 
 #endif /* VC1X_GEN_H */

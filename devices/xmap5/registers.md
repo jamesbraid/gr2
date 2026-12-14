@@ -1,7 +1,7 @@
 <!-- generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be -->
+<!-- input sha256 413fff5ab4562cf9b3a210ca98c7bc30907baeba26613218614ef9bff5036553 -->
 
 # XMAP5 multimode colour mapper (five per Express board)
 
@@ -16,13 +16,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `misc` | 0x0 | rw | 8 |  |  | unknown | inferred |  |
-| `mode` | 0x4 | rw | 32 |  |  | unknown | established |  |
-| `clut` | 0x8 | rw | 8 |  |  | unknown | established |  |
+| `mode` | 0x4 | rw | 32 |  |  | unknown | software expectation |  |
+| `clut` | 0x8 | rw | 8 |  |  | unknown | software expectation |  |
 | `crc` | 0xc | rw | 8 |  |  | unknown | unknown |  |
-| `addrlo` | 0x10 | rw | 8 |  |  | unknown | established |  |
-| `addrhi` | 0x14 | rw | 8 |  |  | unknown | established |  |
+| `addrlo` | 0x10 | rw | 8 |  |  | unknown | software expectation |  |
+| `addrhi` | 0x14 | rw | 8 |  |  | unknown | software expectation |  |
 | `bytecount` | 0x18 | rw | 8 |  |  | unknown | unknown |  |
-| `fifostatus` | 0x1c | r | 8 |  |  | unknown | established |  |
+| `fifostatus` | 0x1c | r | 8 |  |  | unknown | software expectation |  |
 
 ### Register `misc`
 
@@ -66,7 +66,7 @@ Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `MODE_WORD` | 32 | established |  |
+| `MODE_WORD` | 32 | software expectation |  |
 
 ### Word `MODE_WORD`
 
@@ -74,14 +74,14 @@ Mode table word, one per display ID, written through the mode port at byte addre
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:27 | `pix_page` | established |  |  | Pixel page: CLUT page of 256 entries used by colour-index pixels; page 16 is the text port. [source] field; [binary] boot word and X server. |
-| 26:24 | `pix_mode` | established |  |  | Pixel mode: 0 and 1 four-bit bank 0 and 1, 2 and 3 eight-bit, 4 and 5 twelve-bit, 6 sixteen-bit, 7 twenty-four-bit. [source] codes; the low bit is the bank, which the X server flips for the second buffer of a double-buffered window ([binary]). |
-| 23:20 | `overlay_enable` | established |  |  | Overlay enables, four bits. [source] field; [binary] the X server sets all four (0xf00000) when underlay (bit 8) is clear. Which plane each bit enables is inferred. |
-| 19:18 | `alt_video` | established |  |  | Alternate video mode: 0 off, 1 over, 2 under, 3 replace. [source] field and codes; the diagnostic defines the field but writes it zero in every word it composes, and no shipped X driver code read here sets it. |
-| 17:16 | `pd_mode` | established |  |  | Pixel data format: 0 colour index, 1 direct RGB, 2 colour-index multimode (the diagnostic pairs it with the two four-bit pixel modes only), 3 blackout. [source] field and codes for 0 to 2; 3 is inferred, as the only source for it is a header constant's name. |
+| 31:27 | `pix_page` | software expectation |  |  | Pixel page: CLUT page of 256 entries used by colour-index pixels; page 16 is the text port. [source] field; [binary] boot word and X server. |
+| 26:24 | `pix_mode` | software expectation |  |  | Pixel mode: 0 and 1 four-bit bank 0 and 1, 2 and 3 eight-bit, 4 and 5 twelve-bit, 6 sixteen-bit, 7 twenty-four-bit. [source] codes; the low bit is the bank, which the X server flips for the second buffer of a double-buffered window ([binary]). |
+| 23:20 | `overlay_enable` | software expectation |  |  | Overlay enables, four bits. [source] field; [binary] the X server sets all four (0xf00000) when underlay (bit 8) is clear. Which plane each bit enables is inferred. |
+| 19:18 | `alt_video` | software expectation |  |  | Alternate video mode: 0 off, 1 over, 2 under, 3 replace. [source] field and codes; the diagnostic defines the field but writes it zero in every word it composes, and no shipped X driver code read here sets it. |
+| 17:16 | `pd_mode` | software expectation |  |  | Pixel data format: 0 colour index, 1 direct RGB, 2 colour-index multimode (the diagnostic pairs it with the two four-bit pixel modes only), 3 blackout. [source] field and codes for 0 to 2; 3 is inferred, as the only source for it is a header constant's name. |
 | 15:14 | `popup_flags` | inferred |  |  | Two popup bits named for a popup pixel (bit 15) and a popup override (bit 14). [source] field names only; nothing read sets them. |
-| 13:9 | `aux_page` | established |  |  | Auxiliary colour page, five bits. [source] field; [binary] the X server always ORs 0x800, which is page 4. |
-| 8 | `underlay_enable` | established |  |  | Underlay enable. [source] field; [binary] the X server forces the four overlay enables on when this bit is clear. The diagnostic header also defines a popup field that spans bits 8:7; it overlaps this bit and the diagnostic never uses it, so that field is inferred to belong to a different view of the word. |
+| 13:9 | `aux_page` | software expectation |  |  | Auxiliary colour page, five bits. [source] field; [binary] the X server always ORs 0x800, which is page 4. |
+| 8 | `underlay_enable` | software expectation |  |  | Underlay enable. [source] field; [binary] the X server forces the four overlay enables on when this bit is clear. The diagnostic header also defines a popup field that spans bits 8:7; it overlaps this bit and the diagnostic never uses it, so that field is inferred to belong to a different view of the word. |
 | 6:5 | `popup_mode` | inferred |  |  | Popup mode in bits 6:5 (codes off, eight-bit, four-bit bank 0 and 1). [source] field names and codes; the diagnostic never sets a mode, and no shipped code read sets one. |
 | 4:0 | `popup_page` | inferred |  |  | Popup page in bits 4:0, five bits. [source] field name; the diagnostic writes a page in its mode words, and no shipped code read sets one. |
 
@@ -89,9 +89,9 @@ Mode table word, one per display ID, written through the mode port at byte addre
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BOOT_MODE_WORD_DID0` | 0x82000000 | established |  | Mode word written for display ID 0 at init. [binary] _Gr2XMAPInit1 and the PROM. Read with the page field at bits 31:27 it selects CLUT page 16, matching the text port base (inferred reading, see MODE_WORD). |
+| `BOOT_MODE_WORD_DID0` | 0x82000000 | software expectation |  | Mode word written for display ID 0 at init. [binary] _Gr2XMAPInit1 and the PROM. Read with the page field at bits 31:27 it selects CLUT page 16, matching the text port base (inferred reading, see MODE_WORD). |
 | `CHIP_COUNT` | 0x5 | established |  | Five XMAP5 chips per board. [public] Elan Graphics Technical Report 4.4.2 and the NetBSD memory map comment; [binary] the driver addresses only chip 0 and the broadcast window. |
-| `CLUT_ENTRIES` | 0x2000 | established |  | Colour table entries: 13 address bits, high byte masked with 0x1f. [binary] _Gr2XMAPInit3 clears entries 256 to 8191; Gr2TpMapcolor masks the index to the same five high bits. [public] NetBSD masks the same way. 24 bits per entry written as three bytes. |
+| `CLUT_ENTRIES` | 0x2000 | software expectation |  | Colour table entries: 13 address bits, high byte masked with 0x1f. [binary] _Gr2XMAPInit3 clears entries 256 to 8191; Gr2TpMapcolor masks the index to the same five high bits. [public] NetBSD masks the same way. 24 bits per entry written as three bytes. |
 | `MODE_ENTRIES` | 0x20 | established |  | Mode table entries, one per display ID. [binary] the retrace handler walks 32 entries and addresses entry n at byte address 4 * n. [public] Elan TR 4.4.1: up to 32 window styles. |
-| `TEXTPORT_CLUT_BASE` | 0x1000 | established |  | CLUT index of the text port's eight colours: 4096 plus the colour number. [binary] Gr2TpMapcolor adds 4096; _Gr2XMAPInit2 loads eight defaults at address 4096, which _Gr2XMAPInit3 then clears (the text port reloads through Gr2TpMapcolor). |
+| `TEXTPORT_CLUT_BASE` | 0x1000 | software expectation |  | CLUT index of the text port's eight colours: 4096 plus the colour number. [binary] Gr2TpMapcolor adds 4096; _Gr2XMAPInit2 loads eight defaults at address 4096, which _Gr2XMAPInit3 then clears (the text port reloads through Gr2TpMapcolor). |
 | `WINDOW_SIZE` | 0x20 | inferred |  | Bytes per chip window; chip n sits n windows after chip 0 and the broadcast window one step after chip 4. [public] The NetBSD memory map comment gives one span for the five chips. [binary] consistent: the retrace handler saves chip 0's address from its window and restores it through the broadcast window at the same register offsets, and chip 0's status is read at window offset 0x1c. |

@@ -1,11 +1,11 @@
 """generated from devices/bt457/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc
+input sha256 fd012ec8d8e021f7cc0db6d53e50b07c36bd2cc8afd589abba5603b5238b7869
 Brooktree Bt457 RAMDAC as wired on the Express board (three chips, one per colour)"""
 
 UNIT = 'bt457'
-REGISTERS = {'addr': {'offset': 0, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'palette': {'offset': 4, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'ctrl': {'offset': 8, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'overlay': {'offset': 12, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'addr': {'offset': 0, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'palette': {'offset': 4, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'ctrl': {'offset': 8, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'overlay': {'offset': 12, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}}
 WORDS = {'COMMAND': {'width': 8, 'grade': 'established'}}
 FIELDS = {'addr': {}, 'palette': {}, 'ctrl': {}, 'overlay': {}, 'COMMAND': {'mux_select': (7, 7), 'ram_enable': (6, 6), 'blink_rate': (5, 4), 'overlay1_blink': (3, 3), 'overlay0_blink': (2, 2), 'overlay1_display': (1, 1), 'overlay0_display': (0, 0)}}
 ENUMS = {}

@@ -1,11 +1,11 @@
 """generated from devices/clock/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22
+input sha256 83d3feef2e829f8d3d62a2914471b258c077eb99e4e228f224ea593500703dc6
 Express board configuration ports and pixel clock control"""
 
 UNIT = 'clock'
-REGISTERS = {'port0': {'offset': 442368, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port1': {'offset': 442372, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port2': {'offset': 442376, 'access': 'r', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port3': {'offset': 442380, 'access': 'r', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'data': {'offset': 442400, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'port0': {'offset': 442368, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'port1': {'offset': 442372, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'port2': {'offset': 442376, 'access': 'r', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'port3': {'offset': 442380, 'access': 'r', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'data': {'offset': 442400, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}}
 WORDS = {}
 FIELDS = {'port0': {'monitor_code_rev4': (7, 4), 'board_rev_n': (3, 0)}, 'port1': {'z_present_rev4': (5, 5), 'depth24_rev4': (4, 4), 'no_z_rev3': (3, 2), 'low2': (1, 0)}, 'port2': {'backend_rev_n': (3, 2), 'monitor_code_hi': (1, 0)}, 'port3': {'slot_c_empty': (5, 4), 'slot_b_empty': (3, 2), 'slot_a_empty': (1, 0)}, 'data': {'last': (1, 1), 'bit': (0, 0)}}
 ENUMS = {}

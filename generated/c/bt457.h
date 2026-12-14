@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc */
+/* input sha256 fd012ec8d8e021f7cc0db6d53e50b07c36bd2cc8afd589abba5603b5238b7869 */
 /* Brooktree Bt457 RAMDAC as wired on the Express board (three chips, one per
  * colour) */
 #ifndef BT457_GEN_H
@@ -19,7 +19,8 @@
  * palette, check the address wrapped to 0 then 1.
  */
 /* addr: rw8, reset unknown */
-#define BT457_ADDR_OFFSET                            0x0u /* established */
+/* software expectation */
+#define BT457_ADDR_OFFSET                            0x0u
 
 /*
  * Colour palette RAM data. The three chips are addressed separately, so the
@@ -36,50 +37,67 @@
  * 255 to unblank, after addr 4, in all three chips.
  */
 /* ctrl: rw8, reset unknown */
-#define BT457_CTRL_OFFSET                            0x8u /* established */
+/* software expectation */
+#define BT457_CTRL_OFFSET                            0x8u
 
 /*
  * Overlay colour data, entries 0 to 3 selected by addr. Init writes four bytes
  * 0 to 3 after setting addr to 0. [public] [binary]
  */
 /* overlay: rw8, reset unknown */
-#define BT457_OVERLAY_OFFSET                         0xcu /* established */
+/* software expectation */
+#define BT457_OVERLAY_OFFSET                         0xcu
 
 /*
  * Command register fields, from the datasheet. The board writes 0xc1.
  */
 /* word COMMAND: 8 bits */
 #define BT457_COMMAND_WIDTH                          8 /* established */
-#define BT457_COMMAND_MUX_SELECT_SHIFT               7 /* established */
+/* software expectation */
+#define BT457_COMMAND_MUX_SELECT_SHIFT               7
 #define BT457_COMMAND_MUX_SELECT_MASK                0x1u
 #define BT457_COMMAND_MUX_SELECT_INPLACE (BT457_COMMAND_MUX_SELECT_MASK << BT457_COMMAND_MUX_SELECT_SHIFT)
-#define BT457_COMMAND_RAM_ENABLE_SHIFT               6 /* established */
+/* software expectation */
+#define BT457_COMMAND_RAM_ENABLE_SHIFT               6
 #define BT457_COMMAND_RAM_ENABLE_MASK                0x1u
 #define BT457_COMMAND_RAM_ENABLE_INPLACE (BT457_COMMAND_RAM_ENABLE_MASK << BT457_COMMAND_RAM_ENABLE_SHIFT)
-#define BT457_COMMAND_BLINK_RATE_SHIFT               4 /* established */
+/* software expectation */
+#define BT457_COMMAND_BLINK_RATE_SHIFT               4
 #define BT457_COMMAND_BLINK_RATE_MASK                0x3u
 #define BT457_COMMAND_BLINK_RATE_INPLACE (BT457_COMMAND_BLINK_RATE_MASK << BT457_COMMAND_BLINK_RATE_SHIFT)
-#define BT457_COMMAND_OVERLAY1_BLINK_SHIFT           3 /* established */
+/* software expectation */
+#define BT457_COMMAND_OVERLAY1_BLINK_SHIFT           3
 #define BT457_COMMAND_OVERLAY1_BLINK_MASK            0x1u
 #define BT457_COMMAND_OVERLAY1_BLINK_INPLACE (BT457_COMMAND_OVERLAY1_BLINK_MASK << BT457_COMMAND_OVERLAY1_BLINK_SHIFT)
-#define BT457_COMMAND_OVERLAY0_BLINK_SHIFT           2 /* established */
+/* software expectation */
+#define BT457_COMMAND_OVERLAY0_BLINK_SHIFT           2
 #define BT457_COMMAND_OVERLAY0_BLINK_MASK            0x1u
 #define BT457_COMMAND_OVERLAY0_BLINK_INPLACE (BT457_COMMAND_OVERLAY0_BLINK_MASK << BT457_COMMAND_OVERLAY0_BLINK_SHIFT)
-#define BT457_COMMAND_OVERLAY1_DISPLAY_SHIFT         1 /* established */
+/* software expectation */
+#define BT457_COMMAND_OVERLAY1_DISPLAY_SHIFT         1
 #define BT457_COMMAND_OVERLAY1_DISPLAY_MASK          0x1u
 #define BT457_COMMAND_OVERLAY1_DISPLAY_INPLACE (BT457_COMMAND_OVERLAY1_DISPLAY_MASK << BT457_COMMAND_OVERLAY1_DISPLAY_SHIFT)
-#define BT457_COMMAND_OVERLAY0_DISPLAY_SHIFT         0 /* established */
+/* software expectation */
+#define BT457_COMMAND_OVERLAY0_DISPLAY_SHIFT         0
 #define BT457_COMMAND_OVERLAY0_DISPLAY_MASK          0x1u
 #define BT457_COMMAND_OVERLAY0_DISPLAY_INPLACE (BT457_COMMAND_OVERLAY0_DISPLAY_MASK << BT457_COMMAND_OVERLAY0_DISPLAY_SHIFT)
 
-#define BT457_ADDR_BLINK_MASK                        0x5u /* established */
-#define BT457_ADDR_COMMAND                           0x6u /* established */
+/* software expectation */
+#define BT457_ADDR_BLINK_MASK                        0x5u
+/* software expectation */
+#define BT457_ADDR_COMMAND                           0x6u
 #define BT457_ADDR_READ_MASK                         0x4u /* established */
-#define BT457_ADDR_TEST                              0x7u /* established */
-#define BT457_INIT_COMMAND                           0xc1u /* established */
-#define BT457_INIT_READ_MASK                         0x0u /* established */
-#define BT457_OVERLAY_ENTRIES                        0x4u /* established */
-#define BT457_PALETTE_ENTRIES                        0x100u /* established */
-#define BT457_UNBLANK_READ_MASK                      0xffu /* established */
+/* software expectation */
+#define BT457_ADDR_TEST                              0x7u
+/* software expectation */
+#define BT457_INIT_COMMAND                           0xc1u
+/* software expectation */
+#define BT457_INIT_READ_MASK                         0x0u
+/* software expectation */
+#define BT457_OVERLAY_ENTRIES                        0x4u
+/* software expectation */
+#define BT457_PALETTE_ENTRIES                        0x100u
+/* software expectation */
+#define BT457_UNBLANK_READ_MASK                      0xffu
 
 #endif /* BT457_GEN_H */

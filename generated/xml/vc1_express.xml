@@ -2,63 +2,63 @@
 <!-- generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f -->
+<!-- input sha256 743a658d7dbed19b4d50a93e98f682e0a0df63b9ec86b09d3b51c8b9c17e6cd6 -->
 <genxml unit="vc1_express" prefix="VC1X" title="VC1 video timing, cursor and display-ID controller on the Express board">
   <doc>The same LSI Logic part as the Indigo Entry board's VC1 (see the newport repository's VC1 page for shared facts) reached through a different port set: seven word-strided ports in the graphics window instead of the REX1 function selector. It runs video timing programs from an external SRAM, generates the hardware cursor, and produces a per-pixel display ID from run-length tables in the same SRAM. Offsets are from the graphics window base (physical 0x1f000000 on the Indigo); each port is the first byte of a 4-byte stride, the command and SRAM ports are half-words. Grades: established means read in full in the shipped Indigo driver archive or PROM, or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. [binary] marks a software expectation from a shipped binary, [public] a published document or public driver, [vendor-derived] a fact resting on the upstream headers only. Nothing was read on a board. Prose in devices/vc1-express/README.md.</doc>
-  <struct name="COMMAND" size="2" grade="established" register="yes" offset="0x6c040" access="rw" reset="unknown">
+  <struct name="COMMAND" size="2" grade="software expectation" register="yes" offset="0x6c040" access="rw" reset="unknown">
     <doc>Internal register data port. Set the address pair to an internal register number, then write half-words; the address advances by two after each (cursor x then y are written back to back from address 0x22). Reads of this port never occur in shipped code (revision comes through testreg). [binary] A qtest can discriminate: address 0x22, write two half-words, check the address pair reads back advanced by 4 (inferred).</doc>
   </struct>
   <struct name="XMAPMODE" size="1" grade="inferred" register="yes" offset="0x6c044" access="rw" reset="unknown">
     <doc>Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e, odd 0x40 to 0x7e), each written as two byte stores, high byte first. The kernel, PROM and X server never touch it because the Express XMAP5 chips hold the mode words. Established as the access protocol the diagnostics use [source]; the role is inferred from their names.</doc>
   </struct>
-  <struct name="SRAM" size="2" grade="established" register="yes" offset="0x6c048" access="rw" reset="unknown">
+  <struct name="SRAM" size="2" grade="software expectation" register="yes" offset="0x6c048" access="rw" reset="unknown">
     <doc>External SRAM data port. The SRAM is addressed by byte; each half-word transfer advances the address pair by two. Written from timing images and display-ID tables; read back by the dummy-ID builder and Gr2SetMonitor. [binary]</doc>
   </struct>
   <struct name="TESTREG" size="1" grade="established" register="yes" offset="0x6c04c" access="r" reset="unknown">
     <doc>Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored as the VC1 revision. gfxinfo decodes 1 as A and 2 as B and every captured Indigo prints B, so the Indigo's part reads 2 (inferred from the decode and the captures; no direct read). [binary]</doc>
-    <field name="revision" start="0" size="3" type="uint" grade="established"/>
+    <field name="revision" start="0" size="3" type="uint" grade="software expectation"/>
   </struct>
-  <struct name="ADDRLO" size="1" grade="established" register="yes" offset="0x6c050" access="rw" reset="unknown">
+  <struct name="ADDRLO" size="1" grade="software expectation" register="yes" offset="0x6c050" access="rw" reset="unknown">
     <doc>Low byte of the 16-bit address pair used by command and sram. Readable: the retrace shadow reads it back to save and restore the pair around interrupt-time use. [binary]</doc>
   </struct>
-  <struct name="ADDRHI" size="1" grade="established" register="yes" offset="0x6c054" access="rw" reset="unknown">
+  <struct name="ADDRHI" size="1" grade="software expectation" register="yes" offset="0x6c054" access="rw" reset="unknown">
     <doc>High byte of the address pair. Readable. [binary]</doc>
   </struct>
-  <struct name="SYSCTL" size="1" grade="established" register="yes" offset="0x6c058" access="rw" reset="unknown">
+  <struct name="SYSCTL" size="1" grade="software expectation" register="yes" offset="0x6c058" access="rw" reset="unknown">
     <doc>System control byte; readable (read-modify-write by the retrace handler and Gr2SetMonitor). Bit roles are NetBSD names [public] except as noted: 0 interrupt, 1 timing generator, 2 VC1 core, 3 display IDs, 4 cursor logic, 5 cursor display (established: toggled at retrace), 6 genlock (inferred), 7 video. Values seen: 1 at start, 3 during table loads, 0x0c final in the kernel, 0x3c final in the PROM. Bit 0 is the vertical-interrupt disable: set blocks the retrace latch, clear lets it set (the final values clear it; a comment on the value 1 in the IRIX source says it disables the interrupt) [binary][source]. qtest: with bit 0 set no retrace latch sets over a frame, with it clear one does.</doc>
     <field name="video" start="7" size="1" type="uint" grade="unknown"/>
     <field name="genlock" start="6" size="1" type="uint" grade="inferred"/>
-    <field name="cursor_display" start="5" size="1" type="uint" grade="established"/>
+    <field name="cursor_display" start="5" size="1" type="uint" grade="software expectation"/>
     <field name="cursor" start="4" size="1" type="uint" grade="inferred"/>
     <field name="did" start="3" size="1" type="uint" grade="inferred"/>
     <field name="core" start="2" size="1" type="uint" grade="inferred"/>
     <field name="timing" start="1" size="1" type="uint" grade="unknown"/>
     <field name="interrupt" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <constant name="CURSOR_X_THRESHOLD" value="0x20" grade="established"/>
+  <constant name="CURSOR_X_THRESHOLD" value="0x20" grade="software expectation"/>
   <constant name="REG_AUXVIDEO_MAP" value="0x62" grade="inferred"/>
-  <constant name="REG_BLACKOUT" value="0x60" grade="established"/>
-  <constant name="REG_BLACKOUT_ODD" value="0x61" grade="established"/>
+  <constant name="REG_BLACKOUT" value="0x60" grade="software expectation"/>
+  <constant name="REG_BLACKOUT_ODD" value="0x61" grade="software expectation"/>
   <constant name="REG_CURSOR_BX" value="0x27" grade="inferred"/>
   <constant name="REG_CURSOR_CC" value="0x2e" grade="inferred"/>
-  <constant name="REG_CURSOR_EP" value="0x20" grade="established"/>
+  <constant name="REG_CURSOR_EP" value="0x20" grade="software expectation"/>
   <constant name="REG_CURSOR_LY" value="0x28" grade="inferred"/>
   <constant name="REG_CURSOR_MODE" value="0x26" grade="inferred"/>
   <constant name="REG_CURSOR_RC" value="0x30" grade="inferred"/>
-  <constant name="REG_CURSOR_X" value="0x22" grade="established"/>
-  <constant name="REG_CURSOR_Y" value="0x24" grade="established"/>
+  <constant name="REG_CURSOR_X" value="0x22" grade="software expectation"/>
+  <constant name="REG_CURSOR_Y" value="0x24" grade="software expectation"/>
   <constant name="REG_CURSOR_YC" value="0x2a" grade="inferred"/>
-  <constant name="REG_DID_DIV" value="0x44" grade="established"/>
-  <constant name="REG_DID_END" value="0x42" grade="established"/>
-  <constant name="REG_DID_EP" value="0x40" grade="established"/>
+  <constant name="REG_DID_DIV" value="0x44" grade="software expectation"/>
+  <constant name="REG_DID_END" value="0x42" grade="software expectation"/>
+  <constant name="REG_DID_EP" value="0x40" grade="software expectation"/>
   <constant name="REG_DID_LP" value="0x46" grade="inferred"/>
   <constant name="REG_DID_LS_EP" value="0x48" grade="inferred"/>
-  <constant name="REG_DID_MOD" value="0x45" grade="established"/>
+  <constant name="REG_DID_MOD" value="0x45" grade="software expectation"/>
   <constant name="REG_DID_RC" value="0x4c" grade="inferred"/>
   <constant name="REG_DID_WC" value="0x4a" grade="inferred"/>
-  <constant name="REG_REVISION" value="0x5" grade="established"/>
-  <constant name="REG_VID_ENABLE" value="0x14" grade="established"/>
-  <constant name="REG_VID_EP" value="0x0" grade="established"/>
+  <constant name="REG_REVISION" value="0x5" grade="software expectation"/>
+  <constant name="REG_VID_ENABLE" value="0x14" grade="software expectation"/>
+  <constant name="REG_VID_EP" value="0x0" grade="software expectation"/>
   <constant name="REG_VID_FC" value="0x10" grade="inferred"/>
   <constant name="REG_VID_LC" value="0x2" grade="inferred"/>
   <constant name="REG_VID_LP" value="0x9" grade="inferred"/>
@@ -68,17 +68,17 @@
   <constant name="REG_VID_TSA" value="0x6" grade="inferred"/>
   <constant name="REG_VID_TSB" value="0x7" grade="inferred"/>
   <constant name="REG_VID_TSC" value="0x8" grade="inferred"/>
-  <constant name="SRAM_CURSOR_FRAME_TABLE" value="0x900" grade="established"/>
-  <constant name="SRAM_CURSOR_GLYPH" value="0xa00" grade="established"/>
-  <constant name="SRAM_CURSOR_LINE_LIST" value="0x400" grade="established"/>
-  <constant name="SRAM_DID_FRAME_TABLE" value="0xb00" grade="established"/>
-  <constant name="SRAM_DID_LINE_DEFAULT" value="0x1400" grade="established"/>
-  <constant name="SRAM_FRAME_TABLE" value="0x800" grade="established"/>
-  <constant name="SRAM_INTERLACED" value="0x9f0" grade="established"/>
-  <constant name="SRAM_LINE_LIST" value="0x0" grade="established"/>
-  <constant name="SRAM_SCREENWIDTH" value="0x9f2" grade="established"/>
-  <constant name="SYSCTL_CURSOR_DISPLAY" value="0x20" grade="established"/>
+  <constant name="SRAM_CURSOR_FRAME_TABLE" value="0x900" grade="software expectation"/>
+  <constant name="SRAM_CURSOR_GLYPH" value="0xa00" grade="software expectation"/>
+  <constant name="SRAM_CURSOR_LINE_LIST" value="0x400" grade="software expectation"/>
+  <constant name="SRAM_DID_FRAME_TABLE" value="0xb00" grade="software expectation"/>
+  <constant name="SRAM_DID_LINE_DEFAULT" value="0x1400" grade="software expectation"/>
+  <constant name="SRAM_FRAME_TABLE" value="0x800" grade="software expectation"/>
+  <constant name="SRAM_INTERLACED" value="0x9f0" grade="software expectation"/>
+  <constant name="SRAM_LINE_LIST" value="0x0" grade="software expectation"/>
+  <constant name="SRAM_SCREENWIDTH" value="0x9f2" grade="software expectation"/>
+  <constant name="SYSCTL_CURSOR_DISPLAY" value="0x20" grade="software expectation"/>
   <constant name="SYSCTL_GENSYNC" value="0x40" grade="inferred"/>
-  <constant name="SYSCTL_LOAD" value="0x3" grade="established"/>
-  <constant name="SYSCTL_VC1_DID" value="0xc" grade="established"/>
+  <constant name="SYSCTL_LOAD" value="0x3" grade="software expectation"/>
+  <constant name="SYSCTL_VC1_DID" value="0xc" grade="software expectation"/>
 </genxml>

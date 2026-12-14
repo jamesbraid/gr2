@@ -20,7 +20,7 @@
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":1984,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":1986,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flag-2-status-bit-1-when-it-rises-and-what-clears-it","grade":"named-only","row":1987,"section":"Finish flag 2 (status bit 1): when it rises, and what clears it","state":"To do"}
-{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":1988,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-software-expectation","grade":"named-only","row":1988,"section":"Bring-up order as shipped (software expectation)","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"understood","row":1989,"section":"What the shipped software gives, and where","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":1992,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":1995,"section":"What the context operands are","state":"To do"}
@@ -45,7 +45,7 @@
 {"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":2024,"section":"The GIO window and the PROM probe","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2025,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2026,"section":"Chips and what is known","state":"To do"}
-{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2027,"section":"Ports (established)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-software-expectation","grade":"named-only","row":2027,"section":"Ports (software expectation)","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2028,"section":"Chips and what is known","state":"To do"}
 {"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":2029,"section":"Initialisation as shipped","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2030,"section":"Chips and what is known","state":"To do"}
@@ -55,12 +55,12 @@
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2034,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2035,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2037,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2038,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-software-expectation","grade":"named-only","row":2038,"section":"Bring-up order as shipped (software expectation)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2039,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2040,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2042,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2045,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
-{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2047,"section":"Ports (established)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-software-expectation","grade":"named-only","row":2047,"section":"Ports (software expectation)","state":"To do"}
 {"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2050,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2051,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#bt457-the-three-colour-dacs-on-the-express-board","grade":"named-only","row":2052,"section":"Bt457: the three colour DACs on the Express board","state":"To do"}
@@ -90,7 +90,7 @@
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2148,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2150,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/host-contract.md#finish-flag-2-status-bit-1-when-it-rises-and-what-clears-it","grade":"named-only","row":2151,"section":"Finish flag 2 (status bit 1): when it rises, and what clears it","state":"To do"}
-{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2152,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-software-expectation","grade":"named-only","row":2152,"section":"Bring-up order as shipped (software expectation)","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"understood","row":2153,"section":"What the shipped software gives, and where","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#sources-and-grades","grade":"named-only","row":2156,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":2159,"section":"What the context operands are","state":"To do"}
@@ -117,7 +117,7 @@
 {"doc":"platforms/express/README.md#the-gio-window-and-the-prom-probe","grade":"named-only","row":2191,"section":"The GIO window and the PROM probe","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2192,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2193,"section":"Chips and what is known","state":"To do"}
-{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2194,"section":"Ports (established)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-software-expectation","grade":"named-only","row":2194,"section":"Ports (software expectation)","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2195,"section":"Chips and what is known","state":"To do"}
 {"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":2196,"section":"Initialisation as shipped","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2197,"section":"Chips and what is known","state":"To do"}
@@ -127,12 +127,12 @@
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2201,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2202,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2204,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2205,"section":"Bring-up order as shipped (established)","state":"To do"}
+{"doc":"platforms/express/display.md#bring-up-order-as-shipped-software-expectation","grade":"named-only","row":2205,"section":"Bring-up order as shipped (software expectation)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2206,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2207,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2209,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2212,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
-{"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2214,"section":"Ports (established)","state":"To do"}
+{"doc":"devices/vc1-express/README.md#ports-software-expectation","grade":"named-only","row":2214,"section":"Ports (software expectation)","state":"To do"}
 {"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2217,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2218,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#bt457-the-three-colour-dacs-on-the-express-board","grade":"named-only","row":2219,"section":"Bt457: the three colour DACs on the Express board","state":"To do"}

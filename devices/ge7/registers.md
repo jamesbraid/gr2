@@ -1,7 +1,7 @@
 <!-- generated from devices/ge7/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e30b0fdf775c51b8fdeab63c9fca6fbdcc7b0ebfdb6d0844c750cd3ef14767df -->
+<!-- input sha256 0e08e7f394fe2a09679401e69cccaf1f6135f0dbb4ed3dd46f7e2cb94185d774 -->
 
 # GE7 geometry engines: host window and microcode load registers
 
@@ -15,15 +15,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `shared_ram` | 0x0 | rw | 32 | 32767 |  | unknown | established |  |
-| `ucode_ready` | 0x1fffc | rw | 32 |  |  | unknown | established |  |
+| `shared_ram` | 0x0 | rw | 32 | 32767 |  | unknown | software expectation |  |
+| `ucode_ready` | 0x1fffc | rw | 32 |  |  | unknown | software expectation |  |
 | `slot0_ram` | 0x68000 | rw | 32 | 248 |  | unknown | inferred |  |
-| `ucode_d0` | 0x683e0 | rw | 32 |  |  | unknown | established |  |
-| `ucode_d1` | 0x683e4 | rw | 32 |  |  | unknown | established |  |
-| `ucode_d2` | 0x683e8 | rw | 32 |  |  | unknown | established |  |
-| `ucode_d3` | 0x683ec | rw | 32 |  |  | unknown | established |  |
+| `ucode_d0` | 0x683e0 | rw | 32 |  |  | unknown | software expectation |  |
+| `ucode_d1` | 0x683e4 | rw | 32 |  |  | unknown | software expectation |  |
+| `ucode_d2` | 0x683e8 | rw | 32 |  |  | unknown | software expectation |  |
+| `ucode_d3` | 0x683ec | rw | 32 |  |  | unknown | software expectation |  |
 | `revision` | 0x683f4 | rw | 32 |  |  | unknown | established |  |
-| `slot_ram` | 0x68400 | rw | 32 | 1792 |  | unknown | established |  |
+| `slot_ram` | 0x68400 | rw | 32 | 1792 |  | unknown | software expectation |  |
 
 ### Register `shared_ram`
 
@@ -59,7 +59,7 @@ Microword column 3. [binary] The loader writes record bytes 8 to 11 here; the ve
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:0 | `stored` | established |  |  |  |
+| 6:0 | `stored` | software expectation |  |  |  |
 
 ### Register `revision`
 
