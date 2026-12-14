@@ -9,6 +9,8 @@ Elan Graphics Technical Report, the public NetBSD `grtwo.c` and `grtworeg.h`), *
 established fact, not cited from QEMU pages). Offsets are from the graphics window base (physical `0x1f000000` on the
 Indigo). Nothing was read on a board.
 
+Also searched as: XMAP5, XMAP, XMAP7 (the later part on the Indy and Indigo2 video boards), Multimode Graphics Processor, MGP, window mapper, mode table, display mode word, colour lookup table, CLUT, colour map, `xmap[]`, `xmapall`, `GR2_XMAP`, `_Gr2XMAPInit1`, `Gr2SetDisplayMode`, `Gr2TpMapcolor`, `fifostatus`, `addrlo`, `addrhi`, `bytecnt`, `crc`, `xmaptest1`.
+
 ## What it is
 
 [public] Elan Graphics Technical Report 1.0, section 4.4.2: five Multimode Graphics Processors (XMAP5) receive the cursor
@@ -86,11 +88,7 @@ the pointer reads back advanced by one entry; the mode and misc increments are u
 - Bit 1 set means the FIFO has room for a burst: `_Gr2XMAPInit3` waits for it to be set before every 256-entry block of CLUT
   writes, giving up after 10000 microseconds and writing anyway. Established.
 - An idle chip therefore reads bit 0 clear and bit 1 set. A model that returns `0x02` always satisfies every shipped poll.
-- **[source]** The diagnostic program's XMAP5 test names bit 0 "empty", bit 1 "half full" and bit 2 "overflow" and gives the FIFO a depth of 512. Its own
-  use of bit 0 (it waits while the bit is set) matches the kernel's "busy", so the name describes the clear state; the kernel's use of bit 1 (wait for it to be
-  set before a burst) is the opposite of the name "half full", so that bit is probably active low. No shipped program reads bit 2. Grade: names and depth
-  established as the diagnostic's; the sense of bits 1 and 2 inferred.
-
+- **[source]** The diagnostic program's XMAP5 test names bit 0 "empty", bit 1 "half full" and bit 2 "overflow" and gives the FIFO a depth of 512 entries. Its uses fix the polarity of all three: before every chip access it waits while bit 0 is set (matching the kernel's "busy"); after a burst of writes it prints "Overflow" when bit 2 is **clear**; and the kernel waits for bit 1 to be **set** before a burst. So each bit reads 1 when the named condition is false: bit 0 set means not empty (busy), bit 1 set means not half full (room), bit 2 set means no overflow. An idle chip then reads bits 0, 1 and 2 as 0, 1, 1, that is `0x06`; the kernel only tests bits 0 and 1, so `0x02` satisfies every kernel poll and `0x06` satisfies the diagnostic too. Established [source] for the three uses; the active-low reading is inferred from them. An earlier version of this page said no shipped program reads bit 2: the diagnostic does.
 NetBSD [public] never polls it; `grtwo_wait_gfifo` waits on the INT2 FIFO line instead.
 
 ## Initialisation as shipped
@@ -172,13 +170,112 @@ therefore one mode-word write per window, applied at retrace.
 
 ## What a QEMU model needs
 
-Per chip: 32 mode words, 8192 CLUT entries of 3 bytes, a misc register file, an address pointer with CLUT auto-increment, a status
-register that reads `0x02`. Broadcast writes fan out to all five chips. For scan-out the model needs the mode word interpretation
-(the table above) and the per-pixel display ID from the [VC1](../vc1-express/README.md). Discriminating qtests: (a) broadcast write of
-`0x82000000` at address 0 then a per-chip read of nothing (no read path exists, so only the CLUT is observable through scan-out);
-(b) CLUT three-byte write increments the pointer; (c) status reads `0x02` idle.
+Per chip: 32 mode words, 8192 CLUT entries of 3 bytes, a misc register file, an address pointer that advances after a CLUT triple and after a mode word access, and a status register (`0x06` idle, `0x02` also passes the kernel). Broadcast writes fan out to all five chips. The diagnostic reads misc, mode, CLUT and the address pair back from each chip window ([Software expectations](#software-expectations)), so per-chip reads must return what was written. For scan-out the model needs the mode word interpretation (the table above) and the per-pixel display ID from the [VC1](../vc1-express/README.md). Discriminating qtests: (a) broadcast write of `0x82000000` at address 0, then read it back from each chip's `mode` port; (b) a CLUT three-byte write increments the pointer and reads back as three bytes; (c) status reads `0x06` idle.
 
 Open items: [questions/xmap5.md](../../questions/xmap5.md).
+
+## Reset values
+
+Unknown: no shipped program reads an XMAP5 register before writing it, so no source states what the mode table, the colour table, the misc bytes, the address pointer or the status register hold after power-on or reset; would be settled by reading the chips straight after power-on, before the PROM touches the board (hardware only, not planned). What software does: the PROM and kernel write mode entry 0 (`0x82000000`) and five misc bytes; the kernel also writes CLUT entries 256 to 8191 with zero. CLUT entries 0 to 255 and mode entries 1 to 31 are never written by shipped init, so a program that wants them defined must write them. The status register reads busy-clear and room-set when idle ([fifostatus](#fifostatus)).
+
+## Interrupts
+
+Not applicable as an interrupt source: the XMAP5 has no interrupt output used by software. The retrace interrupt is the VC1's ([retrace interrupt](../vc1-express/README.md#retrace-interrupt)); the XMAP5 only applies mode-table updates the driver writes at that interrupt ([Double-buffer swap](#double-buffer-swap)).
+
+## DMA
+
+Not applicable as DMA: the XMAP5 has no bus master and no DMA channel. The host writes it through the HQ2's display-bus path with CPU stores (one byte per port access, or a word to `mode`), and the chips sit behind a 512-entry write FIFO that the status register describes ([fifostatus](#fifostatus)). Pixel transfers do not touch it.
+
+## Byte order
+
+The `mode` port takes a 32-bit word; `misc`, `clut`, `addrlo`, `addrhi`, `fifostatus` are byte ports at the first byte of a word, as every other board port is ([host contract section 12](../../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus)). The board side of every narrow port is an 8-bit bus behind the HQ2, so a word store to `mode` is serialised into byte writes in an order no source states: unknown (would be settled by the HQ2 write path or a read of a mode word written with distinct bytes; the diagnostic reads back only patterns whose bytes are equal or zero). The mode word's bit numbering (31:27 is the pixel page) is in value terms, so it is the same for a big-endian CPU; whether a little-endian narrow access reaches the chip is the open byte-lane question of the host contract. The CLUT order within an entry is red, green, blue as written by the drivers; the diagnostic writes three equal bytes, so it does not discriminate the read order.
+
+## Error behaviour
+
+- **Write FIFO overflow.** The status bit 2 reads 0 after an overflow (the diagnostic prints "Overflow" then). What the chip does with a write while the FIFO is full (stall the bus, drop the write or overwrite) is unknown; the kernel never writes without a bit-0 or bit-1 wait first, and the diagnostic waits on bit 0. Would be settled by writing a burst beyond 512 entries on a board; marked unknown and the model never sets overflow.
+- **Out-of-range pointers.** Address bytes are masked by the drivers (`addrhi` to five bits). The diagnostic reports a write past the misc range (0 to 6), the mode range (0 to `0x7f` as a byte address) or the CLUT range (0 to `0x1fff`) as a test error; what the chip does with such a write is unknown.
+- **Read-only registers.** The diagnostic refuses writes to `fifostatus`, `bytecount` and `crc` ("read only"). A model should ignore them.
+- **Reads of the broadcast window** are never made by any shipped program; the result is unknown.
+- **Rejected values:** no mode word value is rejected by any code; unknown whether the chip ignores any field.
+
+## Timing and ordering
+
+- **Before touching a chip,** every driver waits for status bit 0 to clear (bounded in `Gr2BlankScreen`, 10000 polls of 1 microsecond; unbounded in the retrace handler and gamma writer). The kernel's CLUT clear waits for bit 1 before each 256-entry block (10000 microseconds, then writes anyway).
+- **Set the pointer first.** The address pair is written before the first data byte or word; the pointer is then advanced by the chip ([above](#the-address-pair-and-the-three-data-ports)).
+- **Single-chip accesses in the diagnostic wait for vertical blanking.** Before every access to one chip's window (not the broadcast window) the diagnostic polls the VC1 internal register it names `GR2_CUR_YC` (read as the current line count; its variable is `lncount`) and proceeds only when the count is at or above 1059 or at or below 29 (its constants `1059` for the start of the front porch and `34` for the end of the back porch less 5). Established [source] for the loop; the reason (an access during active video disturbs the picture, or the mode table is only safe to read then) is not stated and is unknown. The shipped drivers write only the broadcast window, and only after the status poll, with the double-buffer mode writes done in the retrace handler.
+- **Mode updates land at retrace** for double-buffered windows ([Double-buffer swap](#double-buffer-swap)); a program that writes a window's mode outside the handler takes effect when the chip applies the write (immediately as far as any source shows).
+- **Clock:** 25 MHz per chip (Technical Report). Whether a mode word takes effect on the next pixel or the next line after the write is unknown.
+
+## Revision differences
+
+- **XMAP5 and XMAP7.** The Indy XZ video board and the later board generation carry a part the schematic and the diagnostic's location table call XMAP7, with different board positions; the diagnostic treats the five chips the same way for the later boards and uses one set of `U` numbers per generation ([Board wiring](#board-wiring)). Behavioural differences between the two parts are unknown; would be settled by the XMAP7 data sheet.
+- **Revision register.** The diagnostic's read of the `crc` port is labelled "crc register or revision": the port may return a chip revision when read. No program prints it, and no value is known; would be settled by reading `+0x6c10c` on a board. `gfxinfo` prints no XMAP revision.
+- **Count per variant.** Five on every board the drivers handle (inferred for XS, XS24 and XZ, established for the Elan). The Indy XZ video board schematic draws five channels of the later part.
+- Nothing in the kernel branches on the XMAP revision.
+
+## Software expectations
+
+- **IRIX kernel:** broadcast-window writes only; chip 0's status polled; chip 0's address pair saved and restored around the retrace handler; mode, CLUT and address as in [Every access](#every-access-to-the-status-address-data-and-mode-ports).
+- **PROMs:** the same three-step init (4.0.5D only the first step) plus the text port's two console colours.
+- **X server:** builds mode words from window records and asks the kernel to apply them; writes cursor and overlay colours as ordinary CLUT entries ([Mode word](#mode-word)).
+- **Diagnostic program** (the only reader of per-chip ports) expects, per chip and also through the broadcast window: the address pair reads back what was written (low byte 0 to 255, high byte 0 to 31); the pointer advances by 4 after each `mode` access and by one after each three CLUT bytes (reading `mode` 64 times carries the low byte into the high byte); misc takes 6 bytes where byte index 3 keeps 4 bits and index 4 keeps 5 bits (the popup page and cursor value, read back masked) and the rest all 8 bits; each of the 32 mode words reads back what was written; each CLUT entry reads back three equal bytes written; `fifostatus`, `bytecount` and `crc` are read-only. [source] `xmaptest1.c` and its header; established as the diagnostic's expectation, **inferred** as hardware behaviour. Whether a read of `mode` also advances the pointer is inferred from the loop that carries the high byte by reading it.
+- **NetBSD:** loads colours 0 to 7 via the pointer; not evidence for the other behaviour.
+
+## Pixel formats and arithmetic
+
+The mode word fields and pixel modes are in [Mode word](#mode-word): pixel modes (4, 8, 12, 16, 24 bit), colour-index, direct RGB, colour-index multimode and blackout formats, overlay and underlay enables, popup and auxiliary pages. The colour table is 24 bits per entry (red, green, blue, 8 bits each) with 8192 entries; the Technical Report gives the 12-bit-in, 24-bit-out colour-index path and the precedence cursor over overlay over image. Plane layout and bank interleave: [RE3 plane packing](../re3/README.md#plane-packing-and-bank-interleave). No rounding or arithmetic is done by the chip beyond selection: a pixel is routed or looked up, never computed on, as far as any source shows (inferred).
+
+## Algorithms
+
+- **Precedence:** cursor over overlay and underlay over image planes, as stated by the Technical Report ([What it is](#what-it-is)). The finer rules (which overlay bit enables which plane, popup override, alternate video) are in [questions/xmap5.md](../../questions/xmap5.md).
+- **CRC:** a `crc` port exists and is read-only per the diagnostic. Unknown: the polynomial, the data it covers (pixel stream, CLUT, or configuration) and when it is cleared; would be settled by the XMAP5 data sheet, or reading `crc` before and after a frame of known pixels on a board.
+- No hash, filter or other algorithm is documented.
+
+## Errata and driver workarounds
+
+- **NetBSD's broadcast address alias** `+0x6c190` and `+0x6c194` is chip 4's window, not the broadcast window; the IRIX driver uses `+0x6c1b0` and `+0x6c1b4`. A driver relying on NetBSD's alias loads colours only into chip 4 unless every chip's pointer is already 0 ([Addressing](#addressing-five-windows-and-a-broadcast-window)).
+- **The kernel's CLUT clear skips index 0 to 255** and the PROM clears none; so a colour read there after boot is whatever power-on left.
+- **Diagnostic blanking wait** for single-chip accesses ([Timing](#timing-and-ordering)): the vendor works around something here; the reason is not stated.
+- No other XMAP5 erratum or workaround is recorded in the kernel, the PROMs, the diagnostic source or the PROM library source. Unknown whether any exist; would be settled by the chip errata list (not held).
+
+## Board wiring
+
+- **Windows:** chip n at `+0x6c100 + 0x20 * n`, the broadcast window at `+0x6c1a0`, with an 8-bit register select in window offset bits 4:2 ([Addressing](#addressing-five-windows-and-a-broadcast-window)). On the VB-3 video board schematic the decode is by the display-bus device number (devices 8 to 12 are the five XMAP chips, 13 all five together) and the registers are the 3-bit command ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); that board is another topology and has the later XMAP7. Writes to the chips go through two 9-bit FIFOs there, which explains the status register.
+- **Which pixel column goes to which chip:** inferred as `x mod 5`: the diagnostic's VRAM location code assigns column `x` to bank `x mod 5`, and the five chips follow the five banks ([RE3 plane packing](../re3/README.md#plane-packing-and-bank-interleave)).
+- **Board positions** (diagnostic failure reports [source]): on the Indigo's video board, chips 0 to 4 are `U16`, `U15`, `U14`, `U1`, `U17`; on the later video board generation (called VB2 there) `U8`, `U31`, `U7`, `U30`, `U6` (the XMAP7 part), with another set for Indy.
+- **Outputs:** the five chips feed the three Bt457 DACs, one per colour component, which multiplex the five pixel streams 5:1 ([Bt457](../bt457/README.md)); no interrupt pin.
+- **Flat-panel stores** to each chip's status offset (`+0x1c`) happen on the later hosts only: see [Every access](#every-access-to-the-status-address-data-and-mode-ports).
+
+## Adjacent window `+0x6c1c0` to `+0x6c1fc`
+
+Not an XMAP5 register. On the Indy and Indigo2 kernels `+0x6c1c0` (data) and `+0x6c1c4` (control) are a byte-wide I2C controller for the flat-panel adapter ([ip22-startup.md](../../platforms/express/ip22-startup.md#the-i2c-window)). NetBSD labels two chips "Kaleidoscope" in the same range, and the Indigo diagnostic accesses `+0x6c1c0` to `+0x6c1fc` heavily; what is at these addresses on an Indigo board is unknown. Would be settled by the diagnostic's code at those accesses read in full (not yet traced) or the Indigo's own board set. Moved from the RE3 question list.
+
+## Open items moved from the question list
+
+- **Pointer advance after a mode or misc access** (was question 2, first half): answered above: the diagnostic assumes a word access to `mode` advances the pointer by 4, and misc advances by one per byte; both are the diagnostic's expectation (inferred for hardware). The cursor colours' role (second half) stays open below.
+- **FIFO depth and write stalls** (was question 4): the depth is the diagnostic's 512 entries; what a write to a full FIFO does is unknown with the route in [Error behaviour](#error-behaviour); no software route exists.
+- **`crc` port; the sixth misc byte** (was question 3): the diagnostic sizes misc at six bytes and refuses writes past index 6, so a sixth byte (and possibly a seventh) exists; no program names or uses them. Unknown; route: `ide.IP20`'s misc test is read here, nothing more, and the XMAP5 data sheet is not held. The `crc` port is read-only and may hold a revision ([Revision differences](#revision-differences)).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Addressing: five windows and a broadcast window](#addressing-five-windows-and-a-broadcast-window) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Initialisation as shipped](#initialisation-as-shipped) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Review (2026-11-23)
 

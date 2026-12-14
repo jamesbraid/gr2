@@ -1,7 +1,7 @@
 // @generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a3ae4415635c74b4ea2e6ed3456ce65a38f3c1efd9e9288d8614427fef7f9c11
+// input sha256 93e796020177f724f84ed3a07422714f884cd7ac172570f54d90d79e122df819
 // XMAP5 multimode colour mapper (five per Express board)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -22,7 +22,7 @@ pub mod clut {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x8;
 }
-/// Named CRC by NetBSD. Never accessed by the Indigo driver or PROM. Unknown. (unknown)
+/// Named CRC by NetBSD. Never accessed by the Indigo driver or PROM. The diagnostic can read it (its debug text calls it the crc register or revision) an (unknown)
 pub mod crc {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xc;
@@ -37,7 +37,7 @@ pub mod addrhi {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x14;
 }
-/// Named byte count by NetBSD. Never accessed by shipped drivers. Unknown. (unknown)
+/// Named byte count by NetBSD. Never accessed by shipped drivers; the diagnostic can read it (printed in decimal) and refuses writes (read only). What it (unknown)
 pub mod bytecount {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x18;
@@ -46,7 +46,7 @@ pub mod bytecount {
 pub mod fifostatus {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1c;
-    pub mod overflow { // bits 2:2, unknown
+    pub mod no_overflow { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

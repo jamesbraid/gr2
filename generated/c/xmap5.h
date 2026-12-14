@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a3ae4415635c74b4ea2e6ed3456ce65a38f3c1efd9e9288d8614427fef7f9c11 */
+/* input sha256 93e796020177f724f84ed3a07422714f884cd7ac172570f54d90d79e122df819 */
 /* XMAP5 multimode colour mapper (five per Express board) */
 #ifndef XMAP5_GEN_H
 #define XMAP5_GEN_H
@@ -19,9 +19,13 @@
  * address 3 a popup page value and the byte at address 4 a cursor value (its
  * colour test sets address 3 and writes those two in turn); the sixth byte is
  * unnamed. The init writes 14 at address 3 and 0 at address 4, while the
- * diagnostic uses 0 and 15. Reads never occur in shipped code.
+ * diagnostic uses 0 and 15. The shipped kernel and PROMs never read it; the
+ * diagnostic reads all bytes back per chip, expecting byte 3 to keep 4 bits and
+ * byte 4 to keep 5 bits and refusing a write past index 6, so the port is
+ * readable and the sixth byte exists (index 5; a seventh is allowed by its
+ * range check). [source] diagnostic XMAP test.
  */
-/* misc: w8, reset unknown */
+/* misc: rw8, reset unknown */
 #define XMAP5_MISC_OFFSET                            0x0u /* inferred */
 
 /*
@@ -31,11 +35,16 @@
  * mode-table test assumes a write advances the address by 4 (its own comment
  * says to assume it); no shipped driver depends on it, since the driver sets
  * the address before every write, so the advance is a software expectation and
- * not shown by any shipped code. A qtest can discriminate: write 0x82000000 at
- * address 0 through the broadcast window and read nothing back (no read path);
- * write through the broadcast window and check all five chips were updated.
+ * not shown by any shipped code. The diagnostic also reads the word back per
+ * chip (it compares the read with the pattern written) and reads the port 64
+ * times to carry the low address byte into the high byte, so the port is
+ * readable and a read is expected to advance the address by 4 as well
+ * (inferred; [source] diagnostic XMAP test). A qtest can discriminate: write
+ * 0x82000000 at address 0 through the broadcast window and read it back from
+ * each chip; write through the broadcast window and check all five chips were
+ * updated.
  */
-/* mode: w32, reset unknown */
+/* mode: rw32, reset unknown */
 #define XMAP5_MODE_OFFSET                            0x4u /* established */
 
 /*
@@ -43,15 +52,21 @@
  * addrlo = n & 0xff; three byte writes (red, green, blue) store one entry and
  * the address then advances to the next entry (the init clear writes 7936
  * entries from address 256 without resetting the address). [binary] Writes
- * while the status busy bit is set are avoided by the callers. A qtest can
- * discriminate: set address 4096, write three bytes, set address 4096 again,
- * write three more and check entry 4097 was not touched.
+ * while the status busy bit is set are avoided by the callers. The diagnostic
+ * reads an entry back as three consecutive byte reads and expects the bytes it
+ * wrote, so the port is readable with the same advance ([source] diagnostic
+ * XMAP test; inferred for hardware). A qtest can discriminate: set address
+ * 4096, write three bytes, set address 4096 again, write three more and check
+ * entry 4097 was not touched.
  */
-/* clut: w8, reset unknown */
+/* clut: rw8, reset unknown */
 #define XMAP5_CLUT_OFFSET                            0x8u /* established */
 
 /*
- * Named CRC by NetBSD. Never accessed by the Indigo driver or PROM. Unknown.
+ * Named CRC by NetBSD. Never accessed by the Indigo driver or PROM. The
+ * diagnostic can read it (its debug text calls it the crc register or revision)
+ * and refuses writes (read only). What it returns is unknown. [source]
+ * diagnostic XMAP test.
  */
 /* crc: rw8, reset unknown */
 #define XMAP5_CRC_OFFSET                             0xcu /* unknown */
@@ -72,7 +87,9 @@
 #define XMAP5_ADDRHI_OFFSET                          0x14u /* established */
 
 /*
- * Named byte count by NetBSD. Never accessed by shipped drivers. Unknown.
+ * Named byte count by NetBSD. Never accessed by shipped drivers; the diagnostic
+ * can read it (printed in decimal) and refuses writes (read only). What it
+ * counts is unknown. [source] diagnostic XMAP test.
  */
 /* bytecount: rw8, reset unknown */
 #define XMAP5_BYTECOUNT_OFFSET                       0x18u /* unknown */
@@ -83,16 +100,19 @@
  * and DAC writes (Gr2BlankScreen, Gr2SetGammaRamp, the retrace swap; 10 ms
  * bound in the first). Bit 1 set means room for a burst: _Gr2XMAPInit3 waits up
  * to 10 ms for it to be set before each 256-entry block. An idle FIFO therefore
- * reads bit 1 set and bit 0 clear. [binary] Bit 2 (overflow) is
- * [vendor-derived] only. A qtest can discriminate: read after reset has bit 0
- * clear and bit 1 set; during a burst of colour writes bit 0 may be observed
- * set.
+ * reads bit 1 set and bit 0 clear. [source] The diagnostic prints Overflow when
+ * bit 2 is clear after a burst, so bit 2 reads 1 when there is no overflow, and
+ * its names for bits 0 and 1 (empty, half full) fit active-low flags; an idle
+ * chip reads 0x06 (inferred), and 0x02 also passes every kernel poll. FIFO
+ * depth 512 entries per the diagnostic header. A qtest can discriminate: read
+ * after reset has bit 0 clear and bits 1 and 2 set; during a burst of colour
+ * writes bit 0 may be observed set.
  */
 /* fifostatus: r8, reset unknown */
 #define XMAP5_FIFOSTATUS_OFFSET                      0x1cu /* established */
-#define XMAP5_FIFOSTATUS_OVERFLOW_SHIFT              2 /* unknown */
-#define XMAP5_FIFOSTATUS_OVERFLOW_MASK               0x1u
-#define XMAP5_FIFOSTATUS_OVERFLOW_INPLACE (XMAP5_FIFOSTATUS_OVERFLOW_MASK << XMAP5_FIFOSTATUS_OVERFLOW_SHIFT)
+#define XMAP5_FIFOSTATUS_NO_OVERFLOW_SHIFT           2 /* inferred */
+#define XMAP5_FIFOSTATUS_NO_OVERFLOW_MASK            0x1u
+#define XMAP5_FIFOSTATUS_NO_OVERFLOW_INPLACE (XMAP5_FIFOSTATUS_NO_OVERFLOW_MASK << XMAP5_FIFOSTATUS_NO_OVERFLOW_SHIFT)
 #define XMAP5_FIFOSTATUS_ROOM_SHIFT                  1 /* established */
 #define XMAP5_FIFOSTATUS_ROOM_MASK                   0x1u
 #define XMAP5_FIFOSTATUS_ROOM_INPLACE (XMAP5_FIFOSTATUS_ROOM_MASK << XMAP5_FIFOSTATUS_ROOM_SHIFT)

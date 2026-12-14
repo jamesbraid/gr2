@@ -56,7 +56,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2037,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2038,"section":"Bring-up order as shipped (established)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2039,"section":"4. Swap, flush and finish","state":"To do"}
-{"doc":"devices/xmap5/README.md#the-address-pair-and-the-three-data-ports","grade":"named-only","row":2040,"section":"The address pair and the three data ports","state":"To do"}
+{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2040,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2042,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2045,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2047,"section":"Ports (established)","state":"To do"}
@@ -64,7 +64,7 @@
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2051,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":2052,"section":"Identity and count","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2053,"section":"Cursor","state":"To do"}
-{"doc":"devices/xmap5/README.md#addressing-five-windows-and-a-broadcast-window","grade":"named-only","row":2054,"section":"Addressing: five windows and a broadcast window","state":"To do"}
+{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2054,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2055,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
 {"doc":"platforms/express/quick-answers.md#tokens-and-slots","grade":"named-only","row":2056,"section":"Tokens and slots","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2058,"section":"What the shipped software gives, and where","state":"To do"}
@@ -127,7 +127,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2204,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2205,"section":"Bring-up order as shipped (established)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2206,"section":"4. Swap, flush and finish","state":"To do"}
-{"doc":"devices/xmap5/README.md#the-address-pair-and-the-three-data-ports","grade":"named-only","row":2207,"section":"The address pair and the three data ports","state":"To do"}
+{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2207,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2209,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2212,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2214,"section":"Ports (established)","state":"To do"}
@@ -135,7 +135,7 @@
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2218,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":2219,"section":"Identity and count","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2220,"section":"Cursor","state":"To do"}
-{"doc":"devices/xmap5/README.md#addressing-five-windows-and-a-broadcast-window","grade":"named-only","row":2221,"section":"Addressing: five windows and a broadcast window","state":"To do"}
+{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2221,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2222,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
 {"doc":"platforms/express/quick-answers.md#tokens-and-slots","grade":"named-only","row":2223,"section":"Tokens and slots","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2225,"section":"What the shipped software gives, and where","state":"To do"}
