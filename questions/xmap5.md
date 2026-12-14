@@ -12,7 +12,7 @@ not yet read, `expInstallOverlayMap` and `expInstallPupMap` (which write overlay
 
 ## 2. The cursor colours' role
 
-The three cursor colour entries at CLUT `0x1c01` to `0x1c03` are written by the X server (`0x1c01` foreground, `0x1c02` background as written by the server, 2026-12-10, see the VC1 page; which pixels use which entry stays inferred); that the XMAP uses exactly those as its cursor table is inferred. The pointer-advance half of this question is answered in [devices/xmap5](../devices/xmap5/README.md#software-expectations). Next: `ide.IP20`'s XMAP test, for the table's role.
+The three cursor colour entries at CLUT `0x1c01` to `0x1c03` are written by the X server (`0x1c01` foreground, `0x1c02` background as written by the server, 2026-12-10, see the VC1 page; which pixels use which entry stays inferred); that the XMAP uses exactly those as its cursor table is inferred (the XMAP9 specification's four-entry, zero-is-transparent cursor map has the same shape, [XMAP9 comparison](../devices/xmap5/README.md#the-xmap9-specification-compared)). The pointer-advance half of this question is answered in [devices/xmap5](../devices/xmap5/README.md#software-expectations). Next: `ide.IP20`'s XMAP test, for the table's role.
 
 ## 5. Chip count on XS, XS24 and XZ
 
