@@ -1,7 +1,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 83d3feef2e829f8d3d62a2914471b258c077eb99e4e228f224ea593500703dc6 -->
+<!-- input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 -->
 
 # Express board configuration ports and pixel clock control
 
@@ -15,11 +15,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `port0` | 0x6c000 | rw | 8 |  |  | unknown | software expectation |  |
-| `port1` | 0x6c004 | rw | 8 |  |  | unknown | software expectation |  |
-| `port2` | 0x6c008 | r | 8 |  |  | unknown | software expectation |  |
-| `port3` | 0x6c00c | r | 8 |  |  | unknown | software expectation |  |
-| `data` | 0x6c020 | w | 8 |  |  | unknown | software expectation |  |
+| `port0` | 0x6c000 | rw | 8 |  |  | unknown | established |  |
+| `port1` | 0x6c004 | rw | 8 |  |  | unknown | established |  |
+| `port2` | 0x6c008 | r | 8 |  |  | unknown | established |  |
+| `port3` | 0x6c00c | r | 8 |  |  | unknown | established |  |
+| `data` | 0x6c020 | w | 8 |  |  | unknown | established |  |
 
 ### Register `port0`
 
@@ -27,8 +27,8 @@ Read: board revision and, on revision 4 and up, the monitor code. Bits 3:0 read 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `monitor_code_rev4` | software expectation |  |  |  |
-| 3:0 | `board_rev_n` | software expectation |  |  |  |
+| 7:4 | `monitor_code_rev4` | established |  |  |  |
+| 3:0 | `board_rev_n` | established |  |  |  |
 
 ### Register `port1`
 
@@ -36,10 +36,10 @@ Read below revision 4: bit 0 is monitor code bit 0; bits 3:2 both set mean no Z 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `z_present_rev4` | software expectation |  |  |  |
-| 4 | `depth24_rev4` | software expectation |  |  |  |
-| 3:2 | `no_z_rev3` | software expectation |  |  |  |
-| 1:0 | `low2` | software expectation |  |  |  |
+| 5 | `z_present_rev4` | established |  |  |  |
+| 4 | `depth24_rev4` | established |  |  |  |
+| 3:2 | `no_z_rev3` | established |  |  |  |
+| 1:0 | `low2` | established |  |  |  |
 
 ### Register `port2`
 
@@ -47,8 +47,8 @@ Board revision below 4 only. Bits 3:2 read back inverted as the backend revision
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:2 | `backend_rev_n` | software expectation |  |  |  |
-| 1:0 | `monitor_code_hi` | software expectation |  |  |  |
+| 3:2 | `backend_rev_n` | established |  |  |  |
+| 1:0 | `monitor_code_hi` | established |  |  |  |
 
 ### Register `port3`
 
@@ -56,9 +56,9 @@ Board revision below 4 only: frame-buffer memory slot presence; a slot is empty 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:4 | `slot_c_empty` | software expectation |  |  |  |
-| 3:2 | `slot_b_empty` | software expectation |  |  |  |
-| 1:0 | `slot_a_empty` | software expectation |  |  |  |
+| 5:4 | `slot_c_empty` | established |  |  |  |
+| 3:2 | `slot_b_empty` | established |  |  |  |
+| 1:0 | `slot_a_empty` | established |  |  |  |
 
 ### Register `data`
 
@@ -66,19 +66,19 @@ Pixel clock serial or command port. Board revision below 4: 17 command bytes. Re
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `last` | software expectation |  |  |  |
-| 0 | `bit` | software expectation |  |  |  |
+| 1 | `last` | established |  |  |  |
+| 0 | `bit` | established |  |  |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BOARD_REV_SPLIT` | 0x4 | software expectation |  | Board revisions below 4 and 4 and above are decoded and clocked differently. [binary] Gr2Probe and Gr2StartClock both compare the board revision (inverted low nibble of port0) with 4. |
-| `COMMAND_BYTES_REV3` | 0x11 | software expectation |  | Board revision below 4: a clock load is 17 command bytes written one at a time to data. [binary] Gr2StartClock; the same table is in the 4.0.5D PROM. |
-| `EXTRA_BYTE_REV3` | 0xa5 | software expectation |  | Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role unknown. [binary] |
+| `BOARD_REV_SPLIT` | 0x4 | established |  | Board revisions below 4 and 4 and above are decoded and clocked differently. [binary] Gr2Probe and Gr2StartClock both compare the board revision (inverted low nibble of port0) with 4. |
+| `COMMAND_BYTES_REV3` | 0x11 | established |  | Board revision below 4: a clock load is 17 command bytes written one at a time to data. [binary] Gr2StartClock; the same table is in the 4.0.5D PROM. |
+| `EXTRA_BYTE_REV3` | 0xa5 | established |  | Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role unknown. [binary] |
 | `LOAD_REV3` | 0x40 | inferred |  | Written to port1 after the 17 command bytes on board revisions below 4 (0x41 when the timing file is interlaced). Role inferred. [binary] Gr2StartClock, Gr2SetMonitor. |
 | `SEL_60HZ` | 0x1 | inferred |  | The value written is established [binary]; the meaning is inferred. Written to port0 before the clock load on board revisions below 4, for every monitor code except 1 and 6: selects the 107.352 MHz crystal (the 60 Hz timing). Role: the IRIX PROM library names the 107.352 MHz crystal at this write [source]; the same 17 command bytes are loaded for the 60 Hz and 72 Hz files because they configure the separate programmable clock. [binary] Gr2StartClock. |
 | `SEL_72HZ` | 0x2 | inferred |  | The value written is established [binary]; the meaning is inferred. Selector written to port0 for monitor code 1 on board revisions below 4; the 72 Hz timing file carries 2. Selects the 132 MHz crystal (so named) by the source comments [source: PROM library comment and the IDE diagnostics' clock-select help]; the oscillator on the one photographed VB1 is marked 130 MHz. [binary] Gr2StartClock. |
 | `SEL_OTHER` | 0x4 | inferred |  | The value written is established [binary]; the meaning is inferred. Selector carried by the 30 Hz, 50 Hz, ccir, NTSC, PAL, presenter, rs343a and iris3k timing files (the 48 Hz and st492 files carry 1, 60 Hz 1, 72 Hz 2). Selects the programmable clock, which the IDE diagnostics' clock-select help calls the back end revision 1 programmable clock [source]. The 4.0.5D PROM also writes 4 when the backend revision byte is 1 [binary]. |
-| `SEL_REV4` | 0x7 | software expectation |  | Written to port0 before a 56-bit clock load on board revisions 4 and up. [binary] Gr2StartClock and Gr2SetMonitor. |
-| `SERIAL_BYTES_REV4` | 0x7 | software expectation |  | Board revision 4 and up: a clock load is 7 bytes sent least significant bit first as 56 single-bit writes to data; the final bit also carries bit 1. [binary] Gr2StartClock and Gr2SetMonitor; the 4.0.5G PROM holds the two 7-byte tables, the 4.0.5D PROM does not. |
+| `SEL_REV4` | 0x7 | established |  | Written to port0 before a 56-bit clock load on board revisions 4 and up. [binary] Gr2StartClock and Gr2SetMonitor. |
+| `SERIAL_BYTES_REV4` | 0x7 | established |  | Board revision 4 and up: a clock load is 7 bytes sent least significant bit first as 56 single-bit writes to data; the final bit also carries bit 1. [binary] Gr2StartClock and Gr2SetMonitor; the 4.0.5G PROM holds the two 7-byte tables, the 4.0.5D PROM does not. |

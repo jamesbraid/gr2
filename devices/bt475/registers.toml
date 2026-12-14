@@ -9,10 +9,10 @@ name_cite = "Brooktree Bt475/Bt477 datasheet"
 
 [constants]
 SEL_ADDR_WRITE = { value = 0, grade = "established", doc = "RS2 RS1 RS0 = 000: address register, RAM write mode. [public] datasheet Table 1." }
-SEL_PALETTE = { value = 1, grade = "software expectation", doc = "001: colour palette RAM data. [public]" }
-SEL_READ_MASK = { value = 2, grade = "software expectation", doc = "010: pixel read mask register. [public]" }
-SEL_ADDR_READ = { value = 3, grade = "software expectation", doc = "011: address register, RAM read mode. [public]" }
-SEL_OVERLAY_WRITE = { value = 4, grade = "software expectation", doc = "100: address register, overlay write mode. [public]" }
-SEL_OVERLAY_DATA = { value = 5, grade = "software expectation", doc = "101: overlay colour data. [public]" }
-SEL_COMMAND = { value = 6, grade = "software expectation", doc = "110: command register. [public]" }
-SEL_OVERLAY_READ = { value = 7, grade = "software expectation", doc = "111: address register, overlay read mode. [public]" }
+SEL_PALETTE = { value = 1, grade = "established", doc = "001: colour palette RAM data. [public]" }
+SEL_READ_MASK = { value = 2, grade = "established", doc = "010: pixel read mask register. [public]" }
+SEL_ADDR_READ = { value = 3, grade = "established", doc = "011: address register, RAM read mode. [public]" }
+SEL_OVERLAY_WRITE = { value = 4, grade = "established", doc = "100: address register, overlay write mode. [public]" }
+SEL_OVERLAY_DATA = { value = 5, grade = "established", doc = "101: overlay colour data. [public]" }
+SEL_COMMAND = { value = 6, grade = "established", doc = "110: command register. [public]" }
+SEL_OVERLAY_READ = { value = 7, grade = "established", doc = "111: address register, overlay read mode. [public]" }

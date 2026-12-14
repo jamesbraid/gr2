@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 413fff5ab4562cf9b3a210ca98c7bc30907baeba26613218614ef9bff5036553 */
+/* input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be */
 /* XMAP5 multimode colour mapper (five per Express board) */
 #ifndef XMAP5_GEN_H
 #define XMAP5_GEN_H
@@ -45,8 +45,7 @@
  * updated.
  */
 /* mode: rw32, reset unknown */
-/* software expectation */
-#define XMAP5_MODE_OFFSET                            0x4u
+#define XMAP5_MODE_OFFSET                            0x4u /* established */
 
 /*
  * Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and
@@ -61,8 +60,7 @@
  * entry 4097 was not touched.
  */
 /* clut: rw8, reset unknown */
-/* software expectation */
-#define XMAP5_CLUT_OFFSET                            0x8u
+#define XMAP5_CLUT_OFFSET                            0x8u /* established */
 
 /*
  * Named CRC by NetBSD. Never accessed by the Indigo driver or PROM. The
@@ -79,16 +77,14 @@
  * pair. A write through the broadcast window sets all five chips. [binary]
  */
 /* addrlo: rw8, reset unknown */
-/* software expectation */
-#define XMAP5_ADDRLO_OFFSET                          0x10u
+#define XMAP5_ADDRLO_OFFSET                          0x10u /* established */
 
 /*
  * High address byte (five bits used for the colour table). Same rules as
  * addrlo. [binary]
  */
 /* addrhi: rw8, reset unknown */
-/* software expectation */
-#define XMAP5_ADDRHI_OFFSET                          0x14u
+#define XMAP5_ADDRHI_OFFSET                          0x14u /* established */
 
 /*
  * Named byte count by NetBSD. Never accessed by shipped drivers; the diagnostic
@@ -115,8 +111,7 @@
  * observed set.
  */
 /* fifostatus: r8, reset unknown */
-/* software expectation */
-#define XMAP5_FIFOSTATUS_OFFSET                      0x1cu
+#define XMAP5_FIFOSTATUS_OFFSET                      0x1cu /* established */
 #define XMAP5_FIFOSTATUS_NO_OVERFLOW_SHIFT           2 /* inferred */
 #define XMAP5_FIFOSTATUS_NO_OVERFLOW_MASK            0x1u
 #define XMAP5_FIFOSTATUS_NO_OVERFLOW_INPLACE (XMAP5_FIFOSTATUS_NO_OVERFLOW_MASK << XMAP5_FIFOSTATUS_NO_OVERFLOW_SHIFT)
@@ -141,37 +136,29 @@
  * so the roles are inferred where a field says so.
  */
 /* word MODE_WORD: 32 bits */
-/* software expectation */
-#define XMAP5_MODE_WORD_WIDTH                        32
-/* software expectation */
-#define XMAP5_MODE_WORD_PIX_PAGE_SHIFT               27
+#define XMAP5_MODE_WORD_WIDTH                        32 /* established */
+#define XMAP5_MODE_WORD_PIX_PAGE_SHIFT               27 /* established */
 #define XMAP5_MODE_WORD_PIX_PAGE_MASK                0x1fu
 #define XMAP5_MODE_WORD_PIX_PAGE_INPLACE (XMAP5_MODE_WORD_PIX_PAGE_MASK << XMAP5_MODE_WORD_PIX_PAGE_SHIFT)
-/* software expectation */
-#define XMAP5_MODE_WORD_PIX_MODE_SHIFT               24
+#define XMAP5_MODE_WORD_PIX_MODE_SHIFT               24 /* established */
 #define XMAP5_MODE_WORD_PIX_MODE_MASK                0x7u
 #define XMAP5_MODE_WORD_PIX_MODE_INPLACE (XMAP5_MODE_WORD_PIX_MODE_MASK << XMAP5_MODE_WORD_PIX_MODE_SHIFT)
-/* software expectation */
-#define XMAP5_MODE_WORD_OVERLAY_ENABLE_SHIFT         20
+#define XMAP5_MODE_WORD_OVERLAY_ENABLE_SHIFT         20 /* established */
 #define XMAP5_MODE_WORD_OVERLAY_ENABLE_MASK          0xfu
 #define XMAP5_MODE_WORD_OVERLAY_ENABLE_INPLACE (XMAP5_MODE_WORD_OVERLAY_ENABLE_MASK << XMAP5_MODE_WORD_OVERLAY_ENABLE_SHIFT)
-/* software expectation */
-#define XMAP5_MODE_WORD_ALT_VIDEO_SHIFT              18
+#define XMAP5_MODE_WORD_ALT_VIDEO_SHIFT              18 /* established */
 #define XMAP5_MODE_WORD_ALT_VIDEO_MASK               0x3u
 #define XMAP5_MODE_WORD_ALT_VIDEO_INPLACE (XMAP5_MODE_WORD_ALT_VIDEO_MASK << XMAP5_MODE_WORD_ALT_VIDEO_SHIFT)
-/* software expectation */
-#define XMAP5_MODE_WORD_PD_MODE_SHIFT                16
+#define XMAP5_MODE_WORD_PD_MODE_SHIFT                16 /* established */
 #define XMAP5_MODE_WORD_PD_MODE_MASK                 0x3u
 #define XMAP5_MODE_WORD_PD_MODE_INPLACE (XMAP5_MODE_WORD_PD_MODE_MASK << XMAP5_MODE_WORD_PD_MODE_SHIFT)
 #define XMAP5_MODE_WORD_POPUP_FLAGS_SHIFT            14 /* inferred */
 #define XMAP5_MODE_WORD_POPUP_FLAGS_MASK             0x3u
 #define XMAP5_MODE_WORD_POPUP_FLAGS_INPLACE (XMAP5_MODE_WORD_POPUP_FLAGS_MASK << XMAP5_MODE_WORD_POPUP_FLAGS_SHIFT)
-/* software expectation */
-#define XMAP5_MODE_WORD_AUX_PAGE_SHIFT               9
+#define XMAP5_MODE_WORD_AUX_PAGE_SHIFT               9 /* established */
 #define XMAP5_MODE_WORD_AUX_PAGE_MASK                0x1fu
 #define XMAP5_MODE_WORD_AUX_PAGE_INPLACE (XMAP5_MODE_WORD_AUX_PAGE_MASK << XMAP5_MODE_WORD_AUX_PAGE_SHIFT)
-/* software expectation */
-#define XMAP5_MODE_WORD_UNDERLAY_ENABLE_SHIFT        8
+#define XMAP5_MODE_WORD_UNDERLAY_ENABLE_SHIFT        8 /* established */
 #define XMAP5_MODE_WORD_UNDERLAY_ENABLE_MASK         0x1u
 #define XMAP5_MODE_WORD_UNDERLAY_ENABLE_INPLACE (XMAP5_MODE_WORD_UNDERLAY_ENABLE_MASK << XMAP5_MODE_WORD_UNDERLAY_ENABLE_SHIFT)
 #define XMAP5_MODE_WORD_POPUP_MODE_SHIFT             5 /* inferred */
@@ -181,14 +168,12 @@
 #define XMAP5_MODE_WORD_POPUP_PAGE_MASK              0x1fu
 #define XMAP5_MODE_WORD_POPUP_PAGE_INPLACE (XMAP5_MODE_WORD_POPUP_PAGE_MASK << XMAP5_MODE_WORD_POPUP_PAGE_SHIFT)
 
-/* software expectation */
+/* established */
 #define XMAP5_BOOT_MODE_WORD_DID0                    0x82000000u
 #define XMAP5_CHIP_COUNT                             0x5u /* established */
-/* software expectation */
-#define XMAP5_CLUT_ENTRIES                           0x2000u
+#define XMAP5_CLUT_ENTRIES                           0x2000u /* established */
 #define XMAP5_MODE_ENTRIES                           0x20u /* established */
-/* software expectation */
-#define XMAP5_TEXTPORT_CLUT_BASE                     0x1000u
+#define XMAP5_TEXTPORT_CLUT_BASE                     0x1000u /* established */
 #define XMAP5_WINDOW_SIZE                            0x20u /* inferred */
 
 #endif /* XMAP5_GEN_H */

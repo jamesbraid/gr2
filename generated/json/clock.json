@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "83d3feef2e829f8d3d62a2914471b258c077eb99e4e228f224ea593500703dc6",
+ "input_sha256": "b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22",
  "schema": "defs-flat/1",
  "source": "devices/clock/registers.toml",
  "profile": "public",
@@ -17,7 +17,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -25,7 +25,7 @@
    "name": "port0.monitor_code_rev4",
    "hi": 7,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -33,7 +33,7 @@
    "name": "port0.board_rev_n",
    "hi": 3,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -46,7 +46,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -54,7 +54,7 @@
    "name": "port1.z_present_rev4",
    "hi": 5,
    "lo": 5,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -62,7 +62,7 @@
    "name": "port1.depth24_rev4",
    "hi": 4,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -70,7 +70,7 @@
    "name": "port1.no_z_rev3",
    "hi": 3,
    "lo": 2,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -78,7 +78,7 @@
    "name": "port1.low2",
    "hi": 1,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -91,7 +91,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -99,7 +99,7 @@
    "name": "port2.backend_rev_n",
    "hi": 3,
    "lo": 2,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -107,7 +107,7 @@
    "name": "port2.monitor_code_hi",
    "hi": 1,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -120,7 +120,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -128,7 +128,7 @@
    "name": "port3.slot_c_empty",
    "hi": 5,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -136,7 +136,7 @@
    "name": "port3.slot_b_empty",
    "hi": 3,
    "lo": 2,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -144,7 +144,7 @@
    "name": "port3.slot_a_empty",
    "hi": 1,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -157,7 +157,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -165,7 +165,7 @@
    "name": "data.last",
    "hi": 1,
    "lo": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -173,7 +173,7 @@
    "name": "data.bit",
    "hi": 0,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -181,7 +181,7 @@
    "name": "BOARD_REV_SPLIT",
    "value": 4,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -189,7 +189,7 @@
    "name": "COMMAND_BYTES_REV3",
    "value": 17,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -197,7 +197,7 @@
    "name": "EXTRA_BYTE_REV3",
    "value": 165,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -237,7 +237,7 @@
    "name": "SEL_REV4",
    "value": 7,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "clock",
@@ -245,7 +245,7 @@
    "name": "SERIAL_BYTES_REV4",
    "value": 7,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   }
  ]
 }

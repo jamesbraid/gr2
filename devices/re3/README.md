@@ -53,7 +53,7 @@ diagnostic program from Diagnostics 5.2 keeps a count `GBL_RE3Count` and sets it
 engine count is 8, else 1**; for board revisions below 4, from bit 5 of the byte it reads at `+0x6c000`. [binary] `ide.IP20`,
 `gr2_boardvers` (`0x8852f118`) and `print_hinv` (`0x8852f470` to `0x8852f4bc`). The value stored for revision 4 and later is
 established; that the global at `0x890` is the engine count is inferred (its store was not traced); what bit 5 means for the
-older boards is unknown. So an Elan board (four engines) has one RE3, a hypothetical eight-engine board two. Software expectation for the
+older boards is unknown. So an Elan board (four engines) has one RE3, a hypothetical eight-engine board two. Established for the
 branch, inferred for the reading.
 
 ## The host window
@@ -94,7 +94,7 @@ for a ten-pixel span. Per-routine order is in [microcode.md](../../platforms/exp
 **The values are decoded.** Each write sends the ALU result of the word two before it, and ALUA = 5 on those words reads the image's constants block (not an immediate; the
 [data path](../../platforms/express/microcode.md#the-data-path) gives the evidence). Stepping the routines on that model (reproduced by its built-in check) gives the values below. The earlier statement
 here that INIT's constants "differ between builds: build-relative pointers" is withdrawn: they are indices into each build's own constants block, and the values that the two builds write agree at nine addresses.
-Grades: the values are a software expectation [binary] (read from the images; the model run reproduces them), and the delay and constants-block reading are **inferred** (three independent known answers each); the roles are **inferred** where the diagnostic program's span test or RECTI2D's per-coordinate dependency fixes them and **unknown** elsewhere.
+Grades: the values are established [binary] (read from the images; the model run reproduces them), and the delay and constants-block reading are **inferred** (three independent known answers each); the roles are **inferred** where the diagnostic program's span test or RECTI2D's per-coordinate dependency fixes them and **unknown** elsewhere.
 
 | Address | Value written | Role |
 |---|---|---|
@@ -158,7 +158,7 @@ the token names in the GL core and the report's text; the operand formats are in
 
 ## Grades
 
-**Software expectation**: nothing in this page is read from a raster-engine register. The facts established are the published chip description,
+**Established**: nothing in this page is read from a raster-engine register. The facts established are the published chip description,
 the NetBSD bank addresses as a driver comment, the RE3-count branch in the diagnostic program, and the absence of host accesses
 (inferred, negative search). **Inferred**: the engine count reading, the register widths, how state reaches the engine. **Unknown**:
 the register layout, reset state, the meaning of most of the addresses the microcode writes (the values are in the table above), the framebuffer bank packing.

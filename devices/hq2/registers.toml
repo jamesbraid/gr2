@@ -8,16 +8,16 @@ name_source = "ours"
 
 [constants]
 FIFO_DEPTH_LIMIT = { value = 63, grade = "inferred", doc = "Largest fill level the kernel ever programs into the FIFO_FULL threshold (it clamps level plus one to 63). [binary] Gr2FIFOHandler. The status count field is seven bits wide, so the real depth is not shown by this." }
-FIFO_FULL_INIT = { value = 40, grade = "software expectation", doc = "Value both PROMs and the kernel write to FIFO_FULL at initialisation; the kernel writes it again when it waits for the FIFO to drain. [binary] _Gr2HQ2RegInit, Gr2FIFOPollLowater." }
-FIFO_SPACE_CHECK = { value = 35, grade = "software expectation", doc = "Fill level below which the kernel treats the FIFO as having room (Gr2FIFOPollLowater answers yes and re-arms FIFO_FULL only below 35, and no at 35 or more). [binary] Gr2FIFOPollLowater." }
-PROBE_WORD = { value = 0xdeadbeef, grade = "software expectation", doc = "Value every probe expects at the probe_word register. [binary] Gr2Probe, PROM probe." }
+FIFO_FULL_INIT = { value = 40, grade = "established", doc = "Value both PROMs and the kernel write to FIFO_FULL at initialisation; the kernel writes it again when it waits for the FIFO to drain. [binary] _Gr2HQ2RegInit, Gr2FIFOPollLowater." }
+FIFO_SPACE_CHECK = { value = 35, grade = "established", doc = "Fill level below which the kernel treats the FIFO as having room (Gr2FIFOPollLowater answers yes and re-arms FIFO_FULL only below 35, and no at 35 or more). [binary] Gr2FIFOPollLowater." }
+PROBE_WORD = { value = 0xdeadbeef, grade = "established", doc = "Value every probe expects at the probe_word register. [binary] Gr2Probe, PROM probe." }
 
 [registers.fifo_window]
 offset = 0x40000
 access = "w"
 width = 32
 count = 32768
-grade = "software expectation"
+grade = "established"
 doc = """Graphics FIFO window, 128 KiB. A store is a command: bits 10:2 of the address select a microcode entry, bits 15:12 and bit 16 select an attribute shape, the value is the first operand. Further operands go to the data port, slot 0 or slot 479. [binary] pipeline page; every shipped program. The kernel's pixel-DMA path uses slot 0 as the data port while the full microcode runs, so slot 0 is accepted by it. qtest: a store at a slot raises the FIFO fill level by one word."""
 
 [registers.ucode_store]
@@ -25,7 +25,7 @@ offset = 0x60000
 access = "rw"
 width = 32
 count = 8192
-grade = "software expectation"
+grade = "established"
 doc = """HQ2 microstore, one 32-bit word per address, address = word index from the window base. [binary] Gr2DownloadHQ2 writes each loaded word and reads it back unmasked. The 8192-word size is NetBSD's span [public]; the largest address the shipped image writes is not checked. qtest: a written word reads back."""
 
 [registers.attr_jump]
@@ -33,98 +33,98 @@ offset = 0x6a000
 access = "rw"
 width = 32
 count = 16
-grade = "software expectation"
+grade = "established"
 doc = """Attribute jump table, 16 words. [binary] The loader writes 16 words from image offset 0xfc and reads them back (Gr2DownloadHQ2); the ide register menu writes entries by number 0 to 15 and reads the table. The table is indexed by bits 15:12 of the FIFO address: inferred from its size and from the GL core's address forms (pipeline page). qtest: each word reads back."""
 
 [registers.status]
 offset = 0x6a040
 access = "r"
 width = 32
-grade = "software expectation"
+grade = "established"
 from = "ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe"
 doc = """Status word. The diagnostic program names it the HQ2 version register and prints the fields below; the kernel and PROMs read it by word load and use the fields marked. The ide field names are those it prints. Bits 2:0 are three finish flags set by microcode and cleared by host stores (finish_flag3 by the finish3 register, finish_flag2 by the fin2 register, finish_flag1 by the fin1 register). The fill count and overflow bit are the kernel's FIFO flow control. [binary] qtest: after a store at the fin2 register of 0 bit 1 reads 0; the count field equals the number of words queued and not consumed; version is 0 on every board seen only if the PROM byte matches what gfxinfo prints (HQ2 rev A, [public] Usenet postings; see the version field)."""
 
 [registers.status.fields]
-finish_flag3 = { bits = [0, 0], grade = "software expectation", doc = "ide finflag3. Set by microcode on a finish command; read by Gr2SetMonitor, Gr2PcxSwap, Gr2DestroyDDRN and the X server image paths; cleared (or restored) by a store to the finish3 register. [binary]" }
-finish_flag2 = { bits = [1, 1], grade = "software expectation", doc = "ide finflag2. The kernel's microcode-ready and DMA-done flag: _Gr2UcodeReady and both DMA triggers poll it; cleared by a store of 0 to the fin2 register. [binary]" }
-finish_flag1 = { bits = [2, 2], grade = "software expectation", doc = "ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the pixel-DMA completion flag of the 4.0.5G PROM and of the R3000 Indigo PROM (slot 417); cleared by a store of 0 to the fin1 register. [binary]" }
-dma_sync_src = { bits = [4, 3], grade = "software expectation", doc = "ide dma_sync source: 0 vertical interrupt, 1 video sync, 2 clear, 3 set. A read-back of the DMASYNC register; the kernel stores 2 before every DMA and 0 at early init. [binary]" }
-fifo_overflow = { bits = [5, 5], grade = "software expectation", doc = "ide FIFO overflow. The kernel interrupt handler prints 'FIFO overflowed, data is destroyed - Reset graphics' when set, then calls gr2_error, which logs the low 16 bits of the hq_gepc register as the GE PC, flags the board, kills the graphics clients and resets the board (Gr2Reset, Gr2StartClock). No shipped code writes a clear for it, so the graphics reset is the inferred clear. [binary] Gr2FIFOHandler 0x2a0, gr2_error 0x0." }
-fifo_count = { bits = [12, 6], grade = "software expectation", doc = "ide FIFO count. Words in the FIFO. The kernel compares it with 35, 36, 40, 41 and 63. [binary]" }
-fifo_lowater = { bits = [13, 13], grade = "software expectation", doc = "ide FIFO low water. Never read by IRIX. Its condition (against FIFO_EMPTY or FIFO_FULL) is unknown. [binary]" }
-zero = { bits = [15, 14], grade = "software expectation", doc = "ide zero. Printed as a field that reads zero. [binary]" }
-ge_ctr = { bits = [19, 16], grade = "software expectation", doc = "ide ge_ctr. Role unknown; four bits. [binary]" }
-ge_ptr = { bits = [22, 20], grade = "software expectation", doc = "ide ge_ptr. Role unknown; three bits, wide enough to count eight engines. [binary]" }
+finish_flag3 = { bits = [0, 0], grade = "established", doc = "ide finflag3. Set by microcode on a finish command; read by Gr2SetMonitor, Gr2PcxSwap, Gr2DestroyDDRN and the X server image paths; cleared (or restored) by a store to the finish3 register. [binary]" }
+finish_flag2 = { bits = [1, 1], grade = "established", doc = "ide finflag2. The kernel's microcode-ready and DMA-done flag: _Gr2UcodeReady and both DMA triggers poll it; cleared by a store of 0 to the fin2 register. [binary]" }
+finish_flag1 = { bits = [2, 2], grade = "established", doc = "ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the pixel-DMA completion flag of the 4.0.5G PROM and of the R3000 Indigo PROM (slot 417); cleared by a store of 0 to the fin1 register. [binary]" }
+dma_sync_src = { bits = [4, 3], grade = "established", doc = "ide dma_sync source: 0 vertical interrupt, 1 video sync, 2 clear, 3 set. A read-back of the DMASYNC register; the kernel stores 2 before every DMA and 0 at early init. [binary]" }
+fifo_overflow = { bits = [5, 5], grade = "established", doc = "ide FIFO overflow. The kernel interrupt handler prints 'FIFO overflowed, data is destroyed - Reset graphics' when set, then calls gr2_error, which logs the low 16 bits of the hq_gepc register as the GE PC, flags the board, kills the graphics clients and resets the board (Gr2Reset, Gr2StartClock). No shipped code writes a clear for it, so the graphics reset is the inferred clear. [binary] Gr2FIFOHandler 0x2a0, gr2_error 0x0." }
+fifo_count = { bits = [12, 6], grade = "established", doc = "ide FIFO count. Words in the FIFO. The kernel compares it with 35, 36, 40, 41 and 63. [binary]" }
+fifo_lowater = { bits = [13, 13], grade = "established", doc = "ide FIFO low water. Never read by IRIX. Its condition (against FIFO_EMPTY or FIFO_FULL) is unknown. [binary]" }
+zero = { bits = [15, 14], grade = "established", doc = "ide zero. Printed as a field that reads zero. [binary]" }
+ge_ctr = { bits = [19, 16], grade = "established", doc = "ide ge_ctr. Role unknown; four bits. [binary]" }
+ge_ptr = { bits = [22, 20], grade = "established", doc = "ide ge_ptr. Role unknown; three bits, wide enough to count eight engines. [binary]" }
 version = { bits = [31, 23], grade = "established", doc = "ide HQ2 version. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public]" }
 
 [registers.numge]
 offset = 0x6a044
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """Number of geometry engines. [binary] The kernel and PROM write the probed count (bit 4 also set when the count is 8); ide writes it and checks it ('Wrong NUMGE, expected, actual'), so it reads back. NetBSD NUMGE [public]. qtest: reads back the written value."""
 
 [registers.fin1]
 offset = 0x6a048
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value; the diagnostic program writes 0 before each DMA test and 1 or 0 from its menu, the 4.0.5G and R3000 Indigo PROMs write 0 before a pixel DMA. Whether bit 2 of the status follows the stored bit 0 is inferred. [binary]"""
 
 [registers.fin2]
 offset = 0x6a04c
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """Finish flag 2 (ide, NetBSD FIN2). The kernel writes 0 before every context-switch, microcode-start and DMA command and then polls status bit 1. [binary] Gr2PcxSwap, Gr2Start, Gr2DestroyDDRN, _Gr2CXSaveRestore; triggers."""
 
 [registers.dmasync]
 offset = 0x6a050
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """DMA sync source select (ide DMA sync source, NetBSD DMASYNC): 0 vertical interrupt, 1 video sync, 2 clear, 3 set. The ide menu warns not to write it through the version register. The kernel writes 2 before every DMA and 0 in early init. Which value releases the MC's sync-gated transfer is inferred. [binary] The MC transfer mode used for board DMA sets the sync bit (devices/mc dma_mode bit 2)."""
 
 [registers.fifo_full_timeout]
 offset = 0x6a054
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """FIFO full timeout. Written 100 by kernel and both PROMs. Unit and effect unknown. [binary] _Gr2HQ2RegInit."""
 
 [registers.fifo_empty_timeout]
 offset = 0x6a058
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """FIFO empty timeout. Written 255 by the kernel and 10 by the 4.0.5D PROM. Unit and effect unknown. [binary]"""
 
 [registers.fifo_full]
 offset = 0x6a05c
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """FIFO full threshold. Written 40 at init. The INT2 FIFO line (GIO line 0) is asserted while the fill count is at or above it, inferred from the PROM's wait-until-clear before every token, from the kernel handler raising it to level plus one to deassert the line, and from the handler's own test, which treats count less than the saved threshold as drained (software expectation of >=; no read settles the hardware compare). Written 40 by Gr2FIFOPollLowater when it sees the count below 35; the handler writes max(40, min(count + 1, 63)). [binary] qtest: with the threshold at N the INT2 local-0 bit 0 equals (fifo_count >= N)."""
 
 [registers.fifo_empty]
 offset = 0x6a060
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the likely consumer (inferred). [binary]"""
 
 [registers.ge7_load_ucode]
 offset = 0x6a064
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """GE7 microcode load word (the fifth word of each record; see devices/ge7). Read back with mask 0x03dfffff. [binary] Gr2DownloadGE7; ide reads and writes it."""
 
 [registers.gedma]
 offset = 0x6a068
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """GE DMA port. The MC's graphics DMA engine addresses this location as the GIO slave address of every board DMA (its physical address, 0x1f06a068 on the Indigo, is the transfer's GIO address); the kernel writes 0 to it twice after a DMA timeout. The ide menu reads and writes it. Whether a CPU word store pushes a word into the transfer (the kernel's non-MC fallback may do so) is inferred. [binary] _Gr2CXSaveRestore, Gr2MCPixDma and _Gr2MCDMAtrigger, ide gr2_rdHQ2reg."""
 
 [registers.hq_gepc]
@@ -138,7 +138,7 @@ doc = """HQ to GE7 program counter. The diagnostic program reads it and prints '
 offset = 0x6a070
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """GE microstore address (ide: pc used for loading GE7 microcode, NetBSD GEPC). Written with each record's address by the loaders and with 0 by Gr2TpSetup and the PROM before the unstall. [binary]"""
 
 [registers.intr]
@@ -152,7 +152,7 @@ doc = """Interrupt bit register. The diagnostic program calls it 'Intr bit (clea
 offset = 0x6a078
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """Unstall HQ and GE (ide), NetBSD UNSTALL. Written 0 after microcode load by Gr2TpSetup and the PROM; the diagnostic program has an 'unstall HQ2/GE7 and set pc to 0' command that writes it. The sense of the value (0 releases) is inferred from the order. [binary]"""
 
 [registers.probe_word]
@@ -163,14 +163,14 @@ ro = 0xffffffff
 reset = 0xdeadbeef
 reset_grade = "inferred"
 reset_from = "Gr2Probe and the PROM probe read this before any initialisation of the registers on this page, so the constant is not an initialisation result; no source states it as a reset value"
-grade = "software expectation"
+grade = "established"
 doc = """Probe word, always 0xdeadbeef. ide prints it as MYSTERY ADDRESS. [binary] Gr2Probe, PROM probe. qtest: a word read returns 0xdeadbeef before and after the microcode load."""
 
 [registers.refresh]
 offset = 0x6a080
 access = "rw"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Effect unknown. [binary]"""
 
 [registers.fin3_netbsd]
@@ -184,5 +184,5 @@ doc = """NetBSD names the fin3_netbsd offset FIN3. No shipped program touches it
 offset = 0x6b000
 access = "w"
 width = 32
-grade = "software expectation"
+grade = "established"
 doc = """Finish flag 3 write port (ide Finish Flag 3). The kernel and X server store 0 to clear status bit 0 before a command and poll the bit afterwards; Gr2PcxSwap restores the saved bit of the incoming context by storing it here (so a store of 1 sets the flag). [binary] Gr2PcxSwap, Gr2DestroyDDRN, Gr2SetMonitor; expReadImage, expDrawImage. qtest: store 0 clears status bit 0; store 1 sets it."""

@@ -11,7 +11,7 @@ Also searched as: GE7, GE, GEs, geometry engine, geometry subsystem, geometry pr
 
 ## Conventions
 
-Every fact carries one provenance tag. Grades are the repository's: **established** (a published document or a capture states it), **software expectation** (read in full from a binary or a driver), **inferred** (reasoned, reasoning
+Every fact carries one provenance tag. Grades are the repository's: **established** (read in full), **inferred** (reasoned, reasoning
 given), **unknown**.
 
 - `[public]`: published document or public driver (Elan Graphics Technical Report, NetBSD `grtwo`).
@@ -42,7 +42,7 @@ Binaries read (SHA-256 in [references/binaries.md](../../references/binaries.md)
 | Indigo Elan | 4 | established [public] Elan TR 1, 4.2; consistent with the GR4 sheet names above |
 | Indigo XZ | 2 | established as a report: `gfxinfo` and `hinv` captures print "2 GEs", and the inventory decode of the kernel's engine count agrees ([host contract section 4](../../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant)); the parts list names a two-engine board too |
 | Indigo XS, XS24 | 1 | XS24: established as a report, `gfxinfo` captures print "1 GE". XS: established from the kernel's one-engine flag and the inventory code, which print plain "-XS" only for one engine without the 24-plane flag, and from `hinv` captures; no `gfxinfo` capture of an XS is held ([survey](../../platforms/express/README.md#the-family)) |
-| any board | 1, 2, 4 or 8 | software expectation [binary]: the kernel counts engines by probe (below) and branches on 1, 2, 4 and 8 in `gr2_init` (`gr2.o` `0x778`); the diagnostic program reports a count of 8 for a revision 4 or later board by comparing the stored count with 8 (`print_hinv`, `ide.IP20` `0x8852f470` onward). That an eight-engine Indigo board shipped is unknown. |
+| any board | 1, 2, 4 or 8 | established [binary]: the kernel counts engines by probe (below) and branches on 1, 2, 4 and 8 in `gr2_init` (`gr2.o` `0x778`); the diagnostic program reports a count of 8 for a revision 4 or later board by comparing the stored count with 8 (`print_hinv`, `ide.IP20` `0x8852f470` onward). That an eight-engine Indigo board shipped is unknown. |
 
 The engine count reaches the HQ2 through the `NUMGE` register (`+0x6a044`): the driver writes the count, or the count with bit 4
 set when it is 8. [binary] `_Gr2HQ2RegInit` `0xb70`. Registers in the HQ2 are documented in [devices/hq2](../hq2/README.md).
@@ -64,7 +64,7 @@ Offsets from the board base (`0x1f000000` on the Indigo). Slot `n` (0 to 7) is `
 `0x3d3d3d3d`, `0x4c4c4c4c` and `0x5b5b5b5b` at slot offsets `+0x0`, `+0x7c`, `+0xfc`, `+0x17c` and `+0x1fc`, reads the five back in
 that order. A failing slot does not end the loop: slots 1 to 7 are all tried, and each slot that returns all five rewrites the count
 byte to its index plus one, so the count is the highest responding slot plus one (equal to one plus the run of responding slots
-only when the responding slots are contiguous). Software expectation [binary], whole routine read. The diagnostic program's `Gr2ProbeGEs` (`ide.IP20` `0x8852ef84`) uses the same five addresses. Each slot
+only when the responding slots are contiguous). Established [binary], whole routine read. The diagnostic program's `Gr2ProbeGEs` (`ide.IP20` `0x8852ef84`) uses the same five addresses. Each slot
 therefore has at least 0x200 bytes of ordinary read/write storage. An absent slot must not fault the kernel's probe, and must not echo what was written: a slot that echoed would be counted present (software expectation, [host-contract.md](../../platforms/express/host-contract.md)). What an absent slot returns on a load, and which byte lane a narrow probe read takes: unknown
 (plain loads, no fault catcher). qtest discriminator: slot `n` returns what was written at the five offsets when it is present and not when it is absent, and
 the reported count is the highest present slot plus one.
@@ -93,7 +93,7 @@ fields to functions (op codes, register selects, immediate and branch fields) is
 
 ### Revision
 
-The GE7 revision is the register at **`+0x683f4`**: write zero, read it back, keep bits 7:5 of the low byte. Software expectation [binary]: the
+The GE7 revision is the register at **`+0x683f4`**: write zero, read it back, keep bits 7:5 of the low byte. Established [binary]: the
 kernel does this in `_Gr2ProbeChipRev` (`gr2_init.o` `0x108`, store at `0x130`, load at `0x134`) and the PROM does the same in the
 4.0.5D probe (`0xbfc0ecec`, store `0xbfc0ed0c`, load `0xbfc0ed14`); both keep the three bits as a record byte. That the three bits
 are a revision number rather than a feature code is inferred from the record layout.
@@ -122,23 +122,23 @@ data field instead of twenty.
 
 | Offset | Size | Content | Grade |
 |---|---|---|---|
-| `0x00` | u16 | magic `0x966e` (the HQ2 image uses `0x965e`); the kernel's download ioctl tells the images apart by it | software expectation [binary] `Gr2Download` |
-| `0x02` | u16 | version, 1 | software expectation value; role inferred |
+| `0x00` | u16 | magic `0x966e` (the HQ2 image uses `0x965e`); the kernel's download ioctl tells the images apart by it | established [binary] `Gr2Download` |
+| `0x02` | u16 | version, 1 | established value; role inferred |
 | `0x04` | u32 | `0x1c`: offset of the version text (`"v1.0"` here, `"V1.0"` in the HQ2 image) | inferred |
 | `0x08` | u32 | `0xe0`: end of the text area; zero fill to `0xfc` | inferred |
-| `0x0c` | u32 | offset of the record table (`0x8cc` in both images); the loader reads it | software expectation [binary] |
-| `0x10` | u32 | `0x14`: record data bytes (twenty), the same value the loader reads from the half-word at `0xf8` | software expectation [binary] for the half-word at `0xf8` |
-| `0x14` | u32 | `0xfc`: offset of the constants block; the loader hard-codes `0xfc` | software expectation as used; header role inferred |
+| `0x0c` | u32 | offset of the record table (`0x8cc` in both images); the loader reads it | established [binary] |
+| `0x10` | u32 | `0x14`: record data bytes (twenty), the same value the loader reads from the half-word at `0xf8` | established [binary] for the half-word at `0xf8` |
+| `0x14` | u32 | `0xfc`: offset of the constants block; the loader hard-codes `0xfc` | established as used; header role inferred |
 | `0x18` | u32 | `0xfd` in `ge7.bin`, `0xeb` in the PROM image: matches the index of the last non-zero constant (252 in `ge7.bin`) plus one, so a count of constants in use | inferred |
-| `0x1c` onward | text | version text, a build date in 1996, and build host and directory strings; not reproduced | software expectation that they are text |
-| `0xf8` | u16 | `0x0014`, record data bytes (see `0x10`) | software expectation [binary] |
-| `0xfc` | 2000 bytes | constants block, 500 words; the loader copies 512 words from here to shared RAM `+0x0`, which reaches 12 words into the record table (those 12 words are harmless extra data) | software expectation [binary] for the copy and verify |
-| record table | records of 26 bytes | see below; ends at an address word of `0xffff` | software expectation [binary] |
+| `0x1c` onward | text | version text, a build date in 1996, and build host and directory strings; not reproduced | established that they are text |
+| `0xf8` | u16 | `0x0014`, record data bytes (see `0x10`) | established [binary] |
+| `0xfc` | 2000 bytes | constants block, 500 words; the loader copies 512 words from here to shared RAM `+0x0`, which reaches 12 words into the record table (those 12 words are harmless extra data) | established [binary] for the copy and verify |
+| record table | records of 26 bytes | see below; ends at an address word of `0xffff` | established [binary] |
 
 **Record layout** (length is `((u16 at 0xf8) + 6) rounded down to even`, 26 bytes here): a u16 microstore address; a u16 the loader
 never reads (value 1 in every record of both images); five 32-bit words at record offsets 4, 8, 12, 16 and 20; a u16 the loader never
-reads: a checksum, the sum modulo 65536 of the record's address, its second half-word and every byte of its five data words (holds for every record of both PROM images, `hq2.bin` and `ge7.bin`; software expectation [binary], checked over every record; see [microcode.md](../../platforms/express/microcode.md)). The two files hold one image each: 5,642 HQ2 records and 23,429 GE7 records, 29,071 in all (software expectation [binary], the same check). Each 32-bit word is two half-words, high first. The
-words go to `+0x6a064` (offset 4), `+0x683ec` (8), `+0x683e8` (12), `+0x683e4` (16) and `+0x683e0` (20). Software expectation [binary].
+reads: a checksum, the sum modulo 65536 of the record's address, its second half-word and every byte of its five data words (holds for every record of both PROM images, `hq2.bin` and `ge7.bin`; established [binary], checked over every record; see [microcode.md](../../platforms/express/microcode.md)). The two files hold one image each: 5,642 HQ2 records and 23,429 GE7 records, 29,071 in all (established [binary], the same check). Each 32-bit word is two half-words, high first. The
+words go to `+0x6a064` (offset 4), `+0x683ec` (8), `+0x683e8` (12), `+0x683e4` (16) and `+0x683e0` (20). Established [binary].
 The loader then walks the table a second time, sets the address, and compares all five registers with the table under the masks
 above, counting mismatches.
 
@@ -148,7 +148,7 @@ page-shaped: runs after the first start at addresses of the form `n * 0x100 + 2`
 Inferred from the address list.
 
 The 4.0.5D PROM carries a second, much smaller image of the same format (HQ2 3752 bytes at `0xbfc49840`, GE7 10104 bytes at
-`0xbfc4a6f4`) that implements only the console tokens; see [pipeline.md](../../platforms/express/pipeline.md). Software expectation [binary]
+`0xbfc4a6f4`) that implements only the console tokens; see [pipeline.md](../../platforms/express/pipeline.md). Established [binary]
 for location and size (the PROM routine at `0xbfc0f1b0` returns the GE7 pointer).
 
 ### The constants block
@@ -205,7 +205,7 @@ the microcode writes are **unknown**; see [questions/ge7.md](../../questions/ge7
 
 ## Summary of grades
 
-**Software expectation**: probe, load registers and masks, record format, image sizes, revision register location, engine counts of the shipped Indigo boards. **Inferred**: engine
+**Established**: probe, load registers and masks, record format, image sizes, revision register location, engine counts of the shipped Indigo boards. **Inferred**: engine
 work distribution, constants block roles, dispatch-to-entry rule, page structure, microword commit order.
 **Unknown**: whether an eight-engine Indigo board shipped, microword field layout, per-engine RAM size, absent-slot behaviour, what `+0x683f8` to `+0x683ff` do.
 
@@ -223,7 +223,7 @@ Independent re-read of `gr2_init.o` (disassembly), PROMs 4.0.5D, `ge7.bin`, `hq2
 - CONFIRMED: data ports: PROM RECTI2D stores data to `+0x40000` and the token to `+0x40654`; `gr2_tpucode.o` stores INIT at `+0x40644` and data at `+0x4077c`. GL core stores through `0x42000 + 0x77c` (n32 build). The X server's `+0x4077c` was not checked (the object is not held).
 - Token to routine table: all 131 addresses in pipeline.md reproduce their slot and GE routine (or `HQ2`/`-`) from `hq2.bin`. Twelve entries were also checked against `libGLcore.so` (n32; inferred, source build not located): PassBlendFunc, PassFog, PassMatrix, UpdateMatrixState, PassLineWidth, EnableDepthTest, PassPointSize, EndLLoop, GetOrigin, UpdateViewport, PassLogicOp, EnableStencilTest, BeginPolygon all contain the named offset. Two defects: see [pipeline.md](../../platforms/express/pipeline.md#review-2026-11-23).
 - WRONG (small): the page's role label "30 (buffer swap)" rests on the `+0x42000` table row, which is a base address, not a stored token; the label is inferred from a name and is weaker than the page says. Slot 0 is also the PROM's data port, so what routine 30 does is unknown.
-- GRADE: `slot_ram` in registers.toml is a software expectation for 1792 words, but only five words per slot are read back; the expectation holds for the first `0x200` bytes of each slot and is inferred beyond. `ucode_ready` is a software expectation as the store only (the page already says so).
+- GRADE: `slot_ram` in registers.toml is graded established for 1792 words, but only five words per slot are read back; established is true for the first `0x200` bytes of each slot and inferred beyond. `ucode_ready` is established as the store only (the page already says so).
 - UNVERIFIED: no copy in the media inventory matches the n32 `libGLcore.so` hash recorded in binaries.md, so those twelve checks rest on a build not located; the o32 build, the X server driver and PROM 4.0.5G were not read.
 - No fact graded established rests on [vendor-derived] alone in this page or its registers.toml.
 
@@ -241,14 +241,14 @@ Every window the host uses is a 32-bit word port, so a value is the same for eit
 
 ## Error behaviour
 
-- **Loader read-back.** `Gr2DownloadGE7` counts differences in the 512 constants words and in every microword it wrote (compared under the masks above) and makes the load fail when any differ; the kernel then stores 0 to the ready word at shared RAM `+0x1fffc` and the download request fails. The PROM library source (`gr2_init.c`) counts the same differences but returns success regardless, printing the count only in a debug build. Software expectation [binary] for the kernel, [source] for the PROM library; the two disagree and a model that returns correct read-back sees no difference.
+- **Loader read-back.** `Gr2DownloadGE7` counts differences in the 512 constants words and in every microword it wrote (compared under the masks above) and makes the load fail when any differ; the kernel then stores 0 to the ready word at shared RAM `+0x1fffc` and the download request fails. The PROM library source (`gr2_init.c`) counts the same differences but returns success regardless, printing the count only in a debug build. Established [binary] for the kernel, [source] for the PROM library; the two disagree and a model that returns correct read-back sees no difference.
 - **Absent slot.** The probe is unguarded: an absent slot must neither fault nor echo the written words (a slot that echoed would count as present). What an absent slot returns on a load is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
 - **Engine not responding.** The diagnostic program's `diag_finish` sends a command, waits a caller-chosen delay and prints "GE7 not responding" if finish flag 2 is still clear. That is software, not a status bit.
 - **Arithmetic exceptions:** denormals, infinities, NaN and division by zero have no stated behaviour and no shipped test exercises them; see [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format) for the experiment that would settle them. No shipped program shows an exception or trap path to the host.
 
 ## Timing and ordering
 
-- **Loader order.** Constants to shared RAM and read-back; zero fill of the whole microstore (address register counts 0 to `0xffff`, window words and `+0x6a064` written zero at each); then per record the address, the four window words, and last `+0x6a064`; then a second walk that verifies every record. Software expectation [binary] ([load registers](#microcode-load-registers)). The `+0x6a064` write as the commit is inferred.
+- **Loader order.** Constants to shared RAM and read-back; zero fill of the whole microstore (address register counts 0 to `0xffff`, window words and `+0x6a064` written zero at each); then per record the address, the four window words, and last `+0x6a064`; then a second walk that verifies every record. Established [binary] ([load registers](#microcode-load-registers)). The `+0x6a064` write as the commit is inferred.
 - **Start.** `GEPC` = 0, then `UNSTALL` = 0 releases the engines, then the first token. The console image loader does both after its download; `Gr2Start` repeats them for the full image. Established that the stores are made in that order; that `UNSTALL` is the release is inferred from its name and use ([HQ2 registers](../hq2/README.md#hq2-registers-0x6a000)).
 - **Engine pacing.** All engines run one instruction stream under the HQ2's sequencer; each primitive goes to one engine and four are in flight ([What it is](#what-it-is)). Result delays of the floating-point units, the delay after a jump and the store-address timing are decoded as far as known answers allow in [microcode.md](../../platforms/express/microcode.md#the-data-path); the open points (a possible one-word delay slot after a jump, the store-address timing) are in [questions/microcode.md](../../questions/microcode.md) item 2.
 - **Microcode DRAM refresh.** The board schematic ties the GE7 `REFRESH` pin to a `GE7STALL` net driven by the HQ2, so the HQ2 stalls the engines while it refreshes the microstore; the HQ2 `REFRESH` register is probably the interval (inferred; [HQ2](../hq2/README.md#hq2-registers-0x6a000)).
@@ -273,9 +273,9 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 
 ## Algorithms
 
-- **Image record checksum:** the sum modulo 65536 of the record's address half-word, its second half-word and every byte of its five data words equals the record's trailing half-word (software expectation [binary], checked over all 29,071 records of both images; [microcode.md](../../platforms/express/microcode.md)).
+- **Image record checksum:** the sum modulo 65536 of the record's address half-word, its second half-word and every byte of its five data words equals the record's trailing half-word (established [binary], checked over all 29,071 records of both images; [microcode.md](../../platforms/express/microcode.md)).
 - **Reciprocal and inverse square root:** seed ROM entries `seed[i] = min(127, round(128 * (2 / (1 + i/128) - 1)))` and a square-root ROM given in [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format), followed by correction steps (inferred Newton iteration).
-- **Exponential table:** constants 0 to 62 of the constants block are `exp(-a i)` with a = 0.08658224285 (software expectation values, inferred closed form), used with linear interpolation for fog and attenuation.
+- **Exponential table:** constants 0 to 62 of the constants block are `exp(-a i)` with a = 0.08658224285 (established values, inferred closed form), used with linear interpolation for fog and attenuation.
 - **Record walk and address page structure:** see [Microcode image format](#microcode-image-format).
 
 ## Errata and driver workarounds

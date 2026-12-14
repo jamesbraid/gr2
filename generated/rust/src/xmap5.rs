@@ -1,7 +1,7 @@
 // @generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 413fff5ab4562cf9b3a210ca98c7bc30907baeba26613218614ef9bff5036553
+// input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be
 // XMAP5 multimode colour mapper (five per Express board)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -12,12 +12,12 @@ pub mod misc {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x0;
 }
-/// Mode table port. The target entry is chosen by addrlo (byte address 4 * display ID, addrhi 0) before each write; init writes entry 0 and the retrace a (software expectation)
+/// Mode table port. The target entry is chosen by addrlo (byte address 4 * display ID, addrhi 0) before each write; init writes entry 0 and the retrace a (established)
 pub mod mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4;
 }
-/// Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry an (software expectation)
+/// Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry an (established)
 pub mod clut {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x8;
@@ -27,12 +27,12 @@ pub mod crc {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xc;
 }
-/// Low address byte for the mode, colour table and misc ports. Readable: the retrace handler reads chip 0's pair and writes it back through the broadcast (software expectation)
+/// Low address byte for the mode, colour table and misc ports. Readable: the retrace handler reads chip 0's pair and writes it back through the broadcast (established)
 pub mod addrlo {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x10;
 }
-/// High address byte (five bits used for the colour table). Same rules as addrlo. [binary] (software expectation)
+/// High address byte (five bits used for the colour table). Same rules as addrlo. [binary] (established)
 pub mod addrhi {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x14;
@@ -42,7 +42,7 @@ pub mod bytecount {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x18;
 }
-/// Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0 set means busy: callers poll until it clears before mode, colour tabl (software expectation)
+/// Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0 set means busy: callers poll until it clears before mode, colour tabl (established)
 pub mod fifostatus {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1c;
@@ -77,10 +77,10 @@ pub mod fifostatus {
         }
     }
 }
-/// Mode table word, one per display ID, written through the mode port at byte address 4 * ID. Field boundaries are [source] the IRIX diagnostic program's (software expectation)
+/// Mode table word, one per display ID, written through the mode port at byte address 4 * ID. Field boundaries are [source] the IRIX diagnostic program's (established)
 pub mod mode_word {
     pub const WIDTH: u32 = 32;
-    pub mod pix_page { // bits 31:27, software expectation
+    pub mod pix_page { // bits 31:27, established
         pub const SHIFT: u32 = 27;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -90,7 +90,7 @@ pub mod mode_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pix_mode { // bits 26:24, software expectation
+    pub mod pix_mode { // bits 26:24, established
         pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
@@ -100,7 +100,7 @@ pub mod mode_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod overlay_enable { // bits 23:20, software expectation
+    pub mod overlay_enable { // bits 23:20, established
         pub const SHIFT: u32 = 20;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -110,7 +110,7 @@ pub mod mode_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod alt_video { // bits 19:18, software expectation
+    pub mod alt_video { // bits 19:18, established
         pub const SHIFT: u32 = 18;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -120,7 +120,7 @@ pub mod mode_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pd_mode { // bits 17:16, software expectation
+    pub mod pd_mode { // bits 17:16, established
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -140,7 +140,7 @@ pub mod mode_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod aux_page { // bits 13:9, software expectation
+    pub mod aux_page { // bits 13:9, established
         pub const SHIFT: u32 = 9;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -150,7 +150,7 @@ pub mod mode_word {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod underlay_enable { // bits 8:8, software expectation
+    pub mod underlay_enable { // bits 8:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -181,9 +181,9 @@ pub mod mode_word {
         }
     }
 }
-pub const BOOT_MODE_WORD_DID0: u32 = 0x82000000; // software expectation
+pub const BOOT_MODE_WORD_DID0: u32 = 0x82000000; // established
 pub const CHIP_COUNT: u32 = 0x5; // established
-pub const CLUT_ENTRIES: u32 = 0x2000; // software expectation
+pub const CLUT_ENTRIES: u32 = 0x2000; // established
 pub const MODE_ENTRIES: u32 = 0x20; // established
-pub const TEXTPORT_CLUT_BASE: u32 = 0x1000; // software expectation
+pub const TEXTPORT_CLUT_BASE: u32 = 0x1000; // established
 pub const WINDOW_SIZE: u32 = 0x20; // inferred

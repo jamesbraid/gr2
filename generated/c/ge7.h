@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0e08e7f394fe2a09679401e69cccaf1f6135f0dbb4ed3dd46f7e2cb94185d774 */
+/* input sha256 e30b0fdf775c51b8fdeab63c9fca6fbdcc7b0ebfdb6d0844c750cd3ef14767df */
 /* GE7 geometry engines: host window and microcode load registers */
 #ifndef GE7_GEN_H
 #define GE7_GEN_H
@@ -17,8 +17,7 @@
  * qtest: a word written reads back.
  */
 /* shared_ram: rw32, reset unknown */
-/* software expectation */
-#define GE7_SHARED_RAM_OFFSET                        0x0u
+#define GE7_SHARED_RAM_OFFSET                        0x0u /* established */
 #define GE7_SHARED_RAM_COUNT                         32767
 #define GE7_SHARED_RAM_STRIDE                        4
 
@@ -29,8 +28,7 @@
  * reads back what was written.
  */
 /* ucode_ready: rw32, reset unknown */
-/* software expectation */
-#define GE7_UCODE_READY_OFFSET                       0x1fffcu
+#define GE7_UCODE_READY_OFFSET                       0x1fffcu /* established */
 
 /*
  * Engine 0 storage below the microcode window. [binary] The engine probe takes
@@ -49,24 +47,21 @@
  * (broadcast) is inferred. qtest: a full 32-bit value reads back.
  */
 /* ucode_d0: rw32, reset unknown */
-/* software expectation */
-#define GE7_UCODE_D0_OFFSET                          0x683e0u
+#define GE7_UCODE_D0_OFFSET                          0x683e0u /* established */
 
 /*
  * Microword column 1. [binary] The loader writes record bytes 16 to 19 here and
  * reads them back unmasked. qtest: a full 32-bit value reads back.
  */
 /* ucode_d1: rw32, reset unknown */
-/* software expectation */
-#define GE7_UCODE_D1_OFFSET                          0x683e4u
+#define GE7_UCODE_D1_OFFSET                          0x683e4u /* established */
 
 /*
  * Microword column 2. [binary] The loader writes record bytes 12 to 15 here and
  * reads them back unmasked. qtest: a full 32-bit value reads back.
  */
 /* ucode_d2: rw32, reset unknown */
-/* software expectation */
-#define GE7_UCODE_D2_OFFSET                          0x683e8u
+#define GE7_UCODE_D2_OFFSET                          0x683e8u /* established */
 
 /*
  * Microword column 3. [binary] The loader writes record bytes 8 to 11 here; the
@@ -74,10 +69,8 @@
  * writing all ones reads back with the low seven bits set.
  */
 /* ucode_d3: rw32, reset unknown */
-/* software expectation */
-#define GE7_UCODE_D3_OFFSET                          0x683ecu
-/* software expectation */
-#define GE7_UCODE_D3_STORED_SHIFT                    0
+#define GE7_UCODE_D3_OFFSET                          0x683ecu /* established */
+#define GE7_UCODE_D3_STORED_SHIFT                    0 /* established */
 #define GE7_UCODE_D3_STORED_MASK                     0x7fu
 #define GE7_UCODE_D3_STORED_INPLACE (GE7_UCODE_D3_STORED_MASK << GE7_UCODE_D3_STORED_SHIFT)
 
@@ -107,8 +100,7 @@
  * the engine count and not above.
  */
 /* slot_ram: rw32, reset unknown */
-/* software expectation */
-#define GE7_SLOT_RAM_OFFSET                          0x68400u
+#define GE7_SLOT_RAM_OFFSET                          0x68400u /* established */
 #define GE7_SLOT_RAM_COUNT                           1792
 #define GE7_SLOT_RAM_STRIDE                          4
 

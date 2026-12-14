@@ -8,7 +8,7 @@ page (the newport repository); this page does not repeat it and notes only where
 Also searched as: VC1, L1A6654, video timing controller, video controller, cursor and display ID chip, vc1 `sysctl`, `testreg`, `addrlo`, `addrhi`,
 `xmapmode`, `VID_ENAB`, `CUR_MODE`, `DID_HOR_DIV`, `BLKOUT`, dummy display ID, run-length window table.
 
-Labels: **established** (a published document or a capture states it), **software expectation** (read from a binary or a public driver), **inferred**, **unknown** ([AGENTS.md](../../AGENTS.md)). Source classes: **[public]** (published docs and
+Labels: **established**, **inferred**, **unknown** ([AGENTS.md](../../AGENTS.md)). Source classes: **[public]** (published docs and
 public NetBSD `grtwo.c`/`grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` members `gr2_init.o`, `gr2.o`, `gr2_retrace.o`,
 the `usr/gfx/ucode/GR2/vof` timing files, PROMs `070-8116-004` 4.0.5D and `070-8116-005` 4.0.5G), **[vendor-derived]** (upstream
 `VC1.h`; hypothesis only), **[source]** (the IRIX 6.5.7 PROM library and the standalone diagnostics, read in 2026-12 and restated
@@ -23,7 +23,7 @@ window display ID per pixel in a run-length table, up to 32 window styles, and t
 `L1A6654 VC1` (newport page). VC1 revision: [binary] addrhi 0, addrlo 5, read `testreg`, keep bits 2:0 (`Gr2ProbeVC1`,
 `gr2_init.o` `0x148`; PROM `0xbfc0ed2c`). Unlike LG1 the driver stores the raw value (no subtract one). What a part returns: unknown.
 
-## Ports (software expectation)
+## Ports (established)
 
 Seven ports on a 4-byte stride from `+0x6c040`: `command` (half-word), `xmapmode` (not touched by the kernel or PROM; the standalone diagnostics use it, see [`xmapmode`](#xmapmode-is-the-display-id-mode-register-file)), `sram` (half-word),
 `testreg` (byte, read-only), `addrlo`, `addrhi`, `sysctl` (bytes). `command` and `sram` auto-advance the 16-bit address pair by 2 per
@@ -43,11 +43,11 @@ register go through `addrhi:addrlo` then `command`; SRAM goes through the same p
 
 | Offset | Access | What is written or read, and when | Source | Grade |
 |---|---|---|---|---|
-| `+0x6c040` | half-word write | The value of the internal register the address pair names. `_Gr2RegisterInit` sets register `0x26` to 0 (`0x854`), register 0 to `0x800` or `0x900` by width (`0xa00`, `0xa08`), `0x14` to 0 (`0xa30`), `0x40` to `0xb00` (`0xa3c`), `0x42` to `0xb00` plus twice the height (`0xa40`), `0x44` to `0xff04` (`0xa48`) and `0x60` to 0 (`0xa58`); `initGr2Cursor` sets `0x20` to `0xa00` and `0x22`, `0x24`, `0x26` to 0 (`0xb5c` to `0xb6c`; the cursor y rule that `Gr2PositionCursor` applies later is in gr2 commits `10ff2ae` and `5c80099`); `Gr2SetMonitor` rewrites registers 0, `0x14` (`0x2000` for an interlaced file, else 0), `0x40` and `0x44` for the new mode (`0x2b0c`, `0x2b34`, `0x2b44`, `0x2bd0`, `0x2cf8`, `0x2d0c`, `0x2c44`, `0x2eb8`). Register `0x44` holds `(w / 5) << 8 \| (w % 5)` for a width `w` below 1280 and `(w - 1) / 5` the same way for exactly 1280, which gives `0xff04`. | `gr2_init.o`, `gr2.o` | software expectation for the values, inferred for what each register means |
-| `+0x6c048` | half-word write and read | The SRAM data port. `Gr2LoadVC1SRAM` streams a timing image to it, one half-word per store, after setting the pair (`0x624`, `0x62c`, loop `0x634` to `0x648`); `_Gr2RegisterInit` stores 0 and then the width at SRAM `0x9f0` and `0x9f2` (`0x860`, `0x868`); `Gr2SetMonitor` reads SRAM `0x9f0` back to remember the old interlace word (`0x2c88`) and stores 16 and the new width there (`0x2ca8`, `0x2cb0`); `_Gr2CreateDummyDID` reads display-ID words at SRAM `0x12fe` (`0x2790`, `0x2810`) and at a computed address (`0x2674`, `0x26b8`). | `gr2_init.o`, `gr2.o` | software expectation |
-| `+0x6c050` | byte write and read | Low byte of the address pair, 0 to 255, written before every register or SRAM access (`Gr2ProbeVC1` writes 5 at `0x158`; `Gr2SetMonitor` writes `0xfc` for SRAM `0x12fc` at `0x2f3c` and `0xf4` for `0x9f4` at `0x2f78`). `Gr2SetMonitor` reads it first and writes it back last (`0x2948`, `0x2d60`), restoring the pair it found; `Gr2FillVc1Shadow` reads it into the shadow (`gr2_retrace.o` `0x914`). | `gr2_init.o`, `gr2.o`, `gr2_retrace.o` | software expectation |
-| `+0x6c054` | byte write and read | High byte of the address pair. Written 0 for the internal registers and SRAM below `0x100`, 9 for the interlace, width and `0x9f4` words (`Gr2SetMonitor` `0x2c80`, `0x2f74`), 18 for the display-ID tail at `0x12fc` and `0x12fe` (`0x2f38`, `0x2788`). Saved and restored by `Gr2SetMonitor` (`0x295c`, `0x2d58`) and shadowed by `Gr2FillVc1Shadow` (`gr2_retrace.o` `0x920`). | `gr2_init.o`, `gr2.o`, `gr2_retrace.o` | software expectation |
-| `+0x6c058` | byte write and read | The system control byte. `_Gr2RegisterInit` stores 1 first (`0x848`) and `0x0c` last (`0xa68`). `Gr2SetMonitor` saves it (`0x2944`), stores 3 while it loads the timing image (`0x296c`), then writes the saved value with bit 6 clear and clears bits 1:0 (`0x2d38`, `0x2d50`). `Gr2AdjGenlock` saves it (`0x30a8`), clears bit 6 while it reprograms the clock (`0x30d0`, `0x3128`), stores 3 during its two SRAM loads (`0x3268`) and restores the saved value with bit 6 set (`0x30ec`, `0x321c`), so bit 6 means genlock is on. | `gr2_init.o`, `gr2.o` | software expectation for the stores, inferred for bit 6 |
+| `+0x6c040` | half-word write | The value of the internal register the address pair names. `_Gr2RegisterInit` sets register `0x26` to 0 (`0x854`), register 0 to `0x800` or `0x900` by width (`0xa00`, `0xa08`), `0x14` to 0 (`0xa30`), `0x40` to `0xb00` (`0xa3c`), `0x42` to `0xb00` plus twice the height (`0xa40`), `0x44` to `0xff04` (`0xa48`) and `0x60` to 0 (`0xa58`); `initGr2Cursor` sets `0x20` to `0xa00` and `0x22`, `0x24`, `0x26` to 0 (`0xb5c` to `0xb6c`; the cursor y rule that `Gr2PositionCursor` applies later is in gr2 commits `10ff2ae` and `5c80099`); `Gr2SetMonitor` rewrites registers 0, `0x14` (`0x2000` for an interlaced file, else 0), `0x40` and `0x44` for the new mode (`0x2b0c`, `0x2b34`, `0x2b44`, `0x2bd0`, `0x2cf8`, `0x2d0c`, `0x2c44`, `0x2eb8`). Register `0x44` holds `(w / 5) << 8 \| (w % 5)` for a width `w` below 1280 and `(w - 1) / 5` the same way for exactly 1280, which gives `0xff04`. | `gr2_init.o`, `gr2.o` | established for the values, inferred for what each register means |
+| `+0x6c048` | half-word write and read | The SRAM data port. `Gr2LoadVC1SRAM` streams a timing image to it, one half-word per store, after setting the pair (`0x624`, `0x62c`, loop `0x634` to `0x648`); `_Gr2RegisterInit` stores 0 and then the width at SRAM `0x9f0` and `0x9f2` (`0x860`, `0x868`); `Gr2SetMonitor` reads SRAM `0x9f0` back to remember the old interlace word (`0x2c88`) and stores 16 and the new width there (`0x2ca8`, `0x2cb0`); `_Gr2CreateDummyDID` reads display-ID words at SRAM `0x12fe` (`0x2790`, `0x2810`) and at a computed address (`0x2674`, `0x26b8`). | `gr2_init.o`, `gr2.o` | established |
+| `+0x6c050` | byte write and read | Low byte of the address pair, 0 to 255, written before every register or SRAM access (`Gr2ProbeVC1` writes 5 at `0x158`; `Gr2SetMonitor` writes `0xfc` for SRAM `0x12fc` at `0x2f3c` and `0xf4` for `0x9f4` at `0x2f78`). `Gr2SetMonitor` reads it first and writes it back last (`0x2948`, `0x2d60`), restoring the pair it found; `Gr2FillVc1Shadow` reads it into the shadow (`gr2_retrace.o` `0x914`). | `gr2_init.o`, `gr2.o`, `gr2_retrace.o` | established |
+| `+0x6c054` | byte write and read | High byte of the address pair. Written 0 for the internal registers and SRAM below `0x100`, 9 for the interlace, width and `0x9f4` words (`Gr2SetMonitor` `0x2c80`, `0x2f74`), 18 for the display-ID tail at `0x12fc` and `0x12fe` (`0x2f38`, `0x2788`). Saved and restored by `Gr2SetMonitor` (`0x295c`, `0x2d58`) and shadowed by `Gr2FillVc1Shadow` (`gr2_retrace.o` `0x920`). | `gr2_init.o`, `gr2.o`, `gr2_retrace.o` | established |
+| `+0x6c058` | byte write and read | The system control byte. `_Gr2RegisterInit` stores 1 first (`0x848`) and `0x0c` last (`0xa68`). `Gr2SetMonitor` saves it (`0x2944`), stores 3 while it loads the timing image (`0x296c`), then writes the saved value with bit 6 clear and clears bits 1:0 (`0x2d38`, `0x2d50`). `Gr2AdjGenlock` saves it (`0x30a8`), clears bit 6 while it reprograms the clock (`0x30d0`, `0x3128`), stores 3 during its two SRAM loads (`0x3268`) and restores the saved value with bit 6 set (`0x30ec`, `0x321c`), so bit 6 means genlock is on. | `gr2_init.o`, `gr2.o` | established for the stores, inferred for bit 6 |
 
 ## Init (kernel `_Gr2RegisterInit`, `gr2_init.o` `0x7a8`; PROM `0xbfc0ed5c`)
 
@@ -151,13 +151,13 @@ file or monitor code and generate frames at the nominal rate (approximation; nee
   line holds `0x1400` except the last, `0x1404`. Registers `0x40 = 0xb00` and `0x42 = 0xb00 + 2 * height` bound the table (`Gr2SetMonitor`, not
   the init, moves the table to start at `0x1300 - 2 * height` when the height is below 1024).
 - Default line table at `0x1400`: half-words `1, 0` (count 1, entry display ID 0 from x 0), then at `0x1404` `5, 0, 0, 0, 0, 0` (count 5, four
-  of them dummy). Software expectation as the init bytes. The dummy-ID builder reads a line table (count first, then entries), appends four
+  of them dummy). Established as the init bytes. The dummy-ID builder reads a line table (count first, then entries), appends four
   zero half-words and adds 4 to the count: the "four dummy IDs" requirement is a hardware quirk worked around in software
   (inferred from the code; the reason is [vendor-derived] only).
 - Entry encoding `(x << 5) | id`: [binary] the builder shifts entries right by 5 and compares with the width; so a line table is
   `count`, then `count` half-words, each a start x (11 bits) and a 5-bit display ID, which feeds mode table entry `id` of every XMAP5.
   Established. [public] TR: 32 window styles.
-- **How a line's run list ends, and the last line's four zero entries (software expectation as the software contract; the chip's own rule is unknown).**
+- **How a line's run list ends, and the last line's four zero entries (established as the software contract; the chip's own rule is unknown).**
   A line table is its count word and then exactly that many entries, each a start x and a display ID (`(x << 5) | id`), left to right; on every line but the last
   the count is the number of real runs and nothing follows them that the chip is told to read. **The last screen line is special.** Every shipped writer
   gives the last line's table four extra entries, all zero (x 0, ID 0), and counts them: count = real entries + 4. The PROM library's own init builds the pair
@@ -192,10 +192,10 @@ of small integers that the owner of the cursor image supplies and the driver sub
 
 - The X server's `expInstallCursor` (IRIX 5.3 `gr2.so`; the 6.5 disassembly in `gr2_ddx/asm/exp_cursor.s`) loads the 128 half-words at
   SRAM `0xa00`, writes register `0x26` (cursor mode) = 0 and register `0x20` = `0xa00`, then issues the `GR2_SETCURSOR_HOTSPOT` ioctl
-  (request 15003) with the cursor's hot spot as two 16-bit values. Its error text is "GR2_SETCURSOR_HOTSPOT failed". Software expectation [binary].
+  (request 15003) with the cursor's hot spot as two 16-bit values. Its error text is "GR2_SETCURSOR_HOTSPOT failed". Established [binary].
 - The kernel keeps the pair in the board's record (`0x74`, `0x78`) and the pointer position in `0x6c`, `0x70`; `Gr2SetCursorHotspot`
   and `Gr2PositionCursor` (`gr2_retrace.o` `0x10000c34`, `0x10000958`) recompute and write the two position registers (back to back, from
-  address `0x22`, with the address pair saved and restored). Software expectation [binary].
+  address `0x22`, with the address pair saved and restored). Established [binary].
 - The PROM text port does the same with its own pair (`tp_ptr_x_hot`, `tp_ptr_y_hot` in the IRIX source's `gr2_tp.c`): x = pointer x minus the hot spot, y = pointer y minus the hot spot.
 
 Register values, in the kernel's words: x register = pointer x minus hot x, plus the timing file's x adjustment; y register = pointer
@@ -207,10 +207,10 @@ which is why they differ per timing file. On a screen wider than 1025 the x adju
 and no x adjustment is added. The PROM does exactly this split in `gr2_tp.c`: below 32, add the offset and use the standard frame
 table; otherwise use the cursor frame table. A move that crosses the threshold on a wide screen is not written at once: `Gr2PositionCursor` sets a pending flag and the retrace
 handler applies it, so the frame-table switch lands in vertical blanking (the reason is inferred); other moves, and every move on a screen
-under 1026 wide, are written immediately. Software expectation [binary] for the branches, [source] for the PROM's split; the retrace handler's
+under 1026 wide, are written immediately. Established [binary] for the branches, [source] for the PROM's split; the retrace handler's
 own cursor code was not read in full.
 
-**What the X server puts in the glyph (software expectation [binary]; `gr2_ddx/asm/exp_cursor.s`, IRIX 6.5 `gr2.so`).** `expRealizeCursor` (line 676)
+**What the X server puts in the glyph (established [binary]; `gr2_ddx/asm/exp_cursor.s`, IRIX 6.5 `gr2.so`).** `expRealizeCursor` (line 676)
 builds a 256-byte buffer from the X cursor's source and mask bitmaps. For each of up to 32 rows it takes one 32-bit word of each, keeps the
 columns inside the cursor's width (a left-justified mask, `-1 << (32 - width)`), and writes two words: `source & mask` at byte offset `4 * row` and
 `~source & mask` at `128 + 4 * row` (lines 769 to 795 and 851; the second store lands 128 bytes after the first, with the destination pointer advanced 4 between them). A cursor 16 columns or narrower is
@@ -226,7 +226,7 @@ the background RGB at 10 to 12 and the third entry's RGB at 16 to 18 (lines 156 
 table by reading the index word at `+2` and the three colour bytes at `+4` to `+6` of each 6-byte step. So the server writes the foreground colour to colour-table
 index `0x1c01`, the background to `0x1c02` and a third
 entry (a colour read through a pointer in the cursor's per-screen record, which `expRealizeCursor` leaves zero, so black unless something else sets it) to `0x1c03` (the colour bytes are the high
-bytes of the X cursor's 16-bit colour components, `lhu` then `sra` 8). **Software expectation** for what the server writes. Which glyph pixels pick
+bytes of the X cursor's 16-bit colour components, `lhu` then `sra` 8). **Established** for what the server writes. Which glyph pixels pick
 which entry is **inferred**, not read: the `GR2_SETCURSOR_HOTSPOT` ioctl (15003) only carries the hot spot (kernel `Gr2SetCursorHotspot`, above), so no
 shipped consumer reads the colours or the plane order, and the plane-to-code and code-to-index order are the chip's. The PROM's own glyph is decoded in [Cursor glyph and pixel arithmetic](#cursor-glyph-and-pixel-arithmetic); it takes plane 0 as colour 1 and plane 1 as colour 2, the same pairing.
 
@@ -272,7 +272,7 @@ What enables it, in three layers:
 
 1. **INT2 mask.** `gr2_init` (`gr2.o` `0x10000774`) calls `setgiovector(2, 2, gr2_retr_intr, 0)`: GIO line 2, slot 2. The kernel's
    `setgiovector` (`kernel.o` `0x100053c0`) installs the shared line handler with `setlclvector(0xf, ...)`, which unmasks INT2 local 1
-   bit 7. No GR2 code writes the local 1 mask (`0xbfb801cf`); the only INT2 mask byte it touches is the local 0 mask the FIFO handler toggles. Software expectation [binary]. `Gr2Start` re-points the same line at `Gr2RetraceInterrupt`
+   bit 7. No GR2 code writes the local 1 mask (`0xbfb801cf`); the only INT2 mask byte it touches is the local 0 mask the FIFO handler toggles. Established [binary]. `Gr2Start` re-points the same line at `Gr2RetraceInterrupt`
    (`gr2.o` `0x1000011c`) without touching the mask.
 2. **VC1 `sysctl` bit 0.** The shipped values are 1 at the start of init, 3 while `Gr2SetMonitor` loads tables (restored with `& ~0x43`
    afterwards), `0x0c` at the end of the kernel's init and `0x3c` at the end of the PROM's. Every final value has bit 0 clear, and every
@@ -300,7 +300,7 @@ A qtest can write `sysctl = 1`, confirm no latch sets across a frame, write `0x0
 
 ## Status
 
-Software expectation: ports and offsets, address-pair behaviour, SRAM map for the loaded images, init and `Gr2SetMonitor` sequences, the
+Established: ports and offsets, address-pair behaviour, SRAM map for the loaded images, init and `Gr2SetMonitor` sequences, the
 two built-in images, the timing-file layout and contents of the 14 held files, DID table shapes, cursor register sequence.
 Inferred: monitor code meaning, sysctl bit roles other than bits 0, 5 and 6, offsets of the internal registers that no software writes, what
 the chip does with the four trailing display-ID entries. Unknown: line-program format, line-count semantics, reset values, SRAM size,

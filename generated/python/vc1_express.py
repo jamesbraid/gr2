@@ -1,11 +1,11 @@
 """generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 743a658d7dbed19b4d50a93e98f682e0a0df63b9ec86b09d3b51c8b9c17e6cd6
+input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f
 VC1 video timing, cursor and display-ID controller on the Express board"""
 
 UNIT = 'vc1_express'
-REGISTERS = {'command': {'offset': 442432, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 2, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'xmapmode': {'offset': 442436, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'sram': {'offset': 442440, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 2, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'testreg': {'offset': 442444, 'access': 'r', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'addrlo': {'offset': 442448, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'addrhi': {'offset': 442452, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}, 'sysctl': {'offset': 442456, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'software expectation'}}
+REGISTERS = {'command': {'offset': 442432, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 2, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'xmapmode': {'offset': 442436, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'sram': {'offset': 442440, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 2, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'testreg': {'offset': 442444, 'access': 'r', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'addrlo': {'offset': 442448, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'addrhi': {'offset': 442452, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'sysctl': {'offset': 442456, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
 WORDS = {}
 FIELDS = {'command': {}, 'xmapmode': {}, 'sram': {}, 'testreg': {'revision': (2, 0)}, 'addrlo': {}, 'addrhi': {}, 'sysctl': {'video': (7, 7), 'genlock': (6, 6), 'cursor_display': (5, 5), 'cursor': (4, 4), 'did': (3, 3), 'core': (2, 2), 'timing': (1, 1), 'interrupt': (0, 0)}}
 ENUMS = {}

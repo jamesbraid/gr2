@@ -3,7 +3,7 @@
 How the Indigo's Express (GR2) boards turn frame-buffer bits into video, what the PROM and the IRIX IP20 driver do to bring it up, and
 what a QEMU model has to implement. Chip pages: [VC1](../../devices/vc1-express/README.md), [XMAP5](../../devices/xmap5/README.md),
 [Bt457](../../devices/bt457/README.md), [clock and board ports](../../devices/clock/README.md), [Bt475](../../devices/bt475/README.md).
-The survey is [README.md](README.md); the command side (HQ2, GE7, RE3) is elsewhere. Labels: **established** (a published document or a capture states it), **software expectation**, **inferred**, **unknown**;
+The survey is [README.md](README.md); the command side (HQ2, GE7, RE3) is elsewhere. Labels: **established**, **inferred**, **unknown**;
 sources **[public]**, **[binary]**, **[vendor-derived]** as defined in each chip page. Nothing was read on a board.
 
 ## The path
@@ -12,7 +12,7 @@ sources **[public]**, **[binary]**, **[vendor-derived]** as defined in each chip
 display ID, and the five XMAP5 chips, which turn pixels, display IDs and cursor into 24-bit RGB; three DACs multiplex the five streams
 to the monitor. [binary] corroborates the three layers as separately addressed chips: VC1 at `+0x6c040`, five XMAP5 at `+0x6c100` with a
 broadcast window at `+0x6c1a0`, three Bt457 at `+0x6c0a0`, `+0x6c0c0` and `+0x6c0e0`, board configuration and clock at `+0x6c000` and
-`+0x6c020`. Software expectation as the addresses the shipped driver touches. The framebuffer-to-VC1 hand-off, the five-way pixel split and the
+`+0x6c020`. Established as the addresses the shipped driver touches. The framebuffer-to-VC1 hand-off, the five-way pixel split and the
 video bus have no host registers (the TR draws them only).
 
 Per pixel (inferred from the chips' roles, [public] TR plus the register evidence):
@@ -24,7 +24,7 @@ Per pixel (inferred from the chips' roles, [public] TR plus the register evidenc
 3. Each Bt457 maps its 8 bits through a palette (identity unless a gamma ramp is loaded), gated by the read mask, and the five pixel
    streams are multiplexed 5:1.
 
-## Bring-up order as shipped (software expectation)
+## Bring-up order as shipped (established)
 
 `gr2_earlyinit` (`gr2.o` `0x59c`) and `Gr2Initialize` (`0x1988`) call, in order: `Gr2Reset` (pulse MC control register 0 bit 10,
 clear then set, 10 microsecond gap), `Gr2StartClock` ([clock](../../devices/clock/README.md)), then `Gr2Init`, which is
@@ -58,7 +58,7 @@ file at `Gr2SetMonitor` (a 1024-class mode is recorded as width 1025). Where a m
 ## What a QEMU model needs, in layers
 
 1. **Board ports**: byte registers with the probe values for the chosen board configuration (depth, Z, monitor code, backend
-   revision, revision above or below 4), most significant lane, and a counter of clock writes. Software expectation as the contract the drivers use.
+   revision, revision above or below 4), most significant lane, and a counter of clock writes. Established as the contract the drivers use.
 2. **VC1**: address pair with auto-increment, half-word `command` and `sram` ports over a 32 KiB byte-addressed SRAM (the size is
    [vendor-derived] only; all shipped addresses lie below `0x1500` plus the 0x9f0 words, so 8 KiB suffices for shipped use), `testreg` revision read,
    `sysctl` byte. Scan-out needs only: width and height (from SRAM `0x9f2`, the board record, or the monitor code), the display-ID tables
@@ -92,6 +92,6 @@ Independent re-read of `gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o`, `gr2.o` (`G
 - CONFIRMED, VC1 init: all stores in `_Gr2RegisterInit` (sysctl 1, register `0x26`, `0x9f0` and `0x9f2`, register 0 = `0x800` or `0x900` by width below 1026, `0x14`, `0x40`, `0x42`, `0x44 = 0xff04`, `0x60`, sysctl `0x0c`); PROM sizes 122/25/128/25 and 165/24/163/24 half-words, cursor at `0x200` with 256 half-words, final sysctl `0x3c`.
 - CONFIRMED, offsets list: the set of display offsets touched by the kernel objects equals the list in the page (checked mechanically over every load and store with a `0x7`-based displacement).
 - WRONG (fixed in vc1-express): the 72 Hz line-count total. The frame table records sum to 1105 for 60 Hz as stated; for 72 Hz the same parse gives 1101 only up to the 15-line record and 1103 with the two one-line records that follow it. The observation (neither matches 1066 or 1072) stands; the 60 and 72 Hz tables also end in a differently shaped tail, so "count" is not settled.
-- GRADE, resolved 2026-12-06: `Gr2Probe` stores one more field in the board record, at offset 56: `~(port2 >> 4) & 3` below revision 4 and `~(port1 >> 2) & 3` from revision 4 up (an earlier line here had the two revisions swapped). It is the optional video board's inverted revision, not unexplained; [the clock page](../../devices/clock/README.md#decoding-software-expectations) records it.
+- GRADE, resolved 2026-12-06: `Gr2Probe` stores one more field in the board record, at offset 56: `~(port2 >> 4) & 3` below revision 4 and `~(port1 >> 2) & 3` from revision 4 up (an earlier line here had the two revisions swapped). It is the optional video board's inverted revision, not unexplained; [the clock page](../../devices/clock/README.md#decoding-established-as-software-expectation) records it.
 - UNVERIFIED: the Elan TR passages (the PDF text was not re-read), the retrace interrupt wiring (INT2 local 1 bit 7), `Gr2AdjGenlock`, `Gr2PositionCursor` arithmetic, the 1 ms and 3 microsecond delays, the PROM's 20000 microsecond wait, PROM 4.0.5G. The ICS1562 attribution is the page's own inference and stays one.
 - Provenance: no fact graded established rests on [vendor-derived] alone in these pages or their registers.toml files.

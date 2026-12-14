@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 83d3feef2e829f8d3d62a2914471b258c077eb99e4e228f224ea593500703dc6 */
+/* input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 */
 /* Express board configuration ports and pixel clock control */
 #ifndef GR2_CLK_GEN_H
 #define GR2_CLK_GEN_H
@@ -23,14 +23,11 @@
  * platforms/express/host-contract.md).
  */
 /* port0: rw8, reset unknown */
-/* software expectation */
-#define GR2_CLK_PORT0_OFFSET                         0x6c000u
-/* software expectation */
-#define GR2_CLK_PORT0_MONITOR_CODE_REV4_SHIFT        4
+#define GR2_CLK_PORT0_OFFSET                         0x6c000u /* established */
+#define GR2_CLK_PORT0_MONITOR_CODE_REV4_SHIFT        4 /* established */
 #define GR2_CLK_PORT0_MONITOR_CODE_REV4_MASK         0xfu
 #define GR2_CLK_PORT0_MONITOR_CODE_REV4_INPLACE (GR2_CLK_PORT0_MONITOR_CODE_REV4_MASK << GR2_CLK_PORT0_MONITOR_CODE_REV4_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT0_BOARD_REV_N_SHIFT              0
+#define GR2_CLK_PORT0_BOARD_REV_N_SHIFT              0 /* established */
 #define GR2_CLK_PORT0_BOARD_REV_N_MASK               0xfu
 #define GR2_CLK_PORT0_BOARD_REV_N_INPLACE (GR2_CLK_PORT0_BOARD_REV_N_MASK << GR2_CLK_PORT0_BOARD_REV_N_SHIFT)
 
@@ -45,22 +42,17 @@
  * then 1 (5 interlaced) and the roles are inferred. [binary]
  */
 /* port1: rw8, reset unknown */
-/* software expectation */
-#define GR2_CLK_PORT1_OFFSET                         0x6c004u
-/* software expectation */
-#define GR2_CLK_PORT1_Z_PRESENT_REV4_SHIFT           5
+#define GR2_CLK_PORT1_OFFSET                         0x6c004u /* established */
+#define GR2_CLK_PORT1_Z_PRESENT_REV4_SHIFT           5 /* established */
 #define GR2_CLK_PORT1_Z_PRESENT_REV4_MASK            0x1u
 #define GR2_CLK_PORT1_Z_PRESENT_REV4_INPLACE (GR2_CLK_PORT1_Z_PRESENT_REV4_MASK << GR2_CLK_PORT1_Z_PRESENT_REV4_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT1_DEPTH24_REV4_SHIFT             4
+#define GR2_CLK_PORT1_DEPTH24_REV4_SHIFT             4 /* established */
 #define GR2_CLK_PORT1_DEPTH24_REV4_MASK              0x1u
 #define GR2_CLK_PORT1_DEPTH24_REV4_INPLACE (GR2_CLK_PORT1_DEPTH24_REV4_MASK << GR2_CLK_PORT1_DEPTH24_REV4_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT1_NO_Z_REV3_SHIFT                2
+#define GR2_CLK_PORT1_NO_Z_REV3_SHIFT                2 /* established */
 #define GR2_CLK_PORT1_NO_Z_REV3_MASK                 0x3u
 #define GR2_CLK_PORT1_NO_Z_REV3_INPLACE (GR2_CLK_PORT1_NO_Z_REV3_MASK << GR2_CLK_PORT1_NO_Z_REV3_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT1_LOW2_SHIFT                     0
+#define GR2_CLK_PORT1_LOW2_SHIFT                     0 /* established */
 #define GR2_CLK_PORT1_LOW2_MASK                      0x3u
 #define GR2_CLK_PORT1_LOW2_INPLACE (GR2_CLK_PORT1_LOW2_MASK << GR2_CLK_PORT1_LOW2_SHIFT)
 
@@ -70,14 +62,11 @@
  * at revision 4 and up. [binary]
  */
 /* port2: r8, reset unknown */
-/* software expectation */
-#define GR2_CLK_PORT2_OFFSET                         0x6c008u
-/* software expectation */
-#define GR2_CLK_PORT2_BACKEND_REV_N_SHIFT            2
+#define GR2_CLK_PORT2_OFFSET                         0x6c008u /* established */
+#define GR2_CLK_PORT2_BACKEND_REV_N_SHIFT            2 /* established */
 #define GR2_CLK_PORT2_BACKEND_REV_N_MASK             0x3u
 #define GR2_CLK_PORT2_BACKEND_REV_N_INPLACE (GR2_CLK_PORT2_BACKEND_REV_N_MASK << GR2_CLK_PORT2_BACKEND_REV_N_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT2_MONITOR_CODE_HI_SHIFT          0
+#define GR2_CLK_PORT2_MONITOR_CODE_HI_SHIFT          0 /* established */
 #define GR2_CLK_PORT2_MONITOR_CODE_HI_MASK           0x3u
 #define GR2_CLK_PORT2_MONITOR_CODE_HI_INPLACE (GR2_CLK_PORT2_MONITOR_CODE_HI_MASK << GR2_CLK_PORT2_MONITOR_CODE_HI_SHIFT)
 
@@ -89,18 +78,14 @@
  * [public].
  */
 /* port3: r8, reset unknown */
-/* software expectation */
-#define GR2_CLK_PORT3_OFFSET                         0x6c00cu
-/* software expectation */
-#define GR2_CLK_PORT3_SLOT_C_EMPTY_SHIFT             4
+#define GR2_CLK_PORT3_OFFSET                         0x6c00cu /* established */
+#define GR2_CLK_PORT3_SLOT_C_EMPTY_SHIFT             4 /* established */
 #define GR2_CLK_PORT3_SLOT_C_EMPTY_MASK              0x3u
 #define GR2_CLK_PORT3_SLOT_C_EMPTY_INPLACE (GR2_CLK_PORT3_SLOT_C_EMPTY_MASK << GR2_CLK_PORT3_SLOT_C_EMPTY_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT3_SLOT_B_EMPTY_SHIFT             2
+#define GR2_CLK_PORT3_SLOT_B_EMPTY_SHIFT             2 /* established */
 #define GR2_CLK_PORT3_SLOT_B_EMPTY_MASK              0x3u
 #define GR2_CLK_PORT3_SLOT_B_EMPTY_INPLACE (GR2_CLK_PORT3_SLOT_B_EMPTY_MASK << GR2_CLK_PORT3_SLOT_B_EMPTY_SHIFT)
-/* software expectation */
-#define GR2_CLK_PORT3_SLOT_A_EMPTY_SHIFT             0
+#define GR2_CLK_PORT3_SLOT_A_EMPTY_SHIFT             0 /* established */
 #define GR2_CLK_PORT3_SLOT_A_EMPTY_MASK              0x3u
 #define GR2_CLK_PORT3_SLOT_A_EMPTY_INPLACE (GR2_CLK_PORT3_SLOT_A_EMPTY_MASK << GR2_CLK_PORT3_SLOT_A_EMPTY_SHIFT)
 
@@ -112,30 +97,22 @@
  * 56).
  */
 /* data: w8, reset unknown */
-/* software expectation */
-#define GR2_CLK_DATA_OFFSET                          0x6c020u
-/* software expectation */
-#define GR2_CLK_DATA_LAST_SHIFT                      1
+#define GR2_CLK_DATA_OFFSET                          0x6c020u /* established */
+#define GR2_CLK_DATA_LAST_SHIFT                      1 /* established */
 #define GR2_CLK_DATA_LAST_MASK                       0x1u
 #define GR2_CLK_DATA_LAST_INPLACE (GR2_CLK_DATA_LAST_MASK << GR2_CLK_DATA_LAST_SHIFT)
-/* software expectation */
-#define GR2_CLK_DATA_BIT_SHIFT                       0
+#define GR2_CLK_DATA_BIT_SHIFT                       0 /* established */
 #define GR2_CLK_DATA_BIT_MASK                        0x1u
 #define GR2_CLK_DATA_BIT_INPLACE (GR2_CLK_DATA_BIT_MASK << GR2_CLK_DATA_BIT_SHIFT)
 
-/* software expectation */
-#define GR2_CLK_BOARD_REV_SPLIT                      0x4u
-/* software expectation */
-#define GR2_CLK_COMMAND_BYTES_REV3                   0x11u
-/* software expectation */
-#define GR2_CLK_EXTRA_BYTE_REV3                      0xa5u
+#define GR2_CLK_BOARD_REV_SPLIT                      0x4u /* established */
+#define GR2_CLK_COMMAND_BYTES_REV3                   0x11u /* established */
+#define GR2_CLK_EXTRA_BYTE_REV3                      0xa5u /* established */
 #define GR2_CLK_LOAD_REV3                            0x40u /* inferred */
 #define GR2_CLK_SEL_60HZ                             0x1u /* inferred */
 #define GR2_CLK_SEL_72HZ                             0x2u /* inferred */
 #define GR2_CLK_SEL_OTHER                            0x4u /* inferred */
-/* software expectation */
-#define GR2_CLK_SEL_REV4                             0x7u
-/* software expectation */
-#define GR2_CLK_SERIAL_BYTES_REV4                    0x7u
+#define GR2_CLK_SEL_REV4                             0x7u /* established */
+#define GR2_CLK_SERIAL_BYTES_REV4                    0x7u /* established */
 
 #endif /* GR2_CLK_GEN_H */

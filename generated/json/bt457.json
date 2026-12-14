@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "fd012ec8d8e021f7cc0db6d53e50b07c36bd2cc8afd589abba5603b5238b7869",
+ "input_sha256": "e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc",
  "schema": "defs-flat/1",
  "source": "devices/bt457/registers.toml",
  "profile": "public",
@@ -17,7 +17,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -43,7 +43,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -56,7 +56,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -71,7 +71,7 @@
    "name": "COMMAND.mux_select",
    "hi": 7,
    "lo": 7,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -79,7 +79,7 @@
    "name": "COMMAND.ram_enable",
    "hi": 6,
    "lo": 6,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -87,7 +87,7 @@
    "name": "COMMAND.blink_rate",
    "hi": 5,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -95,7 +95,7 @@
    "name": "COMMAND.overlay1_blink",
    "hi": 3,
    "lo": 3,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -103,7 +103,7 @@
    "name": "COMMAND.overlay0_blink",
    "hi": 2,
    "lo": 2,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -111,7 +111,7 @@
    "name": "COMMAND.overlay1_display",
    "hi": 1,
    "lo": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -119,7 +119,7 @@
    "name": "COMMAND.overlay0_display",
    "hi": 0,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -127,7 +127,7 @@
    "name": "ADDR_BLINK_MASK",
    "value": 5,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -135,7 +135,7 @@
    "name": "ADDR_COMMAND",
    "value": 6,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -151,7 +151,7 @@
    "name": "ADDR_TEST",
    "value": 7,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -159,7 +159,7 @@
    "name": "INIT_COMMAND",
    "value": 193,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -167,7 +167,7 @@
    "name": "INIT_READ_MASK",
    "value": 0,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -175,7 +175,7 @@
    "name": "OVERLAY_ENTRIES",
    "value": 4,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -183,7 +183,7 @@
    "name": "PALETTE_ENTRIES",
    "value": 256,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bt457",
@@ -191,7 +191,7 @@
    "name": "UNBLANK_READ_MASK",
    "value": 255,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   }
  ]
 }

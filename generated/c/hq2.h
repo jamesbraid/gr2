@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c29b28a6da0c91f68e1bf51e34031bb67a0cbae22102722b179ce1df01c9d57e */
+/* input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5 */
 /* HQ2 command engine: FIFO window, microstore and host registers */
 #ifndef HQ2_GEN_H
 #define HQ2_GEN_H
@@ -20,8 +20,7 @@
  * by one word.
  */
 /* fifo_window: w32, reset unknown */
-/* software expectation */
-#define HQ2_FIFO_WINDOW_OFFSET                       0x40000u
+#define HQ2_FIFO_WINDOW_OFFSET                       0x40000u /* established */
 #define HQ2_FIFO_WINDOW_COUNT                        32768
 #define HQ2_FIFO_WINDOW_STRIDE                       4
 
@@ -33,8 +32,7 @@
  * back.
  */
 /* ucode_store: rw32, reset unknown */
-/* software expectation */
-#define HQ2_UCODE_STORE_OFFSET                       0x60000u
+#define HQ2_UCODE_STORE_OFFSET                       0x60000u /* established */
 #define HQ2_UCODE_STORE_COUNT                        8192
 #define HQ2_UCODE_STORE_STRIDE                       4
 
@@ -46,8 +44,7 @@
  * address forms (pipeline page). qtest: each word reads back.
  */
 /* attr_jump: rw32, reset unknown */
-/* software expectation */
-#define HQ2_ATTR_JUMP_OFFSET                         0x6a000u
+#define HQ2_ATTR_JUMP_OFFSET                         0x6a000u /* established */
 #define HQ2_ATTR_JUMP_COUNT                          16
 #define HQ2_ATTR_JUMP_STRIDE                         4
 
@@ -64,49 +61,38 @@
  * prints (HQ2 rev A, [public] Usenet postings; see the version field).
  */
 /* status: r32, reset unknown */
-/* software expectation */
-#define HQ2_STATUS_OFFSET                            0x6a040u
+#define HQ2_STATUS_OFFSET                            0x6a040u /* established */
 #define HQ2_STATUS_VERSION_SHIFT                     23 /* established */
 #define HQ2_STATUS_VERSION_MASK                      0x1ffu
 #define HQ2_STATUS_VERSION_INPLACE (HQ2_STATUS_VERSION_MASK << HQ2_STATUS_VERSION_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_GE_PTR_SHIFT                      20
+#define HQ2_STATUS_GE_PTR_SHIFT                      20 /* established */
 #define HQ2_STATUS_GE_PTR_MASK                       0x7u
 #define HQ2_STATUS_GE_PTR_INPLACE (HQ2_STATUS_GE_PTR_MASK << HQ2_STATUS_GE_PTR_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_GE_CTR_SHIFT                      16
+#define HQ2_STATUS_GE_CTR_SHIFT                      16 /* established */
 #define HQ2_STATUS_GE_CTR_MASK                       0xfu
 #define HQ2_STATUS_GE_CTR_INPLACE (HQ2_STATUS_GE_CTR_MASK << HQ2_STATUS_GE_CTR_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_ZERO_SHIFT                        14
+#define HQ2_STATUS_ZERO_SHIFT                        14 /* established */
 #define HQ2_STATUS_ZERO_MASK                         0x3u
 #define HQ2_STATUS_ZERO_INPLACE (HQ2_STATUS_ZERO_MASK << HQ2_STATUS_ZERO_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_FIFO_LOWATER_SHIFT                13
+#define HQ2_STATUS_FIFO_LOWATER_SHIFT                13 /* established */
 #define HQ2_STATUS_FIFO_LOWATER_MASK                 0x1u
 #define HQ2_STATUS_FIFO_LOWATER_INPLACE (HQ2_STATUS_FIFO_LOWATER_MASK << HQ2_STATUS_FIFO_LOWATER_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_FIFO_COUNT_SHIFT                  6
+#define HQ2_STATUS_FIFO_COUNT_SHIFT                  6 /* established */
 #define HQ2_STATUS_FIFO_COUNT_MASK                   0x7fu
 #define HQ2_STATUS_FIFO_COUNT_INPLACE (HQ2_STATUS_FIFO_COUNT_MASK << HQ2_STATUS_FIFO_COUNT_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_FIFO_OVERFLOW_SHIFT               5
+#define HQ2_STATUS_FIFO_OVERFLOW_SHIFT               5 /* established */
 #define HQ2_STATUS_FIFO_OVERFLOW_MASK                0x1u
 #define HQ2_STATUS_FIFO_OVERFLOW_INPLACE (HQ2_STATUS_FIFO_OVERFLOW_MASK << HQ2_STATUS_FIFO_OVERFLOW_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_DMA_SYNC_SRC_SHIFT                3
+#define HQ2_STATUS_DMA_SYNC_SRC_SHIFT                3 /* established */
 #define HQ2_STATUS_DMA_SYNC_SRC_MASK                 0x3u
 #define HQ2_STATUS_DMA_SYNC_SRC_INPLACE (HQ2_STATUS_DMA_SYNC_SRC_MASK << HQ2_STATUS_DMA_SYNC_SRC_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_FINISH_FLAG1_SHIFT                2
+#define HQ2_STATUS_FINISH_FLAG1_SHIFT                2 /* established */
 #define HQ2_STATUS_FINISH_FLAG1_MASK                 0x1u
 #define HQ2_STATUS_FINISH_FLAG1_INPLACE (HQ2_STATUS_FINISH_FLAG1_MASK << HQ2_STATUS_FINISH_FLAG1_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_FINISH_FLAG2_SHIFT                1
+#define HQ2_STATUS_FINISH_FLAG2_SHIFT                1 /* established */
 #define HQ2_STATUS_FINISH_FLAG2_MASK                 0x1u
 #define HQ2_STATUS_FINISH_FLAG2_INPLACE (HQ2_STATUS_FINISH_FLAG2_MASK << HQ2_STATUS_FINISH_FLAG2_SHIFT)
-/* software expectation */
-#define HQ2_STATUS_FINISH_FLAG3_SHIFT                0
+#define HQ2_STATUS_FINISH_FLAG3_SHIFT                0 /* established */
 #define HQ2_STATUS_FINISH_FLAG3_MASK                 0x1u
 #define HQ2_STATUS_FINISH_FLAG3_INPLACE (HQ2_STATUS_FINISH_FLAG3_MASK << HQ2_STATUS_FINISH_FLAG3_SHIFT)
 
@@ -117,8 +103,7 @@
  * qtest: reads back the written value.
  */
 /* numge: rw32, reset unknown */
-/* software expectation */
-#define HQ2_NUMGE_OFFSET                             0x6a044u
+#define HQ2_NUMGE_OFFSET                             0x6a044u /* established */
 
 /*
  * Finish flag 1 (ide, NetBSD FIN1). A store sets the flag to the stored value;
@@ -127,8 +112,7 @@
  * bit 2 of the status follows the stored bit 0 is inferred. [binary]
  */
 /* fin1: w32, reset unknown */
-/* software expectation */
-#define HQ2_FIN1_OFFSET                              0x6a048u
+#define HQ2_FIN1_OFFSET                              0x6a048u /* established */
 
 /*
  * Finish flag 2 (ide, NetBSD FIN2). The kernel writes 0 before every
@@ -136,8 +120,7 @@
  * [binary] Gr2PcxSwap, Gr2Start, Gr2DestroyDDRN, _Gr2CXSaveRestore; triggers.
  */
 /* fin2: w32, reset unknown */
-/* software expectation */
-#define HQ2_FIN2_OFFSET                              0x6a04cu
+#define HQ2_FIN2_OFFSET                              0x6a04cu /* established */
 
 /*
  * DMA sync source select (ide DMA sync source, NetBSD DMASYNC): 0 vertical
@@ -148,24 +131,21 @@
  * (devices/mc dma_mode bit 2).
  */
 /* dmasync: rw32, reset unknown */
-/* software expectation */
-#define HQ2_DMASYNC_OFFSET                           0x6a050u
+#define HQ2_DMASYNC_OFFSET                           0x6a050u /* established */
 
 /*
  * FIFO full timeout. Written 100 by kernel and both PROMs. Unit and effect
  * unknown. [binary] _Gr2HQ2RegInit.
  */
 /* fifo_full_timeout: rw32, reset unknown */
-/* software expectation */
-#define HQ2_FIFO_FULL_TIMEOUT_OFFSET                 0x6a054u
+#define HQ2_FIFO_FULL_TIMEOUT_OFFSET                 0x6a054u /* established */
 
 /*
  * FIFO empty timeout. Written 255 by the kernel and 10 by the 4.0.5D PROM. Unit
  * and effect unknown. [binary]
  */
 /* fifo_empty_timeout: rw32, reset unknown */
-/* software expectation */
-#define HQ2_FIFO_EMPTY_TIMEOUT_OFFSET                0x6a058u
+#define HQ2_FIFO_EMPTY_TIMEOUT_OFFSET                0x6a058u /* established */
 
 /*
  * FIFO full threshold. Written 40 at init. The INT2 FIFO line (GIO line 0) is
@@ -179,16 +159,14 @@
  * local-0 bit 0 equals (fifo_count >= N).
  */
 /* fifo_full: rw32, reset unknown */
-/* software expectation */
-#define HQ2_FIFO_FULL_OFFSET                         0x6a05cu
+#define HQ2_FIFO_FULL_OFFSET                         0x6a05cu /* established */
 
 /*
  * FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is
  * the likely consumer (inferred). [binary]
  */
 /* fifo_empty: rw32, reset unknown */
-/* software expectation */
-#define HQ2_FIFO_EMPTY_OFFSET                        0x6a060u
+#define HQ2_FIFO_EMPTY_OFFSET                        0x6a060u /* established */
 
 /*
  * GE7 microcode load word (the fifth word of each record; see devices/ge7).
@@ -196,8 +174,7 @@
  * it.
  */
 /* ge7_load_ucode: rw32, reset unknown */
-/* software expectation */
-#define HQ2_GE7_LOAD_UCODE_OFFSET                    0x6a064u
+#define HQ2_GE7_LOAD_UCODE_OFFSET                    0x6a064u /* established */
 
 /*
  * GE DMA port. The MC's graphics DMA engine addresses this location as the GIO
@@ -209,8 +186,7 @@
  * gr2_rdHQ2reg.
  */
 /* gedma: rw32, reset unknown */
-/* software expectation */
-#define HQ2_GEDMA_OFFSET                             0x6a068u
+#define HQ2_GEDMA_OFFSET                             0x6a068u /* established */
 
 /*
  * HQ to GE7 program counter. The diagnostic program reads it and prints
@@ -232,8 +208,7 @@
  * and the PROM before the unstall. [binary]
  */
 /* gepc: w32, reset unknown */
-/* software expectation */
-#define HQ2_GEPC_OFFSET                              0x6a070u
+#define HQ2_GEPC_OFFSET                              0x6a070u /* established */
 
 /*
  * Interrupt bit register. The diagnostic program calls it 'Intr bit (cleared by
@@ -250,8 +225,7 @@
  * inferred from the order. [binary]
  */
 /* unstall: w32, reset unknown */
-/* software expectation */
-#define HQ2_UNSTALL_OFFSET                           0x6a078u
+#define HQ2_UNSTALL_OFFSET                           0x6a078u /* established */
 
 /*
  * Probe word, always 0xdeadbeef. ide prints it as MYSTERY ADDRESS. [binary]
@@ -259,16 +233,14 @@
  * the microcode load.
  */
 /* probe_word: r32, reset 0xdeadbeef */
-/* software expectation */
-#define HQ2_PROBE_WORD_OFFSET                        0x6a07cu
+#define HQ2_PROBE_WORD_OFFSET                        0x6a07cu /* established */
 
 /*
  * Refresh register. Written 16 by the kernel and both PROMs; the diagnostic
  * program writes it from its menu. Effect unknown. [binary]
  */
 /* refresh: rw32, reset unknown */
-/* software expectation */
-#define HQ2_REFRESH_OFFSET                           0x6a080u
+#define HQ2_REFRESH_OFFSET                           0x6a080u /* established */
 
 /*
  * NetBSD names the fin3_netbsd offset FIN3. No shipped program touches it; the
@@ -287,15 +259,12 @@
  * 0; store 1 sets it.
  */
 /* finish3: w32, reset unknown */
-/* software expectation */
-#define HQ2_FINISH3_OFFSET                           0x6b000u
+#define HQ2_FINISH3_OFFSET                           0x6b000u /* established */
 
 #define HQ2_FIFO_DEPTH_LIMIT                         0x3fu /* inferred */
-/* software expectation */
-#define HQ2_FIFO_FULL_INIT                           0x28u
-/* software expectation */
-#define HQ2_FIFO_SPACE_CHECK                         0x23u
-/* software expectation */
+#define HQ2_FIFO_FULL_INIT                           0x28u /* established */
+#define HQ2_FIFO_SPACE_CHECK                         0x23u /* established */
+/* established */
 #define HQ2_PROBE_WORD                               0xdeadbeefu
 
 #endif /* HQ2_GEN_H */
