@@ -3,7 +3,9 @@
 Three Brooktree Bt457 RAMDACs, one per colour, take the five XMAP5 pixel streams multiplexed 5:1 and produce the analogue video.
 Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**. Source classes: **[public]**
 (the Brooktree Bt457/Bt458 datasheet, `docs/Bt457.pdf`; NetBSD `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` and the PROMs),
-**[vendor-derived]** (upstream headers, not used here). Nothing was read on a board.
+**[vendor-derived]** (upstream headers, not used here), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
+
+Also searched as: Bt457, BT457, Brooktree RAMDAC, colour DAC, RAMDAC, gamma table, colour palette, palette RAM, read mask, `reddac`, `grndac`, `bluedac`, `paltram`, `cmd2`, `ovrlay`, `_Gr2DacInit`, `Gr2SetGammaRamp`, `Gr2BlankScreen`, the three DACs at `+0x6c0a0`, `+0x6c0c0`, `+0x6c0e0`.
 
 ## Identity and count
 
@@ -85,10 +87,102 @@ The datasheet states the command, read mask, blink mask and test registers are n
 contents are not specified: a model should not give them reset values. A guest that does not run the driver init sees undefined
 colours (inferred: nothing shipped depends on them).
 
+## Byte order
+
+The chip has only byte registers and an eight-bit data bus (D0 least significant), so it has no byte order of its own. Every access the
+shipped code makes is a byte at the first byte of a four-byte stride, the most significant lane on the big-endian host ([windows and ports](#windows-and-ports)).
+A palette entry is one byte per chip: the red table goes only to the red chip. What a little-endian CPU must do to reach the same lane is unknown and
+is the open byte-lane question of the whole port block ([host contract](../../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus)).
+
+## Who writes the DAC
+
+Established [binary] [source]: the IP20 kernel (`_Gr2DacInit`, `Gr2BlankScreen`, `Gr2SetGammaRamp`), both PROMs and the PROM library's
+textport (`Gr2DacInit` and `Gr2TpBlankscreen`: read mask 0 to blank, `0xff` to show) write the chips; the PROM's console textport leaves the identity ramp alone.
+
+**The X server reaches the DAC only through the kernel.** The Express X server driver (`gr2.so`) never stores to the DAC windows. At screen start it builds a 256-entry table with an
+exponent taken from the server's gamma option (the same table for red, green and blue), and when a 24-bit colour map is installed or removed it packs that map's
+red, green and blue bytes into three 256-byte tables. Both cases send one 768-byte block (red, then green, then blue) with ioctl request 15006 (`0x3a9e`), which the kernel
+hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
+table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant; the DAC window offsets were not searched). This answers the earlier question whether another user-space path writes the DAC: none found.
+
+**Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. Whether the
+overlay inputs of the chips are driven on the Indigo board is unknown ([board wiring](#board-wiring)).
+
+## Error behaviour
+
+Datasheet [public], established as facts about the part: an address the chip does not decode is ignored on a write and returns undefined data on a read; control registers may be
+read and written at any time and reads do not move the address; the test register keeps only its low nibble on a write. The chip has no status or error pin, and the Express
+code never checks a DAC for failure.
+
+The diagnostics do check. [source] The IDE diagnostics' power-on test and full DAC test write 0, `0x55`, `0xaa`, `0xff` (and every value 0 to 255 in the full test) to the read mask, blink mask and
+command registers, four-bit patterns to the test register, and to each palette and overlay entry, read each back and compare; the full test also walks the address register
+through all 256 values. For the control port the full test tries every address 0 to 255, and expects the byte just written to read back at each of them, with nine addresses left out
+(7, 8, 9, `0x6b` to `0x6d`, `0xcf` to `0xd1`; no reason is given). The datasheet says such an address returns undefined data, so that expectation, not the datasheet, is what a model passes if it echoes the last write.
+Whether a real chip echoes it: unknown, settled only by reading a board; whether any board passed the full test is not recorded.
+
+## Timing and ordering
+
+Datasheet [public], established: the MPU port is asynchronous to the pixel clock and the palette is dual-ported. A palette or overlay write that hits an entry being displayed can disturb
+at most one pixel when the write data is valid throughout the chip-enable time. The address register advances after each palette or overlay data access and wraps 255 to 0 (overlay
+3 to 4); control accesses never advance it. Chip enable must be low at least 50 ns and high at least 25 ns; write data needs 35 ns setup and 3 ns hold and read data is valid 75 ns after chip
+enable (135 MHz and 165 MHz parts). The command register must be rewritten after a change of the multiplexing mode. The pipeline from pixel latch to analog output is 6 to 10 clocks
+unless a reset sequence fixes it at 8. A blink counter counts vertical retrace intervals, recognised as blank low for at least 256 load cycles.
+
+Ordering the shipped code relies on [binary]: `Gr2BlankScreen` and `Gr2SetGammaRamp` first wait for XMAP5 chip 0 `fifostatus` bit 0 to clear (up to 10 ms for blanking), `Gr2SetGammaRamp` runs at raised
+interrupt level and drops and re-raises it every 100 entries, and init writes the read mask 0 before the palette so the screen stays black while the ramp loads. Why the XMAP5 FIFO is
+waited on is not stated; the wait fits keeping DAC writes from racing pixels still in the XMAP5 pipeline (inferred).
+
+## Revision differences
+
+The Bt457 is the single-channel part of the Bt457/Bt458 pair, pin and software compatible with the triple-channel Bt458 (datasheet [public]). It differs in its control/test register:
+with the three enable bits clear the part loads one byte per cycle ("normal mode", which this board uses) and with one set it takes only its own colour out of a red-green-blue cycle
+("RGB mode"). The 1991 Brooktree product databook's entry (Library `graphics/brooktree-1991-product-databook.pdf`, PDF pages 305 to 337) agrees on every register and port statement used here and lists only the 165, 125, 110 and 80 MHz grades, so the 135 MHz grade came later. Datasheet revisions I to M (Revision History) change only speed grades (80, 110, 125, 135, 165 MHz), layout advice, supply-current limits and timing numbers, not
+registers. Which speed grade the board fits: unknown; the pixel clock of the board is at most about 132 MHz ([clock](../clock/README.md#pixel-clock-sources)), so a 135 MHz part or faster is implied (inferred). It would be settled by chip markings on a board photograph (`photos/bukosek-indigo/express/` in the Library cache).
+
+## Pixel formats and arithmetic
+
+Datasheet [public], established. Each of the five multiplexed pixels is an eight-bit palette index P7:0 and two overlay bits. The index is ANDed bit by bit with the read mask; each overlay bit is forced
+to 0 when its display-enable bit (command bits 1 and 0) is 0. The overlay value picks overlay colour 1, 2 or 3 outright; with overlay 00 the chip uses palette entry
+(index AND mask) when command bit 6 is set and overlay colour 0 when it is clear. A bit plane blinks only when both its read-mask and blink-mask bits are set; overlay planes blink
+by their blink-enable bits. The chip applies no dither, gamma or rounding of its own: the eight-bit palette value drives the eight-bit converter directly. Read mask 0 therefore
+selects palette entry 0 for every pixel, which is black only while that entry is 0 (the identity ramp and the X server's ramp both leave entry 0 at 0). Blanking in the analog sense (the
+BLANK* input) is a separate pin that the Express board drives from the VC1 timing; its wiring is not documented here.
+
+## Errata and driver workarounds
+
+The datasheet's revision history lists no functional errata. Driver-side behaviour that looks like a workaround or constraint, [binary]: always initialise all four control registers before the
+palette (a power-up value is unspecified); keep the blink mask 0 and overlay blink off (the datasheet advises this when several chips run in parallel with a reset pipeline, because their blink counters then drift apart); wait for the XMAP5 FIFO before touching the DAC. No Bt457 specific bug is named in the IRIX source or the binaries read.
+
+## Board wiring
+
+Established [binary]: three byte windows, red `+0x6c0a0`, green `+0x6c0c0`, blue `+0x6c0e0`, chip enable per chip, address select C0 and C1 from window offset bits 2 and 3 ([windows and ports](#windows-and-ports)).
+[vendor-derived] the VB-3 schematic of the Indy XZ video board (a different board, its sheets 14 to 16 hold the three Bt457) decodes the red, green and blue strobes as display-bus
+devices 5, 6 and 7, which is the same spacing as the Indigo windows ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); the topology does not transfer. The same board carries a
+Bt438 clock generator, the part the datasheet recommends for the clock and load signals and the fixed pipeline delay; whether the Indigo board does is unknown. Unknown for the Indigo board: how the chips' overlay, sync, blank, PLL and load pins are connected, and the speed grade. It would be settled by the Indigo back end schematics (not held) or a clear photograph of the board.
+
 ## Qtests
 
 Discriminators: (a) write `addr = 255`, two bytes to `palette`, read `addr`: wraps to 0 then 1 (datasheet); (b) `ctrl` access does not
 advance `addr`; (c) a `ctrl` write with `addr = 4` of 0 then 0xff changes scan-out from black to the framebuffer; (d) the identity
 ramp loaded by init leaves colours unchanged.
 
-Open items: [questions/dac.md](../../questions/dac.md).
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Windows and ports](#windows-and-ports) |
+| reset values | [Reset state](#reset-state) |
+| bring-up sequence | [Initialisation](#initialisation-_gr2dacinit-established) |
+| interrupts | Not applicable: the chip has no interrupt output |
+| DMA and descriptor formats | Not applicable: the chip is a bus slave with no bus master or descriptors |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Who writes the DAC](#who-writes-the-dac) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | Not applicable: the chip is a table lookup with no computation beyond the lookup and the AND with the read mask ([pixel formats](#pixel-formats-and-arithmetic)) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

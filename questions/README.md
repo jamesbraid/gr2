@@ -10,7 +10,6 @@ and delete the entry.
 - [re3.md](re3.md): raster engine registers, the `+0x6c040` poll, update tests per command word.
 - [xmap5.md](xmap5.md): mode word, cursor colours, chip counts.
 - [vc1-express.md](vc1-express.md): line programs, retrace enable, monitor codes.
-- [dac.md](dac.md): Bt479 and Bt475, gamma.
 - [display.md](display.md): flat-panel controller probe with no adapter fitted.
 
 Settled and removed: the layout of the HQ2 status word (see devices/hq2), the GE7 revision register (`+0x683f4`, see devices/ge7),

@@ -63,7 +63,7 @@
 {"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2047,"section":"Ports (established)","state":"To do"}
 {"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2050,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2051,"section":"Cursor","state":"To do"}
-{"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":2052,"section":"Identity and count","state":"To do"}
+{"doc":"devices/bt457/README.md#bt457-the-three-colour-dacs-on-the-express-board","grade":"named-only","row":2052,"section":"Bt457: the three colour DACs on the Express board","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2053,"section":"Cursor","state":"To do"}
 {"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2054,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2055,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
@@ -135,7 +135,7 @@
 {"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2214,"section":"Ports (established)","state":"To do"}
 {"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2217,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2218,"section":"Cursor","state":"To do"}
-{"doc":"devices/bt457/README.md#identity-and-count","grade":"named-only","row":2219,"section":"Identity and count","state":"To do"}
+{"doc":"devices/bt457/README.md#bt457-the-three-colour-dacs-on-the-express-board","grade":"named-only","row":2219,"section":"Bt457: the three colour DACs on the Express board","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2220,"section":"Cursor","state":"To do"}
 {"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2221,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2222,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}

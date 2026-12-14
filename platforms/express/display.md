@@ -80,8 +80,7 @@ Timing (line programs) and the pixel clock are not decoded; a model must label a
 fields beyond the page and buffer bits are inferred. The DAC and XMAP5 reset states, the XMAP5 `crc` and `bytecount` ports, the
 VC1 `xmapmode` port, and cursor colour storage are unknown and must stay observable as unimplemented accesses, not silently accepted.
 
-Questions: [xmap5](../../questions/xmap5.md), [vc1-express](../../questions/vc1-express.md), [dac](../../questions/dac.md),
-[display](../../questions/display.md).
+Questions: [xmap5](../../questions/xmap5.md), [vc1-express](../../questions/vc1-express.md), [display](../../questions/display.md).
 
 ## Review (2026-11-23)
 
