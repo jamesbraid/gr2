@@ -7,6 +7,8 @@ board context is in [the survey](../../platforms/express/README.md); the registe
 [platforms/express/host-contract.md](../../platforms/express/host-contract.md). The shipped IRIX diagnostic program names every HQ2 register and
 status field; its names are used below next to NetBSD's. Provenance: `[binary]` shipped binary, `[public]` NetBSD or published document.
 
+Also searched as: HQ2, HQ2.1, HQ-2, Express command engine, GR2 command processor, command and FIFO controller, graphics FIFO, `hq`, `hq2.bin`, `gr2_hq`, `struct hq2` in `sys/gr2hw.h`, `Gr2HQ2RegInit`, `gr2_inithq`, `gr2_wrHQ2reg`, `gr2_rdHQ2reg`, FIFO full, finish flag, `fin1`, `fin2`, `finish3`, `gedma`, `numge`, `refresh`, `attrjmp`, `unstall`, `mystery`, `0xdeadbeef`, status word `+0x6a040`.
+
 Sources: IP20 kernel objects `gr2_init.o` and `gr2.o` (member offsets, disassembly with relocations; SHA-256 in
 [references/binaries.md](../../references/binaries.md)); NetBSD `grtwo.c` and `grtworeg.h` (software expectation); the Elan
 Graphics Technical Report for the chip's existence and the FIFO. Names in the "Name" column are NetBSD's where it has one and
@@ -151,3 +153,104 @@ Diagnostics 5.2 `ide.IP20` (SHA-256 `744fdebc...df14`; disassembled in full for 
   host contract's "NetBSD agrees" holds only for value 0.
 - FIFO overflow: WRONG that the handler does nothing else; it calls `gr2_error` (log, flag, kill clients, reset graphics).
 - `Gr2FIFOPollLowater`: WRONG as described earlier; it returns 1 and writes 40 to `+0x6a05c` when the count is below 35, and 0 without a write otherwise.
+
+## Reset values
+
+Unknown: no shipped program reads an HQ2 register before writing it, so no source states a power-on or reset value for any register, the three finish flags, or the status word; would be settled by reading the register window straight after power-on, before the PROM touches the board (hardware only, not planned). The only constant is the read-only probe word `0xdeadbeef` at `+0x6a07c`. What software does instead is write every register it needs before use. The values it writes, by program:
+
+| Register | IRIX kernel `_Gr2HQ2RegInit` [binary] | PROM library `Gr2HQ2RegInit` [source] | Diagnostic `gr2_inithq` [source] |
+|---|---|---|---|
+| `NUMGE` (`+0x6a044`) | probed GE count; bit 4 also set when it is 8 | same | same |
+| `REFRESH` (`+0x6a080`) | `0x10` | `0x10` | `0xf0` |
+| `FIFO_FULL_TIMEOUT` (`+0x6a054`) | 100 | 100 | 10 |
+| `FIFO_EMPTY_TIMEOUT` (`+0x6a058`) | 255 | 10 (source comment: value "to be finalized") | 40 |
+| `FIFO_FULL` (`+0x6a05c`) | 40 | 40 | 48 |
+| `FIFO_EMPTY` (`+0x6a060`) | 1 | 1 ("not used", per the source comment) | 16 |
+
+The kernel's and PROM library's `FIFO_EMPTY_TIMEOUT` differ (255 against 10); both are established as stores, and the hardware effect of the field is unknown (nothing reads it back). After a graphics reset the kernel writes no finish flag and no `INTR`, so it assumes both are cleared by the reset: inferred, see [host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears). A model may start every register at 0, accept the writes above, and return `0xdeadbeef` from the probe word.
+
+## Interrupts
+
+- **FIFO line.** The board drives GIO interrupt 0 (INT2 local-0 bit 0), a level that follows the FIFO fill count against `FIFO_FULL`. Established [binary] for the registration and for the polling; the rule "asserted while count is at or above `FIFO_FULL`" is **inferred**, and whether the hardware compare is greater-than or greater-or-equal is **unknown**: both `count + 1` raises in the kernel handler and the diagnostic text suit either. Would be settled by writing `FIFO_FULL` = N, queueing N words with nothing consuming them and reading the line (a board only; nothing shipped does it, and a qtest pins only the model's choice). The model uses greater-or-equal. Detail: [host contract section 1](../../platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears).
+- **The kernel handler** (`Gr2FIFOHandler`) masks INT2 local-0 bit 0 on entry, checks overflow (status bit 5), and either returns or raises `FIFO_FULL` to the count plus one (clamped 40 to 63). It never writes a clear register: the line drops when the count falls below the threshold or the threshold is raised.
+- **`INTR` (`+0x6a074`)** is a host-cleared interrupt bit named by the diagnostic ("Intr bit (cleared by host)"). No driver touches it, and which line it drives is unknown; would be settled by decoding the HQ2 microcode op that sets it, or by the diagnostic's write menu run on a board.
+- **Timeouts.** `FIFO_FULL_TIMEOUT` and `FIFO_EMPTY_TIMEOUT` are never read back. Whether a timeout raises the line is unknown. The kernel's "FIFO TIMEOUT" messages come from a software timer (`Gr2FIFOTimeoutCallback`), not from a status bit.
+- **Other lines.** Vertical retrace is GIO line 2 and belongs to the VC1 ([retrace interrupt](../vc1-express/README.md#retrace-interrupt)); the MC graphics DMA done interrupt is the MC's. No other board interrupt is used by shipped software ([host contract section 5](../../platforms/express/host-contract.md#5-board-outputs-to-int2)).
+
+## DMA
+
+The HQ2 never starts a transfer. The host programs the MC graphics DMA engine with the GIO address of `GEDMA` (`+0x6a068`, physical `0x1f06a068`), and the HQ2 answers as a GIO slave, accepting or returning 32-bit pixel or context words in the order the queued board command selects. Established [binary][source] for all shipped software; whether the silicon could master the bus is unknown. The descriptor is the MC's: mode `0x54` (host to board) or `0x56` (board to host: long burst, incrementing address, wait for graphics sync), size, stride, zoom 1, then the GIO address, which starts the run. Handshake: store 2 to `DMASYNC`, store 0 to a finish flag, queue the board command, start the MC, poll the flag (finish flag 2 for the kernel, flag 1 for the PROM and diagnostic). The register-level layout, page-table entry, fault causes and board command operand layouts are in [host contract section 3](../../platforms/express/host-contract.md#3-pixel-dma-gr2_dmao). What the board does when the port is read before its words exist is the open item in [questions/README.md](../../questions/README.md#a-pixel-port-read-before-its-words-exist-2026-12-09).
+
+## Byte order
+
+Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word ports and the shipped code only uses word accesses to them, so a value has the same bit pattern for a big-endian or a little-endian CPU (inferred from the GIO bus carrying values on word cycles; [host contract section 12](../../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus)). The only big-endian structures are the microcode images, read as half-words and composed `(first << 16) | second` ([GE7 image format](../ge7/README.md#microcode-image-format)); a little-endian loader must read each half-word big-endian. Packed pixel words reach the board with byte 0 as the most significant byte: inferred. Unknown whether the MC's DMA descriptor has an endian bit (the MC specification's history mentions one; no shipped header names it), and how the HQ2 handles narrow accesses (none shipped); both are in the host contract section above with the routes that would settle them.
+
+## Error behaviour
+
+- **FIFO overflow** (status bit 5): a word arrived with 63 queued. The kernel treats it as fatal data loss: it prints "FIFO overflowed, data is destroyed - Reset graphics" and `gr2_error` logs the GE program counter, flags the board, kills graphics clients and resets the graphics. Established [binary]. Nothing clears the bit but a reset (inferred).
+- **Write to a full FIFO:** stall or drop, or stall for `FIFO_FULL_TIMEOUT` then drop: unknown; would be settled by the HQ2's internal logic or a board test. The GR4 schematic wires a `GRXDLY` back-pressure pin and a separate FIFO-full pin ([host contract](../../platforms/express/host-contract.md#the-fifo-rules-a-driver-has-to-obey)). Drivers never rely on either outcome: they wait for INT2 local-0 bit 0 to clear and send at most 25 words.
+- **A store to a slot with no HQ2 word** (for example slot 490, which the X server sends at the end of every list): must be accepted and consumed with no effect; shipped software does it constantly. Not decided by any code; the HQ2 dispatch would settle it.
+- **Probe failure:** a board that is not present times out on the MC bus; the kernel's `badaddr` turns that into "no board". An absent GE slot must not fault ([GE7 probe](../ge7/README.md#probe)). Unmapped offsets inside the 4 MiB window: unknown, see [host contract section 4](../../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant).
+- **Wait failures** are software budgets, not status: finish flag 2 wait 100000 us in the DMA triggers, 1000000 us for the start-up wait (message "RE version read back failed"), 300000 us in `Gr2SetMonitor`; a stalled DMA is aborted by two zero stores to `GEDMA` (the abort meaning is inferred). Microcode image load errors are the loader's read-back compare, not a hardware status.
+
+## Timing and ordering
+
+- **Order that software relies on:** store 0 to the finish-flag port, queue the command, poll the status bit. The flag stays set until the host clears it, and the command that raises it runs after every earlier command (established as software expectation; [finish flags](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)).
+- **Microcode load:** attribute jump table, then microstore words (each written then read back); for the GE7: shared-RAM constants, a zero fill of the whole GE7 microstore, then per record the address register, the four window words and last `+0x6a064`; finally `GEPC` = 0 then `UNSTALL` = 0 to run ([bring-up](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order)).
+- **Before any DMA:** `DMASYNC` = 2 and the finish flag cleared, then the command, then the MC start.
+- **Delays the drivers insert:** 10 us low pulse on the graphics reset; a 9 us delay after the console `INIT` token; 1 us poll steps for flags. The PROM gives the pixel-DMA flag 20 polls of 1 ms. No source gives a minimum time between two register writes.
+- **Drain rate:** unknown. Nothing shipped or published gives HQ2 cycles per FIFO word; the Elan technical report gives clock rates only (HQ2 up to 33 MHz, each GE7 32 MFLOPS, RE3 50 MHz). The GE7 routine behind a token runs for hundreds to thousands of microwords, so the engines pace the drain. A model's drain rate is an approximation. Would be settled by cycle counts of the GE7 routines behind the common tokens (stepping them gives a floor) plus the HQ2 front end's own pacing, which needs the HQ2 instruction set.
+- **GIO write stall:** a GIO32 slave that holds a write for more than 25 microseconds ends in an arbiter bus error ([GIO specification](../../platforms/express/host-contract.md#the-fifo-rules-a-driver-has-to-obey)): the HQ2 may stall a write for at most that long.
+
+## Revision differences
+
+- **HQ2 and HQ2.1.** `gfxinfo` prints "HQ2 rev A" when the probe record's byte `0x30` is 0 and "HQ2.1 rev A" when it is 1; every Indigo prints rev A, and later Indy and Indigo2 boards print HQ2.1. The kernel fills the byte from `HQ_GEPC` bits 23:16, the PROMs from status bits 31:23. Which register is the revision is unknown; the model returns 0 from both ([host contract](../../platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel)). The driver code treats the two alike, and any silicon difference (FIFO depth, finish flags, token set) is unknown ([ip22-startup.md](../../platforms/express/ip22-startup.md#hq21-and-gio64)). Would be settled by a board that reads non-zero in one field, or the HQ2 data sheet.
+- **`NUMGE` bit 4.** Set together with the count when it is 8; the IRIX source comment ties it to a fast shared-RAM buffer on the eight-engine board. That an eight-engine Indigo board shipped is unknown; the later boards are not the Indigo's topology.
+- **Board revision** (port 0 of the board page) selects the class word sent with `INIT` (0 for revisions 1 to 3, every Indigo): [host contract section 10](../../platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tport-and-gr2_tpucode). Microcode differs per IRIX release; hashes are in [host contract section 8](../../platforms/express/host-contract.md#8-microcode-image-checksums), and the comparison of the 5.3 and 6.2 `hq2.bin` with the 6.5 image is still open ([questions/hq2.md](../../questions/hq2.md)).
+
+## Software expectations
+
+- **IRIX kernel (IP20 `gr2` driver):** probe word, register init, microcode loaders, FIFO flow control, finish-flag waits, MC DMA and context save and restore. Every access is in the tables above and [host contract](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order).
+- **PROMs (4.0.5D, 4.0.5G, and the R3000 Indigo PROMs):** the same probe and register init, the built-in console microcode pair, INT2 FIFO-bit polling before each token (at most 25 words after it clears). The 4.0.5G PROM leaves `ucode_ready` at 1 and the kernel's reuse path relies on it.
+- **Diagnostic program (`ide`):** names every register and status field and offers a write and read menu; it also writes `FIFO_FULL` 48 and `REFRESH` `0xf0`. Its tests expect: `NUMGE` reads back as written, each GE sees its own index and the engine count in its first RAM words, and the three finish flags and the DMA sync field behave as above.
+- **GL core and X server (user mapping):** poll status bit 0 and write the finish-3 port, read results from shared RAM, send tokens by CPU store; see [pipeline.md](../../platforms/express/pipeline.md).
+- **NetBSD:** a console driver that reads `VERSION` and writes the FIFO window; not evidence for hardware behaviour.
+
+## Errata and driver workarounds
+
+- **`HQ_GEPC` is unreadable per the diagnostic.** `ide` reads `+0x6a06c`, prints it, and labels the line "Currently, can't read - hw bug" [source]. The kernel still reads it (probe-record byte and `gr2_error`) and every Indigo returns 0 in bits 23:16, which fits a register that does not return a program counter. Inferred; also the reason the revision reading from this register is weak.
+- **GE7 microstore is cleared before every load.** The PROM library comment says the zero fill works around a microcode and RAM initialisation problem; `Gr2DownloadGE7` does the same (a pass over all 65536 addresses). The board schematic shows the microstore as dynamic RAM, so the fill may also touch every row ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)); the reason is inferred.
+- **No fault guard on the GE slot probe**, and none on the loads. The shipped probe relies on the board not bus-erroring there.
+- **DMA sync note.** The diagnostic's write menu says the DMA sync source must not be written through the "HQ version register"; the note is not explained and no driver does it. Unknown meaning; would be settled by decoding the HQ2 write decode.
+- Nothing else in the IRIX kernel, PROMs, diagnostic or source library is labelled as a workaround for this chip. The VC1 four-dummy-ID workaround is the VC1 page's.
+
+## Board wiring
+
+- **Window:** the HQ2's pages inside the 4 MiB graphics window at physical `0x1f000000`, as in [Regions](#regions); the GIO slot is the Indigo's graphics slot, interrupt lines GIO 0 (FIFO) and GIO 2 (retrace) on INT2.
+- **GR4 board schematic** (Indy Elan, GIO64, a different topology; the chips are the same), read from the page images [vendor-derived]: FIFO-full output pin 209 goes to the connector as `GFX_FIFOFULL_N`, the line software sees as INT2 local-0 bit 0 (inferred from the name); `GRXDLY` pin 216 goes through a register to `PG_GFX_GFXDLY` (write back-pressure); reset input from `GFX_RST_B_N`, made on sheet 2 from the connector's graphics reset and a power-up pulse; microstore is three 8K by 8 static RAMs, the GE7 microstore eight 64K by 16 dynamic RAMs driven by HQ2 (row and column strobes, write enable, 8-bit multiplexed address), with a `GE7STALL` net to the GE7 `REFRESH` pin; the shared RAM is four 32K by 8 static RAMs; an 8-bit display bus with a 4-bit device select and 3-bit register command goes to the DACs, VC1 and XMAP chips ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)). The package pin-to-signal mapping is not verified.
+- **Chip positions on the GR2 board** (rev A, December 1991), from the diagnostic's failure reports [source], as `U` numbers: HQ2 `U68`; HQ2 microcode RAM bytes `U86`, `U87`, `U88`; shared RAM bytes `U57` to `U60`; GE7 engines `U43`, `U35`, `U34`, `U42` (engines 0 to 3); RE3 `U64`; VC1 `U8`; GE7 microcode RAM sixteen-bit slices `U51`, `U56`, `U61`, `U66`, `U67`, `U76`, `U79`, `U84`. The numbers are the diagnostic's labels; no board photograph was held to check them. The later board generation in the same tables uses other numbers and is not the Indigo's.
+
+## Open items moved from the question list
+
+- **The FIFO line condition and timeouts** (was question 3): settled as far as software goes. The model uses `>=`; the hardware compare, the effect of the two timeouts and the action at a full FIFO are unknown, with the route in [Interrupts](#interrupts) and [Error behaviour](#error-behaviour); no further software route exists.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [HQ2 registers](#hq2-registers-0x6a000) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: the HQ2 moves 32-bit words and runs sequencer microcode; the pixel formats and arithmetic belong to the GE7 ([arithmetic](../../platforms/express/arithmetic.md)) and RE3 |
+| algorithms | [Image record checksum](../ge7/README.md#microcode-image-format) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
