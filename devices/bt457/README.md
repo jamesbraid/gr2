@@ -1,7 +1,7 @@
 # Bt457: the three colour DACs on the Express board
 
 Three Brooktree Bt457 RAMDACs, one per colour, take the five XMAP5 pixel streams multiplexed 5:1 and produce the analogue video.
-Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**. Source classes: **[public]**
+Registers: [registers.toml](registers.toml). Labels: **established** (the datasheet or a capture states it), **software expectation** (read from a binary or a driver), **inferred**, **unknown**. Source classes: **[public]**
 (the Brooktree Bt457/Bt458 datasheet, `docs/Bt457.pdf`; NetBSD `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` and the PROMs),
 **[vendor-derived]** (upstream headers, not used here), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
 
@@ -32,7 +32,7 @@ RGB and colour index pixels).
 Each chip has four byte ports on a 4-byte stride, which are the datasheet's C1 and C0 input values (offset bit 2 is C0, bit 3 is
 C1): `+0` address register, `+4` colour palette RAM, `+8` control registers, `+0xc` overlay colours. [public] datasheet Table 3. The
 driver accesses are all byte stores at stride offset 0, so the data is in the most significant byte lane of the word on a
-big-endian CPU (established, every shipped DAC access is `sb`).
+big-endian CPU (software expectation, every shipped DAC access is `sb`).
 
 Because the three chips have their own windows, the board works in the datasheet's *normal mode* (one byte per colour per chip)
 not RGB mode (three consecutive bytes to a shared chip): [binary] each palette store is one `sb` to one chip, and the three chips
@@ -46,15 +46,15 @@ passes the first, second and third table of a ramp to the first, second and thir
 
 | Offset | Access | What is written, and when | Source | Grade |
 |---|---|---|---|---|
-| `+0x6c0a0` | byte write | Address register of the red chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1044, 0x1074`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1058`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
-| `+0x6c0a4` | byte write | Palette RAM of the red chip. `Gr2SetGammaRamp` stores the caller's 256-byte red table here, one byte per entry with the address left to advance by itself (`0x1070`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
-| `+0x6c0a8` | byte write | Control registers of the red chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1048`) and `0xff` to show it (`0x1078`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
-| `+0x6c0c0` | byte write | Address register of the green chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x104c, 0x107c`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x105c`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
-| `+0x6c0c4` | byte write | Palette RAM of the green chip. `Gr2SetGammaRamp` stores the caller's 256-byte green table here, one byte per entry with the address left to advance by itself (`0x1084`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
-| `+0x6c0c8` | byte write | Control registers of the green chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1050`) and `0xff` to show it (`0x1080`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
-| `+0x6c0e0` | byte write | Address register of the blue chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1054, 0x1084`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1060`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
-| `+0x6c0e4` | byte write | Palette RAM of the blue chip. `Gr2SetGammaRamp` stores the caller's 256-byte blue table here, one byte per entry with the address left to advance by itself (`0x1098`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
-| `+0x6c0e8` | byte write | Control registers of the blue chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1058`) and `0xff` to show it (`0x108c`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+| `+0x6c0a0` | byte write | Address register of the red chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1044, 0x1074`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1058`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | software expectation |
+| `+0x6c0a4` | byte write | Palette RAM of the red chip. `Gr2SetGammaRamp` stores the caller's 256-byte red table here, one byte per entry with the address left to advance by itself (`0x1070`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | software expectation |
+| `+0x6c0a8` | byte write | Control registers of the red chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1048`) and `0xff` to show it (`0x1078`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | software expectation |
+| `+0x6c0c0` | byte write | Address register of the green chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x104c, 0x107c`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x105c`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | software expectation |
+| `+0x6c0c4` | byte write | Palette RAM of the green chip. `Gr2SetGammaRamp` stores the caller's 256-byte green table here, one byte per entry with the address left to advance by itself (`0x1084`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | software expectation |
+| `+0x6c0c8` | byte write | Control registers of the green chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1050`) and `0xff` to show it (`0x1080`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | software expectation |
+| `+0x6c0e0` | byte write | Address register of the blue chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1054, 0x1084`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1060`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | software expectation |
+| `+0x6c0e4` | byte write | Palette RAM of the blue chip. `Gr2SetGammaRamp` stores the caller's 256-byte blue table here, one byte per entry with the address left to advance by itself (`0x1098`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | software expectation |
+| `+0x6c0e8` | byte write | Control registers of the blue chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1058`) and `0xff` to show it (`0x108c`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | software expectation |
 
 ## Initialisation (`_Gr2DacInit`, established)
 
@@ -69,7 +69,7 @@ Per chip, byte stores, in order:
 
 The screen therefore stays black after init because the read mask is 0. The driver (and PROM) unblank later with
 `Gr2BlankScreen(board, 0)`: poll XMAP5 chip 0 `fifostatus` bit 0 clear (up to 10 ms), then on all three chips `addr = 4` and
-`ctrl = 0xff`. Blank (`Gr2BlankScreen(board, 1)`) writes `ctrl = 0` the same way. Established as stores. The sequence is the same in PROM
+`ctrl = 0xff`. Blank (`Gr2BlankScreen(board, 1)`) writes `ctrl = 0` the same way. Software expectation as stores. The sequence is the same in PROM
 4.0.5D at `0xbfc0e9d4` and `0xbfc2cc00`.
 
 ## Colour map path
@@ -102,7 +102,7 @@ textport (`Gr2DacInit` and `Gr2TpBlankscreen`: read mask 0 to blank, `0xff` to s
 **The X server reaches the DAC through the kernel (software expectation).** No store to the DAC windows was found in the Express X server driver (`gr2.so`; a text search of its listing for the window offsets, so an address built from a base register would not show). At screen start it builds a 256-entry table with an
 exponent taken from the server's gamma option (the same table for red, green and blue), and when a 24-bit colour map is installed or removed it packs that map's
 red, green and blue bytes into three 256-byte tables. Both cases send one 768-byte block (red, then green, then blue) with ioctl request 15006 (`0x3a9e`), which the kernel
-hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
+hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Software expectation as the call chain [binary]; that the first
 table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant; the DAC window offsets were not searched). So no other user-space path to the DAC was found.
 
 **Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. The

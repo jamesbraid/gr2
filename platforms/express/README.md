@@ -6,7 +6,7 @@ and kernel touch is started in [devices/hq2](../../devices/hq2/README.md).
 
 [Quick answers](quick-answers.md) gives one short rated answer, with a link to its evidence, for each question people most often ask about the HQ2 status word and FIFO, finish flags, pixel DMA, tokens, VC1 and XMAP5, the probe, and RE3 and GE7 arithmetic.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** (read in full, with object, address or page), **inferred** (reasoned,
+Labels follow [AGENTS.md](../../AGENTS.md): **software expectation** (read in full, with object, address or page), **inferred** (reasoned,
 reasoning given), **unknown**. The upstream headers in this repository are notes from another project and are not cited as
 evidence; where one of them disagrees with a finding the disagreement is in [questions](../../questions/README.md).
 
@@ -54,7 +54,7 @@ of an XS24-Z board set are held in the Library cache (`photos/bukosek-indigo/exp
 
 Per chip, grades are for what a model needs. "Host window" means what the PROM and IP20 kernel touch.
 
-| Chip | Role | Established | Inferred | Unknown |
+| Chip | Role | Software expectation | Inferred | Unknown |
 |---|---|---|---|---|
 | HQ2 | Command engine, graphics FIFO, microcode sequencer for itself and the GE7 array, GIO interface and DMA | Exists, in the TR, with FIFO inside it. Host window offsets at `+0x6a000`..`+0x6b004` (the 16-word attribute jump table, status word, GE count, FIFO thresholds, microstore address and load registers, probe word): see [hq2](../../devices/hq2/README.md). Probe word `0xdeadbeef` at `+0x6a07c`. Microcode load procedure and image magic. | Meaning of the status word's bit 5 and of the level field; the `+0x6a06c` upper half as a revision. | Instruction set, token numbering, what generates the two interrupts, DMA engine registers, everything not touched by the IP20 driver. |
 | GE7 | 32-bit floating point geometry engine, SIMD under HQ2's sequencer | Count 1 to 8 from the probe, 1, 2, 4 or 8 handled by the driver (software). Presence probe: write-and-read-back of five words at `+0x0, +0x7c, +0xfc, +0x17c, +0x1fc` inside a 1 KiB slot, slot `n` at `+0x68000 + 0x400 * n`. The ucode load window at `+0x683e0`..`+0x683ec` plus `+0x6a064`. | One GE7 per slot; slot 0 always assumed present. | Microcode word layout (128-bit assumed by the TR's "wide microinstruction memory" only), data RAM map, the register at `+0x683f4` (revision read) versus NetBSD's `+0x680fc`. |
@@ -71,20 +71,20 @@ From the chips gio page (reviewed): the graphics slot is `0x1f000000`..`0x1f3fff
 PROM probes it by reading the word at base `+0x6a07c`, which must read `0xdeadbeef`. Board version is the low nibble of the
 inverted byte at base `+0x6c000`; zero means no board. The same two facts, re-read in the IP20 kernel object `gr2_init.o`,
 `Gr2Probe` at `0x16c`: `badaddr` on `base + 0x6a07c`, then a word read compared with `0xdeadbeef`, which the object holds as a
-64-bit constant `0xffffffffdeadbeef` compared against the sign-extended load (established).
+64-bit constant `0xffffffffdeadbeef` compared against the sign-extended load (software expectation).
 
 `Gr2Probe` then fills a probe record (offsets within it, from the stores; named by role, record layout **inferred**):
 
 | Record byte | Value | Source |
 |---|---|---|
-| 46 | board revision: `~byte(+0x6c000) & 0xf`, probe fails if 0 | established |
-| 52 | backend revision: the inverted bits 3:2 of `+0x6c008` (below 4), probe fails if 0; bits 1:0 of `+0x6c004` stored as read (4 and up), probe fails if both are set | established |
-| 41 | colour depth: 8, 16 or 24 from three memory-slot presence bits at `+0x6c00c` (revisions below 4), or 24 / 8 from bit 4 of `+0x6c004` (revision 4 and up) | established |
-| 44 | Z buffer present: from bits 2 and 3 of `+0x6c004` (below 4) or bit 5 (4 and up) | established |
-| 45 | monitor code: `(+0x6c004 bit 0) \| (+0x6c008 bits 1:0) << 1` below 4; high nibble of `+0x6c000` at 4 and up | established |
-| 54 | geometry-engine count from `_Gr2ProbeGEs` | established |
-| 32, 34 | width and height: 1280 by 1024, or 1024 by 768 when the monitor code is 6 | established |
-| 47, 48, 49, 51 | MC revision flag (`mc_rev_level` or `0x80`), a half-word read from `+0x6a06c` shifted down 16, bits 7:5 of a word read from `+0x683f4` after writing zero there, and the VC1 revision | established that these are read; naming as revisions is inferred |
+| 46 | board revision: `~byte(+0x6c000) & 0xf`, probe fails if 0 | software expectation |
+| 52 | backend revision: the inverted bits 3:2 of `+0x6c008` (below 4), probe fails if 0; bits 1:0 of `+0x6c004` stored as read (4 and up), probe fails if both are set | software expectation |
+| 41 | colour depth: 8, 16 or 24 from three memory-slot presence bits at `+0x6c00c` (revisions below 4), or 24 / 8 from bit 4 of `+0x6c004` (revision 4 and up) | software expectation |
+| 44 | Z buffer present: from bits 2 and 3 of `+0x6c004` (below 4) or bit 5 (4 and up) | software expectation |
+| 45 | monitor code: `(+0x6c004 bit 0) \| (+0x6c008 bits 1:0) << 1` below 4; high nibble of `+0x6c000` at 4 and up | software expectation |
+| 54 | geometry-engine count from `_Gr2ProbeGEs` | software expectation |
+| 32, 34 | width and height: 1280 by 1024, or 1024 by 768 when the monitor code is 6 | software expectation |
+| 47, 48, 49, 51 | MC revision flag (`mc_rev_level` or `0x80`), a half-word read from `+0x6a06c` shifted down 16, bits 7:5 of a word read from `+0x683f4` after writing zero there, and the VC1 revision | software expectation that these are read; naming as revisions is inferred |
 
 The register reads in `Gr2Probe` are byte loads at `+0x6c000`, `+0x6c004`, `+0x6c008`, `+0x6c00c`, so the data sits in the most significant
 byte lane of each word on this big-endian host, while NetBSD masks low bits of a word read. Which is right is a question for
@@ -93,7 +93,7 @@ the hardware contract: see [questions](../../questions/README.md). For a little-
 The 2D tokens the X server sends (rectangles, spans, copies, image transfers, clip IDs) are in [x-server-tokens.md](x-server-tokens.md); the GL stream is in [icd-sequences.md](icd-sequences.md).
 
 Before probing, the kernel pulses the MC graphics reset (`Gr2Reset`, `gr2_init.o` `0x0`): clear bit 10 of the MC's control
-register 0 at `0xbfa00004`, wait 10 microseconds, set it (established; the polarity is the MC page's, where a set bit releases reset).
+register 0 at `0xbfa00004`, wait 10 microseconds, set it (software expectation; the polarity is the MC page's, where a set bit releases reset).
 The PROM does the same in its graphics check.
 
 Interrupts, as the kernel wires them (`gr2.o` `gr2_init` at `0x778`, calls `setgiovector` twice): GIO line 0 gets `Gr2FIFOInterrupt`
@@ -106,10 +106,10 @@ routing table on the chips interrupts page, which agrees. The FIFO handler clear
 | Object | What it tells | State |
 |---|---|---|
 | `gr2.a` in `IP20boot` | The whole host-side driver: probe, reset, clock, DAC, VC1 and XMAP init, microcode download and verify, FIFO interrupt handler, retrace handler, DMA triggers, context switch. Six members; no Corona I2C member (that one exists only for later hosts). | Symbols and relocations read for every function; `gr2_init.o` and `Gr2Download*` read in full for the window offsets in this survey. Other routines unread. |
-| `hq2.bin` | HQ2 microcode: magic half-word `0x965e`, version 1, then header words `0x1c, 0xe0, 0x8cc, 0x4, 0xfc, 0, "V1.0"`. 58682 bytes. | Header only. Loader reads it: 16 words from image offset `0xfc` into the `+0x6a000` jump table, then records of an address half-word and one 32-bit word (at record offset 4) written to `+0x60000 + 4 * address`, then a read-back verify. Established for the loader (`Gr2DownloadHQ2`, `gr2_init.o` `0xeac`); the record length rule is inferred as for the GE7 image. |
-| `ge7.bin` | GE7 microcode: magic `0x966e`, version 1, header words `0x1c, 0xe0, 0x8cc, 0x14, 0xfc, 0xfd, "v1.0"`. 611432 bytes. | Header only. Loader (`Gr2DownloadGE7`, `0xbc0`): copies 512 words from image offset `0xfc` into shared data RAM at `+0x0` and verifies them (its error text calls them constants and names the shared RAM), clears the 64K-entry microstore by writing zeros through `+0x683e0`..`+0x683ec` and `+0x6a064` with the address in `+0x6a070`, then loads records and verifies them. A record is an address half-word at offset 0, then five 32-bit words at offsets 4, 8, 12, 16 and 20 (each two half-words); the address goes to `+0x6a070`, the word at 4 to `+0x6a064`, 8 to `+0x683ec`, 12 to `+0x683e8`, 16 to `+0x683e4` and 20 to `+0x683e0`, and the read-back masks `+0x683ec` to 7 bits and `+0x6a064` with `0x03dfffff`. Record length is taken from the half-word at image offset `0xf8` plus 6, rounded to even (inferred). Established for the loader's accesses. |
+| `hq2.bin` | HQ2 microcode: magic half-word `0x965e`, version 1, then header words `0x1c, 0xe0, 0x8cc, 0x4, 0xfc, 0, "V1.0"`. 58682 bytes. | Header only. Loader reads it: 16 words from image offset `0xfc` into the `+0x6a000` jump table, then records of an address half-word and one 32-bit word (at record offset 4) written to `+0x60000 + 4 * address`, then a read-back verify. Software expectation for the loader (`Gr2DownloadHQ2`, `gr2_init.o` `0xeac`); the record length rule is inferred as for the GE7 image. |
+| `ge7.bin` | GE7 microcode: magic `0x966e`, version 1, header words `0x1c, 0xe0, 0x8cc, 0x14, 0xfc, 0xfd, "v1.0"`. 611432 bytes. | Header only. Loader (`Gr2DownloadGE7`, `0xbc0`): copies 512 words from image offset `0xfc` into shared data RAM at `+0x0` and verifies them (its error text calls them constants and names the shared RAM), clears the 64K-entry microstore by writing zeros through `+0x683e0`..`+0x683ec` and `+0x6a064` with the address in `+0x6a070`, then loads records and verifies them. A record is an address half-word at offset 0, then five 32-bit words at offsets 4, 8, 12, 16 and 20 (each two half-words); the address goes to `+0x6a070`, the word at 4 to `+0x6a064`, 8 to `+0x683ec`, 12 to `+0x683e8`, 16 to `+0x683e4` and 20 to `+0x683e0`, and the read-back masks `+0x683ec` to 7 bits and `+0x6a064` with `0x03dfffff`. Record length is taken from the half-word at image offset `0xf8` plus 6, rounded to even (inferred). Software expectation for the loader's accesses. |
 | Built-in text-port microcode | A small image held in `gr2_tpucode.o` (`Gr2TpHQUcodeSetup`, `Gr2TpGEUcodeSetup`, `Gr2TpSetup`) is downloaded for console text before the full images, then the FIFO window is initialised (`+0x40644` from a table indexed by board revision) and the screen blanked. | Setup read; image not decoded. |
-| `Gr2Download` ioctl | The kernel takes either image from user space (size at most 1 MiB), tells them apart by the magic, and writes 0 to the word at `+0x1fffc` on failure; `Gr2TpSetup` writes 1 there on success. That word is a microcode-ready flag in the last word of the 128 KiB shared RAM (inferred: `_Gr2UcodeReady` unread). User space loads the images. | Established for the routine (`gr2.o` `0x1ab4`). The user-space caller is unread. |
+| `Gr2Download` ioctl | The kernel takes either image from user space (size at most 1 MiB), tells them apart by the magic, and writes 0 to the word at `+0x1fffc` on failure; `Gr2TpSetup` writes 1 there on success. That word is a microcode-ready flag in the last word of the 128 KiB shared RAM (inferred: `_Gr2UcodeReady` unread). User space loads the images. | Software expectation for the routine (`gr2.o` `0x1ab4`). The user-space caller is unread. |
 | `gr2_tport.o` | Text-port primitives (`Gr2TpDrawBitmap`, colour, point, box fill). Register-poke level glue. | Names only. Pair with NetBSD's console routines, which use the same FIFO offsets. |
 | `gr2_dma.o` | Pixel DMA through the MC virtual DMA engine (`MCdma`, `Gr2MCDMAtrigger`, `fakePICdma`), strided and rectangular. | Names and imports only. |
 | `gr2_retrace.o` | Retrace handler with a VC1 shadow, cursor position and hotspot, gamma ramp, swap scheduling. | Names only. |

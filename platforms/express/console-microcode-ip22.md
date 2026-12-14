@@ -2,17 +2,17 @@
 
 Where a driver that has to put text on an Indy or Indigo2 Express board before the full microcode loads can get its HQ2 and GE7 console images, which of the two sources has the `RECTCOPY` token, and how to cut each out. Written for a Windows NT display driver design that must carry the images itself. The start-up around the images is in [ip22-startup.md](ip22-startup.md); the image format, loaders and token set are in [microcode.md](microcode.md#the-console-tokens) and [host-contract.md](host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo).
 
-Ratings: as in [AGENTS.md](../../AGENTS.md), **established** is a fact read from a held file with a tool (hash, offset, size, record count, byte value), including what shipped code does. **Inferred** is a reasoned reading, with the reasoning, and includes a claim about hardware behaviour that rests only on what software does. **Unknown** is what the sources leave open. Source classes: [binary] shipped IRIX 6.5 base-set objects and the held PROM images. Nothing was run on a board.
+Ratings: as in [AGENTS.md](../../AGENTS.md), **software expectation** is a fact read from a held file with a tool (hash, offset, size, record count, byte value), including what shipped code does. **Inferred** is a reasoned reading, with the reasoning, and includes a claim about hardware behaviour that rests only on what software does. **Unknown** is what the sources leave open. Source classes: [binary] shipped IRIX 6.5 base-set objects and the held PROM images. Nothing was run on a board.
 
 ## Answer
 
 | Question | Answer | Rating |
 |---|---|---|
-| Is there a console pair in the Indy and Indigo2 PROMs? | Yes, one pair, byte-identical in every held IP22 and IP24 PROM (two IP22 revisions, two IP24 revisions) and also in the IP26 and IP28 PROMs. HQ2 image 3,762 bytes, 150 records; GE7 image 10,286 bytes, 308 records. Offsets in [the PROM table](#the-prom-pair). | established |
-| Is there a pair in the kernel? | Yes: `gr2_tpucode.o` in `IP22boot/gr2.a` (and `IP20boot`, `IP26boot`, `IP28boot`). HQ2 image 3,552 bytes, 129 records; GE7 image 9,142 bytes, 264 records. The image bytes are identical in all four archives and in the 6.5.22 `IP22boot` archive, though the object files differ. | established |
-| Does the kernel pair carry `RECTCOPY` (slot 409)? | **No.** Its HQ2 image has no first-level word for slot 409, and its GE7 image lacks the 44-word routine that the PROM pair starts for slot 409. | established |
-| Does the PROM pair carry it? | **Yes.** Slot 409 jumps to HQ2 address 629, reads eight operand words and starts GE7 at 208 (the routine occupies GE7 addresses 208 to 251). | established |
-| Which should a driver use? | The PROM pair if it needs `RECTCOPY` (hardware scroll). The kernel pair has seven drawing tokens and no copy, so a scroll must be redrawn. Neither pair is the full image, which also lacks 409. | established (the kernel text port, `gr2_tport.o`, has no store to `+0x40664` in the IP20 or IP22 archive; the PROM text port sends 409, [microcode.md](microcode.md#the-console-tokens)) |
+| Is there a console pair in the Indy and Indigo2 PROMs? | Yes, one pair, byte-identical in every held IP22 and IP24 PROM (two IP22 revisions, two IP24 revisions) and also in the IP26 and IP28 PROMs. HQ2 image 3,762 bytes, 150 records; GE7 image 10,286 bytes, 308 records. Offsets in [the PROM table](#the-prom-pair). | software expectation |
+| Is there a pair in the kernel? | Yes: `gr2_tpucode.o` in `IP22boot/gr2.a` (and `IP20boot`, `IP26boot`, `IP28boot`). HQ2 image 3,552 bytes, 129 records; GE7 image 9,142 bytes, 264 records. The image bytes are identical in all four archives and in the 6.5.22 `IP22boot` archive, though the object files differ. | software expectation |
+| Does the kernel pair carry `RECTCOPY` (slot 409)? | **No.** Its HQ2 image has no first-level word for slot 409, and its GE7 image lacks the 44-word routine that the PROM pair starts for slot 409. | software expectation |
+| Does the PROM pair carry it? | **Yes.** Slot 409 jumps to HQ2 address 629, reads eight operand words and starts GE7 at 208 (the routine occupies GE7 addresses 208 to 251). | software expectation |
+| Which should a driver use? | The PROM pair if it needs `RECTCOPY` (hardware scroll). The kernel pair has seven drawing tokens and no copy, so a scroll must be redrawn. Neither pair is the full image, which also lacks 409. | software expectation (the kernel text port, `gr2_tport.o`, has no store to `+0x40664` in the IP20 or IP22 archive; the PROM text port sends 409, [microcode.md](microcode.md#the-console-tokens)) |
 
 ## The kernel pair
 
@@ -42,11 +42,11 @@ Image header (both images): half-word magic `0x966e` (GE7) or `0x965e` (HQ2), ve
 | GE7 | `0x7b8` (`0x678`) | `0x18b98` | `0x1c468` | `0x1b958` | 9,142 | 264, addresses 0 to 271 | `913f8480dd977c44f075fe34c241de41c8992daeadf89d32f83d1ed643a136fa` |
 | HQ2 | `0x2b88` (`0x2a48`) | `0x1af68` | `0x1e838` | `0x1dd28` | 3,552 | 129, addresses 0 to 629 | `71842d493447797ca17fb7a2a87b0476251eada21fd277a08b8131e2ffcf2f22` |
 
-Member offsets in parentheses are for 6.5.22. Established for all of it. The member's own name strings read "IP12/GR2 PROM GE Microcode" and "IP12/GR2 PROM HQ Microcode" in all three objects, so the label says IP12 and the Indy and Indigo2 objects carry it unchanged.
+Member offsets in parentheses are for 6.5.22. Software expectation for all of it. The member's own name strings read "IP12/GR2 PROM GE Microcode" and "IP12/GR2 PROM HQ Microcode" in all three objects, so the label says IP12 and the Indy and Indigo2 objects carry it unchanged.
 
 ### No `RECTCOPY`
 
-HQ2 slot walks (slots 401 through 419), kernel pair: first-level words exist for 401, 402, 404 to 408 and 417 to 419; none for 403 and 409. Compared with the PROM pair below, the kernel images are the PROM images with slot 409's HQ2 words (the entry at 409 and 20 records at 630 to 649, 21 in all) and GE7 addresses 208 to 251 removed, and every later GE7 address lowered by 44: GE7 addresses 0 to 207 are word-for-word equal; kernel addresses 208 to 271 equal PROM addresses 252 to 315, except one word whose branch target moved by 44 (kernel address 235, target `0xf3` against `0x11f`); the start addresses of slots 417, 418 and 419 in HQ2 are 44 lower. Established. So the kernel pair is the PROM pair without `RECTCOPY`, not a different design.
+HQ2 slot walks (slots 401 through 419), kernel pair: first-level words exist for 401, 402, 404 to 408 and 417 to 419; none for 403 and 409. Compared with the PROM pair below, the kernel images are the PROM images with slot 409's HQ2 words (the entry at 409 and 20 records at 630 to 649, 21 in all) and GE7 addresses 208 to 251 removed, and every later GE7 address lowered by 44: GE7 addresses 0 to 207 are word-for-word equal; kernel addresses 208 to 271 equal PROM addresses 252 to 315, except one word whose branch target moved by 44 (kernel address 235, target `0xf3` against `0x11f`); the start addresses of slots 417, 418 and 419 in HQ2 are 44 lower. Software expectation. So the kernel pair is the PROM pair without `RECTCOPY`, not a different design.
 
 ## The PROM pair
 
@@ -64,14 +64,14 @@ All images are 524,288 bytes. The offsets are file offsets. The cut images are t
 | IP26 Indigo2 `070-1361-003`, `-004` | 6.0.1 Rev A | `a7d146a3741e96c9c251605af53976864fae7878c4f4b20cc9f1089e4d4eb461`, `78693b05d31fea43876c19e8d399a4832d329bbb1dc1ce88b4ef169128388e40` | `0x543dc`, `0x544cc` | `0x552a0`, `0x55390` |
 | IP28 Indigo2 `070-1477-001`, `-002` | 6.2 Rev A | `272fe7de651977c9cfe6cdf36cf0da4147c2ef3bff17b09303c017c40a624970`, `a2c1cf6a8fcfe8e0bb8a82c77a0f3e4cb9b640fa995ee8a957069c993ede9246` | `0x5b8d0`, `0x5d2b0` | `0x5c798`, `0x5e178` |
 
-Established: the offsets, the sizes and the identity of the cut images. The `ip24prom.indy-5.3.d7ffc8e1adf5.bin` file is `070-9101-011` with each pair of bytes swapped (swapping them back reproduces its SHA-256 exactly); its source is not recorded. To cut an image from a PROM, copy the bytes at the offset into a new file. The file must be in the byte order of the part-number files (`0b f0 00 f0` at the start, a MIPS jump).
+Software expectation: the offsets, the sizes and the identity of the cut images. The `ip24prom.indy-5.3.d7ffc8e1adf5.bin` file is `070-9101-011` with each pair of bytes swapped (swapping them back reproduces its SHA-256 exactly); its source is not recorded. To cut an image from a PROM, copy the bytes at the offset into a new file. The file must be in the byte order of the part-number files (`0b f0 00 f0` at the start, a MIPS jump).
 
 | Image | Size | Records | Addresses | SHA-256 |
 |---|---|---|---|---|
 | HQ2 | 3,762 | 150 | 0 to 649 | `51ee313776cc6fea646c24e7c3e934ba50f1fd8794dbcaa21d3d0b007558482c` |
 | GE7 | 10,286 | 308 | 0 to 315 | `0867b4cb28a4aa9984320dc73317208b805b425f0c19a77fe116e5bb6a94f1d9` |
 
-Record checksums verify in both (0 mismatches). The 6.5 base diagnostic programs `sbin/stand/ide.IP20`, `ide.IP22` and `ide.IP28` each carry this same pair as their console pair (IP20 at `0xe4d84` and `0xe5c48`, IP22 at `0x1d047c` and `0x1d1340`; the cut images hash the same), next to two larger diagnostic images. Established.
+Record checksums verify in both (0 mismatches). The 6.5 base diagnostic programs `sbin/stand/ide.IP20`, `ide.IP22` and `ide.IP28` each carry this same pair as their console pair (IP20 at `0xe4d84` and `0xe5c48`, IP22 at `0x1d047c` and `0x1d1340`; the cut images hash the same), next to two larger diagnostic images. Software expectation.
 
 The pair is a later build than the Indigo PROM's. The Indigo's 4.0.5D PROM (`070-8116-004`) carries a pair of 149 and 301 records, 3,752 and 10,104 bytes (HQ2 at `0x49840`, GE7 at `0x4a6f4`), which [microcode.md](microcode.md) reads in detail; the IP22 pair has seven more GE7 words before slot 404's routine (it starts at 58 in the 4.0.5D image, 65 here); slot 409's routine starts at GE7 201 in the 4.0.5D image and 208 here. The routine bodies were not compared word for word.
 
@@ -81,7 +81,7 @@ The first word of each PROM is a jump into `0x1fc003c0`, so the part's first 512
 
 ### `RECTCOPY` in the PROM pair
 
-HQ2 slot 409: jump to 629, call the subroutine at 601, one flag word, read-ahead into slots 14 and 13, six reads into slots 0 to 5 (the last read-last), start GE7 at 208. The GE7 routine at 208 to 251 is 44 words. The operand meaning (width in words, a line count, six more words) is read from the 4.0.5D routine in [microcode.md](microcode.md#the-console-tokens); the IP22 routine's HQ2 side has the same shape (slot reads 14, 13, 0 to 5), its GE7 words were not stepped. Established for the HQ2 walk and the existence and length of the GE7 routine; the IP22 routine's operand semantics are **inferred** from the 4.0.5D reading.
+HQ2 slot 409: jump to 629, call the subroutine at 601, one flag word, read-ahead into slots 14 and 13, six reads into slots 0 to 5 (the last read-last), start GE7 at 208. The GE7 routine at 208 to 251 is 44 words. The operand meaning (width in words, a line count, six more words) is read from the 4.0.5D routine in [microcode.md](microcode.md#the-console-tokens); the IP22 routine's HQ2 side has the same shape (slot reads 14, 13, 0 to 5), its GE7 words were not stepped. Software expectation for the HQ2 walk and the existence and length of the GE7 routine; the IP22 routine's operand semantics are **inferred** from the 4.0.5D reading.
 
 ## What would settle the rest
 

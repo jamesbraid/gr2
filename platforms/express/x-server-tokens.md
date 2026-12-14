@@ -12,7 +12,7 @@ leave: "operand layouts are not catalogued".
   in a way that does not fit this ABI (its `$a4` to `$a7` are `$t0` to `$t3`), so it was not used. A function's FIFO base is a register holding the
   board mapping plus `0x40000`; the sections below give offsets from that base.
 - **Kernel side.** `IP20boot/gr2.a`, `gr2.o` and `gr2_dma.o` of the same set, for the clip words, the DMA record and the context tokens.
-- **Grades** as in [AGENTS.md](../../AGENTS.md). **Established** means the stores, their order and the value sources were read in the function body
+- **Grades** as in [AGENTS.md](../../AGENTS.md). **Software expectation** means the stores, their order and the value sources were read in the function body
   named. A role (what a word means to the hardware) is **inferred** from the sender's arguments unless a row says otherwise: no source decodes the
   microcode instruction set, so no layout here is confirmed on the receiving side. Nothing was run.
 
@@ -26,27 +26,27 @@ first operand where the sender stores a value there).
 
 | Slot | Offset | Used for | Operands as sent | Grade | Walk words | GE7 start | Source |
 |---|---|---|---|---|---|---|---|
-| 304 | `+0x404c0` | rectangle list | token 0; then 4-word rectangles; list closed by slot 490 | Established | 4 | 33026 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 304 |
-| 305 | `+0x404c4` | span list | token 0; then 3-word spans; closed by slot 490 with -1 | Established | 3 | 33282 | `gr2.so` `expSolidSpans`; `hq2.bin` slot 305 |
-| 303 | `+0x404bc` | point list | token 0; then (x, y) pairs; closed by slot 490 | Established | 2 | 32514 | `gr2.so` `expDrawPoints`; `hq2.bin` slot 303 |
-| 301 | `+0x404b4` | line, fewer than 5 engines | token 0; 4 data words per segment | Established for the choice; word roles inferred | 5 | 31746 | `gr2.so` `expLineSS`; `hq2.bin` slot 301 |
-| 355 | `+0x4058c` | line, 5 or more engines | token 0 | Established for the choice; the effect on the board and the operand layout are unknown | 5 | 32258 | `gr2.so` `expLineSS`; `hq2.bin` slot 355 |
-| 354 | `+0x40588` | line with a stipple pattern (`expFastLineSD`; also the pattern restore in `expInitHW`) | token 0, then pattern, x1, y1, x2, y2 per segment; the list ends with `0xffff`, 0, 0, 0, 0, closed by slot 490 | Established stores, roles inferred | 6 | 32002 | `gr2.so` `expFastLineSD`, `expInitHW`; `hq2.bin` slot 354 |
-| 309 | `+0x404d4` | plane-bit select for small windows | one word: 0, or the plane mask limited to the window's plane bits | Established values, role inferred | 1 | 33603 | `gr2.so` `expDrawCID`, the bitmap preamble; `hq2.bin` slot 309 |
-| 331 | `+0x4052c` | pixel mode | one word: the window code, usually with `0x1000` set | Established values, role inferred | 1 | 33545 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 331 |
-| 332 | `+0x40530` | draw state | token = colour; data = plane mask (24 bits), raster op, display-ID word | Established stores, roles inferred | 4 | 33552 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 332 |
-| 336 | `+0x40540` | clip-ID write value | one word: `(CID << 8) \| 0xf000`, or 0 to end | Established stores, role inferred | 1 | 33617 | `gr2.so` `expDrawCID`; `hq2.bin` slot 336 |
-| 337 | `+0x40544` | pixel packing | token = packing code; one data word (alignment or 0) | Established stores, role inferred | 2 | 33681 | `gr2.so` `expDrawImage`, `expReadImage`; `hq2.bin` slot 337 |
-| 340 | `+0x40550` | rectangle copy | token = words per row; 7 data words | Established | 8 | 35400 | `gr2.so` `expCopyRect`; `hq2.bin` slot 340 |
-| 342 | `+0x40558` | image write by FIFO | token = x; 6 data words, then up to 16 payload words | Established | 20 | 35514 | `gr2.so` `expDrawImage`, `expDrawImage24`; `hq2.bin` slot 342 |
-| 327 | `+0x4051c` | image write by DMA (board command) | token = x; 5 data words from the kernel | Established | 6 | 35357 | `gr2.so` `expDrawImage`, kernel `_Gr2MCDMAtrigger`; `hq2.bin` slot 327 |
-| 344 | `+0x40560` | image read | token = words per row; 4 data words | Established | 5 | 35485 | `gr2.so` `expReadImage`; `hq2.bin` slot 344 |
-| 341 | `+0x40554` | wait for idle | one word, 0 | Established stores, role inferred | 1 | 33688 | `gr2.so` `expDisplayCursor`, `expStoreNormalColors`; `hq2.bin` slot 341 |
-| 348 | `+0x40570` | stippled rectangle fill | token 0 before each rectangle, then six data words: stipple origin x, x1, stipple origin y, y1, x2, y2 | Established for the order and the sources; the origin reading is inferred from the sender's name | 6 | 33921 | `gr2.so` `expStippledFillRects`; `hq2.bin` slot 348 |
-| 312 | `+0x404e0` | bitmap foreground colour | one word: the drawing colour, which the bitmap preamble also gives slot 332 | Established stores, role inferred | 1 | 33640 | `gr2.so` `expDrawMonoImage`, `expDrawOpaqueMonoImage` (`0x5ef4241c`); `hq2.bin` slot 312 |
-| 311 | `+0x404dc` | bitmap background colour | one word stored only by the opaque bitmap function, before its bitmap words | Established stores, role inferred from the opaque form | 1 | 33656 | `gr2.so` `expDrawOpaqueMonoImage` (`0x5ef47b84`); `hq2.bin` slot 311 |
-| 313 | `+0x404e4` | opaque bitmap bracket | one word that is non-zero at entry (`0x5ef47b00`) and zero at exit (`0x5ef48e28`) of the opaque bitmap function | Established stores, role inferred | 1 | 33589 | `gr2.so` `expDrawOpaqueMonoImage`; `hq2.bin` slot 313 |
-| 490 | `+0x407a8` | list terminator | one word: 0, or -1 after spans | Established stores, role inferred | | | |
+| 304 | `+0x404c0` | rectangle list | token 0; then 4-word rectangles; list closed by slot 490 | Software expectation | 4 | 33026 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 304 |
+| 305 | `+0x404c4` | span list | token 0; then 3-word spans; closed by slot 490 with -1 | Software expectation | 3 | 33282 | `gr2.so` `expSolidSpans`; `hq2.bin` slot 305 |
+| 303 | `+0x404bc` | point list | token 0; then (x, y) pairs; closed by slot 490 | Software expectation | 2 | 32514 | `gr2.so` `expDrawPoints`; `hq2.bin` slot 303 |
+| 301 | `+0x404b4` | line, fewer than 5 engines | token 0; 4 data words per segment | Software expectation for the choice; word roles inferred | 5 | 31746 | `gr2.so` `expLineSS`; `hq2.bin` slot 301 |
+| 355 | `+0x4058c` | line, 5 or more engines | token 0 | Software expectation for the choice; the effect on the board and the operand layout are unknown | 5 | 32258 | `gr2.so` `expLineSS`; `hq2.bin` slot 355 |
+| 354 | `+0x40588` | line with a stipple pattern (`expFastLineSD`; also the pattern restore in `expInitHW`) | token 0, then pattern, x1, y1, x2, y2 per segment; the list ends with `0xffff`, 0, 0, 0, 0, closed by slot 490 | Software expectation stores, roles inferred | 6 | 32002 | `gr2.so` `expFastLineSD`, `expInitHW`; `hq2.bin` slot 354 |
+| 309 | `+0x404d4` | plane-bit select for small windows | one word: 0, or the plane mask limited to the window's plane bits | Software expectation values, role inferred | 1 | 33603 | `gr2.so` `expDrawCID`, the bitmap preamble; `hq2.bin` slot 309 |
+| 331 | `+0x4052c` | pixel mode | one word: the window code, usually with `0x1000` set | Software expectation values, role inferred | 1 | 33545 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 331 |
+| 332 | `+0x40530` | draw state | token = colour; data = plane mask (24 bits), raster op, display-ID word | Software expectation stores, roles inferred | 4 | 33552 | `gr2.so` `expDrawSolidRects`, `expDrawCID`; `hq2.bin` slot 332 |
+| 336 | `+0x40540` | clip-ID write value | one word: `(CID << 8) \| 0xf000`, or 0 to end | Software expectation stores, role inferred | 1 | 33617 | `gr2.so` `expDrawCID`; `hq2.bin` slot 336 |
+| 337 | `+0x40544` | pixel packing | token = packing code; one data word (alignment or 0) | Software expectation stores, role inferred | 2 | 33681 | `gr2.so` `expDrawImage`, `expReadImage`; `hq2.bin` slot 337 |
+| 340 | `+0x40550` | rectangle copy | token = words per row; 7 data words | Software expectation | 8 | 35400 | `gr2.so` `expCopyRect`; `hq2.bin` slot 340 |
+| 342 | `+0x40558` | image write by FIFO | token = x; 6 data words, then up to 16 payload words | Software expectation | 20 | 35514 | `gr2.so` `expDrawImage`, `expDrawImage24`; `hq2.bin` slot 342 |
+| 327 | `+0x4051c` | image write by DMA (board command) | token = x; 5 data words from the kernel | Software expectation | 6 | 35357 | `gr2.so` `expDrawImage`, kernel `_Gr2MCDMAtrigger`; `hq2.bin` slot 327 |
+| 344 | `+0x40560` | image read | token = words per row; 4 data words | Software expectation | 5 | 35485 | `gr2.so` `expReadImage`; `hq2.bin` slot 344 |
+| 341 | `+0x40554` | wait for idle | one word, 0 | Software expectation stores, role inferred | 1 | 33688 | `gr2.so` `expDisplayCursor`, `expStoreNormalColors`; `hq2.bin` slot 341 |
+| 348 | `+0x40570` | stippled rectangle fill | token 0 before each rectangle, then six data words: stipple origin x, x1, stipple origin y, y1, x2, y2 | Software expectation for the order and the sources; the origin reading is inferred from the sender's name | 6 | 33921 | `gr2.so` `expStippledFillRects`; `hq2.bin` slot 348 |
+| 312 | `+0x404e0` | bitmap foreground colour | one word: the drawing colour, which the bitmap preamble also gives slot 332 | Software expectation stores, role inferred | 1 | 33640 | `gr2.so` `expDrawMonoImage`, `expDrawOpaqueMonoImage` (`0x5ef4241c`); `hq2.bin` slot 312 |
+| 311 | `+0x404dc` | bitmap background colour | one word stored only by the opaque bitmap function, before its bitmap words | Software expectation stores, role inferred from the opaque form | 1 | 33656 | `gr2.so` `expDrawOpaqueMonoImage` (`0x5ef47b84`); `hq2.bin` slot 311 |
+| 313 | `+0x404e4` | opaque bitmap bracket | one word that is non-zero at entry (`0x5ef47b00`) and zero at exit (`0x5ef48e28`) of the opaque bitmap function | Software expectation stores, role inferred | 1 | 33589 | `gr2.so` `expDrawOpaqueMonoImage`; `hq2.bin` slot 313 |
+| 490 | `+0x407a8` | list terminator | one word: 0, or -1 after spans | Software expectation stores, role inferred | | | |
 
 Slot 490 has **no first-level HQ2 word** in the 6.5 `hq2.bin` (a walk of slot 490 in the HQ2 image finds none), yet every list above ends with a store to
 it: stores to a slot with no word are part of ordinary shipped operation (see [host-contract.md](host-contract.md#the-fifo-rules-a-driver-has-to-obey)).
@@ -64,7 +64,7 @@ Established in `expDrawSolidRects` (`0x5ef39a54`), `expSolidSpans` (`0x5ef351f4`
 2. `[S332 <- colour]`, then `D <- plane mask & 0xffffff, raster op, display-ID word`. The colour is the GC's foreground pixel for fills, spans and points and 0 for
    copy, image and read. The raster op is the X alu function (the screen clears send 3, which is GXcopy). The display-ID word is the window's display ID shifted
    left by 3 for ordinary windows, 0 for 24-bit image functions, and the constants 1 (codes `0xc`, `0xd`) or 9 (code `0xe`) for the overlay windows; the plane-mask
-   word is 0 for those three codes. Established for the values; the names plane mask, raster op and display ID are inferred from the X server's own GC
+   word is 0 for those three codes. Software expectation for the values; the names plane mask, raster op and display ID are inferred from the X server's own GC
    fields (offsets `0x40`, `0x48`, `0x4c` of the GC record) and from the clear's 3.
 
 Which of these state tokens a function needs first: all of them, in this order, before the drawing token. The three drawing families that add a fourth state token
@@ -95,7 +95,7 @@ show the box's size and its corner go after the point), and returns at once if t
 
 Words per row is `(width + 3) >> 2` for depths 2, 4 and 8, `(width + 1) >> 1` for depth 12, and `width` for depth 24; the packing code is 2, 1 and 0 for those three
 (the depth-2 and depth-4 cases share the 8-bit value). This is the same layout as the console `RECTCOPY` token ([pipeline.md](pipeline.md#the-console-tokens)), including the
-budget of 4864 words, so slot 340 is the full image's version of the copy the full `hq2.bin` lacks at slot 409. Established for the stores. Unlike the console token, the X path
+budget of 4864 words, so slot 340 is the full image's version of the copy the full `hq2.bin` lacks at slot 409. Software expectation for the stores. Unlike the console token, the X path
 passes y unchanged: there is no `1024 - y - height` flip in `expCopyRect`, `expDrawSolidRects`, `expSolidSpans`, `expDrawImage` or `expReadImage`. Inferred: for these tokens the
 board's y runs down the screen as X's does (the shipped server draws correctly sending it so); the console copy and the GL clip words ([below](#per-window-clip-words)) are the bottom-origin ones.
 
@@ -115,7 +115,7 @@ The kernel's record (`_Gr2MCDMAtrigger`, `gr2_dma.o` `0xad4`, and `Gr2MCPixDma`,
 for GL), word 1 the token operand (x), word 2 the width, word 3 the first y (advanced by word 7 for each row sent), word 4 the row count, a half-word at `0x14` of flags (bit 0 host to board, bit 1
 strided, bit 2 bottom-up, bit 3 puts a 1 in the last data word, bit 4 a second flag), word 6 the memory pitch in words, word 7 the y step, word 9 the words per row, word 10 the user address.
 The board command is `[S slot <- x]`, then `D <-` **first y, width, rows in this transfer, words per row, flag (bit 3 of the flags)**, queued after `dmasync` is set to 2 and `fin2` cleared and before the MC
-starts. Established for the record fields read (the kernel reads them in `Gr2MCPixDma` and `_Gr2MCDMAtrigger`; the sender fills them in `expDrawImage`), inferred for the names.
+starts. Software expectation for the record fields read (the kernel reads them in `Gr2MCPixDma` and `_Gr2MCDMAtrigger`; the sender fills them in `expDrawImage`), inferred for the names.
 
 ## Image read
 
@@ -126,7 +126,7 @@ words from shared RAM starting at `+0x1b000`. Larger reads take another branch (
 ## Clip ID draw
 
 `expDrawCID` (`0x5ef4d4b4`) draws a list of clip boxes into the clip-ID planes: `[S331 <- 0x100b]`, `[S309 <- 0]`, `[S332 <- 0]`, `D <- 0, 3, 1`, `[S336 <- (CID << 8) | 0xf000]`, then for each box
-`[S304 <- 0]`, `D <- x1, y1, x2, y2` and `[S490 <- 0]`, and last `[S336 <- 0]`. Established for the stores. Inferred: pixel mode `0xb` with the constants 3 (copy) and 1 is the two-bit plane window
+`[S304 <- 0]`, `D <- x1, y1, x2, y2` and `[S490 <- 0]`, and last `[S336 <- 0]`. Software expectation for the stores. Inferred: pixel mode `0xb` with the constants 3 (copy) and 1 is the two-bit plane window
 form, 336 carries a four-bit write enable in bits 15:12 and the clip ID in bits 11:8, and the planes written are the four clip-ID planes the board lists. The XMAP5 mode word has no clip-ID
 field ([xmap5](../../devices/xmap5/README.md#mode-word)).
 
@@ -151,14 +151,14 @@ With zero rectangles or more than four it sends the window's bounding box instea
 
 ## Glyph and stipple tokens (323 to 326 and 346 to 352)
 
-Read in the same `gr2.so` (sha256 `eb5aa0c9...0fa2`): the senders are `expDrawMonoImage` (`0x5ef42304`, transparent bitmaps), `expDrawOpaqueMonoImage` (`0x5ef47ab8`, bitmaps with a background), `expStippledSpans` (`0x5ef356b4`) and `expStippledFillRects` (`0x5ef3add4`). No other function stores to these slots. Slots 323, 324, 325, 326 and 349, 350, 351, 352 are sent only by the two bitmap functions, each from several unrolled paths chosen by the box width and bit alignment; slots 346 and 347 only by `expStippledSpans`, slot 348 only by `expStippledFillRects`. **Established** (store search of the whole object, each sender's stores read).
+Read in the same `gr2.so` (sha256 `eb5aa0c9...0fa2`): the senders are `expDrawMonoImage` (`0x5ef42304`, transparent bitmaps), `expDrawOpaqueMonoImage` (`0x5ef47ab8`, bitmaps with a background), `expStippledSpans` (`0x5ef356b4`) and `expStippledFillRects` (`0x5ef3add4`). No other function stores to these slots. Slots 323, 324, 325, 326 and 349, 350, 351, 352 are sent only by the two bitmap functions, each from several unrolled paths chosen by the box width and bit alignment; slots 346 and 347 only by `expStippledSpans`, slot 348 only by `expStippledFillRects`. **Software expectation** (store search of the whole object, each sender's stores read).
 
 | What | Stores | Grade |
 |---|---|---|
-| Bitmap preamble, both functions | `[S331 <- window code \| 0x1000]`, `[S309 <- 0]`, `[S332 <- colour]`, then `D <-` plane mask `& 0xffffff`, raster op, display-ID word (`0x5ef423e4` to `0x5ef42418`); the colour is also stored to slot 312 (`+0x404e0`, `0x5ef4241c`). The opaque function additionally stores a word to slot 311 (`+0x404dc`, `0x5ef47b84`, inferred the background colour) and brackets its work with slot 313 (`+0x404e4`): a non-zero value at entry (`0x5ef47b00`), zero at exit (`0x5ef48e28`) | Established stores, roles inferred |
-| Bitmap token, every path | `[S3xx <- first operand]`, then exactly three header data words, then the bitmap words, then a run of zero data words (16 or 17 stores in the unrolled tails) and `[S490 <- 0]`. In the 325 path at `0x5ef42524` the operand is the box's left x (`lh 0(box)`), and the second header word is the box width (`right - left`, `0x5ef4234c`); the first and third words were not traced to their sources | Established for the shape; operand and width roles established for the 325 path only, the rest not traced |
-| 346 (`+0x40568`) and 347 (`+0x4056c`) | `[S346 <- 0]` or `[S347 <- 0]` once per run of spans (`0x5ef35828`, `0x5ef36114`), then four data words per group in the first path (`0x5ef358f0` to `0x5ef3590c`) | Established stores; word roles not decoded |
-| 348 (`+0x40570`) | `[S348 <- 0]` before each rectangle, then six data words: the stipple origin x (half-word at `+0x58` of a per-GC record), the box's x1, the stipple origin y (`+0x5a`), y1, x2, y2 (`0x5ef3bbf0` to `0x5ef3bc6c`; the last rectangle's six words follow the loop) | Established for the order and the sources; that `+0x58` and `+0x5a` are the stipple origin is inferred from the sender's name |
+| Bitmap preamble, both functions | `[S331 <- window code \| 0x1000]`, `[S309 <- 0]`, `[S332 <- colour]`, then `D <-` plane mask `& 0xffffff`, raster op, display-ID word (`0x5ef423e4` to `0x5ef42418`); the colour is also stored to slot 312 (`+0x404e0`, `0x5ef4241c`). The opaque function additionally stores a word to slot 311 (`+0x404dc`, `0x5ef47b84`, inferred the background colour) and brackets its work with slot 313 (`+0x404e4`): a non-zero value at entry (`0x5ef47b00`), zero at exit (`0x5ef48e28`) | Software expectation stores, roles inferred |
+| Bitmap token, every path | `[S3xx <- first operand]`, then exactly three header data words, then the bitmap words, then a run of zero data words (16 or 17 stores in the unrolled tails) and `[S490 <- 0]`. In the 325 path at `0x5ef42524` the operand is the box's left x (`lh 0(box)`), and the second header word is the box width (`right - left`, `0x5ef4234c`); the first and third words were not traced to their sources | Software expectation for the shape; operand and width roles established for the 325 path only, the rest not traced |
+| 346 (`+0x40568`) and 347 (`+0x4056c`) | `[S346 <- 0]` or `[S347 <- 0]` once per run of spans (`0x5ef35828`, `0x5ef36114`), then four data words per group in the first path (`0x5ef358f0` to `0x5ef3590c`) | Software expectation stores; word roles not decoded |
+| 348 (`+0x40570`) | `[S348 <- 0]` before each rectangle, then six data words: the stipple origin x (half-word at `+0x58` of a per-GC record), the box's x1, the stipple origin y (`+0x5a`), y1, x2, y2 (`0x5ef3bbf0` to `0x5ef3bc6c`; the last rectangle's six words follow the loop) | Software expectation for the order and the sources; that `+0x58` and `+0x5a` are the stipple origin is inferred from the sender's name |
 
 Not decoded: the meaning of each bitmap path's choice of slot (323 to 326 against 349 to 352 look like the same four widths for the transparent and a second form, inferred only from the shared structure), the payload packing, and the 346, 347 and 350 to 352 words. What would settle them: read each unrolled path of `expDrawMonoImage` against the GE7 routine each slot starts ([hq2-slot-table.md](hq2-slot-table.md)) once the microcode data path is decoded, or a run that draws one glyph per width.
 
