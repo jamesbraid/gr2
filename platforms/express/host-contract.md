@@ -198,7 +198,7 @@ Faults and the repair, established [source] (`vdma_fault`, `vdma_wait`, diagnost
 
 ## 4. Probe answers per Indigo variant
 
-All Indigo boards in public hardware listings report board revision 2, so the kernel's "below revision 4" branches are the Indigo's [public] (gfxinfo output in Usenet sale postings, Library mail archive). Revision 4 and up is a later back end whose topology is not the Indigo's (see [questions/display.md](../../questions/display.md) 5).
+All Indigo boards in public hardware listings report board revision 2, so the kernel's "below revision 4" branches are the Indigo's [public] (gfxinfo output in Usenet sale postings, Library mail archive). Revision 4 and up is a later back end whose topology is not the Indigo's (see [what revision 4 and up is](../../devices/clock/README.md#what-revision-4-and-up-is)).
 
 Public per-variant facts (gfxinfo and hinv, IRIX 5.2 to 6.5.10 on IP12 and IP20), [public], established as reports. Message-ids in the Library mail archive: XS24 `qHFA7.133$Ju5.108226@news.uswest.net` and `tbFy4.1859$34.28937@news.swbell.net`; XZ `n4ra5tkhvpe77pepdipq78m60hj5mo7d10@4ax.com` and `alnr2m$ta$1@netlx020.civ.utwente.nl`; Elan `516a5aae.0110232317.5caacdcd@posting.google.com`, `user-386EA9.23243014062002@news.east.cox.net` and (IP12, IRIX 5.2) `6rt5uk$eva$1@nnrp1.dejanews.com`; RE3 rev C `900704686.602388@globe.uwaterloo.ca`:
 

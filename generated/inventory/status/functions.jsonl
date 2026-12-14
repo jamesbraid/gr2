@@ -30,6 +30,7 @@
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":2000,"section":"What the context operands are","state":"Done"}
 {"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"named-only","row":2001,"section":"Every access to the five working ports","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2002,"section":"Reading plan","state":"To do"}
+{"doc":"devices/clock/README.md#software-expectations","grade":"named-only","row":2003,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2004,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2005,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel","grade":"named-only","row":2007,"section":"The HQ2 revision: PROM or kernel?","state":"To do"}
@@ -99,6 +100,7 @@
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":2164,"section":"What the context operands are","state":"Done"}
 {"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"named-only","row":2165,"section":"Every access to the five working ports","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2166,"section":"Reading plan","state":"To do"}
+{"doc":"devices/clock/README.md#software-expectations","grade":"named-only","row":2167,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2168,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2169,"section":"Reading plan","state":"To do"}
 {"doc":"platforms/express/host-contract.md#the-hq2-revision-prom-or-kernel","grade":"named-only","row":2171,"section":"The HQ2 revision: PROM or kernel?","state":"To do"}

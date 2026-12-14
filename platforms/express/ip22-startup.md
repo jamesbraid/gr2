@@ -120,7 +120,7 @@ The clock choice looks at the monitor code's low three bits (1 gives the 72 Hz b
 
 For a flat panel (`0x82`, `0x83`, or code-7 with the marker) `_Gr2RegisterInit` also writes the five XMAP5 FIFO-status ports (`+0x6c11c`, `+0x6c13c`, `+0x6c15c`, `+0x6c17c`, `+0x6c19c`) with `0xf`, `0xc`, `0xd`, `0xe`, `0xf` and then calls `gr2_i2cPanelOn`. Established for the stores; that these enable the panel's video output rests only on the PROM library's comment ("enable output to the video connector"), so it is inferred. `Gr2SetMonitor` repeats the clock load for a new timing file (same first-board rule for `port0`) and, when the panel ID answers, turns the panel off, reads the ID and turns it on again. Established.
 
-What the seven-byte sets produce, and the 17-byte table of the Indigo, are unknown ([questions/display.md](../../questions/display.md)). `gr2.o` also holds `genlockclk` (17 bytes at `.data` `+0x58`) and `clearPLL` (7 bytes at `.sdata` `+0x10`) used by the genlock code; not read.
+What the seven-byte sets produce, and the 17-byte table of the Indigo, are partly known: the source names the 17-byte table and two seven-byte sets for 107 and 132 MHz, and the word formats stay unknown ([clock page](../../devices/clock/README.md#which-part)). `gr2.o` also holds `genlockclk` (17 bytes at `.data` `+0x58`) and `clearPLL` (7 bytes at `.sdata` `+0x10`) used by the genlock code; not read.
 
 ## The `INIT` class
 

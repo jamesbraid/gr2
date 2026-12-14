@@ -4,7 +4,9 @@ The four byte-wide ports at `+0x6c000` to `+0x6c00c` and the clock data port at 
 board revision, backend revision, monitor code, frame-buffer slots, Z buffer, colour depth. Write side: pixel clock select and
 load. Registers: [registers.toml](registers.toml). Labels follow [AGENTS.md](../../AGENTS.md); source classes: **[public]**
 (NetBSD `grtworeg.h`, `grtwo.c`; the Indy XZ board schematic `VB-3_Schematic.pdf`), **[binary]** (IRIX 6.5 IP20boot `gr2.a` and PROMs
-`070-8116-004` 4.0.5D and `070-8116-005` 4.0.5G), **[vendor-derived]** (none used). Nothing was read on a board.
+`070-8116-004` 4.0.5D and `070-8116-005` 4.0.5G), **[vendor-derived]** (none used), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
+
+Also searched as: board version register, `bdvers`, `rd0`, `rd1`, `rd2`, `rd3` (the four ports), HI1 (the diagnostics' name for the gate array behind them), board revision, GR2 version, monitor ID, monitor type, `GfxBoardRev`, `MonitorType`, pixel clock, video clock select, programmable clock, `clock.write`, `Gr2StartClock`, `Gr2Probe`, 107.352 MHz crystal, 132 MHz crystal, ICS1562, `+0x6c000`, `+0x6c020`.
 
 ## Read side: the byte-lane question is settled for the IRIX software
 
@@ -54,8 +56,8 @@ interlaced file), and at the very end writes `0xa5` to `data`. The 17 bytes of t
 f and the low nibble carries a value, one command per nibble of a register file. The Entry board's two clock tables (newport
 `devices/vc1/timing-tables.md`) have the same shape and the same tail `b6 d1 e0 f0 c4` but different values in several bytes (1 to 3, 5, 6, 8, 10, 11), so
 they are the same family of command stream, not the same table (inferred). The 17-byte table is identical in the 60 Hz and 72 Hz
-files; the difference between them is the `port0` selector (1 versus 2), so below revision 4 the pixel frequency appears to be chosen by
-hardware selection (inferred: an oscillator switch) and the command bytes configure something else (inferred). The other timing files change
+files; the difference between them is the `port0` selector (1 versus 2), so below revision 4 the pixel frequency is chosen by
+the `port0` selector, which picks one of two crystals or the programmable clock ([pixel clock sources](#pixel-clock-sources), established [source]), and the 17 command bytes configure the programmable clock, which the driver loads even when a crystal is selected. The other timing files change
 only bytes 1 to 3, 5, 6 and 10.
 
 **Revision 4 and up** (`Gr2StartClock` `0x500` onward): `port0 = 7`; then seven bytes (a different table per monitor, below)
@@ -73,7 +75,7 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 | Offset | Access | What is read or written, and when | Source | Grade |
 |---|---|---|---|---|
 | `+0x6c004` | byte read | Revisions below 4: bit 0 is monitor code bit 0 (`Gr2Probe` at `0x2c8`) and bits 3:2 both set mean no Z board (`0x248`). Revision 4 and up: bits 1:0 are the backend revision and both set fail the probe (`0x3ec`), bits 3:2 inverted are the option-board revision (`0x3a8`), bit 4 picks 24 or 8 bit colour (`0x374`), bit 5 means a Z board is fitted (`0x358`). | `gr2_init.o` | established |
-| `+0x6c004` | byte write | The clock load strobe. Below revision 4: `0` before the 17 clock bytes (`Gr2StartClock` at `0x494`), then `0x40` to latch them (`0x4d0`); `Gr2SetMonitor` writes `0`, waits 1 ms, then writes `0x41` for an interlaced timing file or `0x40` (`0x2aa4`, `0x2ac4`, `0x2ec0`). Revision 4 and up: `0`, a 3 microsecond wait, then `1` (`0x4e0`, `0x4ec`); `Gr2SetMonitor` writes `0`, waits 1 ms, then `5` for an interlaced file or `1` (`0x2acc`, `0x2ae4`, `0x2ecc`). | `gr2_init.o`, `gr2.o` | established for the values and their order; the strobe role is inferred |
+| `+0x6c004` | byte write | Board configuration register (the diagnostics' name is the HI1 configuration register; bit roles in [port bit roles](#port-bit-roles)). Below revision 4 bit 6 low holds the VC1 in reset, so `0` and then `0x40` is a VC1 reset pulse around the clock load, not a clock strobe. Below revision 4: `0` before the 17 clock bytes (`Gr2StartClock` at `0x494`), then `0x40` to latch them (`0x4d0`); `Gr2SetMonitor` writes `0`, waits 1 ms, then writes `0x41` for an interlaced timing file or `0x40` (`0x2aa4`, `0x2ac4`, `0x2ec0`). Revision 4 and up: `0`, a 3 microsecond wait, then `1` (`0x4e0`, `0x4ec`); `Gr2SetMonitor` writes `0`, waits 1 ms, then `5` for an interlaced file or `1` (`0x2acc`, `0x2ae4`, `0x2ecc`). | `gr2_init.o`, `gr2.o` | established for the values and their order; the VC1 reset role below revision 4 is established [source]; the role of the same writes at revision 4 and up is inferred (the same shape, reset then run) |
 | `+0x6c008` | byte read | Below revision 4 only. Bits 3:2 inverted are the backend revision and zero fails the probe (`Gr2Probe` at `0x224`); bits 1:0 shifted left one are monitor code bits 2:1 (`0x2cc`); bits 5:4 inverted are the option-board revision (`0x2ec`). Revision 4 and up never reads it. | `gr2_init.o` | established |
 | `+0x6c00c` | byte read | Below revision 4 only. Bits 1:0, 3:2 and 5:4 are the presence fields of frame-buffer slots A, B and C, empty when both bits of a field are set (`Gr2Probe` at `0x264`, `0x27c`, `0x294`): all three present gives 24 bit colour, A and B give 16, anything else 8. | `gr2_init.o` | established |
 | `+0x6c020` | byte write | The clock data port. Below revision 4 it takes the 17 bytes of the clock table, one store each (`Gr2StartClock` loop at `0x4b8` to `0x4c4`; `Gr2SetMonitor` stores the timing file's 17 bytes at `0x2a98`), and `0xa5` after a timing change (`0x2d24`). Revision 4 and up it takes seven bytes as 56 single bit stores, low bit first, with bit 1 also set on the last bit (`0x558`, `0x588`; `Gr2SetMonitor` `0x2a3c`, `0x2a70`). | `gr2_init.o`, `gr2.o` | established for the stores; what the bytes program is inferred |
@@ -81,17 +83,108 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 
 ## Which part
 
-Unknown for revision below 4: nothing names it. For revision 4 and up a 56-bit serial load, **inferred only** to match the ICS1562
+Unknown for revision below 4: no source or binary names the programmable clock generator that the 17 bytes configure ([pixel clock sources](#pixel-clock-sources)). Would be settled by the Indigo back end schematics (VB1, not held) or chip markings on a board photograph.
+For revision 4 and up a 56-bit serial load, **inferred only** to match the ICS1562
 pixel clock generator that sheet 20 of the Indy XZ video board schematic (`VB-3_Schematic.pdf`, sheet title "Pixel Clock: ICS1562")
 carries, together with a Bt438 clock part on sheet 22 for genlock. That board is the Indy XZ (GR4 plus VB3) not the Indigo's, so
 topology does not transfer; board revision 4 and up is only the driver's name for a later generation of the Express back end. No
-ICS1562 datasheet is held in the Library (searched `ICS1562`, text and artifact modes, no hits), so the 56-bit word is not decoded.
-What frequency each byte set produces: unknown. The 1280 by 1024 files at 60 Hz and 72 Hz imply roughly 108 and 130 MHz
-pixel clocks if timing totals are conventional; unverified (the line-program format is not decoded).
+ICS1562 datasheet is held in the Library (searched `ICS1562` again on 2026-12-13: no hit), so the 56-bit word is not decoded.
+What each byte set programs is partly known: the IRIX source names the two seven-byte sets for 132 MHz and 107 MHz and the 17-byte table for 107 MHz, and the two crystals are 107.352 and 132 MHz ([pixel clock sources](#pixel-clock-sources)).
+The exact frequency of a word, and the word's field layout, stay unknown until the part's data sheet is found.
+
+## Port bit roles
+
+One table for the four ports and the clock data port, so a model needs no other page. "Read" is what the software decodes ([decoding](#decoding-established-as-software-expectation)); "write" is what it stores. Established [binary] for every value stored; the bit
+names in the last column are the IDE diagnostics' own comment for the configuration register [source], so the roles of those bits are established as the source states them and inferred as hardware behaviour.
+
+| Port | Read | Write, revision below 4 | Write, revision 4 and up |
+|---|---|---|---|
+| `port0` `+0x6c000` | bits 3:0 inverted board revision; revision 4 and up bits 7:4 monitor code | pixel clock source: `1` 107.352 MHz crystal, `2` 132 MHz crystal, `4` programmable clock (the selector in a timing file; none for monitor code 6). The diagnostics' menu offers `0`, `2` and `4`; bit 0 of the `1` the driver writes is unexplained | `7`, or `0x47` on a board that is not the first graphics board (the PROM library writes `0x47` for every board); the genlock code writes `0x82`, `0xc2` or `((n & 7) * 8) \| 0x82` with `0x40` for a second board. Bit roles unknown |
+| `port1` `+0x6c004` | below 4: bit 0 monitor code bit 0, bits 3:2 Z board; 4 and up: bits 1:0 backend revision, bit 4 depth, bit 5 Z board | configuration register: bit 7 soft reset (1 = reset), **bit 6 VC1 reset (0 = in reset, 1 = running)**, bit 5 expanded back end (0 = installed), bit 4 video transmit (0 = active), bits 3:1 shift-register select, bit 0 SGI monitor (0 = active). The driver stores `0` (VC1 held in reset), loads the clock, then `0x40`; `0x41` for an interlaced file, relation of bit 0 to interlace unexplained | `0`, wait 3 microseconds, `1` (`5` for an interlaced file); genlock writes `0x15` and others. Roles unknown (the same reset-then-run shape, inferred) |
+| `port2` `+0x6c008` | below 4: backend revision, monitor code bits 2:1, option-board revision; revision 4 and up never read | never written | never written |
+| `port3` `+0x6c00c` | below 4: frame-buffer slot presence; revision 4 and up never read | never written | never written |
+| data `+0x6c020` | never read | the 17 command bytes, `0xa5` tail | seven bytes as 56 serial bits |
+
+## Pixel clock sources
+
+Established [source]: the IDE diagnostics' clock-select command names the three choices below revision 4 as the 107.352 MHz crystal, the 132 MHz crystal and "programmable, back end revision 1"; the PROM library says the same in its own comments
+for selector values `1` and `2`, and that **the programmable clock must be initialised even when a crystal is chosen, or it runs at its maximum speed and may disturb the system**. So the 17 command bytes of the built-in table
+(named for 107 MHz in the PROM library) configure the programmable clock generator and are loaded on every board below revision 4 except for monitor code 6; the 60 Hz file selects the 107.352 MHz crystal
+and the 72 Hz file the 132 MHz crystal, and the timing files with selector 4 (30 Hz, 50 Hz, the two PAL and NTSC files, the 1024-class files, `rs343a`) run from the programmable clock with their own 17 bytes. Revision 4 and up has no crystals in the driver's
+view: its two seven-byte sets are named for 132 MHz (`00 00 00 04 05 04 06`, monitor code 1, the 72 Hz timing) and 107 MHz (`00 10 00 15 18 01 0f`, the other codes). That those words really produce those frequencies is not checked: the part and its word format
+are unknown ([which part](#which-part)).
+
+## Reset state
+
+The read ports show board straps, so they have no reset value of their own. [vendor-derived] On the Indy XZ's video board the version byte comes from jumper-strapped lines and the monitor-type lines
+([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)), which fits a read that never changes; whether the Indigo's ports are strapped the same way is inferred, not read. After the graphics reset (MC `cpuctrl0` bit 10 pulsed low, 10 microseconds)
+the shipped code rewrites every write-side port before relying on it ([host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears)). Unknown: the power-up and post-reset values of the write-side ports, and whether a read of `port0` or `port1` after a write
+still returns the strap bits. Would be settled by the Indigo back end schematics (not held) or a read on a board (not permitted).
+
+## Bring-up order
+
+[binary] [source] After the graphics reset and before the VC1 or the DACs: below revision 4, select the crystal (`port0`), hold the VC1 in reset (`port1 = 0`), load the 17 bytes, release the VC1 (`port1 = 0x40`); at revision 4 and up, `port0 = 7` or `0x47`, the 56 serial bits, `port1 = 0`, 3 microseconds, `port1 = 1`.
+Everything else follows in [display bring-up](../../platforms/express/display.md#bring-up-order-as-shipped-established). Established as store order.
+
+## Error behaviour
+
+Established [binary] for what the software decides from the ports: board revision 0 means no board (the probe fails and the board is skipped); a backend revision of 0 below revision 4, or 3 at revision 4 and up, fails the probe; monitor code 6 makes the
+IRIX kernel refuse the board while the PROM carries on with a 1024 by 768 screen ([host contract](../../platforms/express/host-contract.md#monitor-codes-the-kernel-refusal-and-gfxinfos-names)). No port reports a clock fault and no shipped code checks that the clock started.
+What a read returns while the clock is mid-load, and any bus error for an address between the ports: unknown, and no shipped code relies on either.
+
+## Timing and ordering
+
+Established [binary]: below revision 4 the VC1 is held in reset for the whole clock load; `Gr2SetMonitor` waits 1 ms between `port1 = 0` and the release; revision 4 and up waits 3 microseconds between `0` and `1` in the start-up path and 1 ms in `Gr2SetMonitor`;
+`Gr2AdjGenlock` waits about 15 microseconds after its clock load before it restores `sysctl` (inferred from the decompiled delay argument). The PROM library's own comment says the VC1 must be given time to reset and the release must not follow the reset
+immediately. The clock bytes go out one store each in order, bit 0 first at revision 4 and up. No minimum spacing between data stores is stated anywhere.
+
+## Software expectations
+
+The IRIX kernel (`Gr2Probe`, `Gr2StartClock`, `Gr2SetMonitor`, `Gr2AdjGenlock`, `Gr2GetMonitor`), both Indigo PROMs, the PROM library's own copy of the probe and clock code [source], the IDE diagnostics (`hwinv` prints the decoded fields, a clock-select
+command writes `port0`, a configuration command writes `port1`) and `gfxinfo` and `hinv` (through the board record) use these ports. Every shipped access is a byte at the first byte of the word. NetBSD [public] reads the same ports as words and masks low bits, which does not agree with the IRIX byte lane (see above); whether NetBSD or OpenBSD ever programs the clock was not checked.
+
+## Errata and driver workarounds
+
+Established [source]: the programmable clock must always be loaded (above). The diagnostics' configuration command writes `0x40` as the default "take the VC1 out of reset, expanded back end" value. NetBSD tests the Z buffer with the opposite polarity to every IRIX program
+(unexplained, see the decoding table). No hardware erratum for the board or the ports is named in the source or binaries read.
+
+## Genlock
+
+Partly known, mechanism unknown. [source] The standalone diagnostics switch genlock with two fixed commands. Below revision 4 they clear `sysctl` bit 6 (the VC1 genlock-sync bit, [vc1-express](../vc1-express/README.md#ports-established)), send a single command byte to the programmable clock's data port (`0xa6` turns genlock on, `0xa5` off) and then set bit 6 again when it is on. At revision 4 and up the diagnostics write `port0` = `0xc2` and `port1` = `5` to turn it on, and `port0` = `0xc7` and `port1` = `5` to turn it off (the diagnostic's own labels; what the upper `port0` bits mean is unknown). What the command byte does inside the clock, and the flags word that selects each path in the kernel, are not decoded. `Gr2AdjGenlock` (`gr2.o`) reprograms the clock the same way as `Gr2StartClock`, loads two SRAM images of half-words at VC1 SRAM `0` and `0x800` with `sysctl = 3` (as `Gr2SetMonitor` loads timing), restores `sysctl` with bit 6 set, and at revision 4 and up
+writes other values to `port0` and `port1`; the flags word that selects each path and the format of `adjntsc.bin` and `adjpal.bin` are not decoded. Would be settled by decoding the flags word at the call in the kernel's ioctl switch (`gr2.c`) and the two image files against `Gr2SetMonitor`'s image layout, and by the programmable clock part's data sheet (the part is unnamed).
+
+## What revision 4 and up is
+
+Unknown. The driver treats it as a later back end with four monitor-code bits, a serial clock word and (in the IP22 kernel) two flat-panel byte sets ([IP22 start-up](../../platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code)). Every Indigo report seen reads revision 2, so revision 4 and up is another product.
+Whether it is the back end the Indy XZ and Indigo2 boards share is unproved, since topology does not transfer. Would be settled by the IP22 and IP24 PROMs' start-up code and a `gfxinfo` capture from an Indy or Indigo2 with Express graphics.
+
+## Board wiring
+
+[binary] The ports are the first two devices of the board's byte-wide display bus: `+0x6c000` the version and configuration device, `+0x6c020` the clock; the three Bt457 are devices 5 to 7 and the VC1 device 2. [vendor-derived] The Indy XZ video board's decoder (VB-3 sheet 23) numbers them the same
+way ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)), but that is another board. Which strap, jumper or cable pin feeds each read bit on the Indigo, and what the clock part's pins are, is unknown; it would be settled by the Indigo back end schematics (VB1 and VB1.1, not held) or board photographs. The ports raise no interrupt.
 
 ## Qtests
 
 (a) A byte read at `port0` returns the complemented board revision in its low nibble; (b) a clock load below revision 4 is 17 `data`
 writes, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z and monitor as configured.
 
-Open items: [questions/display.md](../../questions/display.md).
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Port bit roles](#port-bit-roles) |
+| reset values | [Reset state](#reset-state) |
+| bring-up sequence | [Bring-up order](#bring-up-order) |
+| interrupts | Not applicable: the ports and the clock load raise no interrupt |
+| DMA and descriptor formats | Not applicable: byte-wide ports with no bus master and no descriptors |
+| byte order | [Read side](#read-side-the-byte-lane-question-is-settled-for-the-irix-software) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Decoding](#decoding-established-as-software-expectation) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: the ports carry configuration and clock programming, no pixel data |
+| algorithms | [Write side: clock select and load](#write-side-clock-select-and-load) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

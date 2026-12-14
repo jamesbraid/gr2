@@ -1,7 +1,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 467273ff471ddf2134ff68f52c6be88c8ce534408f7b0b63cc8677a1cd2e2738 -->
+<!-- input sha256 9bbd9e4719d47603a16a39138dd0c93d054863284ae47f5e820ee9da84e9b535 -->
 
 # Express board configuration ports and pixel clock control
 
@@ -23,7 +23,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `port0`
 
-Read: board revision and, on revision 4 and up, the monitor code. Bits 3:0 read back inverted (board revision is the complement, zero means no board). On revision 4 and up bits 7:4, not inverted, are the monitor code. Write: pixel clock select, see the SEL constants. The read and write sides are different functions at one address. [binary] A qtest can discriminate: a byte read returns the board revision complemented in bits 3:0; a word read has the byte in the most significant lane (NetBSD masks the low bits instead, see questions/display.md).
+Read: board revision and, on revision 4 and up, the monitor code. Bits 3:0 read back inverted (board revision is the complement, zero means no board). On revision 4 and up bits 7:4, not inverted, are the monitor code. Write: pixel clock source below revision 4 (1 the 107.352 MHz crystal, 2 the 132 MHz crystal, 4 the programmable clock [source]); 7 or 0x47 at revision 4 and up. The read and write sides are different functions at one address. [binary] A qtest can discriminate: a byte read returns the board revision complemented in bits 3:0; a word read has the byte in the most significant lane (NetBSD masks the low bits instead, see section 12 of platforms/express/host-contract.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Read: board revision and, on revision 4 and up, the monitor code. Bits 3:0 read 
 
 ### Register `port1`
 
-Read below revision 4: bit 0 is monitor code bit 0; bits 3:2 both set mean no Z buffer. Read at revision 4 and up: bits 1:0 backend revision as read (both set fails the probe), bit 4 set means 24-bit colour (clear means 8), bit 5 set means Z buffer present. Write: pixel clock load control: 0 then 0x40 (0x41 interlaced) below revision 4; 0 then 1 (5 interlaced) at revision 4 and up. The roles of the written bits are inferred. [binary]
+Read below revision 4: bit 0 is monitor code bit 0; bits 3:2 both set mean no Z buffer. Read at revision 4 and up: bits 1:0 backend revision as read (both set fails the probe), bit 4 set means 24-bit colour (clear means 8), bit 5 set means Z buffer present. Write: configuration register. Below revision 4 bit 6 is the VC1 reset (0 holds it in reset, 1 releases it) per the IDE diagnostics' own comment [source], so 0 then 0x40 (0x41 interlaced) is a VC1 reset pulse around the clock load; at revision 4 and up the driver writes 0 then 1 (5 interlaced) and the roles are inferred. [binary]
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -77,8 +77,8 @@ Pixel clock serial or command port. Board revision below 4: 17 command bytes. Re
 | `COMMAND_BYTES_REV3` | 0x11 | established |  | Board revision below 4: a clock load is 17 command bytes written one at a time to data. [binary] Gr2StartClock; the same table is in the 4.0.5D PROM. |
 | `EXTRA_BYTE_REV3` | 0xa5 | established |  | Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role unknown. [binary] |
 | `LOAD_REV3` | 0x40 | inferred |  | Written to port1 after the 17 command bytes on board revisions below 4 (0x41 when the timing file is interlaced). Role inferred. [binary] Gr2StartClock, Gr2SetMonitor. |
-| `SEL_60HZ` | 0x1 | inferred |  | Written to port0 before the clock load on board revisions below 4, for every monitor code except 1 and 6. Role (oscillator or mode select) inferred: the 60 Hz and 72 Hz timing files carry the same 17 command bytes but this selector differs. [binary] Gr2StartClock. |
-| `SEL_72HZ` | 0x2 | inferred |  | Selector written to port0 for monitor code 1 on board revisions below 4; the 72 Hz timing file carries 2. [binary] Gr2StartClock. |
-| `SEL_OTHER` | 0x4 | inferred |  | Selector carried by the 30 Hz, 50 Hz, ccir, NTSC, PAL, presenter, rs343a and iris3k timing files (the 48 Hz and st492 files carry 1, 60 Hz 1, 72 Hz 2). The 4.0.5D PROM also writes 4 when the backend revision byte is 1. Role inferred. |
+| `SEL_60HZ` | 0x1 | established |  | Written to port0 before the clock load on board revisions below 4, for every monitor code except 1 and 6: selects the 107.352 MHz crystal (the 60 Hz timing). Role: the IRIX PROM library names the 107.352 MHz crystal at this write [source]; the same 17 command bytes are loaded for the 60 Hz and 72 Hz files because they configure the separate programmable clock. [binary] Gr2StartClock. |
+| `SEL_72HZ` | 0x2 | established |  | Selector written to port0 for monitor code 1 on board revisions below 4; the 72 Hz timing file carries 2. Selects the 132 MHz crystal [source: PROM library comment and the IDE diagnostics' clock-select help]. [binary] Gr2StartClock. |
+| `SEL_OTHER` | 0x4 | established |  | Selector carried by the 30 Hz, 50 Hz, ccir, NTSC, PAL, presenter, rs343a and iris3k timing files (the 48 Hz and st492 files carry 1, 60 Hz 1, 72 Hz 2). Selects the programmable clock, which the IDE diagnostics' clock-select help calls the back end revision 1 programmable clock [source]. The 4.0.5D PROM also writes 4 when the backend revision byte is 1 [binary]. |
 | `SEL_REV4` | 0x7 | established |  | Written to port0 before a 56-bit clock load on board revisions 4 and up. [binary] Gr2StartClock and Gr2SetMonitor. |
 | `SERIAL_BYTES_REV4` | 0x7 | established |  | Board revision 4 and up: a clock load is 7 bytes sent least significant bit first as 56 single-bit writes to data; the final bit also carries bit 1. [binary] Gr2StartClock and Gr2SetMonitor; the 4.0.5G PROM holds the two 7-byte tables, the 4.0.5D PROM does not. |
