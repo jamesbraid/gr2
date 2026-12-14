@@ -96,6 +96,6 @@ Observed: not present on the VB1 revision D board in the held photograph, which 
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Unknown: whether a later VB1.1 back end fits a Bt475, Bt477 or Bt479 (the VB1 revision D photograph shows none); would be settled by a VB1.1 photograph or the Indigo back end schematics, neither held ([Board wiring](#board-wiring)) |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete

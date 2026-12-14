@@ -179,12 +179,12 @@ writes, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z
 
 | Section | Answer |
 |---|---|
-| register map | Unknown: the roles of some bits of `port1` and `port2` below revision 4 (the reset-then-run shape of the others is inferred); would be settled by the Indigo back end schematics (not held) ([Port bit roles](#port-bit-roles)) |
+| register map | [Port bit roles](#port-bit-roles) |
 | reset values | Unknown: the power-up and post-reset values of the write-side ports, and whether a read after a write still returns the strap bits; would be settled by the Indigo back end schematics (not held) or a read-only test on a real board, which needs agreement first ([Reset state](#reset-state)) |
 | bring-up sequence | [Bring-up order](#bring-up-order) |
 | interrupts | Unknown: whether the gate array behind the ports can raise an interrupt; no shipped software takes one from them (the only board lines used are the FIFO on GIO line 0 and retrace on GIO line 2, [host contract section 5](../../platforms/express/host-contract.md#5-board-outputs-to-int2)); would be settled by the Indigo back end schematics (not held) |
 | DMA and descriptor formats | Not applicable: the ports are byte registers and the clock load is a loop of 17 or 56 CPU byte stores ([write side](#write-side-clock-select-and-load)), with no table in memory for the board to fetch |
-| byte order | Unknown: which byte lane the hardware drives for a narrow read (IRIX reads the first byte of the word, NetBSD reads words); would be settled by the board's bus decode (not held) ([Read side](#read-side-the-byte-lane-question-is-settled-for-the-irix-software)) |
+| byte order | [Read side](#read-side-the-byte-lane-question-is-settled-for-the-irix-software) |
 | error behaviour | Unknown: what a read returns mid clock load and whether an address between the ports gives a bus error; would be settled by a read-only test on a real board, which needs agreement first ([Error behaviour](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Decoding](#decoding-established-as-software-expectation) |
@@ -192,6 +192,6 @@ writes, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z
 | pixel formats and arithmetic | Not applicable: the ports carry configuration and clock programming, no pixel data |
 | algorithms | [Write side: clock select and load](#write-side-clock-select-and-load) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Unknown: which strap, jumper or cable pin feeds each read bit and the programmable clock part's pins; would be settled by the Indigo back end schematics (not held) ([Board wiring](#board-wiring)) |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete

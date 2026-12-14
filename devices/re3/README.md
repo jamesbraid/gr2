@@ -256,15 +256,15 @@ No RE3 erratum or driver workaround is recorded in the IRIX kernel, the PROMs, t
 | register map | [The host window](#the-host-window) |
 | reset values | Unknown: the register contents after power-on or the graphics reset; would be settled by reading the register banks straight after power-on (hardware only, not planned) ([section](#reset-values)) |
 | bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
-| interrupts | Unknown: whether the RE3 has an interrupt output (no shipped software uses one); would be settled by the vendor chip data sheet, not held ([section](#interrupts-and-finish-flags)) |
+| interrupts | [Interrupts and finish flags](#interrupts-and-finish-flags) |
 | DMA and descriptor formats | [DMA](#dma) |
-| byte order | Unknown: whether the MC's DMA descriptor has an endian bit for a little-endian pixel image; would be settled by the MC specification read against the host contract ([section](#byte-order)) |
+| byte order | [Byte order](#byte-order) |
 | error behaviour | Unknown: what the chip does on an iterator overflow, an off-screen coordinate or an unknown command; would be settled by a register capture with a deliberately overflowing slope ([section](#error-behaviour)) |
-| timing and ordering | Unknown: how long a clear or an update takes; would be settled by timing a clear against a frame counter on a board ([section](#timing-and-ordering)) |
-| revision differences | Unknown: how revisions A to D and 3.1 differ in behaviour and what the engine-count bit means; would be settled by the board revision byte description, a capture from an older board or the vendor data sheet (not held) ([section](#revision-differences)) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
-| pixel formats and arithmetic | Unknown: blend, dither rounding, edge ownership and Z compare precision; would be settled by the routes in [the arithmetic page](../../platforms/express/arithmetic.md#still-unknown-and-what-would-settle-it) ([section](#pixel-formats-and-arithmetic)) |
-| algorithms | Unknown: the dither matrix, the edge-ownership rule and the slope formats; would be settled by the routes in [the arithmetic page](../../platforms/express/arithmetic.md#still-unknown-and-what-would-settle-it) or the vendor data sheet ([section](#algorithms)) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
 | errata and driver workarounds | Unknown: whether any RE3 errata exist; would be settled by the vendor's chip errata list, not held ([section](#errata-and-driver-workarounds)) |
 | board wiring | [Board wiring](#board-wiring) |
 

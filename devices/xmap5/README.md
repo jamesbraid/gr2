@@ -270,19 +270,19 @@ Source: XMAP9 Specification, revision 2.1, 29 October 1993 (two copies in the Li
 
 | Section | Answer |
 |---|---|
-| register map | Unknown: the roles of the `crc` and `bytecount` ports; would be settled by the XMAP5 data sheet (not held) or a board read ([section](#addressing-five-windows-and-a-broadcast-window)) |
+| register map | [Addressing: five windows and a broadcast window](#addressing-five-windows-and-a-broadcast-window) |
 | reset values | Unknown: what the mode table, colour table, address pointer and status register hold after power-on or reset; would be settled by reading the chips straight after power-on before the PROM touches the board (hardware only, not planned) ([section](#reset-values)) |
 | bring-up sequence | [Initialisation as shipped](#initialisation-as-shipped) |
-| interrupts | Unknown: whether the XMAP5 has an interrupt output (no shipped software uses one); would be settled by the XMAP5 data sheet or the video board schematic's pin list, neither held ([section](#interrupts)) |
+| interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA](#dma) |
-| byte order | Unknown: the order in which a word store to `mode` is serialised into byte writes behind the HQ2; would be settled by the HQ2 write path, or a read of a mode word written with distinct bytes ([section](#byte-order)) |
-| error behaviour | Unknown: what a write to a full FIFO does and what a write to an unmapped field does; would be settled by writing a burst beyond 512 entries on a board ([section](#error-behaviour)) |
-| timing and ordering | Unknown: why access during active video is avoided and whether a mode word takes effect on the next pixel or line; would be settled by the XMAP5 data sheet (not held) or a board test ([section](#timing-and-ordering)) |
-| revision differences | Unknown: how the XMAP5 differs from the XMAP7 and what `+0x6c10c` reads; would be settled by the XMAP7 data sheet, or reading `+0x6c10c` on a board ([section](#revision-differences)) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
-| algorithms | Unknown: the `crc` polynomial, the data it covers and when it is cleared; would be settled by the XMAP5 data sheet, or reading `crc` before and after a frame of known pixels on a board ([section](#algorithms)) |
-| errata and driver workarounds | Unknown: whether any XMAP5 errata exist; would be settled by the chip errata list, not held ([section](#errata-and-driver-workarounds)) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete

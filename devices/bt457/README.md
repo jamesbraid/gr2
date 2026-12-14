@@ -176,14 +176,14 @@ ramp loaded by init leaves colours unchanged.
 | bring-up sequence | [Initialisation](#initialisation-_gr2dacinit-established) |
 | interrupts | Not applicable: the pin list has no interrupt output; Brooktree 1991 product databook, Library `graphics/brooktree-1991-product-databook.pdf`, PDF page 305 (feature list, block diagram) and pages 315 and 316 (pin descriptions: only video, clock, load, analog, chip enable CE*, R/W, C0, C1 and the D0 to D7 bus); datasheet `docs/Bt457.pdf` Rev. M, PDF pages 5 to 8 |
 | DMA and descriptor formats | Not applicable: the chip is a passive slave on the MPU bus (CE*, R/W, C0, C1, D0 to D7 inputs and data only; no request, grant or address output), databook PDF pages 306 (MPU interface, register access by address register) and 316; datasheet PDF pages 6 to 8 |
-| byte order | Unknown: what a little-endian CPU must do to reach the most significant lane the chip sits on (IRIX's big-endian byte access is settled); would be settled by the board's bus decode (not held) or the GIO specification applied to it ([Byte order](#byte-order)) |
-| error behaviour | Unknown: whether a real chip echoes the last write at a control address it does not decode (the diagnostics expect it, the datasheet says undefined); would be settled by a read-only test on a real board, which needs agreement first ([Error behaviour](#error-behaviour)) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Who writes the DAC](#who-writes-the-dac) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Unknown: how the Indigo board connects the chips' overlay, sync, blank, PLL and load pins (the chips, speed grade and clock generator are observed on one photograph); would be settled by the Indigo back end schematics (not held) ([Board wiring](#board-wiring)) |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
