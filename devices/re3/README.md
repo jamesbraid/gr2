@@ -7,6 +7,8 @@ raster-engine register**, so the only host-visible way to change what it draws i
 [platforms/express/pipeline.md](../../platforms/express/pipeline.md); the engines that feed it are [devices/ge7](../ge7/README.md) and the
 command front end is [devices/hq2](../hq2/README.md).
 
+Also searched as: RE3, RE3.1, RE, render engine, raster engine, rendering engine, raster subsystem, Express pixel engine, "RE3 ASIC", `GBL_RE3Count`, 5-way interleaved framebuffer, pixel pipeline, DDA, update tests, clipping ID, CID planes, Z buffer, ZB4, ZRB1, RB1, VM2 framebuffer, RE3 revision byte `+0x1ffe0`.
+
 Provenance tags: `[public]` published or public driver; `[binary]` shipped binary (software expectation, with object, routine and
 address); `[vendor-derived]` upstream headers: none used here (`RE3.h` was not consulted). Grades as in [AGENTS.md](../../AGENTS.md).
 
@@ -168,3 +170,100 @@ The open questions and the routes tried are in [questions/re3.md](../../question
 - CONFIRMED: negative search over `+0x6c200` to `+0x6c7ff` in the six kernel objects, PROM 4.0.5D and `ide.IP20` (independent displacement and immediate scan; the hits were string and table pointers). PROM 4.0.5G, the o32 GL core and the X server driver were not rescanned; the page's "all" list is therefore broader than what was re-verified. `ide.IP20` does access `+0x6c1c0` to `+0x6c1fc` as the page says.
 - CONFIRMED: NetBSD bank comments and addresses, read from the public header. No [vendor-derived] source is cited.
 - No change to grades. The registers.toml correctly leaves all three banks unknown.
+
+## Reset values
+
+Unknown: the register contents after power-on or after the graphics reset are not stated by any program; would be settled by reading the register banks straight after power-on (hardware only, not planned), and no shipped program reads them at all. What the microcode writes at start-up is a configuration, not a reset value: the console `INIT` routine and the GE7 reset routine write the mode words and the clip limits listed in [the INIT table](#addresses-the-microcode-writes) (for example `0x63` = `0x402413`, `0x66` = `0x100070`, `0x73` = `1279 << 11`, `0x74` = `1023 << 10`), and the two builds disagree on some of them. A register read after firmware initialisation is not a reset value. The framebuffer contents after power-on are likewise unspecified; the PROM clears the screen with a full-screen box token.
+
+## Plane packing and bank interleave
+
+What the IRIX diagnostic's chip-location code says about where a pixel's planes live (moved here from the open-question list). The routines compute a failing chip from the pixel position; they are software expectations of the board's wiring, not reads of a register, so every statement is **inferred** unless it is a plain consequence of the code.
+
+- **Column interleave.** Pixel column `x` goes to bank `x mod 5` (five banks, for colour, auxiliary and clip-ID planes alike); `x / 5` is the position within the bank. [source] `report_pix_loc`, `report_aux_loc`, `report_cid_loc` in the diagnostic's bit-plane test.
+- **Colour planes on the Indigo board** (board revisions below 4): per bank, three memory boards ("slots" 0 to 2, the three fields of board port 3) each hold 8 colour bits as two 4-bit chips: slot 0 bits 7:0 (low nibble chip, high nibble chip), slot 1 bits 15:8, slot 2 bits 23:16. An 8-bit board has slot 0 only, which fits the port-3 values for the XS ([host contract section 4](../../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant)). Total 5 banks x 3 slots x 2 chips = 30 chips for 24 planes.
+- **Auxiliary and clip-ID planes:** 4 bits per bank each, in one chip per bank per plane set (separate parts on the Indigo board).
+- **Z buffer:** bank = `x mod 5` plus 5 times the low bit of `x / 5`, so ten banks A to J interleave over pairs of five columns. Each bank has four chips in two pairs; bit 8 of `y` picks the pair, and within a pair one chip holds Z bits 15:0 and the other bits 23:16. The diagnostic's within-chip address is row = `((y & 0x1f8) << 2)` OR the low two bits of `(x/5) >> 6`; column = `((y & 1) << 7) | ((y & 6) << 4) | (((x/5) & 0x3e) >> 1)`. The row and column are printed in debug output only, so they are the diagnostic's own model of the DRAM address, not a hardware read.
+- **Later boards** (board revisions 4 and above, Indy and Indigo2) use different parts and numbering: three 8-bit chips per bank for colour (bits 7:0, 15:8, 23:16 at bank, bank + 5, bank + 10), and the Z chips by `bank * 2`. Another board generation (revisions 5 to 8) splits even and odd lines between two raster boards; not the Indigo's topology. The IP22 build also computes a VRAM row `((y >> 1) & ~3) | (((x/5) >> 6) & 3)` and column `((y & 1) << 8) | ((y & 6) << 5) | ((x/5) & 0x3f)` for colour planes, not printed.
+
+Still **unknown**: how the single-buffer, double-buffer and colour-index modes assign the 24 image planes within the 5-way interleave (12-bit halves per buffer, the dithered 4-4-4 form), which planes are the stencil bits, and the real bank-select address bits. Would be settled by the board-level RAM address wiring (the Indigo's own board set is not held; the GR4 and VB-3 schematics are another topology) or by a read-back of one pixel's planes through the diagnostic's per-plane read source. The Technical Report gives only the plane counts.
+
+## Interrupts and finish flags
+
+Not applicable as a source of interrupts: shipped software never sees an RE3 interrupt. The RE3 is driven by the geometry engines and has no host-visible status. Completion is seen by the host through the HQ2 finish flags, which microcode sets after it has issued its RE3 writes; that a flag may rise only after the RE3 pipe has taken the preceding commands is inferred from a wait on the output FIFO (condition 11) before the `0x5f` write ([arithmetic.md](../../platforms/express/arithmetic.md#finish-flags-and-the-read-port)). See [HQ2 interrupts](../hq2/README.md#interrupts).
+
+## DMA
+
+The RE3 is not a bus master. Pixel and Z-buffer transfers between the host and the framebuffer run as: the host queues a board command, the MC moves words through the HQ2 `GEDMA` port ([HQ2 DMA](../hq2/README.md#dma)), and a geometry-engine routine moves them between shared RAM or the data port and the RE3, writing the rectangle edges and a direction word to the RE3 first (`0x20`, `0x21`, `0x24`, `0x25`, `0x23`, `0x5f`, and `0x67` = `0x180000` for a write into the bitplanes, `0x100000` for a readback; [the table above](#addresses-the-microcode-writes)). The diagnostic's host-to-RE3, shared-RAM-to-RE3 and RE3-to-shared-RAM DMA tests exercise those three routines; each waits for finish flag 1. The word layout the host sends, the packing codes and the descriptor are in [host contract section 3](../../platforms/express/host-contract.md#3-pixel-dma-gr2_dmao) and [x-server-tokens.md](../../platforms/express/x-server-tokens.md#image-write).
+
+## Byte order
+
+The RE3 sees 32-bit values from the geometry engines; its register words have no byte structure. Host pixel words carry byte 0 in the most significant byte (inferred, [host contract section 12](../../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus)), so a little-endian memory image of packed pixels needs a per-word swap or the MC's descriptor bit, whose existence is unknown. The framebuffer's own byte order is not visible.
+
+## Error behaviour
+
+The RE3 reports no error to the host. What it does on an iterator overflow, a coordinate outside the screen or a command it does not know is unknown: the geometry engines saturate colours and clamp device coordinates to plus or minus 2047 before the hand-off ([arithmetic.md](../../platforms/express/arithmetic.md#re3-iterator-and-register-formats)), and no shipped program sends a deliberately bad value. Would be settled by a register capture with a deliberately overflowing slope (unknown final; no hardware measurement is planned). Pixel-update tests are all-or-nothing: clipping masks, clip ID, Z and stencil must all pass for the framebuffer and Z write ([What it is](#what-it-is)). Whether the update tests apply to every command word is open ([questions/re3.md](../../questions/re3.md), item 6).
+
+## Timing and ordering
+
+- **Clock and depth:** 50 MHz, a pipeline of 25 to 40 stages by mode [public].
+- **Register write order** from the geometry engines (the polygon set-up writes edges, then command-independent words, then four colour banks, then `0x5f` last) is in [arithmetic.md](../../platforms/express/arithmetic.md#set-up-and-the-hand-off). The `0x5f` write is the flush: paired with a wait on the output FIFO in 13 of 14 uses (inferred).
+- **Fill rate:** the Technical Report says the engine uses the full video RAM bandwidth for every fill mode, with Z at twice the framebuffer bandwidth; no per-mode rate is given. Unknown; would be settled by timing a clear against a frame counter on a board.
+- **Host ordering:** read-back results are valid only after the finish flag, and a host never writes the RE3 directly ([host contract](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)).
+
+## Revision differences
+
+- **RE3 revision byte.** The microcode writes the low byte of shared word `+0x1ffe0` (the host copies it into the probe record); `gfxinfo` decodes the low nibble 1 to 4 as RE3 revisions A to D, 5 as RE3.1 rev A, anything else unknown. Captured: XS24 and one IP12 Elan print D and C; some XZ postings print unknown ([host contract](../../platforms/express/host-contract.md#the-other-revision-read-backs-gfxinfo-prints)).
+- **Count per board:** one on every board known; the diagnostic reports two for an eight-engine revision 4 or later board, and for older boards reads bit 5 of board port 0 for a count of one or two (the meaning of that bit, and whether such a board shipped, is unknown). Would be settled by the board revision byte description or a capture from an older board: the code that prints the count (`print_hinv`) shows only the branch.
+- **Behavioural differences between revisions A to D and 3.1:** unknown; no source or capture compares them. Would be settled by the vendor chip data sheet (not held).
+
+## Software expectations
+
+- **GL core:** states the fixed-function pipeline by FIFO tokens only; the stage-by-stage behaviour a model must reproduce is [above](#what-each-stage-does-to-a-pixel-from-the-gl-cores-tokens), with the mode-word fields in [arithmetic.md](../../platforms/express/arithmetic.md#mode-word-fields) and the blend factor codes ([table](../../platforms/express/arithmetic.md#blend-factor-codes)).
+- **X server:** draws rectangles, spans, points, clip-ID writes and image transfers through tokens ([x-server-tokens.md](../../platforms/express/x-server-tokens.md)).
+- **Diagnostic program:** tests the raster path by tokens, shared RAM and DMA: bit-plane writes and reads of host patterns (all zero, all one, `0x5a5a5a5a`, `0xa5a5a5a5`, an incrementing pattern) over the full 1280 by 1024 screen, auxiliary and clip-ID plane tests, Z-buffer tests, a ten-pixel span from the geometry engines, and the three DMA tests. A read-source selector token chooses bit-planes, auxiliary, Z or clip-ID planes for a read. [source] test names and expected values; a board that returns the written value on every plane passes.
+- **Kernel and PROMs:** never touch the RE3; the PROM console routines draw through console tokens only.
+
+## Pixel formats and arithmetic
+
+Framebuffer planes are in [Framebuffer layout](#framebuffer-layout) and [Plane packing](#plane-packing-and-bank-interleave); coordinate (12-bit biased, 11 fraction bits), colour (8.11, 12.11 in index mode), Z (signed 24-bit) and mode-word formats are in [arithmetic.md](../../platforms/express/arithmetic.md#re3-iterator-and-register-formats) and [mode-word fields](../../platforms/express/arithmetic.md#mode-word-fields). Blend, dither rounding, edge ownership and Z compare precision are unknown with routes in [the arithmetic page](../../platforms/express/arithmetic.md#still-unknown-and-what-would-settle-it).
+
+## Algorithms
+
+Blend (two 3-bit factor codes plus a source-alpha test bit), logic op (4-bit code), the 24-to-4-4-4 dither (matrix unknown), stencil (compare, three operations, plane count) and the update-test order are in [arithmetic.md](../../platforms/express/arithmetic.md#summary-by-topic) and [What each stage does to a pixel](#what-each-stage-does-to-a-pixel-from-the-gl-cores-tokens). Line and triangle iteration is a DDA from start values and slopes loaded by the geometry engines; the edge-ownership rule and slope formats are unknown.
+
+## Errata and driver workarounds
+
+No RE3 erratum or driver workaround is recorded in the IRIX kernel, the PROMs, the diagnostic program, the PROM library source or the public driver. Unknown whether any exist; would be settled by the vendor's chip errata list (not held). One observation that reads like a workaround but is microcode behaviour: the Z-plane DMA routine writes register `0x6b` = 2 before the rectangle and 0 after, and on the readback path a stale right-edge word is left ([table above](#addresses-the-microcode-writes)).
+
+## Board wiring
+
+- **GR2 board position:** the RE3 is `U64` on the Indigo's GR2 board (rev A) in the diagnostic's failure reports; the framebuffer chips are the VM2 boards' (`U` numbers per bank and nibble in the diagnostic's location table), the Z buffer's the ZB4 board's, the auxiliary and clip-ID planes the GR2 board's [source]. Later generations: `U23` on the GR3 board, `U20` and `U16` (even and odd lines) on the RU1 raster board; neither is the Indigo's.
+- **GR4 board schematic** (Indy Elan, a different topology): a single sheet named "RE3 ASIC", three ZRB1 sheets, one RB1 sheet and two Z-buffer sheets for banks A to J [vendor-derived]. The Indy sheets name the Z banks A to J, the same ten as the diagnostic's interleave above.
+- **Host window:** three register banks at `+0x6c200`, `+0x6c280` and `+0x6c600` per NetBSD's map ([The host window](#the-host-window)); the RE3 has no interrupt pin used by software.
+
+## Open items moved from the question list
+
+- **Plane packing** (was question 3): partly answered in [Plane packing](#plane-packing-and-bank-interleave); the rest is unknown with the route given there.
+- **RE3 count on older boards** (was question 4): the diagnostic reads bit 5 of the board's first revision byte as two render engines when set (revisions below 4); whether the board does what that code expects is unknown, route in [Revision differences](#revision-differences).
+- **The window at `+0x6c1c0` to `+0x6c1fc`** (was question 5): not an RE3 register. NetBSD labels two chips there; the flat-panel I2C controller sits at `+0x6c1c0` on the later hosts ([ip22-startup.md](../../platforms/express/ip22-startup.md)). The Indigo diagnostic's heavy use of the range is recorded on the [XMAP5 page](../xmap5/README.md#adjacent-window-0x6c1c0-to-0x6c1fc).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The host window](#the-host-window) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
+| interrupts | [Interrupts and finish flags](#interrupts-and-finish-flags) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

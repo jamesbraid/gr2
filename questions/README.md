@@ -7,7 +7,7 @@ and delete the entry.
 - [hq2.md](hq2.md): command engine, finish flags, context switch, probe values.
 - [ge7.md](ge7.md): engine distribution, header words, slots.
 - [microcode.md](microcode.md): GE7 microword data path, RE3 output path, control flow, HQ2 ops.
-- [re3.md](re3.md): raster engine registers, plane packing.
+- [re3.md](re3.md): raster engine registers, the `+0x6c040` poll, update tests per command word.
 - [xmap5.md](xmap5.md): mode word, cursor colours, chip counts.
 - [vc1-express.md](vc1-express.md): line programs, retrace enable, monitor codes.
 - [dac.md](dac.md): Bt479 and Bt475, gamma.
