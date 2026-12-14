@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "25734a17818e96cd0d8d228db9bbafb76b5aba73b4daabd22058b0bf5bc47127",
+ "input_sha256": "bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f",
  "schema": "defs-flat/1",
  "source": "devices/vc1-express/registers.toml",
  "profile": "public",
@@ -30,7 +30,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "inferred"
   },
   {
    "unit": "vc1_express",
@@ -180,8 +180,40 @@
   {
    "unit": "vc1_express",
    "kind": "constant",
+   "name": "REG_AUXVIDEO_MAP",
+   "value": 98,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
    "name": "REG_BLACKOUT",
    "value": 96,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_BLACKOUT_ODD",
+   "value": 97,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_CURSOR_BX",
+   "value": 39,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_CURSOR_CC",
+   "value": 46,
    "count": 1,
    "grade": "inferred"
   },
@@ -196,8 +228,24 @@
   {
    "unit": "vc1_express",
    "kind": "constant",
+   "name": "REG_CURSOR_LY",
+   "value": 40,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
    "name": "REG_CURSOR_MODE",
    "value": 38,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_CURSOR_RC",
+   "value": 48,
    "count": 1,
    "grade": "inferred"
   },
@@ -216,6 +264,14 @@
    "value": 36,
    "count": 1,
    "grade": "established"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_CURSOR_YC",
+   "value": 42,
+   "count": 1,
+   "grade": "inferred"
   },
   {
    "unit": "vc1_express",
@@ -244,6 +300,46 @@
   {
    "unit": "vc1_express",
    "kind": "constant",
+   "name": "REG_DID_LP",
+   "value": 70,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_DID_LS_EP",
+   "value": 72,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_DID_MOD",
+   "value": 69,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_DID_RC",
+   "value": 76,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_DID_WC",
+   "value": 74,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
    "name": "REG_REVISION",
    "value": 5,
    "count": 1,
@@ -255,7 +351,7 @@
    "name": "REG_VID_ENABLE",
    "value": 20,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "vc1_express",
@@ -264,6 +360,78 @@
    "value": 0,
    "count": 1,
    "grade": "established"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_FC",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_LC",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_LP",
+   "value": 9,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_LR",
+   "value": 13,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_LS_EP",
+   "value": 11,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_SC",
+   "value": 4,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_TSA",
+   "value": 6,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_TSB",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "vc1_express",
+   "kind": "constant",
+   "name": "REG_VID_TSC",
+   "value": 8,
+   "count": 1,
+   "grade": "inferred"
   },
   {
    "unit": "vc1_express",

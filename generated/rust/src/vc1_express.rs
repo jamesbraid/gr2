@@ -1,7 +1,7 @@
 // @generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 25734a17818e96cd0d8d228db9bbafb76b5aba73b4daabd22058b0bf5bc47127
+// input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f
 // VC1 video timing, cursor and display-ID controller on the Express board
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -12,7 +12,7 @@ pub mod command {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x6c040;
 }
-/// Window to a display-mode table inside the VC1 (the Entry board's equivalent holds the mode words). Express keeps display modes in the XMAP5 chips inst (unknown)
+/// Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E an (inferred)
 pub mod xmapmode {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x6c044;
@@ -133,17 +133,38 @@ pub mod sysctl {
     }
 }
 pub const CURSOR_X_THRESHOLD: u32 = 0x20; // established
-pub const REG_BLACKOUT: u32 = 0x60; // inferred
+pub const REG_AUXVIDEO_MAP: u32 = 0x62; // inferred
+pub const REG_BLACKOUT: u32 = 0x60; // established
+pub const REG_BLACKOUT_ODD: u32 = 0x61; // established
+pub const REG_CURSOR_BX: u32 = 0x27; // inferred
+pub const REG_CURSOR_CC: u32 = 0x2e; // inferred
 pub const REG_CURSOR_EP: u32 = 0x20; // established
+pub const REG_CURSOR_LY: u32 = 0x28; // inferred
 pub const REG_CURSOR_MODE: u32 = 0x26; // inferred
+pub const REG_CURSOR_RC: u32 = 0x30; // inferred
 pub const REG_CURSOR_X: u32 = 0x22; // established
 pub const REG_CURSOR_Y: u32 = 0x24; // established
+pub const REG_CURSOR_YC: u32 = 0x2a; // inferred
 pub const REG_DID_DIV: u32 = 0x44; // established
 pub const REG_DID_END: u32 = 0x42; // established
 pub const REG_DID_EP: u32 = 0x40; // established
+pub const REG_DID_LP: u32 = 0x46; // inferred
+pub const REG_DID_LS_EP: u32 = 0x48; // inferred
+pub const REG_DID_MOD: u32 = 0x45; // established
+pub const REG_DID_RC: u32 = 0x4c; // inferred
+pub const REG_DID_WC: u32 = 0x4a; // inferred
 pub const REG_REVISION: u32 = 0x5; // established
-pub const REG_VID_ENABLE: u32 = 0x14; // inferred
+pub const REG_VID_ENABLE: u32 = 0x14; // established
 pub const REG_VID_EP: u32 = 0x0; // established
+pub const REG_VID_FC: u32 = 0x10; // inferred
+pub const REG_VID_LC: u32 = 0x2; // inferred
+pub const REG_VID_LP: u32 = 0x9; // inferred
+pub const REG_VID_LR: u32 = 0xd; // inferred
+pub const REG_VID_LS_EP: u32 = 0xb; // inferred
+pub const REG_VID_SC: u32 = 0x4; // inferred
+pub const REG_VID_TSA: u32 = 0x6; // inferred
+pub const REG_VID_TSB: u32 = 0x7; // inferred
+pub const REG_VID_TSC: u32 = 0x8; // inferred
 pub const SRAM_CURSOR_FRAME_TABLE: u32 = 0x900; // established
 pub const SRAM_CURSOR_GLYPH: u32 = 0xa00; // established
 pub const SRAM_CURSOR_LINE_LIST: u32 = 0x400; // established

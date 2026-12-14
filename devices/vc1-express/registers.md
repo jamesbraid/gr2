@@ -1,7 +1,7 @@
 <!-- generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 25734a17818e96cd0d8d228db9bbafb76b5aba73b4daabd22058b0bf5bc47127 -->
+<!-- input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f -->
 
 # VC1 video timing, cursor and display-ID controller on the Express board
 
@@ -16,7 +16,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `command` | 0x6c040 | rw | 16 |  |  | unknown | established |  |
-| `xmapmode` | 0x6c044 | rw | 8 |  |  | unknown | unknown |  |
+| `xmapmode` | 0x6c044 | rw | 8 |  |  | unknown | inferred |  |
 | `sram` | 0x6c048 | rw | 16 |  |  | unknown | established |  |
 | `testreg` | 0x6c04c | r | 8 |  |  | unknown | established |  |
 | `addrlo` | 0x6c050 | rw | 8 |  |  | unknown | established |  |
@@ -29,7 +29,7 @@ Internal register data port. Set the address pair to an internal register number
 
 ### Register `xmapmode`
 
-Window to a display-mode table inside the VC1 (the Entry board's equivalent holds the mode words). Express keeps display modes in the XMAP5 chips instead. Unaccessed. Unknown.
+Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e, odd 0x40 to 0x7e), each written as two byte stores, high byte first. The kernel, PROM and X server never touch it because the Express XMAP5 chips hold the mode words. Established as the access protocol the diagnostics use [source]; the role is inferred from their names.
 
 ### Register `sram`
 
@@ -71,17 +71,38 @@ System control byte; readable (read-modify-write by the retrace handler and Gr2S
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `CURSOR_X_THRESHOLD` | 0x20 | established |  | Cursor x minus hotspot below this selects the standard frame table and adds the board's x adjustment; at or above it selects the cursor-workaround frame table. [binary] constant in the retrace and cursor code. |
-| `REG_BLACKOUT` | 0x60 | inferred |  | Internal register 0x60: written 0 at init (colour index 0 on blackout); role inferred. |
+| `REG_AUXVIDEO_MAP` | 0x62 | inferred |  | AUXVIDEO_MAP, 8 bits held in the high byte of a half-word write. Never written by shipped drivers; role unknown. |
+| `REG_BLACKOUT` | 0x60 | established |  | Internal register 0x60 (BLKOUT_EVEN): the colour-map index shown when the screen is blacked out, for the even XMAP5 chips. The kernel and PROM write 0 (the PROM library's own comment: index 0 of the colour map); the IDE video diagnostic writes 1 to both bytes and says it selects index 1 for the odd and even XMAP [source]. |
+| `REG_BLACKOUT_ODD` | 0x61 | established |  | BLKOUT_ODD, the byte after BLKOUT_EVEN (same role for the odd XMAP5 chips); written as part of the same half-word. The diagnostics' register test notes it updates only after a write to BLKOUT_EVEN [source]. |
+| `REG_CURSOR_BX` | 0x27 | inferred |  | CUR_BX, 8 bits, the byte after CUR_MODE: the diagnostics' comment calls it the byte count of the special pattern. Offset established by the diagnostics' read-back table (CUR_MODE and CUR_BX share one half-word). |
+| `REG_CURSOR_CC` | 0x2e | inferred |  | CUR_CC, 8 bits. Offset derived as for VID_LC. Never written; role unknown. |
 | `REG_CURSOR_EP` | 0x20 | established |  | Internal register 0x20: SRAM address of the cursor glyph. [binary] initGr2Cursor, PROM. |
-| `REG_CURSOR_MODE` | 0x26 | inferred |  | Internal register 0x26: zeroed at init (a third and fourth half-word zero written after 0x20 point at 0x22 to 0x26). Role inferred. |
+| `REG_CURSOR_LY` | 0x28 | inferred |  | CUR_LY, 11 bits: the row count of the special cursor pattern (diagnostic comment). Offset from the width-derived layout. |
+| `REG_CURSOR_MODE` | 0x26 | inferred |  | Internal register 0x26 (CUR_MODE): zeroed at init and by the X server (normal 32 by 32 glyph). The IDE video diagnostics write 0x0100 plus a byte count for a user-sized pattern and 0x0300 for a crosshair, in the half-word that also holds CUR_BX [source]; the mode bit meanings are inferred from those names and comments. |
+| `REG_CURSOR_RC` | 0x30 | inferred |  | CUR_RC, 12 bits. Offset derived as for VID_LC. Never written; role unknown. |
 | `REG_CURSOR_X` | 0x22 | established |  | Internal register 0x22: cursor x coordinate, followed by 0x24 for y, written as two consecutive half-words. [binary] retrace handler, Gr2PositionCursor. |
 | `REG_CURSOR_Y` | 0x24 | established |  | Internal register 0x24: cursor y coordinate. [binary] |
+| `REG_CURSOR_YC` | 0x2a | inferred |  | CUR_YC, 12 bits. Offset derived as for VID_LC (the dummy entry at 0x2c anchors it). Never written; role unknown. |
 | `REG_DID_DIV` | 0x44 | established |  | Internal register 0x44: horizontal grouping, (width-1)/5 in the high byte and (width-1)%5 in the low byte for a 1280-wide screen (the constant 65284). [binary] Gr2SetMonitor, _Gr2RegisterInit. |
 | `REG_DID_END` | 0x42 | established |  | Internal register 0x42: address of the end of the display-ID frame table, 2 * lines past its start. [binary] |
 | `REG_DID_EP` | 0x40 | established |  | Internal register 0x40: SRAM address of the display-ID frame table. [binary] |
+| `REG_DID_LP` | 0x46 | inferred |  | DID_LP, 16 bits. Offset derived as for VID_LC (the dummy entry at 0x4e anchors the sequence). Never written; role unknown. |
+| `REG_DID_LS_EP` | 0x48 | inferred |  | DID_LS_EP, 16 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_DID_MOD` | 0x45 | established |  | DID_HOR_MOD, 3 bits, the second byte of the half-word that starts at 0x44; the diagnostics' register test notes it updates only after a write to DID_HOR_DIV and, on VC1 revision 1, both must be written as one 16-bit value [source]. |
+| `REG_DID_RC` | 0x4c | inferred |  | DID_RC, 16 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_DID_WC` | 0x4a | inferred |  | DID_WC, 16 bits. Offset derived as for VID_LC. Never written; role unknown. |
 | `REG_REVISION` | 0x5 | established |  | Internal register 5: address written before reading the revision through testreg. [binary] Gr2ProbeVC1. |
-| `REG_VID_ENABLE` | 0x14 | inferred |  | Internal register 0x14: written 0 at init and 8192 by Gr2SetMonitor for a loaded timing file. Role inferred from its name in [vendor-derived] notes. |
+| `REG_VID_ENABLE` | 0x14 | established |  | Internal register 0x14 (VID_ENAB in the IRIX source's name): six bits, held in the high byte of the half-word. Written 0 at init and by Gr2SetMonitor for a progressive file, and with bit 5 of the high byte set (value 8192 as a half-word) for an interlaced file [binary]; the IDE video-timing diagnostics write 0, the interlace bit, and for a low-resolution monitor a value with bits 8 and 10 set (1280 as a half-word) [source]. Bit 5 of the byte is the interlace flag; the other bits are unknown. |
 | `REG_VID_EP` | 0x0 | established |  | Internal register 0: pointer to the active frame table, 0x800 or 0x900. [binary] _Gr2RegisterInit, Gr2SetMonitor, retrace handler. |
+| `REG_VID_FC` | 0x10 | inferred |  | VID_FC, 32 bits. Offset derived as for VID_LC (the diagnostics skip from 0x0e to 0x10). Never written; role unknown. |
+| `REG_VID_LC` | 0x2 | inferred |  | VID_LC, 12 bits. Offset derived from the register widths the IRIX diagnostics list in order (each register takes whole bytes; the dummy entry at 0x0e anchors the sum). Never written by any shipped software; role unknown. |
+| `REG_VID_LP` | 0x9 | inferred |  | VID_LP, 16 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_VID_LR` | 0xd | inferred |  | VID_LR, 8 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_VID_LS_EP` | 0xb | inferred |  | VID_LS_EP, 16 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_VID_SC` | 0x4 | inferred |  | VID_SC, 10 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_VID_TSA` | 0x6 | inferred |  | VID_TSA, 7 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_VID_TSB` | 0x7 | inferred |  | VID_TSB, 7 bits. Offset derived as for VID_LC. Never written; role unknown. |
+| `REG_VID_TSC` | 0x8 | inferred |  | VID_TSC, 7 bits. Offset derived as for VID_LC. Never written; role unknown. |
 | `SRAM_CURSOR_FRAME_TABLE` | 0x900 | established |  | Frame table for the cursor workaround. [binary] loaded here; NetBSD VIDTIM_CURSFRMT_BASE. |
 | `SRAM_CURSOR_GLYPH` | 0xa00 | established |  | Kernel cursor glyph, 128 half-words (256 bytes). The PROM places its glyph at 512 instead and points the cursor pointer register there. [binary] initGr2Cursor; NetBSD CURSOR0_BASE. |
 | `SRAM_CURSOR_LINE_LIST` | 0x400 | established |  | Second line-program list used with the cursor workaround frame table. [binary] loaded here; NetBSD VIDTIM_CURSLST_BASE. |

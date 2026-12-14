@@ -9,7 +9,7 @@ and delete the entry.
 - [microcode.md](microcode.md): GE7 microword data path, RE3 output path, control flow, HQ2 ops.
 - [re3.md](re3.md): raster engine registers, the `+0x6c040` poll, update tests per command word.
 - [xmap5.md](xmap5.md): mode word, cursor colours, chip counts.
-- [vc1-express.md](vc1-express.md): line programs, retrace enable, monitor codes.
+- [vc1-express.md](vc1-express.md): line programs, monitor codes, revision values, pointer y space for short modes, display IDs per window.
 - [display.md](display.md): flat-panel controller probe with no adapter fitted.
 
 Settled and removed: the layout of the HQ2 status word (see devices/hq2), the GE7 revision register (`+0x683f4`, see devices/ge7),

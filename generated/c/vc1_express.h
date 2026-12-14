@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 25734a17818e96cd0d8d228db9bbafb76b5aba73b4daabd22058b0bf5bc47127 */
+/* input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f */
 /* VC1 video timing, cursor and display-ID controller on the Express board */
 #ifndef VC1X_GEN_H
 #define VC1X_GEN_H
@@ -22,12 +22,16 @@
 #define VC1X_COMMAND_OFFSET                          0x6c040u /* established */
 
 /*
- * Window to a display-mode table inside the VC1 (the Entry board's equivalent
- * holds the mode words). Express keeps display modes in the XMAP5 chips
- * instead. Unaccessed. Unknown.
+ * Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit
+ * entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E
+ * and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e,
+ * odd 0x40 to 0x7e), each written as two byte stores, high byte first. The
+ * kernel, PROM and X server never touch it because the Express XMAP5 chips hold
+ * the mode words. Established as the access protocol the diagnostics use
+ * [source]; the role is inferred from their names.
  */
 /* xmapmode: rw8, reset unknown */
-#define VC1X_XMAPMODE_OFFSET                         0x6c044u /* unknown */
+#define VC1X_XMAPMODE_OFFSET                         0x6c044u /* inferred */
 
 /*
  * External SRAM data port. The SRAM is addressed by byte; each half-word
@@ -104,17 +108,38 @@
 #define VC1X_SYSCTL_INTERRUPT_INPLACE (VC1X_SYSCTL_INTERRUPT_MASK << VC1X_SYSCTL_INTERRUPT_SHIFT)
 
 #define VC1X_CURSOR_X_THRESHOLD                      0x20u /* established */
-#define VC1X_REG_BLACKOUT                            0x60u /* inferred */
+#define VC1X_REG_AUXVIDEO_MAP                        0x62u /* inferred */
+#define VC1X_REG_BLACKOUT                            0x60u /* established */
+#define VC1X_REG_BLACKOUT_ODD                        0x61u /* established */
+#define VC1X_REG_CURSOR_BX                           0x27u /* inferred */
+#define VC1X_REG_CURSOR_CC                           0x2eu /* inferred */
 #define VC1X_REG_CURSOR_EP                           0x20u /* established */
+#define VC1X_REG_CURSOR_LY                           0x28u /* inferred */
 #define VC1X_REG_CURSOR_MODE                         0x26u /* inferred */
+#define VC1X_REG_CURSOR_RC                           0x30u /* inferred */
 #define VC1X_REG_CURSOR_X                            0x22u /* established */
 #define VC1X_REG_CURSOR_Y                            0x24u /* established */
+#define VC1X_REG_CURSOR_YC                           0x2au /* inferred */
 #define VC1X_REG_DID_DIV                             0x44u /* established */
 #define VC1X_REG_DID_END                             0x42u /* established */
 #define VC1X_REG_DID_EP                              0x40u /* established */
+#define VC1X_REG_DID_LP                              0x46u /* inferred */
+#define VC1X_REG_DID_LS_EP                           0x48u /* inferred */
+#define VC1X_REG_DID_MOD                             0x45u /* established */
+#define VC1X_REG_DID_RC                              0x4cu /* inferred */
+#define VC1X_REG_DID_WC                              0x4au /* inferred */
 #define VC1X_REG_REVISION                            0x5u /* established */
-#define VC1X_REG_VID_ENABLE                          0x14u /* inferred */
+#define VC1X_REG_VID_ENABLE                          0x14u /* established */
 #define VC1X_REG_VID_EP                              0x0u /* established */
+#define VC1X_REG_VID_FC                              0x10u /* inferred */
+#define VC1X_REG_VID_LC                              0x2u /* inferred */
+#define VC1X_REG_VID_LP                              0x9u /* inferred */
+#define VC1X_REG_VID_LR                              0xdu /* inferred */
+#define VC1X_REG_VID_LS_EP                           0xbu /* inferred */
+#define VC1X_REG_VID_SC                              0x4u /* inferred */
+#define VC1X_REG_VID_TSA                             0x6u /* inferred */
+#define VC1X_REG_VID_TSB                             0x7u /* inferred */
+#define VC1X_REG_VID_TSC                             0x8u /* inferred */
 #define VC1X_SRAM_CURSOR_FRAME_TABLE                 0x900u /* established */
 #define VC1X_SRAM_CURSOR_GLYPH                       0xa00u /* established */
 #define VC1X_SRAM_CURSOR_LINE_LIST                   0x400u /* established */
