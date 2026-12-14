@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9bbd9e4719d47603a16a39138dd0c93d054863284ae47f5e820ee9da84e9b535",
+ "input_sha256": "b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22",
  "schema": "defs-flat/1",
  "source": "devices/clock/registers.toml",
  "profile": "public",
@@ -213,7 +213,7 @@
    "name": "SEL_60HZ",
    "value": 1,
    "count": 1,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "clock",
@@ -221,7 +221,7 @@
    "name": "SEL_72HZ",
    "value": 2,
    "count": 1,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "clock",
@@ -229,7 +229,7 @@
    "name": "SEL_OTHER",
    "value": 4,
    "count": 1,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "clock",

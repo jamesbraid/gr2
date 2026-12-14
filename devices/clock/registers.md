@@ -1,7 +1,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9bbd9e4719d47603a16a39138dd0c93d054863284ae47f5e820ee9da84e9b535 -->
+<!-- input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 -->
 
 # Express board configuration ports and pixel clock control
 
@@ -77,8 +77,8 @@ Pixel clock serial or command port. Board revision below 4: 17 command bytes. Re
 | `COMMAND_BYTES_REV3` | 0x11 | established |  | Board revision below 4: a clock load is 17 command bytes written one at a time to data. [binary] Gr2StartClock; the same table is in the 4.0.5D PROM. |
 | `EXTRA_BYTE_REV3` | 0xa5 | established |  | Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role unknown. [binary] |
 | `LOAD_REV3` | 0x40 | inferred |  | Written to port1 after the 17 command bytes on board revisions below 4 (0x41 when the timing file is interlaced). Role inferred. [binary] Gr2StartClock, Gr2SetMonitor. |
-| `SEL_60HZ` | 0x1 | established |  | Written to port0 before the clock load on board revisions below 4, for every monitor code except 1 and 6: selects the 107.352 MHz crystal (the 60 Hz timing). Role: the IRIX PROM library names the 107.352 MHz crystal at this write [source]; the same 17 command bytes are loaded for the 60 Hz and 72 Hz files because they configure the separate programmable clock. [binary] Gr2StartClock. |
-| `SEL_72HZ` | 0x2 | established |  | Selector written to port0 for monitor code 1 on board revisions below 4; the 72 Hz timing file carries 2. Selects the 132 MHz crystal [source: PROM library comment and the IDE diagnostics' clock-select help]. [binary] Gr2StartClock. |
-| `SEL_OTHER` | 0x4 | established |  | Selector carried by the 30 Hz, 50 Hz, ccir, NTSC, PAL, presenter, rs343a and iris3k timing files (the 48 Hz and st492 files carry 1, 60 Hz 1, 72 Hz 2). Selects the programmable clock, which the IDE diagnostics' clock-select help calls the back end revision 1 programmable clock [source]. The 4.0.5D PROM also writes 4 when the backend revision byte is 1 [binary]. |
+| `SEL_60HZ` | 0x1 | inferred |  | The value written is established [binary]; the meaning is inferred. Written to port0 before the clock load on board revisions below 4, for every monitor code except 1 and 6: selects the 107.352 MHz crystal (the 60 Hz timing). Role: the IRIX PROM library names the 107.352 MHz crystal at this write [source]; the same 17 command bytes are loaded for the 60 Hz and 72 Hz files because they configure the separate programmable clock. [binary] Gr2StartClock. |
+| `SEL_72HZ` | 0x2 | inferred |  | The value written is established [binary]; the meaning is inferred. Selector written to port0 for monitor code 1 on board revisions below 4; the 72 Hz timing file carries 2. Selects the 132 MHz crystal (so named) by the source comments [source: PROM library comment and the IDE diagnostics' clock-select help]; the oscillator on the one photographed VB1 is marked 130 MHz. [binary] Gr2StartClock. |
+| `SEL_OTHER` | 0x4 | inferred |  | The value written is established [binary]; the meaning is inferred. Selector carried by the 30 Hz, 50 Hz, ccir, NTSC, PAL, presenter, rs343a and iris3k timing files (the 48 Hz and st492 files carry 1, 60 Hz 1, 72 Hz 2). Selects the programmable clock, which the IDE diagnostics' clock-select help calls the back end revision 1 programmable clock [source]. The 4.0.5D PROM also writes 4 when the backend revision byte is 1 [binary]. |
 | `SEL_REV4` | 0x7 | established |  | Written to port0 before a 56-bit clock load on board revisions 4 and up. [binary] Gr2StartClock and Gr2SetMonitor. |
 | `SERIAL_BYTES_REV4` | 0x7 | established |  | Board revision 4 and up: a clock load is 7 bytes sent least significant bit first as 56 single-bit writes to data; the final bit also carries bit 1. [binary] Gr2StartClock and Gr2SetMonitor; the 4.0.5G PROM holds the two 7-byte tables, the 4.0.5D PROM does not. |

@@ -25,7 +25,7 @@ window display ID per pixel in a run-length table, up to 32 window styles, and t
 
 ## Ports (established)
 
-Seven ports on a 4-byte stride from `+0x6c040`: `command` (half-word), `xmapmode` (never touched, unknown), `sram` (half-word),
+Seven ports on a 4-byte stride from `+0x6c040`: `command` (half-word), `xmapmode` (not touched by the kernel or PROM; the standalone diagnostics use it, see [`xmapmode`](#xmapmode-is-the-display-id-mode-register-file)), `sram` (half-word),
 `testreg` (byte, read-only), `addrlo`, `addrhi`, `sysctl` (bytes). `command` and `sram` auto-advance the 16-bit address pair by 2 per
 half-word (inferred from sequences: `Gr2LoadVC1SRAM` sets the pair once and streams up to 1024 half-words; the cursor x then y
 writes land at 0x22 then 0x24 with one address set). `addrlo`, `addrhi` and `sysctl` read back what was written (the retrace
@@ -312,8 +312,8 @@ what the VC1 returns on a read of a register it does not implement.
 address pair; a 1-byte register sits in the high byte of a half-word (the diagnostic's own advice is to always write bytes in pairs).
 Offsets here are the running sum of the widths, each register taking whole bytes, with the diagnostic's own "dummy" entries as anchors (0x0e to 0x10,
 0x15 to 0x20, 0x2c to 0x2e, 0x2f to 0x30, 0x32 to 0x40, 0x4e to 0x60). The newport repository's `devices/vc1` page lists the same set for the Entry board. **Names and
-widths are established** (a published list in shipped source); **offsets of registers no shipped code writes are inferred** from the sum. Offsets for
-registers that the kernel or PROM writes (0, 0x14, 0x20 to 0x26, 0x40 to 0x44, 0x60) are established by those writes.
+widths are a software expectation** (a list in the vendor's diagnostics, not a hardware document); **offsets of registers no shipped code writes are inferred** from the sum. Offsets for
+registers that the kernel or PROM writes (0, 0x14, 0x20 to 0x26, 0x40 to 0x44, 0x60) are established as what that software stores; what each register does in the chip is inferred.
 
 | Offset | Name | Bits | Written by shipped code | What it is |
 |---|---|---|---|---|
@@ -337,7 +337,7 @@ registers that the kernel or PROM writes (0, 0x14, 0x20 to 0x26, 0x40 to 0x44, 0
 | `0x46` `0x48` `0x4a` `0x4c` | `DID_LP`, `DID_LS_EP`, `DID_WC`, `DID_RC` | 16 each | no | unknown |
 | `0x60` `0x61` `0x62` | `BLKOUT_EVEN`, `BLKOUT_ODD`, `AUXVIDEO_MAP` | 8 each | `0x60` yes | blackout colour index for the even and odd XMAP5 chips; the auxiliary video map is unknown |
 
-Read-back rules from the diagnostic's register test ([source], established as its expectation): a register reads back only the bits its width gives, so the diagnostic masks each readback
+Read-back rules from the diagnostic's register test ([source], software expectation, not a hardware measurement): a register reads back only the bits its width gives, so the diagnostic masks each readback
 to that width (for the 6-bit enable word the mask is the low six bits of the high byte, and for the divide pair the first byte plus three bits of the second); registers
 that come in pairs only take the second after the first has been written (`CUR_YL` after `CUR_XL`, `CUR_BX` after `CUR_MODE`, `DID_HOR_MOD` after `DID_HOR_DIV`,
 `BLKOUT_ODD` after `BLKOUT_EVEN`). The `testreg` port is writable at address 3 only, and the revision is read at address 5.
@@ -346,8 +346,8 @@ that come in pairs only take the second after the first has been written (`CUR_Y
 
 [source] The diagnostics' name for the `xmapmode` port is the display-ID mode register file: 64 entries of 16 bits, an even half at
 addresses 0x00 to 0x3e and an odd half at 0x40 to 0x7e of the address pair, each entry written as two byte stores, high byte first, and the diagnostic writes `3 + 0x10 * n`
-to entry n with a comment that it reaches both the odd and even XMAP. The kernel, the PROM and the X server never touch the port, because on this board the mode words live in the XMAP5 chips ([xmap5](../xmap5/README.md#mode-word)).
-Grade: the access protocol is established as the diagnostics' expectation; whether the chip forwards the words to the XMAP5 chips or holds them itself is unknown, so a model can store the words and nothing else.
+to entry n with a comment that it reaches both the odd and even XMAP. The kernel and the PROM do not touch the port (the X server's use was not searched), probably because on this board the mode words live in the XMAP5 chips (inferred) ([xmap5](../xmap5/README.md#mode-word)).
+Grade: the access protocol is the diagnostics' software expectation; whether the chip forwards the words to the XMAP5 chips or holds them itself is unknown, so a model can store the words and nothing else.
 
 ## Reset state
 
@@ -355,8 +355,8 @@ Unknown: the VC1's own power-on contents (internal registers, `sysctl`, the addr
 the Library, not held) or, last resort, a read-only dump of a real board straight after reset (physical test, needs James's agreement).
 
 What is known: the VC1 has its own reset line, driven by bit 6 of the board configuration register at `+0x6c004` (low holds it in reset, high lets it run; [clock](../clock/README.md#port-bit-roles)), and the graphics reset
-is followed by a full rewrite of the VC1's state ([host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears)). Shipped code reads a VC1 register only to probe the revision
-or to read back what init stored, so nothing depends on a power-on value. The kernel's first act is `sysctl = 1` and the PROM's is `sysctl = 1` under a comment that it disables the interrupt and blacks out the display.
+is followed by a full rewrite of the VC1's state ([host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears)). The code read (kernel, PROMs, diagnostics) reads a VC1 register to probe the revision,
+to save and restore the address pair and `sysctl`, or to read back tables that init stored, so nothing it does depends on a power-on value. The kernel's first act is `sysctl = 1` and the PROM's is `sysctl = 1` under a comment that it disables the interrupt and blacks out the display.
 
 ## Byte order
 
@@ -367,7 +367,7 @@ line tables are 16-bit values with `(x << 5) | id`; the cursor glyph is read mos
 
 ## Error behaviour
 
-Nothing the chip reports as an error is known: there is no error register and no interrupt other than retrace. Software-visible oddities: on VC1 revision 1 the SRAM cannot be read back and the divide pair
+No error register or error interrupt is known: none is read or handled by the software read for this work, and the retrace pulse is the only interrupt. Software-visible oddities: on VC1 revision 1 the SRAM cannot be read back and the divide pair
 must be written as one 16-bit value (the diagnostic's own comments, [source]); a read of any port returns the value last written for `addrlo`, `addrhi` and `sysctl`, the revision for `testreg`.
 What the chip returns for a read of an unimplemented internal register, for a write to a read-only port, or for an address pair past the SRAM: **Unknown**; would be settled by the VC1 data sheet.
 Suggested for a model (not hardware behaviour): log the access and return zero. A table entry that ends the run list early is the display-ID rule above, not an error.
@@ -386,15 +386,32 @@ Suggested for a model (not hardware behaviour): log the access and return zero. 
 ## Revision differences
 
 [binary] Revision is `testreg` bit 2 to 0 (the kernel keeps the raw value; the LG1 driver subtracts one). Known values: the Indigo's part reads 2 (gfxinfo's decode and the captures); revision 1 is a known earlier part
-with the SRAM read-back and divide-pair defects above. No shipped software tests the revision except the diagnostics, so no other behaviour split is known. Express and Entry boards use the same part with different port sets
+with the SRAM read-back and divide-pair defects above. The kernel only records the revision and the other software read does not switch on it except the diagnostics, so no other behaviour split is known. Express and Entry boards use the same part with different port sets
 (the first section of this page). The data sheet that would list the revisions is not held; Unknown beyond these: would be settled by the LSI Logic VC1 data sheet.
+
+Observed marking: the held photograph of an Express graphics board (assembly 030-8117-001 revision A; Library `photos/bukosek-indigo/express/indigo_express_gr2_with_missing_ge7_front.jpg`, read 2026-12-13) shows the VC1 as
+`LSI L1A6654 VC1 REV B`, `SGI 9700835`, date code 9305. A part marked REV B reading 2 fits revision 1 being an earlier REV A (inferred; one board only).
+
+## What the VC2 specification says about the VC1
+
+The Library holds the VC2 specification (the Indy's successor part; `graphics/indy/erikarn-sgi_indy_vc2.pdf`, Rev. 2.0, 17 May 1993, SGI proprietary and confidential banner, a published copy). It is a different chip, so
+everything here is a lead for the VC1, **inferred**, never established. It says the VC2's tables in external RAM are "similar to those used in the VC1" (PDF page 2) and, on page 42, lists what changed from the VC1:
+
+- The VC2's external RAM grew to 64 K bytes (32 K by 16 bits); the VC1's was smaller (its size is not given), its table entries sat on byte rather than 16-bit boundaries, and its host registers had other addresses and formats.
+- The VC1 had a "special cursor mode", dropped in the VC2: this agrees with the diagnostics' special-pattern cursor mode and the `CUR_MODE` register above.
+- The VC1's display-ID frame table carried a line repeat count and its scan-line table a word count, and the frame table was ended by a pointer to its end (the VC2 replaced them with line pointers, end-of-line and end-of-frame flags). That agrees with the `DID_END_EP` register and the count-first line tables here.
+- The VC1's video-timing frame table carried a line count per entry (the VC2 uses an end-of-frame flag), which agrees with the `lines, address` records of the frame table above.
+- The VC1 cursor position was not relative to a point 31 pixels above and left of the visible area as the VC2's is (the page lists this as a change): so the timing file's x and y cursor adjustments are the VC1's way of doing it.
+- Page 17: in VC1 timing tables "a line is always followed by a pointer to itself", so a line-program run holds one line repeated. It does not give the VC1's word encoding (the VC2's state words differ), so the line-program encoding stays Unknown.
+
+Reset state: the VC2 text does not describe the VC1's, so the reset row stays Unknown.
 
 ## Cursor glyph and pixel arithmetic
 
 [source] The PROM's glyph is a 16 row by 16 column arrow stored as two bit images (fill and outline) of 16 rows by two bytes each. Each row is stored in the first half-word of a 32-pixel row, so the glyph occupies the
 left 16 columns of a 32 by 32 cell, and **the leftmost pixel is the most significant bit of the half-word**. Plane 0 (the fill) goes to SRAM `0x200` and plane 1 (the outline) 64 half-words (128 bytes) after it. The PROM then
 sets cursor colour 1 to red and colour 2 to white in the XMAP5 colour table. So both the PROM and the X server put the foreground (fill) in plane 0 and read it as colour 1, and the background (outline) in plane 1 as colour 2;
-the chip's own code for a pixel set in both planes is unknown (no shipped glyph sets both).
+the chip's own code for a pixel set in both planes is unknown (the X server's two planes never overlap; the PROM's fill and outline were not compared).
 
 The diagnostics load a 128 byte X logo bit-reversed so column 0 is the high bit of each byte, with the second plane zero: plane 0 alone shows, as colour 1. The special-pattern cursor mode (`CUR_MODE` high byte 1) shows a pattern of `CUR_LY` rows
 by `CUR_BX` bytes per row from the cursor SRAM address; crosshair mode (high byte 3) draws a full-screen crosshair; their pixel rules are Unknown and only the diagnostics use them.
@@ -406,7 +423,7 @@ Arithmetic with fixed answers ([binary] and [source]): the display-ID column div
 
 - **Kernel** (`Gr2Probe`, `_Gr2RegisterInit`, `Gr2SetMonitor`, `Gr2PositionCursor`, the retrace handler): everything in this page's tables and sequences.
 - **PROM** (both held PROMs and the 6.5.7 PROM library source): the same init with its own tables, the glyph above, a final `sysctl` of `0x3c`.
-- **X server** (`gr2.so`, [binary]): loads the glyph and sets the hot spot by ioctl, builds the display-ID tables itself (`expvc1ComputeDIDTable`, the kernel's line tables above) and never reads a VC1 register.
+- **X server** (`gr2.so`, [binary]): loads the glyph and sets the hot spot by ioctl, builds the display-ID tables (`expvc1ComputeDIDTable`, the routine the [Display IDs](#display-ids) section notes as not read in full) and writes the cursor glyph and the cursor registers itself ([Cursor](#cursor)); whether it reads a VC1 register was not checked.
 - **Standalone diagnostics** ([source]): read every internal register back through the width masks, test the SRAM by half-word patterns (0, 0x5555, 0xaaaa, 0xffff; the full test walks addresses 0 to 0xffff, the short test starts at
   0x8000), and load the timing and display-ID tables for a high-resolution, low-resolution and interlaced mode. Those tables point every line at the default line table and give the last visible line (and, interlaced,
   the one before it) the dummy-ID table.
@@ -427,7 +444,7 @@ All [source] or [binary]; the cause in each case is the vendor's comment only, n
 
 [binary] [source] The retrace pulse reaches INT2 as GIO line 2 (local 1 bit 7, cleared through INT2 port bit 3; [Retrace interrupt](#retrace-interrupt)). The chip's SRAM is outboard and reached only through the address pair. The per-pixel display ID goes to the
 XMAP5 chips ([xmap5](../xmap5/README.md)); the cursor reaches them as a code that picks one of their cursor colour entries (inferred from the colour-table writes above, not read from a schematic). The pixel clock is on the [clock](../clock/README.md) page.
-SRAM size and the part number of the SRAM chips: **Unknown**; would be settled by a board photograph or the Express board schematic, neither held. The ports sit at `+0x6c040` to `+0x6c058` in the graphics window, 4-byte stride, set by the board's decode
+Observed on the held photograph of the graphics board (030-8117-001 revision A): next to the VC1 sits one Paradigm `PDM41256LA15SO` static RAM (U2), the only SRAM beside it, so that is the likely VC1 SRAM (inferred; the traces are not followed). The part number says 256 kilobits, which would be 32 K bytes (organisation not checked against a datasheet); the VC2 specification says the VC1's RAM was below 64 K bytes (above), consistent with that. Unknown: the exact size and which address lines are wired; would be settled by the part's datasheet and the Express board schematic, neither held. The ports sit at `+0x6c040` to `+0x6c058` in the graphics window, 4-byte stride, set by the board's decode
 ([host contract](../../platforms/express/host-contract.md)).
 
 ## Behaviour checklist
@@ -438,7 +455,7 @@ SRAM size and the part number of the SRAM chips: **Unknown**; would be settled b
 | reset values | Unknown: the VC1's own power-on contents; would be settled by the LSI Logic VC1 data sheet (not held) or a read-only dump from a real board straight after reset |
 | bring-up sequence | [Init](#init-kernel-_gr2registerinit-gr2_inito-0x7a8-prom-0xbfc0ed5c) |
 | interrupts | [Retrace interrupt](#retrace-interrupt) |
-| DMA and descriptor formats | Not applicable: the VC1 is not a bus master; the CPU stores its SRAM tables word by word, and the line and display-ID tables are described under [Display IDs](#display-ids) |
+| DMA and descriptor formats | [Frame table and line programs](#frame-table-and-line-programs): the chip reads its own tables from its SRAM, the CPU stores them word by word, and the display-ID tables are under [Display IDs](#display-ids); there is no bus mastering |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |

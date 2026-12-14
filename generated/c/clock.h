@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9bbd9e4719d47603a16a39138dd0c93d054863284ae47f5e820ee9da84e9b535 */
+/* input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 */
 /* Express board configuration ports and pixel clock control */
 #ifndef GR2_CLK_GEN_H
 #define GR2_CLK_GEN_H
@@ -109,9 +109,9 @@
 #define GR2_CLK_COMMAND_BYTES_REV3                   0x11u /* established */
 #define GR2_CLK_EXTRA_BYTE_REV3                      0xa5u /* established */
 #define GR2_CLK_LOAD_REV3                            0x40u /* inferred */
-#define GR2_CLK_SEL_60HZ                             0x1u /* established */
-#define GR2_CLK_SEL_72HZ                             0x2u /* established */
-#define GR2_CLK_SEL_OTHER                            0x4u /* established */
+#define GR2_CLK_SEL_60HZ                             0x1u /* inferred */
+#define GR2_CLK_SEL_72HZ                             0x2u /* inferred */
+#define GR2_CLK_SEL_OTHER                            0x4u /* inferred */
 #define GR2_CLK_SEL_REV4                             0x7u /* established */
 #define GR2_CLK_SERIAL_BYTES_REV4                    0x7u /* established */
 

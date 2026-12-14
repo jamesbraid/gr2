@@ -83,10 +83,12 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 
 ## Which part
 
-Unknown for revision below 4: no source or binary names the programmable clock generator that the 17 bytes configure ([pixel clock sources](#pixel-clock-sources)). Would be settled by the Indigo back end schematics (VB1, not held) or chip markings on a board photograph.
+Unknown for revision below 4: no source, binary or held photograph names the programmable clock generator that the 17 bytes configure ([pixel clock sources](#pixel-clock-sources)). The photographed VB1 revision D carries a Bt438 (U31, marked Bt438KPJ), but that is the RAMDAC clock and load generator, not the programmable part: the Brooktree databook entry (Library
+`graphics/brooktree-1991-product-databook.pdf`, PDF pages 979 to 982) describes it as taking an ECL oscillator and dividing it by 3, 4, 5 or 8 for the load signals through two TTL divide pins, with no serial or byte-wide programming port. A divide by 5 would match the Bt457's 5:1 multiplexing (inferred). The programmable part would be settled by the photograph of a back end that has it
+(VB1.1 is not held) or the Indigo back end schematics (not held).
 For revision 4 and up a 56-bit serial load, **inferred only** to match the ICS1562
 pixel clock generator that sheet 20 of the Indy XZ video board schematic (`VB-3_Schematic.pdf`, sheet title "Pixel Clock: ICS1562")
-carries, together with a Bt438 clock part on sheet 22 for genlock. That board is the Indy XZ (GR4 plus VB3) not the Indigo's, so
+carries, together with a Bt438 clock part on sheet 22 (the same Bt438 that sits on the Indigo VB1 revision D photograph, above). That board is the Indy XZ (GR4 plus VB3) not the Indigo's, so
 topology does not transfer; board revision 4 and up is only the driver's name for a later generation of the Express back end. No
 ICS1562 datasheet is held in the Library (searched `ICS1562` again on 2026-12-13: no hit), so the 56-bit word is not decoded.
 What each byte set programs is partly known: the IRIX source names the two seven-byte sets for 132 MHz and 107 MHz and the 17-byte table for 107 MHz, and the two crystals are 107.352 and 132 MHz ([pixel clock sources](#pixel-clock-sources)).
@@ -107,12 +109,17 @@ names in the last column are the IDE diagnostics' own comment for the configurat
 
 ## Pixel clock sources
 
-Established [source]: the IDE diagnostics' clock-select command names the three choices below revision 4 as the 107.352 MHz crystal, the 132 MHz crystal and "programmable, back end revision 1"; the PROM library says the same in its own comments
+Software expectation [source] (vendor source comments, not a hardware measurement): the IDE diagnostics' clock-select command names the three choices below revision 4 as the 107.352 MHz crystal, the 132 MHz crystal and "programmable, back end revision 1"; the PROM library says the same in its own comments
 for selector values `1` and `2`, and that **the programmable clock must be initialised even when a crystal is chosen, or it runs at its maximum speed and may disturb the system**. So the 17 command bytes of the built-in table
 (named for 107 MHz in the PROM library) configure the programmable clock generator and are loaded on every board below revision 4 except for monitor code 6; the 60 Hz file selects the 107.352 MHz crystal
 and the 72 Hz file the 132 MHz crystal, and the timing files with selector 4 (30 Hz, 50 Hz, the two PAL and NTSC files, the 1024-class files, `rs343a`) run from the programmable clock with their own 17 bytes. Revision 4 and up has no crystals in the driver's
 view: its two seven-byte sets are named for 132 MHz (`00 00 00 04 05 04 06`, monitor code 1, the 72 Hz timing) and 107 MHz (`00 10 00 15 18 01 0f`, the other codes). That those words really produce those frequencies is not checked: the part and its word format
 are unknown ([which part](#which-part)).
+
+**What a photograph of the board shows (observed).** The one held photograph of an Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) carries two crystal oscillators, marked
+107.352 MHz and **130 MHz**, not 132. So the source comments' "132 MHz crystal" and the board's marking disagree by 2 MHz: the comments may round, or that board differs from the one the PROM comments describe. The same photograph has no programmable clock
+generator on it, so the 17-byte part of the board revision below 4 path is on another back end (the diagnostics' name for it is back end revision 1) or is not one of the photographed parts. Which selector value the 130 MHz oscillator answers to is the 72 Hz file's
+value 2 (inferred from the source comments). The crystal frequencies are therefore **observed** for that board and **software expectation** for the selector mapping.
 
 ## Reset state
 
@@ -145,7 +152,7 @@ command writes `port0`, a configuration command writes `port1`) and `gfxinfo` an
 
 ## Errata and driver workarounds
 
-Established [source]: the programmable clock must always be loaded (above). The diagnostics' configuration command writes `0x40` as the default "take the VC1 out of reset, expanded back end" value. NetBSD tests the Z buffer with the opposite polarity to every IRIX program
+Software expectation [source]: the programmable clock must always be loaded (above). The diagnostics' configuration command writes `0x40` as the default "take the VC1 out of reset, expanded back end" value. NetBSD tests the Z buffer with the opposite polarity to every IRIX program
 (unexplained, see the decoding table). No hardware erratum for the board or the ports is named in the source or binaries read.
 
 ## Genlock
@@ -161,7 +168,7 @@ Whether it is the back end the Indy XZ and Indigo2 boards share is unproved, sin
 ## Board wiring
 
 [binary] The ports are the first two devices of the board's byte-wide display bus: `+0x6c000` the version and configuration device, `+0x6c020` the clock; the three Bt457 are devices 5 to 7 and the VC1 device 2. [vendor-derived] The Indy XZ video board's decoder (VB-3 sheet 23) numbers them the same
-way ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)), but that is another board. Which strap, jumper or cable pin feeds each read bit on the Indigo, and what the clock part's pins are, is unknown; it would be settled by the Indigo back end schematics (VB1 and VB1.1, not held) or board photographs. The ports raise no interrupt.
+way ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)), but that is another board. Observed on the VB1 revision D photograph: the oscillators (107.352 and 130 MHz) feed a Bt438 clock generator (U31) beside the three Bt457, with two Motorola 10H-series ECL parts near the oscillators (the ECL conversion is inferred from the Bt438's ECL inputs); the Bt438's divide strapping is not readable from the photograph. Which strap, jumper or cable pin feeds each read bit on the Indigo, and what the programmable clock part's pins are, is unknown; it would be settled by the Indigo back end schematics (VB1 and VB1.1, not held) or a photograph of a back end that has the programmable clock. The ports raise no interrupt.
 
 ## Qtests
 

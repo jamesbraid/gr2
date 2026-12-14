@@ -36,7 +36,7 @@ big-endian CPU (established, every shipped DAC access is `sb`).
 
 Because the three chips have their own windows, the board works in the datasheet's *normal mode* (one byte per colour per chip)
 not RGB mode (three consecutive bytes to a shared chip): [binary] each palette store is one `sb` to one chip, and the three chips
-are written alternately in `Gr2SetGammaRamp`. The CE inputs are wired per chip. Established.
+are written alternately in `Gr2SetGammaRamp`. That each chip has its own chip enable follows from the separate windows (inferred; the board decode is not held).
 
 ## Every access to the three windows
 
@@ -99,11 +99,11 @@ is the open byte-lane question of the whole port block ([host contract](../../pl
 Established [binary] [source]: the IP20 kernel (`_Gr2DacInit`, `Gr2BlankScreen`, `Gr2SetGammaRamp`), both PROMs and the PROM library's
 textport (`Gr2DacInit` and `Gr2TpBlankscreen`: read mask 0 to blank, `0xff` to show) write the chips; the PROM's console textport leaves the identity ramp alone.
 
-**The X server reaches the DAC only through the kernel.** The Express X server driver (`gr2.so`) never stores to the DAC windows. At screen start it builds a 256-entry table with an
+**The X server reaches the DAC through the kernel (software expectation).** No store to the DAC windows was found in the Express X server driver (`gr2.so`; a text search of its listing for the window offsets, so an address built from a base register would not show). At screen start it builds a 256-entry table with an
 exponent taken from the server's gamma option (the same table for red, green and blue), and when a 24-bit colour map is installed or removed it packs that map's
 red, green and blue bytes into three 256-byte tables. Both cases send one 768-byte block (red, then green, then blue) with ioctl request 15006 (`0x3a9e`), which the kernel
 hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
-table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant; the DAC window offsets were not searched). This answers the earlier question whether another user-space path writes the DAC: none found.
+table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant; the DAC window offsets were not searched). So no other user-space path to the DAC was found.
 
 **Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. Whether the
 overlay inputs of the chips are driven on the Indigo board is unknown ([board wiring](#board-wiring)).
@@ -112,7 +112,7 @@ overlay inputs of the chips are driven on the Indigo board is unknown ([board wi
 
 Datasheet [public], established as facts about the part: an address the chip does not decode is ignored on a write and returns undefined data on a read; control registers may be
 read and written at any time and reads do not move the address; the test register keeps only its low nibble on a write. The chip has no status or error pin, and the Express
-code never checks a DAC for failure.
+code read (kernel, both PROMs, the X server's DAC paths) has no check of a DAC for failure.
 
 The diagnostics do check. [source] The IDE diagnostics' power-on test and full DAC test write 0, `0x55`, `0xaa`, `0xff` (and every value 0 to 255 in the full test) to the read mask, blink mask and
 command registers, four-bit patterns to the test register, and to each palette and overlay entry, read each back and compare; the full test also walks the address register
@@ -137,7 +137,7 @@ waited on is not stated; the wait fits keeping DAC writes from racing pixels sti
 The Bt457 is the single-channel part of the Bt457/Bt458 pair, pin and software compatible with the triple-channel Bt458 (datasheet [public]). It differs in its control/test register:
 with the three enable bits clear the part loads one byte per cycle ("normal mode", which this board uses) and with one set it takes only its own colour out of a red-green-blue cycle
 ("RGB mode"). The 1991 Brooktree product databook's entry (Library `graphics/brooktree-1991-product-databook.pdf`, PDF pages 305 to 337) agrees on every register and port statement used here and lists only the 165, 125, 110 and 80 MHz grades, so the 135 MHz grade came later. Datasheet revisions I to M (Revision History) change only speed grades (80, 110, 125, 135, 165 MHz), layout advice, supply-current limits and timing numbers, not
-registers. Which speed grade the board fits: unknown; the pixel clock of the board is at most about 132 MHz ([clock](../clock/README.md#pixel-clock-sources)), so a 135 MHz part or faster is implied (inferred). It would be settled by chip markings on a board photograph (`photos/bukosek-indigo/express/` in the Library cache).
+registers. Which speed grade the board fits: **135 MHz**, observed. The held photograph of one Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three chips marked `Bt457KPJ135 RAMDAC 01 572 9239` (date code 1992 week 39). In the Bt457 ordering information `KPJ` is the 84-pin plastic J-lead package and `135` the 135 MHz speed grade (`docs/Bt457_Bt458.pdf`). Other revisions of the board may differ.
 
 ## Pixel formats and arithmetic
 
@@ -155,10 +155,11 @@ palette (a power-up value is unspecified); keep the blink mask 0 and overlay bli
 
 ## Board wiring
 
-Established [binary]: three byte windows, red `+0x6c0a0`, green `+0x6c0c0`, blue `+0x6c0e0`, chip enable per chip, address select C0 and C1 from window offset bits 2 and 3 ([windows and ports](#windows-and-ports)).
+Software expectation [binary]: the drivers address three byte windows, red `+0x6c0a0`, green `+0x6c0c0`, blue `+0x6c0e0`, with the datasheet's C0 and C1 select inputs taken from window offset bits 2 and 3 (inferred from the stride and the datasheet's port table; the board decode is not held) ([windows and ports](#windows-and-ports)).
+Observed on the VB1 revision D photograph: three Bt457 (red, green, blue by the windows) sit beside the five LSI XMAP5 chips, one Bt438 clock generator (U31) and two crystal oscillators ([clock](../clock/README.md#pixel-clock-sources)).
 [vendor-derived] the VB-3 schematic of the Indy XZ video board (a different board, its sheets 14 to 16 hold the three Bt457) decodes the red, green and blue strobes as display-bus
 devices 5, 6 and 7, which is the same spacing as the Indigo windows ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); the topology does not transfer. The same board carries a
-Bt438 clock generator, the part the datasheet recommends for the clock and load signals and the fixed pipeline delay; whether the Indigo board does is unknown. Unknown for the Indigo board: how the chips' overlay, sync, blank, PLL and load pins are connected, and the speed grade. It would be settled by the Indigo back end schematics (not held) or a clear photograph of the board.
+Bt438 clock generator, the part the datasheet recommends for the clock and load signals and the fixed pipeline delay (Brooktree 1991 databook, PDF pages 979 to 982); the Indigo VB1 revision D photograph has one too (observed, U31), so the Bt438 feeds the Bt457 clock and load pins by inference. Unknown for the Indigo board: how the chips' overlay, sync, blank, PLL and load pins are connected. It would be settled by the Indigo back end schematics (not held).
 
 ## Qtests
 
@@ -181,7 +182,7 @@ ramp loaded by init leaves colours unchanged.
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Who writes the DAC](#who-writes-the-dac) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
-| algorithms | Not applicable: the chip is a table lookup with no computation beyond the lookup and the AND with the read mask ([pixel formats](#pixel-formats-and-arithmetic)) |
+| algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 

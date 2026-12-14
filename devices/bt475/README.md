@@ -3,8 +3,7 @@
 The repository holds the Brooktree Bt475/Bt477 datasheet (`docs/Brooktree_Bt475_477.pdf`, revision J; the 1991 Brooktree product databook in the Library, `graphics/brooktree-1991-product-databook.pdf`, PDF pages 737 to 762, carries the same part). No shipped Indigo or Express binary reads
 or writes such a part: the IP20 driver and both PROMs address only the three Bt457 windows ([bt457](../bt457/README.md)), and the
 Indy XZ board schematic (`VB-3_Schematic.pdf`) shows three BT457 and no BT475. The Entry (LG1) board uses a separate colour map
-documented in the newport repository's `devices/bt479`. So the status is **unknown**: nothing places a Bt475 or Bt477 on an Express or Elan
-board, and none of this is needed to model the Express display path.
+documented in the newport repository's `devices/bt479`. A photograph of one Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`) shows no Bt475, Bt477 or Bt479 on it: the DAC sites hold three Bt457 chips and its back side carries only test points. So the status is **not fitted to that board**, and unknown for other revisions (VB1.1 is not photographed). None of this is needed to model the Express display path.
 
 Also searched as: Bt475, Bt477, BT475, BT477, Brooktree RAMDAC, PS/2 power-down RAMDAC, triple DAC, Bt471-compatible, Bt479 (NetBSD's name for the
 triple DAC at `+0x6c060` and `+0x6c080`; the Bt479 itself is a different part, see the newport repository).
@@ -13,9 +12,8 @@ Labels: **established**, **inferred**, **unknown**. **[public]** is the datashee
 
 ## Is it on an Express board
 
-Unknown. Routes tried: every IP20 driver object and both PROM images (no store to `+0x6c060` or `+0x6c080`, which NetBSD's map gives to a Bt479 pair), the IRIX source's
-Express standalone code and diagnostics (only the Bt457 is named), a Library search of the NetBSD and OpenBSD GR2 sources (their `grtworeg.h` memory-map comment lists the Bt479 addresses; the search finds no other mention) and the Indy XZ schematic. Would be settled by the Indigo back end schematics (VB1 and VB1.1, not held) or by chip markings on a photograph of the back end board
-(`photos/bukosek-indigo/express/` in the Library cache).
+**Not on the one VB1 photographed (observed); other revisions unknown.** Routes tried: every IP20 driver object and both PROM images (no store to `+0x6c060` or `+0x6c080`, which NetBSD's map gives to a Bt479 pair), the IRIX source's
+Express standalone code and diagnostics (only the Bt457 is named), a Library search of the NetBSD and OpenBSD GR2 sources (their `grtworeg.h` memory-map comment lists the Bt479 addresses; the search finds no other mention) and the Indy XZ schematic. The photograph named above (read 2026-12-13: five LSI XMAP5, three Bt457KPJ135, one Bt438KPJ, two crystal oscillators, two Motorola ECL parts, no other DAC) settles the VB1 revision D board only. A VB1.1 photograph or the Indigo back end schematics (not held) would settle the later board.
 
 ## Bt479 and the windows NetBSD gives it
 
@@ -71,7 +69,7 @@ blanking pedestal is 0 or 7.5 IRE (command bit and SETUP pin ANDed), sync can be
 
 ## Errata and driver workarounds
 
-The datasheet states none and no shipped software drives the part. The 475/471 pin and the two reserved command bits are the only configuration traps the datasheet names.
+The datasheet states none, and no shipped software that was read drives the part. The 475/471 pin and the two reserved command bits are the only configuration traps the datasheet names.
 
 ## Software expectations
 
@@ -79,7 +77,7 @@ None: no IRIX kernel object, PROM image, X server module or diagnostic read for 
 
 ## Board wiring
 
-Unknown; would be settled by the Indigo back end schematics or a board photograph ([is it on an Express board](#is-it-on-an-express-board)).
+Observed: not present on the VB1 revision D board in the held photograph, which carries three Bt457 as its DACs; a later VB1.1 board is not photographed and stays unknown ([is it on an Express board](#is-it-on-an-express-board)). No driver or PROM read for this work addresses a Bt475, Bt477 or Bt479 window.
 
 ## Behaviour checklist
 
@@ -96,8 +94,8 @@ Unknown; would be settled by the Indigo back end schematics or a board photograp
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
-| algorithms | Not applicable: the part is a table lookup with no device-specific computation |
+| algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Unknown: no held document places the part on an Express board; would be settled by the Indigo back end schematics (VB1, VB1.1, not held) or chip markings on a photograph of the back end board |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
