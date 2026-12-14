@@ -161,8 +161,8 @@ file or monitor code and generate frames at the nominal rate (approximation; nee
   A line table is its count word and then exactly that many entries, each a start x and a display ID (`(x << 5) | id`), left to right; on every line but the last
   the count is the number of real runs and nothing follows them that the chip is told to read. **The last screen line is special.** Every shipped writer
   gives the last line's table four extra entries, all zero (x 0, ID 0), and counts them: count = real entries + 4. The PROM library's own init builds the pair
-  `[1, 0]` for the lines and `[5, 0, 0, 0, 0, 0]` for the last one under a comment that blames a VC1 bug and asks for four dummy IDs ([source] `stand/arcs/lib/libsk/graphics/EXPRESS/gr2_init.c`,
-  `Gr2RegisterInit`); the diagnostic's table builder copies the last line's runs, adds 4 to the count and appends four zero pairs ([source] `stand/arcs/ide/fforward/graphics/EXPRESS/db.c`,
+  `[1, 0]` for the lines and `[5, 0, 0, 0, 0, 0]` for the last one under a comment that blames a VC1 bug and asks for four dummy IDs ([source] the PROM library's GR2 initialisation code,
+  `Gr2RegisterInit`); the diagnostic's table builder copies the last line's runs, adds 4 to the count and appends four zero pairs ([source] the diagnostic's double-buffer test code,
   `gr2_setdid` and the low-resolution table code); the kernel does it in `_Gr2CreateDummyDID` ([binary] IRIX 5.3 `IP20boot/gr2.a` `gr2.o` `0x10002c50`, count store `0x10002d74` to `0x10002d78`,
   zero fill `0x10002d54` to `0x10002d70`); and the 5.3 X server does it for line 1023 (observed in a model run of the guest: `[5, 0x0003, 0, 0, 0, 0]` with no window at the
   bottom edge and `[7, 0x0003, 0x45c6, 0x8e43, 0, 0, 0, 0]` with one, the three real runs being x 0 ID 3, x 558 ID 6 and x 1138 ID 3). So **the count on the last line includes the four
@@ -196,7 +196,7 @@ of small integers that the owner of the cursor image supplies and the driver sub
 - The kernel keeps the pair in the board's record (`0x74`, `0x78`) and the pointer position in `0x6c`, `0x70`; `Gr2SetCursorHotspot`
   and `Gr2PositionCursor` (`gr2_retrace.o` `0x10000c34`, `0x10000958`) recompute and write the two position registers (back to back, from
   address `0x22`, with the address pair saved and restored). Established [binary].
-- The PROM text port does the same with its own pair (`tp_ptr_x_hot`, `tp_ptr_y_hot` in the IRIX source's `gr2_tp.c`): x = pointer x minus the hot spot, y = pointer y minus the hot spot.
+- The PROM text port does the same with its own pair (`tp_ptr_x_hot`, `tp_ptr_y_hot` in the IRIX source's PROM text-port code): x = pointer x minus the hot spot, y = pointer y minus the hot spot.
 
 Register values, in the kernel's words: x register = pointer x minus hot x, plus the timing file's x adjustment; y register = pointer
 y minus hot y, plus the timing file's y adjustment, plus the clamped term `max(0, pointer y + height - 1024)` (see below). The adjustments
@@ -204,7 +204,7 @@ come from the timing file (table above); the 60 Hz file carries 250 and 35, `72h
 coordinates into the VC1's video-timing coordinates (the origin is the start of the line and of the frame, not the first visible pixel),
 which is why they differ per timing file. On a screen wider than 1025 the x adjustment applies only while the glyph's left edge is under
 32 (`CURSOR_X_THRESHOLD`) and register 0 holds `0x800`; at or beyond 32 register 0 holds `0x900` (the frame table built for the cursor)
-and no x adjustment is added. The PROM does exactly this split in `gr2_tp.c`: below 32, add the offset and use the standard frame
+and no x adjustment is added. The PROM does exactly this split in its text-port code: below 32, add the offset and use the standard frame
 table; otherwise use the cursor frame table. A move that crosses the threshold on a wide screen is not written at once: `Gr2PositionCursor` sets a pending flag and the retrace
 handler applies it, so the frame-table switch lands in vertical blanking (the reason is inferred); other moves, and every move on a screen
 under 1026 wide, are written immediately. Established [binary] for the branches, [source] for the PROM's split; the retrace handler's
@@ -276,9 +276,9 @@ What enables it, in three layers:
    (`gr2.o` `0x1000011c`) without touching the mask.
 2. **VC1 `sysctl` bit 0.** The shipped values are 1 at the start of init, 3 while `Gr2SetMonitor` loads tables (restored with `& ~0x43`
    afterwards), `0x0c` at the end of the kernel's init and `0x3c` at the end of the PROM's. Every final value has bit 0 clear, and every
-   value written while tables load has it set. The IRIX 6.5.7 PROM library (`stand/arcs/lib/libsk/graphics/EXPRESS/gr2_init.c`) writes
+   value written while tables load has it set. The IRIX 6.5.7 PROM library (its GR2 initialisation code) writes
    `0x1` under a comment that says it disables the interrupt to the VC1 and blacks out the display, and the diagnostic video-timing
-   routines (`stand/arcs/ide/fforward/graphics/EXPRESS/db.c`) name `0x3` "disable interrupt and VC1 function" and `0x3c` "enable".
+   routines (the diagnostic's double-buffer test code) name `0x3` "disable interrupt and VC1 function" and `0x3c` "enable".
    So bit 0 is an active-high **disable** for the VC1's vertical interrupt: set masks it, clear lets it through. This answers the
    earlier puzzle of an interrupt arriving with the kernel's final `0x0c`. Grade: established for the values [binary]; the polarity
    rests on the source comments [source], so inferred as a hardware statement. Bit 1 is set together with bit 0 in the same two

@@ -12,7 +12,7 @@ Ratings: **established** is a fact read from a held file with a tool (a table, a
 | `usr/cpu/sysgen/IP22boot/kernel.o`, same set | `633902b92f5f7d01fceea7905962344d4053e026dcc8dbce6593b64ce1612c7c` | `setgiovector` only |
 | `usr/cpu/sysgen/IP20boot/gr2.a`, same set | `c768b3a4889dd50e8e78c065fdddb7ebca2d9536eb39de315511d2a90906128c` | the Indigo build, compared function by function |
 | Shipped headers `usr/include/sys/IP22.h`, `hpc3.h`, `mc.h`, same set | not hashed | register addresses, bit names, vector numbers |
-| IRIX source, PROM library `stand/arcs/lib/libsk/graphics/EXPRESS/gr2_init.c` and `libsk/io/corona_i2c.c`, with `NEWPORT/pcd.h` | first-rank source for the PROM's copy of the same logic; read, restated in our words, not copied | cross-checks of the object, the I2C protocol, panel names |
+| IRIX source, PROM library (its GR2 initialisation code and its Corona I2C code), with the Newport PCD header | first-rank source for the PROM's copy of the same logic; read, restated in our words, not copied | cross-checks of the object, the I2C protocol, panel names |
 
 The IP22 kernel's `gr2.a` has a seventh member, `gr2_corona_i2c.o`, that the IP20 archive lacks. Comparing the six common members function by function (normalised instruction streams, relocation symbols kept): `gr2_dma.o` and `gr2_tpucode.o` are identical; in `gr2_init.o` the probe, clock, reset, register-init and monitor paths differ and the loaders, DAC, XMAP and HQ2 register code do not; `gr2.o` differs in start, interrupts, monitor and info code. The rest of this page is those differences.
 
@@ -130,7 +130,7 @@ What the seven-byte sets produce, and the 17-byte table of the Indigo, are partl
 
 ## The I2C window
 
-`gr2_corona_i2c.o` (a member new in the IP22 archive; the source library calls the same thing the Presenter flat-panel control). Established for the addresses and the sequence; the protocol is also stated in the PROM library's `corona_i2c.c`.
+`gr2_corona_i2c.o` (a member new in the IP22 archive; the source library calls the same thing the Presenter flat-panel control). Established for the addresses and the sequence; the protocol is also stated in the PROM library's Corona I2C code.
 
 - **Registers.** Byte-wide, behind the XMAP5 display-control FIFO: data register at `+0x6c1c0`, control/status register at `+0x6c1c4`. Every access first polls XMAP5 chip 0's status byte at `+0x6c11c` until bit 0 clears, 1 us per poll, up to 1000 polls ("wait for the display-control FIFO to empty"), so the I2C access does not collide with FIFO traffic.
 - **Probe** (`gr2_i2cProbe`): write `0x00`, `0x55`, `0xaa` in turn to a byte at `+0x6c1e0` (the access path that does not wait for an acknowledge), reading it back after each of the last two and requiring the value; success means the I2C hardware exists. It does not guard against a bus error.

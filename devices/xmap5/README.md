@@ -4,7 +4,7 @@ What the five XMAP5 chips do between the VC1 and the DACs, where the host reache
 driver write. Registers and grades are in [registers.toml](registers.toml). Labels follow [AGENTS.md](../../AGENTS.md):
 **established**, **inferred**, **unknown**. Every fact also carries a source class: **[public]** (published datasheets and the
 Elan Graphics Technical Report, the public NetBSD `grtwo.c` and `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` members
-`gr2_init.o`, `gr2.o`, `gr2_retrace.o`, `gr2_tport.o`, PROM 4.0.5D `070-8116-004` and 4.0.5G `070-8116-005`), **[source]** (the IRIX 6.5.7 diagnostic program's XMAP5 test, `irix-6.5.7/stand/arcs/ide/fforward/graphics/EXPRESS/xmaptest1.c` and `xmap.h` in the IRIX source tree; first-rank evidence under [AGENTS.md](../../AGENTS.md)), or
+`gr2_init.o`, `gr2.o`, `gr2_retrace.o`, `gr2_tport.o`, PROM 4.0.5D `070-8116-004` and 4.0.5G `070-8116-005`), **[source]** (the IRIX 6.5.7 diagnostic program's XMAP5 test, its test file and the small header beside it, in the IRIX source tree; first-rank evidence under [AGENTS.md](../../AGENTS.md)), or
 **[vendor-derived]** (the upstream `XMAP5.h`, generated from vendor source: a hypothesis only, never the sole support of an
 established fact, not cited from QEMU pages). Offsets are from the graphics window base (physical `0x1f000000` on the
 Indigo). Nothing was read on a board.
@@ -134,7 +134,7 @@ Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2_retrace.o
 ## Mode word
 
 One 32-bit word per display ID. The boot word for display ID 0 is `0x82000000`. Field boundaries and the value codes are **established** from the IRIX source:
-the diagnostic program's XMAP5 test (`stand/arcs/ide/fforward/graphics/EXPRESS`, its test file and the small header beside it)
+the diagnostic program's XMAP5 test (its test file and the small header beside it)
 composes mode words from named fields, and the shipped X server and kernel agree with it where they touch the word. The roles are read from the
 field names and from which values the diagnostic pairs, so a role says **inferred** where the table below says so.
 
@@ -218,7 +218,7 @@ The `mode` port takes a 32-bit word; `misc`, `clut`, `addrlo`, `addrhi`, `fifost
 - **IRIX kernel:** broadcast-window writes only; chip 0's status polled; chip 0's address pair saved and restored around the retrace handler; mode, CLUT and address as in [Every access](#every-access-to-the-status-address-data-and-mode-ports).
 - **PROMs:** the same three-step init (4.0.5D only the first step) plus the text port's two console colours.
 - **X server:** builds mode words from window records and asks the kernel to apply them; writes cursor and overlay colours as ordinary CLUT entries ([Mode word](#mode-word)).
-- **Diagnostic program** (the only reader of per-chip ports) expects, per chip and also through the broadcast window: the address pair reads back what was written (low byte 0 to 255, high byte 0 to 31); the pointer advances by 4 after each `mode` access and by one after each three CLUT bytes (reading `mode` 64 times carries the low byte into the high byte); misc takes 6 bytes where byte index 3 keeps 4 bits and index 4 keeps 5 bits (the popup page and cursor value, read back masked) and the rest all 8 bits; each of the 32 mode words reads back what was written; each CLUT entry reads back three equal bytes written; `fifostatus`, `bytecount` and `crc` are read-only. [source] `xmaptest1.c` and its header; established as the diagnostic's expectation, **inferred** as hardware behaviour. Whether a read of `mode` also advances the pointer is inferred from the loop that carries the high byte by reading it.
+- **Diagnostic program** (the only reader of per-chip ports) expects, per chip and also through the broadcast window: the address pair reads back what was written (low byte 0 to 255, high byte 0 to 31); the pointer advances by 4 after each `mode` access and by one after each three CLUT bytes (reading `mode` 64 times carries the low byte into the high byte); misc takes 6 bytes where byte index 3 keeps 4 bits and index 4 keeps 5 bits (the popup page and cursor value, read back masked) and the rest all 8 bits; each of the 32 mode words reads back what was written; each CLUT entry reads back three equal bytes written; `fifostatus`, `bytecount` and `crc` are read-only. [source] the test file and its header; established as the diagnostic's expectation, **inferred** as hardware behaviour. Whether a read of `mode` also advances the pointer is inferred from the loop that carries the high byte by reading it.
 - **NetBSD:** loads colours 0 to 7 via the pointer; not evidence for the other behaviour.
 
 ## Pixel formats and arithmetic
