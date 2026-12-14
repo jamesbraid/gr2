@@ -238,19 +238,19 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 
 | Section | Answer |
 |---|---|
-| register map | [HQ2 registers](#hq2-registers-0x6a000) |
-| reset values | [Reset values](#reset-values) |
+| register map | Unknown: the roles of `ge_ctr`, `ge_ptr`, low water and a few write-only ports; would be settled by decoding the HQ2 microcode and write decode, or the HQ2 data sheet (not held) ([section](#hq2-registers-0x6a000)) |
+| reset values | Unknown: the power-on and reset value of every HQ2 register, the finish flags and the status word; would be settled by reading the window straight after power-on before the PROM touches the board (hardware only, not planned) ([section](#reset-values)) |
 | bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
-| interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | [DMA](#dma) |
-| byte order | [Byte order](#byte-order) |
-| error behaviour | [Error behaviour](#error-behaviour) |
-| timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| interrupts | Unknown: whether the FIFO-full compare is greater-than or greater-or-equal, which line the timeout drives and whether a timeout raises it; would be settled by a board test that queues N words against `FIFO_FULL` = N, or decoding the HQ2 microcode op that sets the line ([section](#interrupts)) |
+| DMA and descriptor formats | Unknown: whether the HQ2 silicon could master the bus; would be settled by the HQ2 data sheet (not held) ([section](#dma)) |
+| byte order | Unknown: whether the MC's DMA descriptor has an endian bit; would be settled by the MC specification's history read against the host contract routes ([section](#byte-order)) |
+| error behaviour | Unknown: what a write to a full FIFO does (stall, drop or stall then drop) and what an unmapped offset in the 4 MiB window returns; would be settled by the HQ2's internal logic or a board test ([section](#error-behaviour)) |
+| timing and ordering | Unknown: the FIFO drain rate and per-token timing; would be settled by cycle counts of the GE7 routines behind the common tokens plus the HQ2 front end's pacing, which needs the HQ2 instruction set ([section](#timing-and-ordering)) |
+| revision differences | Unknown: which register is the HQ2 revision, whether HQ2.1 differs in silicon, and whether an eight-engine board shipped; would be settled by a board that reads non-zero in one field, or the HQ2 data sheet ([section](#revision-differences)) |
 | software expectations | [Software expectations](#software-expectations) |
-| pixel formats and arithmetic | [DMA](#dma) and [Byte order](#byte-order): the HQ2 carries pixel and context words unchanged, byte 0 in the most significant byte (inferred); the pixel arithmetic is in the [GE7](../ge7/README.md#pixel-formats-and-arithmetic) and [RE3](../re3/README.md#pixel-formats-and-arithmetic) pages |
+| pixel formats and arithmetic | Unknown: whether the MC's DMA descriptor has an endian bit and whether the silicon could master the bus; the pixel arithmetic is on the [GE7](../ge7/README.md#pixel-formats-and-arithmetic) and [RE3](../re3/README.md#pixel-formats-and-arithmetic) pages; would be settled by the HQ2 data sheet (not held) ([section](#byte-order)) |
 | algorithms | [Image record checksum](../ge7/README.md#microcode-image-format) |
-| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| errata and driver workarounds | Unknown: the meaning of an undecoded write that drivers issue and whether any errata exist; would be settled by decoding the HQ2 write decode ([section](#errata-and-driver-workarounds)) |
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete

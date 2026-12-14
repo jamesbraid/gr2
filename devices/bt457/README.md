@@ -105,8 +105,8 @@ red, green and blue bytes into three 256-byte tables. Both cases send one 768-by
 hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
 table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant; the DAC window offsets were not searched). So no other user-space path to the DAC was found.
 
-**Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. Whether the
-overlay inputs of the chips are driven on the Indigo board is unknown ([board wiring](#board-wiring)).
+**Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. The
+overlay input wiring on the Indigo board is a board matter ([board wiring](#board-wiring)).
 
 ## Error behaviour
 
@@ -174,16 +174,16 @@ ramp loaded by init leaves colours unchanged.
 | register map | [Windows and ports](#windows-and-ports) |
 | reset values | [Reset state](#reset-state) |
 | bring-up sequence | [Initialisation](#initialisation-_gr2dacinit-established) |
-| interrupts | Not applicable: the chip has no interrupt output |
-| DMA and descriptor formats | Not applicable: the chip is a bus slave with no bus master or descriptors |
-| byte order | [Byte order](#byte-order) |
-| error behaviour | [Error behaviour](#error-behaviour) |
+| interrupts | Not applicable: the pin list has no interrupt output; Brooktree 1991 product databook, Library `graphics/brooktree-1991-product-databook.pdf`, PDF page 305 (feature list, block diagram) and pages 315 and 316 (pin descriptions: only video, clock, load, analog, chip enable CE*, R/W, C0, C1 and the D0 to D7 bus); datasheet `docs/Bt457.pdf` Rev. M, PDF pages 5 to 8 |
+| DMA and descriptor formats | Not applicable: the chip is a passive slave on the MPU bus (CE*, R/W, C0, C1, D0 to D7 inputs and data only; no request, grant or address output), databook PDF pages 306 (MPU interface, register access by address register) and 316; datasheet PDF pages 6 to 8 |
+| byte order | Unknown: what a little-endian CPU must do to reach the most significant lane the chip sits on (IRIX's big-endian byte access is settled); would be settled by the board's bus decode (not held) or the GIO specification applied to it ([Byte order](#byte-order)) |
+| error behaviour | Unknown: whether a real chip echoes the last write at a control address it does not decode (the diagnostics expect it, the datasheet says undefined); would be settled by a read-only test on a real board, which needs agreement first ([Error behaviour](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Who writes the DAC](#who-writes-the-dac) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Board wiring](#board-wiring) |
+| board wiring | Unknown: how the Indigo board connects the chips' overlay, sync, blank, PLL and load pins (the chips, speed grade and clock generator are observed on one photograph); would be settled by the Indigo back end schematics (not held) ([Board wiring](#board-wiring)) |
 
 Checklist: complete

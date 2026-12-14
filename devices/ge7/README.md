@@ -298,18 +298,18 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 | Section | Answer |
 |---|---|
 | register map | [The host window](#the-host-window) |
-| reset values | [Reset values](#reset-values) |
+| reset values | Unknown: what a slot, the shared RAM, the microstore or the revision register holds after power-on or the graphics reset; would be settled by reading them straight after power-on before the PROM touches the board (hardware only, not planned) ([section](#reset-values)) |
 | bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
-| interrupts | [Interrupts](#interrupts) |
+| interrupts | Unknown: whether the GE7 package has an interrupt output (no shipped software uses one); would be settled by the pin list on the GR4 schematic's GE7 ASIC sheets, not read for this page ([section](#interrupts)) |
 | DMA and descriptor formats | [HQ2 DMA](../hq2/README.md#dma): the GE7 has no bus master of its own; the MC moves words through the HQ2 `GEDMA` port and the microcode reads them from shared RAM |
 | byte order | [Byte order](#byte-order) |
-| error behaviour | [Error behaviour](#error-behaviour) |
+| error behaviour | Unknown: what an absent slot returns on a load; would be settled by a read-only probe of an empty slot on a board, which needs agreement first ([section](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| revision differences | Unknown: whether early and late GE7 revisions behave differently; only revisions 1 and 2 are decoded; would be settled by a capture from a revision A engine ([section](#revision-differences)) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Algorithms](#algorithms) |
-| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Board wiring](#board-wiring) |
+| errata and driver workarounds | Unknown: whether any GE7 errata exist; would be settled by the vendor's chip errata list, not held ([section](#errata-and-driver-workarounds)) |
+| board wiring | Unknown: whether each populated slot has its own window and revision register; would be settled by a board read or the GE7 schematic sheets ([questions/ge7.md](../../questions/ge7.md) item 4) ([section](#board-wiring)) |
 
 Checklist: complete

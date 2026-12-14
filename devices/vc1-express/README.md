@@ -451,19 +451,19 @@ Observed on the held photograph of the graphics board (030-8117-001 revision A):
 
 | Section | Answer |
 |---|---|
-| register map | [Internal registers](#internal-registers) |
+| register map | Unknown: the roles of the internal registers no shipped software writes and the offsets derived from widths; would be settled by the LSI Logic VC1 data sheet (not held) ([section](#internal-registers)) |
 | reset values | Unknown: the VC1's own power-on contents; would be settled by the LSI Logic VC1 data sheet (not held) or a read-only dump from a real board straight after reset |
 | bring-up sequence | [Init](#init-kernel-_gr2registerinit-gr2_inito-0x7a8-prom-0xbfc0ed5c) |
-| interrupts | [Retrace interrupt](#retrace-interrupt) |
-| DMA and descriptor formats | [Frame table and line programs](#frame-table-and-line-programs): the chip reads its own tables from its SRAM, the CPU stores them word by word, and the display-ID tables are under [Display IDs](#display-ids); there is no bus mastering |
-| byte order | [Byte order](#byte-order) |
-| error behaviour | [Error behaviour](#error-behaviour) |
-| timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| interrupts | Unknown: whether the retrace pulse and status still toggle while `sysctl` bit 0 is set; would be settled by tracing the PROM waits for the `sysctl` value they run under ([section](#retrace-interrupt)) |
+| DMA and descriptor formats | Unknown: the line-program word encoding and the frame table's line-count semantics, and the chip's rule for the four trailing display-ID entries; would be settled by the LSI Logic VC1 data sheet (not held) ([section](#frame-table-and-line-programs)) |
+| byte order | Unknown: whether the chip is wired for a little-endian host; would be settled by a little-endian board or the data sheet (neither exists here) ([section](#byte-order)) |
+| error behaviour | Unknown: what a read of an unimplemented register, a write to a read-only port or an address past the SRAM returns; would be settled by the LSI Logic VC1 data sheet (not held) ([section](#error-behaviour)) |
+| timing and ordering | Unknown: the chip's own latching point for frame-table changes and the delay from clock start to first retrace; would be settled by the VC1 data sheet or a capture on a board ([section](#timing-and-ordering)) |
+| revision differences | Unknown: which revisions exist beyond 1 and 2 and what they change; would be settled by the LSI Logic VC1 data sheet (not held) ([section](#revision-differences)) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
-| pixel formats and arithmetic | [Cursor glyph and pixel arithmetic](#cursor-glyph-and-pixel-arithmetic) |
-| algorithms | [Display IDs](#display-ids) |
+| pixel formats and arithmetic | Unknown: the pixel rule for a glyph pixel set in both planes and for the special cursor modes; would be settled by the LSI Logic VC1 data sheet (not held) ([section](#cursor-glyph-and-pixel-arithmetic)) |
+| algorithms | Unknown: the chip's own rule for the four trailing display-ID entries, and which IDs the X server assigns to windows; would be settled by the VC1 data sheet; reading `expvc1ComputeDIDTable` for the assignment ([section](#display-ids)) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Board wiring](#board-wiring) |
+| board wiring | Unknown: the VC1 SRAM's exact size and wired address lines; would be settled by the SRAM data sheet and the Express board schematic, neither held ([section](#board-wiring)) |
 
 Checklist: complete
