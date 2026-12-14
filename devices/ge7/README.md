@@ -7,6 +7,8 @@ shipped microcode image does at the level of entry points. The register list is 
 side of the load registers that live in the HQ2 is [devices/hq2](../hq2/README.md); the raster engine that the GE7 feeds is
 [devices/re3](../re3/README.md).
 
+Also searched as: GE7, GE, GEs, geometry engine, geometry subsystem, geometry processor, Elan geometry engines, "2GE7 ASIC", `ge7.bin`, `Gr2DownloadGE7`, `_Gr2ProbeGEs`, `Gr2ProbeGEs`, `ge[]` and `ram0` in `sys/gr2hw.h`, `GE7_REVISION`, `ge7loaducode`, `numge`, microcode, ucode, shared RAM, `shram`, `GE7STALL`, 128 MFLOPS.
+
 ## Conventions
 
 Every fact carries one provenance tag. Grades are the repository's: **established** (read in full), **inferred** (reasoned, reasoning
@@ -224,3 +226,86 @@ Independent re-read of `gr2_init.o` (disassembly), PROMs 4.0.5D, `ge7.bin`, `hq2
 - GRADE: `slot_ram` in registers.toml is graded established for 1792 words, but only five words per slot are read back; established is true for the first `0x200` bytes of each slot and inferred beyond. `ucode_ready` is established as the store only (the page already says so).
 - UNVERIFIED: no copy in the media inventory matches the n32 `libGLcore.so` hash recorded in binaries.md, so those twelve checks rest on a build not located; the o32 build, the X server driver and PROM 4.0.5G were not read.
 - No fact graded established rests on [vendor-derived] alone in this page or its registers.toml.
+
+## Reset values
+
+Unknown: no shipped program or source states what a slot, the shared RAM, the microstore or the revision register holds after power-on or after the graphics reset; would be settled by reading slot RAM, shared RAM and `+0x683f4` straight after power-on, before the PROM touches the board (hardware only, not planned). Software does not depend on any of it: the loaders write the 512 constants words and then zero all 65536 microstore addresses before loading ([Errata](#errata-and-driver-workarounds)); the probe writes before it reads; the revision is read after a store of 0. Whether the GE7 microstore survives a graphics reset is unknown ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)).
+
+## Byte order
+
+Every window the host uses is a 32-bit word port, so a value is the same for either CPU byte order (inferred, [host contract section 12](../../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus)). The microcode image is the only byte-order-sensitive structure: all image fields are big-endian half-words, and the loaders compose each 32-bit window word as `(first half-word << 16) | second`. A little-endian loader must read each half-word big-endian and store the composed value ([image layout](#microcode-image-format)). The constants block holds binary32 floats and integers as the engine sees them; a host that writes shared RAM words writes values, not bytes. Narrow accesses to a slot are not made by any shipped program.
+
+## Error behaviour
+
+- **Loader read-back.** `Gr2DownloadGE7` counts differences in the 512 constants words and in every microword it wrote (compared under the masks above) and makes the load fail when any differ; the kernel then stores 0 to the ready word at shared RAM `+0x1fffc` and the download request fails. The PROM library source (`gr2_init.c`) counts the same differences but returns success regardless, printing the count only in a debug build. Established [binary] for the kernel, [source] for the PROM library; the two disagree and a model that returns correct read-back sees no difference.
+- **Absent slot.** The probe is unguarded: an absent slot must neither fault nor echo the written words (a slot that echoed would count as present). What an absent slot returns on a load is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
+- **Engine not responding.** The diagnostic program's `diag_finish` sends a command, waits a caller-chosen delay and prints "GE7 not responding" if finish flag 2 is still clear. That is software, not a status bit.
+- **Arithmetic exceptions:** denormals, infinities, NaN and division by zero have no stated behaviour and no shipped test exercises them; see [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format) for the experiment that would settle them. There is no exception or trap path to the host.
+
+## Timing and ordering
+
+- **Loader order.** Constants to shared RAM and read-back; zero fill of the whole microstore (address register counts 0 to `0xffff`, window words and `+0x6a064` written zero at each); then per record the address, the four window words, and last `+0x6a064`; then a second walk that verifies every record. Established [binary] ([load registers](#microcode-load-registers)). The `+0x6a064` write as the commit is inferred.
+- **Start.** `GEPC` = 0, then `UNSTALL` = 0 releases the engines, then the first token. The console image loader does both after its download; `Gr2Start` repeats them for the full image. Established that the stores are made in that order; that `UNSTALL` is the release is inferred from its name and use ([HQ2 registers](../hq2/README.md#hq2-registers-0x6a000)).
+- **Engine pacing.** All engines run one instruction stream under the HQ2's sequencer; each primitive goes to one engine and four are in flight ([What it is](#what-it-is)). Result delays of the floating-point units, the delay after a jump and the store-address timing are decoded as far as known answers allow in [microcode.md](../../platforms/express/microcode.md#the-data-path); the open points (a possible one-word delay slot after a jump, the store-address timing) are in [questions/microcode.md](../../questions/microcode.md) item 2.
+- **Microcode DRAM refresh.** The board schematic ties the GE7 `REFRESH` pin to a `GE7STALL` net driven by the HQ2, so the HQ2 stalls the engines while it refreshes the microstore; the HQ2 `REFRESH` register is probably the interval (inferred; [HQ2](../hq2/README.md#hq2-registers-0x6a000)).
+- **Rates.** Each engine is rated 32 MFLOPS (one multiplier, one adder), four on an Elan for 128 MFLOPS [public].
+
+## Revision differences
+
+- **GE7 revision:** `+0x683f4` after a store of 0, bits 7:5 of the low byte; `gfxinfo` prints 1 as rev A, 2 as rev B, anything else unknown; every captured XS24, XZ and Elan prints rev B (field value 2, low byte `0x40`) ([host contract](../../platforms/express/host-contract.md#the-other-revision-read-backs-gfxinfo-prints)). The IRIX PROM library source reads the same register: it writes 0 to engine 0's word at index `0xfd` (offset `0x3f4`) and keeps `(value & 0xff) >> 5` [source], which confirms the address a second way; NetBSD's `+0x680fc` stays unconfirmed. That the three bits are a revision rather than a feature code is inferred.
+- **Engine count per board:** 1 (XS, XS24), 2 (XZ), 4 (Elan), see [Engines per variant](#engines-per-variant). Eight is a probe-and-branch case in the software (the count byte 8 sets bit 4 of `NUMGE`) with no shipped board known.
+- **Microcode per IRIX release:** the 5.3 `ge7.bin` has 23312 records against the 6.5 image's 23429; hashes per release are in [host contract section 8](../../platforms/express/host-contract.md#8-microcode-image-checksums). The 6.2 comparison is open ([questions/hq2.md](../../questions/hq2.md)).
+- Whether early and late GE7 revisions differ in behaviour is unknown; would be settled by a capture from a rev A engine.
+
+## Software expectations
+
+- **Kernel and PROMs:** probe the engine count, load the microstore, read the revision, write the engine count to `NUMGE`; never write a GE7 register other than the probe words, the load window and the two program-counter ports.
+- **Diagnostic program (`ide`):** the engines are exercised by microcode tests whose results come back through shared RAM: a shared-RAM test (each engine writes its index into its result slot), an internal-RAM test (two half-tone patterns `0xA5A5A5A5` and `0x5A5A5A5A` over the two engine RAMs and the register file, three results per pattern per engine), a seed ROM and a square-root ROM test, a neighbour-engine bus test, a GE-to-RE3 output test (a ten-pixel span at a known position), sequencer, floating-point condition and special-function tests, and a float operation test that accepts an add, subtract or multiply result within one unit in the last place of the host's. [source] test names and purposes; [binary] for the data. The HQ2 register test shows each engine can read its own index and the engine count from its first RAM words.
+- **GL core and X server:** reach the engines only through the HQ2 FIFO tokens; they never touch a slot. The GE7 results they read back come from shared RAM at `+0x12088` and `+0x1b000` ([host contract](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)).
+
+## Pixel formats and arithmetic
+
+The engines are binary32 floating-point units with a 128-entry seed ROM and a square-root ROM, a clamp to 255/256 for colour and a hand-off of fixed-point coordinate and colour words to the RE3; the formats, the rounding tolerance and the open points are in [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format) and [Quantisation and colour scale](../../platforms/express/arithmetic.md#quantisation-and-colour-scale). Colour fog and light tables: [fog.md](../../platforms/express/fog.md).
+
+## Algorithms
+
+- **Image record checksum:** the sum modulo 65536 of the record's address half-word, its second half-word and every byte of its five data words equals the record's trailing half-word (established [binary], checked over all 29,071 records of both images; [microcode.md](../../platforms/express/microcode.md)).
+- **Reciprocal and inverse square root:** seed ROM entries `seed[i] = min(127, round(128 * (2 / (1 + i/128) - 1)))` and a square-root ROM given in [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format), followed by correction steps (inferred Newton iteration).
+- **Exponential table:** constants 0 to 62 of the constants block are `exp(-a i)` with a = 0.08658224285 (established values, inferred closed form), used with linear interpolation for fog and attenuation.
+- **Record walk and address page structure:** see [Microcode image format](#microcode-image-format).
+
+## Errata and driver workarounds
+
+- **Microstore zero fill.** `Gr2DownloadGE7` and the PROM library write zero to all 65536 microstore addresses before loading; the PROM library comment calls it a workaround for a microcode and RAM initialisation problem. Established [binary][source] for the loop; the cause is inferred from the schematic (dynamic RAM, every row touched).
+- **Revision register address.** NetBSD uses `+0x680fc` with mask `0xf0`; the kernel, both PROMs and the IRIX PROM library source use `+0x683f4` with bits 7:5. Resolved in favour of `+0x683f4` ([Revision](#revision)).
+- **No guard on the probe.** The unguarded probe of slots 1 to 7 relies on an absent slot not faulting.
+- **Constants copy overrun.** The loader copies 512 words from a block of 500, so the last 12 words come from the record table; harmless, established ([image format](#microcode-image-format)).
+- No other GE7 errata, silicon bugs or driver workarounds are recorded in the IRIX source library, the shipped objects or the PROMs. Unknown whether any exist; would be settled by the vendor's chip errata list, which is not held.
+
+## Board wiring
+
+- **Slots:** engine `n` is at `+0x68000 + 0x400 * n`; the load window and revision register are at slot 0 offsets `0x3e0` to `0x3f4` (`+0x683e0` ... `+0x683f4`). Whether each populated slot has its own window and revision register is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
+- **GR4 board schematic** (Indy Elan, GIO64, a different topology; same chips) [vendor-derived]: sheets "GE7 Ucode & Shared RAM", "2GE7 ASIC (cavity up)" and "2GE7 ASIC (cavity down)", so two packages of two engines; reset input `RESET` on net `GFX_RST_A_N`; the `REFRESH` pin on net `GE7STALL`; microstore eight 64K by 16 dynamic RAMs, shared RAM four 32K by 8 static RAMs ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)).
+- **GR2 board positions** (rev A, December 1991), from the diagnostic's failure reports [source]: engines 0 to 3 at `U43`, `U35`, `U34`, `U42` (four more slots are unused on this board), microcode RAM in eight sixteen-bit slices `U51`, `U56`, `U61`, `U66`, `U67`, `U76`, `U79`, `U84` (microword bits 0 to 127 in that order), shared RAM in four byte lanes `U57` to `U60`. The numbers are the diagnostic's labels.
+- **Interrupt pins:** the GE7 has none used by software; GIO line 0 and 2 belong to the HQ2 FIFO and the VC1.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The host window](#the-host-window) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
+| interrupts | Not applicable: no GE7 interrupt line is used by shipped software; engines report through shared-RAM words and the HQ2 finish flags ([HQ2 interrupts](../hq2/README.md#interrupts)) |
+| DMA and descriptor formats | [HQ2 DMA](../hq2/README.md#dma): the GE7 has no bus master of its own; the MC moves words through the HQ2 `GEDMA` port and the microcode reads them from shared RAM |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
