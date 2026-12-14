@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 93e796020177f724f84ed3a07422714f884cd7ac172570f54d90d79e122df819 */
+/* input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be */
 /* XMAP5 multimode colour mapper (five per Express board) */
 #ifndef XMAP5_GEN_H
 #define XMAP5_GEN_H
@@ -100,23 +100,25 @@
  * and DAC writes (Gr2BlankScreen, Gr2SetGammaRamp, the retrace swap; 10 ms
  * bound in the first). Bit 1 set means room for a burst: _Gr2XMAPInit3 waits up
  * to 10 ms for it to be set before each 256-entry block. An idle FIFO therefore
- * reads bit 1 set and bit 0 clear. [source] The diagnostic prints Overflow when
- * bit 2 is clear after a burst, so bit 2 reads 1 when there is no overflow, and
- * its names for bits 0 and 1 (empty, half full) fit active-low flags; an idle
- * chip reads 0x06 (inferred), and 0x02 also passes every kernel poll. FIFO
- * depth 512 entries per the diagnostic header. A qtest can discriminate: read
- * after reset has bit 0 clear and bits 1 and 2 set; during a burst of colour
- * writes bit 0 may be observed set.
+ * reads bit 1 set and bit 0 clear. The kernel's polls are established; what the
+ * bits mean in hardware is a software expectation, so the field grades are
+ * inferred. [source] The diagnostic prints Overflow when bit 2 is clear after a
+ * burst, so bit 2 reads 1 when there is no overflow, and its names for bits 0
+ * and 1 (empty, half full) fit active-low flags; an idle chip reads 0x06
+ * (inferred), and 0x02 also passes every kernel poll. FIFO depth 512 entries
+ * per the diagnostic header. A qtest can discriminate: read after reset has bit
+ * 0 clear and bits 1 and 2 set; during a burst of colour writes bit 0 may be
+ * observed set.
  */
 /* fifostatus: r8, reset unknown */
 #define XMAP5_FIFOSTATUS_OFFSET                      0x1cu /* established */
 #define XMAP5_FIFOSTATUS_NO_OVERFLOW_SHIFT           2 /* inferred */
 #define XMAP5_FIFOSTATUS_NO_OVERFLOW_MASK            0x1u
 #define XMAP5_FIFOSTATUS_NO_OVERFLOW_INPLACE (XMAP5_FIFOSTATUS_NO_OVERFLOW_MASK << XMAP5_FIFOSTATUS_NO_OVERFLOW_SHIFT)
-#define XMAP5_FIFOSTATUS_ROOM_SHIFT                  1 /* established */
+#define XMAP5_FIFOSTATUS_ROOM_SHIFT                  1 /* inferred */
 #define XMAP5_FIFOSTATUS_ROOM_MASK                   0x1u
 #define XMAP5_FIFOSTATUS_ROOM_INPLACE (XMAP5_FIFOSTATUS_ROOM_MASK << XMAP5_FIFOSTATUS_ROOM_SHIFT)
-#define XMAP5_FIFOSTATUS_BUSY_SHIFT                  0 /* established */
+#define XMAP5_FIFOSTATUS_BUSY_SHIFT                  0 /* inferred */
 #define XMAP5_FIFOSTATUS_BUSY_MASK                   0x1u
 #define XMAP5_FIFOSTATUS_BUSY_INPLACE (XMAP5_FIFOSTATUS_BUSY_MASK << XMAP5_FIFOSTATUS_BUSY_SHIFT)
 

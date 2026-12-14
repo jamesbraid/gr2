@@ -102,9 +102,9 @@ ro = 0xff
 reset = "unknown"
 grade = "established"
 from = "gr2_init.o _Gr2XMAPInit3 and Gr2BlankScreen, gr2_retrace.o Gr2RetraceHandler and Gr2SetGammaRamp; only chip 0's copy is ever read"
-doc = "Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0 set means busy: callers poll until it clears before mode, colour table and DAC writes (Gr2BlankScreen, Gr2SetGammaRamp, the retrace swap; 10 ms bound in the first). Bit 1 set means room for a burst: _Gr2XMAPInit3 waits up to 10 ms for it to be set before each 256-entry block. An idle FIFO therefore reads bit 1 set and bit 0 clear. [source] The diagnostic prints Overflow when bit 2 is clear after a burst, so bit 2 reads 1 when there is no overflow, and its names for bits 0 and 1 (empty, half full) fit active-low flags; an idle chip reads 0x06 (inferred), and 0x02 also passes every kernel poll. FIFO depth 512 entries per the diagnostic header. A qtest can discriminate: read after reset has bit 0 clear and bits 1 and 2 set; during a burst of colour writes bit 0 may be observed set."
+doc = "Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0 set means busy: callers poll until it clears before mode, colour table and DAC writes (Gr2BlankScreen, Gr2SetGammaRamp, the retrace swap; 10 ms bound in the first). Bit 1 set means room for a burst: _Gr2XMAPInit3 waits up to 10 ms for it to be set before each 256-entry block. An idle FIFO therefore reads bit 1 set and bit 0 clear. The kernel's polls are established; what the bits mean in hardware is a software expectation, so the field grades are inferred. [source] The diagnostic prints Overflow when bit 2 is clear after a burst, so bit 2 reads 1 when there is no overflow, and its names for bits 0 and 1 (empty, half full) fit active-low flags; an idle chip reads 0x06 (inferred), and 0x02 also passes every kernel poll. FIFO depth 512 entries per the diagnostic header. A qtest can discriminate: read after reset has bit 0 clear and bits 1 and 2 set; during a burst of colour writes bit 0 may be observed set."
 
 [registers.fifostatus.fields]
-busy = { bits = [0, 0], grade = "established" }
-room = { bits = [1, 1], grade = "established" }
+busy = { bits = [0, 0], grade = "inferred" }
+room = { bits = [1, 1], grade = "inferred" }
 no_overflow = { bits = [2, 2], grade = "inferred" }

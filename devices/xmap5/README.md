@@ -84,9 +84,9 @@ the pointer reads back advanced by one entry; the mode and misc increments are u
 
 - Bit 0 set means busy: `Gr2BlankScreen` (`gr2_init.o` `0xfe8`) polls up to 10000 times with a 1 microsecond delay for it to clear
   before touching the DACs; the retrace handler (`gr2_retrace.o` `0x130`, `0x458`) and `Gr2SetGammaRamp` (`0xfe8`) poll without
-  a bound; each does so before XMAP or DAC writes. Established.
+  a bound; each does so before XMAP or DAC writes. Established for the polls; the meaning "busy" is a software expectation.
 - Bit 1 set means the FIFO has room for a burst: `_Gr2XMAPInit3` waits for it to be set before every 256-entry block of CLUT
-  writes, giving up after 10000 microseconds and writing anyway. Established.
+  writes, giving up after 10000 microseconds and writing anyway. Established for the poll; the meaning "room" is a software expectation.
 - An idle chip therefore reads bit 0 clear and bit 1 set. A model that returns `0x02` always satisfies every shipped poll.
 - **[source]** The diagnostic program's XMAP5 test names bit 0 "empty", bit 1 "half full" and bit 2 "overflow" and gives the FIFO a depth of 512 entries. Its uses fix the polarity of all three: before every chip access it waits while bit 0 is set (matching the kernel's "busy"); after a burst of writes it prints "Overflow" when bit 2 is **clear**; and the kernel waits for bit 1 to be **set** before a burst. So each bit reads 1 when the named condition is false: bit 0 set means not empty (busy), bit 1 set means not half full (room), bit 2 set means no overflow. An idle chip then reads bits 0, 1 and 2 as 0, 1, 1, that is `0x06`; the kernel only tests bits 0 and 1, so `0x02` satisfies every kernel poll and `0x06` satisfies the diagnostic too. Established [source] for the three uses; the active-low reading is inferred from them. An earlier version of this page said no shipped program reads bit 2: the diagnostic does.
 NetBSD [public] never polls it; `grtwo_wait_gfifo` waits on the INT2 FIFO line instead.
@@ -180,11 +180,11 @@ Unknown: no shipped program reads an XMAP5 register before writing it, so no sou
 
 ## Interrupts
 
-Not applicable as an interrupt source: the XMAP5 has no interrupt output used by software. The retrace interrupt is the VC1's ([retrace interrupt](../vc1-express/README.md#retrace-interrupt)); the XMAP5 only applies mode-table updates the driver writes at that interrupt ([Double-buffer swap](#double-buffer-swap)).
+No shipped program uses an XMAP5 interrupt, and none is known. Whether the chip has an interrupt output is unknown; would be settled by its data sheet or the video board schematic's XMAP pin list, neither read for this page. The retrace interrupt is the VC1's ([retrace interrupt](../vc1-express/README.md#retrace-interrupt)); the XMAP5 only applies mode-table updates the driver writes at that interrupt ([Double-buffer swap](#double-buffer-swap)).
 
 ## DMA
 
-Not applicable as DMA: the XMAP5 has no bus master and no DMA channel. The host writes it through the HQ2's display-bus path with CPU stores (one byte per port access, or a word to `mode`), and the chips sit behind a 512-entry write FIFO that the status register describes ([fifostatus](#fifostatus)). Pixel transfers do not touch it.
+No shipped access involves DMA with the XMAP5 (inferred: the chip is only ever written and read by CPU stores). The host writes it through the HQ2's display-bus path with CPU stores (one byte per port access, or a word to `mode`), and the chips sit behind a 512-entry write FIFO that the status register describes ([fifostatus](#fifostatus)). Pixel transfers do not touch it.
 
 ## Byte order
 
@@ -192,7 +192,7 @@ The `mode` port takes a 32-bit word; `misc`, `clut`, `addrlo`, `addrhi`, `fifost
 
 ## Error behaviour
 
-- **Write FIFO overflow.** The status bit 2 reads 0 after an overflow (the diagnostic prints "Overflow" then). What the chip does with a write while the FIFO is full (stall the bus, drop the write or overwrite) is unknown; the kernel never writes without a bit-0 or bit-1 wait first, and the diagnostic waits on bit 0. Would be settled by writing a burst beyond 512 entries on a board; marked unknown and the model never sets overflow.
+- **Write FIFO overflow.** The status bit 2 reads 0 after an overflow (the diagnostic prints "Overflow" then). What the chip does with a write while the FIFO is full (stall the bus, drop the write or overwrite) is unknown; the retrace handler, the blanking routine, the gamma writer and the CLUT clear wait on bit 0 or bit 1 first, while `_Gr2XMAPInit1`, `_Gr2XMAPInit2` and `Gr2TpMapcolor` write without any wait, and the diagnostic waits on bit 0. Would be settled by writing a burst beyond 512 entries on a board; marked unknown and the model never sets overflow.
 - **Out-of-range pointers.** Address bytes are masked by the drivers (`addrhi` to five bits). The diagnostic reports a write past the misc range (0 to 6), the mode range (0 to `0x7f` as a byte address) or the CLUT range (0 to `0x1fff`) as a test error; what the chip does with such a write is unknown.
 - **Read-only registers.** The diagnostic refuses writes to `fifostatus`, `bytecount` and `crc` ("read only"). A model should ignore them.
 - **Reads of the broadcast window** are never made by any shipped program; the result is unknown.
@@ -200,7 +200,7 @@ The `mode` port takes a 32-bit word; `misc`, `clut`, `addrlo`, `addrhi`, `fifost
 
 ## Timing and ordering
 
-- **Before touching a chip,** every driver waits for status bit 0 to clear (bounded in `Gr2BlankScreen`, 10000 polls of 1 microsecond; unbounded in the retrace handler and gamma writer). The kernel's CLUT clear waits for bit 1 before each 256-entry block (10000 microseconds, then writes anyway).
+- **Before touching a chip,** the retrace handler, `Gr2BlankScreen` and `Gr2SetGammaRamp` wait for status bit 0 to clear (bounded in `Gr2BlankScreen`, 10000 polls of 1 microsecond; unbounded in the retrace handler and gamma writer). The kernel's CLUT clear waits for bit 1 before each 256-entry block (10000 microseconds, then writes anyway).
 - **Set the pointer first.** The address pair is written before the first data byte or word; the pointer is then advanced by the chip ([above](#the-address-pair-and-the-three-data-ports)).
 - **Single-chip accesses in the diagnostic wait for vertical blanking.** Before every access to one chip's window (not the broadcast window) the diagnostic polls the VC1 internal register it names `GR2_CUR_YC` (read as the current line count; its variable is `lncount`) and proceeds only when the count is at or above 1059 or at or below 29 (its constants `1059` for the start of the front porch and `34` for the end of the back porch less 5). Established [source] for the loop; the reason (an access during active video disturbs the picture, or the mode table is only safe to read then) is not stated and is unknown. The shipped drivers write only the broadcast window, and only after the status poll, with the double-buffer mode writes done in the retrace handler.
 - **Mode updates land at retrace** for double-buffered windows ([Double-buffer swap](#double-buffer-swap)); a program that writes a window's mode outside the handler takes effect when the chip applies the write (immediately as far as any source shows).
@@ -240,10 +240,10 @@ The mode word fields and pixel modes are in [Mode word](#mode-word): pixel modes
 
 ## Board wiring
 
-- **Windows:** chip n at `+0x6c100 + 0x20 * n`, the broadcast window at `+0x6c1a0`, with an 8-bit register select in window offset bits 4:2 ([Addressing](#addressing-five-windows-and-a-broadcast-window)). On the VB-3 video board schematic the decode is by the display-bus device number (devices 8 to 12 are the five XMAP chips, 13 all five together) and the registers are the 3-bit command ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); that board is another topology and has the later XMAP7. Writes to the chips go through two 9-bit FIFOs there, which explains the status register.
+- **Windows:** chip n at `+0x6c100 + 0x20 * n`, the broadcast window at `+0x6c1a0`, with an 8-bit register select in window offset bits 4:2 ([Addressing](#addressing-five-windows-and-a-broadcast-window)). On the VB-3 video board schematic the decode is by the display-bus device number (devices 8 to 12 are the five XMAP chips, 13 all five together) and the registers are the 3-bit command ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); that board is another topology and has the later XMAP7. Writes to the chips go through two 9-bit FIFOs there [vendor-derived]; that this is what the status register describes is inferred.
 - **Which pixel column goes to which chip:** inferred as `x mod 5`: the diagnostic's VRAM location code assigns column `x` to bank `x mod 5`, and the five chips follow the five banks ([RE3 plane packing](../re3/README.md#plane-packing-and-bank-interleave)).
 - **Board positions** (diagnostic failure reports [source]): on the Indigo's video board, chips 0 to 4 are `U16`, `U15`, `U14`, `U1`, `U17`; on the later video board generation (called VB2 there) `U8`, `U31`, `U7`, `U30`, `U6` (the XMAP7 part), with another set for Indy.
-- **Outputs:** the five chips feed the three Bt457 DACs, one per colour component, which multiplex the five pixel streams 5:1 ([Bt457](../bt457/README.md)); no interrupt pin.
+- **Outputs:** the five chips feed the three Bt457 DACs, one per colour component, which multiplex the five pixel streams 5:1 ([Bt457](../bt457/README.md)); no interrupt pin is used by software.
 - **Flat-panel stores** to each chip's status offset (`+0x1c`) happen on the later hosts only: see [Every access](#every-access-to-the-status-address-data-and-mode-ports).
 
 ## Adjacent window `+0x6c1c0` to `+0x6c1fc`

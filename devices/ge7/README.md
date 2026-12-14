@@ -231,6 +231,10 @@ Independent re-read of `gr2_init.o` (disassembly), PROMs 4.0.5D, `ge7.bin`, `hq2
 
 Unknown: no shipped program or source states what a slot, the shared RAM, the microstore or the revision register holds after power-on or after the graphics reset; would be settled by reading slot RAM, shared RAM and `+0x683f4` straight after power-on, before the PROM touches the board (hardware only, not planned). Software does not depend on any of it: the loaders write the 512 constants words and then zero all 65536 microstore addresses before loading ([Errata](#errata-and-driver-workarounds)); the probe writes before it reads; the revision is read after a store of 0. Whether the GE7 microstore survives a graphics reset is unknown ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)).
 
+## Interrupts
+
+No shipped program uses a GE7 interrupt: the kernel, the PROMs, the diagnostic and the GL core never read or enable one, and the two board lines software handles are the HQ2 FIFO line (GIO 0) and the VC1 retrace line (GIO 2) ([HQ2 interrupts](../hq2/README.md#interrupts)). Engines report completion through words in shared RAM and, via HQ2 microcode, the three finish flags ([finish flags](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)). Whether the GE7 package has an interrupt output at all is unknown; would be settled by the pin list on the GR4 schematic's GE7 ASIC sheets, which was not read for this page.
+
 ## Byte order
 
 Every window the host uses is a 32-bit word port, so a value is the same for either CPU byte order (inferred, [host contract section 12](../../platforms/express/host-contract.md#12-a-little-endian-cpu-on-the-gio32-bus)). The microcode image is the only byte-order-sensitive structure: all image fields are big-endian half-words, and the loaders compose each 32-bit window word as `(first half-word << 16) | second`. A little-endian loader must read each half-word big-endian and store the composed value ([image layout](#microcode-image-format)). The constants block holds binary32 floats and integers as the engine sees them; a host that writes shared RAM words writes values, not bytes. Narrow accesses to a slot are not made by any shipped program.
@@ -240,7 +244,7 @@ Every window the host uses is a 32-bit word port, so a value is the same for eit
 - **Loader read-back.** `Gr2DownloadGE7` counts differences in the 512 constants words and in every microword it wrote (compared under the masks above) and makes the load fail when any differ; the kernel then stores 0 to the ready word at shared RAM `+0x1fffc` and the download request fails. The PROM library source (`gr2_init.c`) counts the same differences but returns success regardless, printing the count only in a debug build. Established [binary] for the kernel, [source] for the PROM library; the two disagree and a model that returns correct read-back sees no difference.
 - **Absent slot.** The probe is unguarded: an absent slot must neither fault nor echo the written words (a slot that echoed would count as present). What an absent slot returns on a load is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
 - **Engine not responding.** The diagnostic program's `diag_finish` sends a command, waits a caller-chosen delay and prints "GE7 not responding" if finish flag 2 is still clear. That is software, not a status bit.
-- **Arithmetic exceptions:** denormals, infinities, NaN and division by zero have no stated behaviour and no shipped test exercises them; see [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format) for the experiment that would settle them. There is no exception or trap path to the host.
+- **Arithmetic exceptions:** denormals, infinities, NaN and division by zero have no stated behaviour and no shipped test exercises them; see [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format) for the experiment that would settle them. No shipped program shows an exception or trap path to the host.
 
 ## Timing and ordering
 
@@ -287,7 +291,7 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 - **Slots:** engine `n` is at `+0x68000 + 0x400 * n`; the load window and revision register are at slot 0 offsets `0x3e0` to `0x3f4` (`+0x683e0` ... `+0x683f4`). Whether each populated slot has its own window and revision register is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
 - **GR4 board schematic** (Indy Elan, GIO64, a different topology; same chips) [vendor-derived]: sheets "GE7 Ucode & Shared RAM", "2GE7 ASIC (cavity up)" and "2GE7 ASIC (cavity down)", so two packages of two engines; reset input `RESET` on net `GFX_RST_A_N`; the `REFRESH` pin on net `GE7STALL`; microstore eight 64K by 16 dynamic RAMs, shared RAM four 32K by 8 static RAMs ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)).
 - **GR2 board positions** (rev A, December 1991), from the diagnostic's failure reports [source]: engines 0 to 3 at `U43`, `U35`, `U34`, `U42` (four more slots are unused on this board), microcode RAM in eight sixteen-bit slices `U51`, `U56`, `U61`, `U66`, `U67`, `U76`, `U79`, `U84` (microword bits 0 to 127 in that order), shared RAM in four byte lanes `U57` to `U60`. The numbers are the diagnostic's labels.
-- **Interrupt pins:** the GE7 has none used by software; GIO line 0 and 2 belong to the HQ2 FIFO and the VC1.
+- **Interrupt pins:** none is used by software ([Interrupts](#interrupts)); GIO lines 0 and 2 belong to the HQ2 FIFO and the VC1.
 
 ## Behaviour checklist
 
@@ -296,7 +300,7 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 | register map | [The host window](#the-host-window) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Host contract: boot sequence](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order) |
-| interrupts | Not applicable: no GE7 interrupt line is used by shipped software; engines report through shared-RAM words and the HQ2 finish flags ([HQ2 interrupts](../hq2/README.md#interrupts)) |
+| interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [HQ2 DMA](../hq2/README.md#dma): the GE7 has no bus master of its own; the MC moves words through the HQ2 `GEDMA` port and the microcode reads them from shared RAM |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |

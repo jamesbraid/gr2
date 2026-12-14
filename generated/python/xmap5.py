@@ -1,7 +1,7 @@
 """generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 93e796020177f724f84ed3a07422714f884cd7ac172570f54d90d79e122df819
+input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be
 XMAP5 multimode colour mapper (five per Express board)"""
 
 UNIT = 'xmap5'

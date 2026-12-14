@@ -248,7 +248,7 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
-| pixel formats and arithmetic | Not applicable: the HQ2 moves 32-bit words and runs sequencer microcode; the pixel formats and arithmetic belong to the GE7 ([arithmetic](../../platforms/express/arithmetic.md)) and RE3 |
+| pixel formats and arithmetic | [DMA](#dma) and [Byte order](#byte-order): the HQ2 carries pixel and context words unchanged, byte 0 in the most significant byte (inferred); the pixel arithmetic is in the [GE7](../ge7/README.md#pixel-formats-and-arithmetic) and [RE3](../re3/README.md#pixel-formats-and-arithmetic) pages |
 | algorithms | [Image record checksum](../ge7/README.md#microcode-image-format) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |

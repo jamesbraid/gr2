@@ -189,11 +189,11 @@ Still **unknown**: how the single-buffer, double-buffer and colour-index modes a
 
 ## Interrupts and finish flags
 
-Not applicable as a source of interrupts: shipped software never sees an RE3 interrupt. The RE3 is driven by the geometry engines and has no host-visible status. Completion is seen by the host through the HQ2 finish flags, which microcode sets after it has issued its RE3 writes; that a flag may rise only after the RE3 pipe has taken the preceding commands is inferred from a wait on the output FIFO (condition 11) before the `0x5f` write ([arithmetic.md](../../platforms/express/arithmetic.md#finish-flags-and-the-read-port)). See [HQ2 interrupts](../hq2/README.md#interrupts).
+No shipped program uses an RE3 interrupt or reads an RE3 register, and none is known to exist; whether the chip has an interrupt output is unknown. The RE3 is driven by the geometry engines. Completion is seen by the host through the HQ2 finish flags, which microcode sets after it has issued its RE3 writes; that a flag may rise only after the RE3 pipe has taken the preceding commands is inferred from a wait on the output FIFO (condition 11) before the `0x5f` write ([arithmetic.md](../../platforms/express/arithmetic.md#finish-flags-and-the-read-port)). See [HQ2 interrupts](../hq2/README.md#interrupts).
 
 ## DMA
 
-The RE3 is not a bus master. Pixel and Z-buffer transfers between the host and the framebuffer run as: the host queues a board command, the MC moves words through the HQ2 `GEDMA` port ([HQ2 DMA](../hq2/README.md#dma)), and a geometry-engine routine moves them between shared RAM or the data port and the RE3, writing the rectangle edges and a direction word to the RE3 first (`0x20`, `0x21`, `0x24`, `0x25`, `0x23`, `0x5f`, and `0x67` = `0x180000` for a write into the bitplanes, `0x100000` for a readback; [the table above](#addresses-the-microcode-writes)). The diagnostic's host-to-RE3, shared-RAM-to-RE3 and RE3-to-shared-RAM DMA tests exercise those three routines; each waits for finish flag 1. The word layout the host sends, the packing codes and the descriptor are in [host contract section 3](../../platforms/express/host-contract.md#3-pixel-dma-gr2_dmao) and [x-server-tokens.md](../../platforms/express/x-server-tokens.md#image-write).
+No shipped access shows the RE3 mastering a bus (inferred). Pixel and Z-buffer transfers between the host and the framebuffer run as: the host queues a board command, the MC moves words through the HQ2 `GEDMA` port ([HQ2 DMA](../hq2/README.md#dma)), and a geometry-engine routine moves them between shared RAM or the data port and the RE3, writing the rectangle edges and a direction word to the RE3 first (`0x20`, `0x21`, `0x24`, `0x25`, `0x23`, `0x5f`, and `0x67` = `0x180000` for a write into the bitplanes, `0x100000` for a readback; [the table above](#addresses-the-microcode-writes)). The diagnostic's host-to-RE3, shared-RAM-to-RE3 and RE3-to-shared-RAM DMA tests exercise those three routines; each waits for finish flag 1. The word layout the host sends, the packing codes and the descriptor are in [host contract section 3](../../platforms/express/host-contract.md#3-pixel-dma-gr2_dmao) and [x-server-tokens.md](../../platforms/express/x-server-tokens.md#image-write).
 
 ## Byte order
 
@@ -201,7 +201,7 @@ The RE3 sees 32-bit values from the geometry engines; its register words have no
 
 ## Error behaviour
 
-The RE3 reports no error to the host. What it does on an iterator overflow, a coordinate outside the screen or a command it does not know is unknown: the geometry engines saturate colours and clamp device coordinates to plus or minus 2047 before the hand-off ([arithmetic.md](../../platforms/express/arithmetic.md#re3-iterator-and-register-formats)), and no shipped program sends a deliberately bad value. Would be settled by a register capture with a deliberately overflowing slope (unknown final; no hardware measurement is planned). Pixel-update tests are all-or-nothing: clipping masks, clip ID, Z and stencil must all pass for the framebuffer and Z write ([What it is](#what-it-is)). Whether the update tests apply to every command word is open ([questions/re3.md](../../questions/re3.md), item 6).
+No shipped program reads an error from the RE3, and none is known. What it does on an iterator overflow, a coordinate outside the screen or a command it does not know is unknown: the geometry engines saturate colours and clamp device coordinates to plus or minus 2047 before the hand-off ([arithmetic.md](../../platforms/express/arithmetic.md#re3-iterator-and-register-formats)), and no shipped program sends a deliberately bad value. Would be settled by a register capture with a deliberately overflowing slope (unknown final; no hardware measurement is planned). Pixel-update tests are all-or-nothing: clipping masks, clip ID, Z and stencil must all pass for the framebuffer and Z write ([What it is](#what-it-is)). Whether the update tests apply to every command word is open ([questions/re3.md](../../questions/re3.md), item 6).
 
 ## Timing and ordering
 
@@ -241,7 +241,7 @@ No RE3 erratum or driver workaround is recorded in the IRIX kernel, the PROMs, t
 
 - **GR2 board position:** the RE3 is `U64` on the Indigo's GR2 board (rev A) in the diagnostic's failure reports; the framebuffer chips are the VM2 boards' (`U` numbers per bank and nibble in the diagnostic's location table), the Z buffer's the ZB4 board's, the auxiliary and clip-ID planes the GR2 board's [source]. Later generations: `U23` on the GR3 board, `U20` and `U16` (even and odd lines) on the RU1 raster board; neither is the Indigo's.
 - **GR4 board schematic** (Indy Elan, a different topology): a single sheet named "RE3 ASIC", three ZRB1 sheets, one RB1 sheet and two Z-buffer sheets for banks A to J [vendor-derived]. The Indy sheets name the Z banks A to J, the same ten as the diagnostic's interleave above.
-- **Host window:** three register banks at `+0x6c200`, `+0x6c280` and `+0x6c600` per NetBSD's map ([The host window](#the-host-window)); the RE3 has no interrupt pin used by software.
+- **Host window:** three register banks at `+0x6c200`, `+0x6c280` and `+0x6c600` per NetBSD's map ([The host window](#the-host-window)); no RE3 interrupt pin is used by software ([Interrupts](#interrupts-and-finish-flags)).
 
 ## Open items moved from the question list
 
