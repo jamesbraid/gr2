@@ -66,3 +66,13 @@ overlay1_blink = { bits = [3, 3], grade = "established", doc = "[public]" }
 blink_rate = { bits = [5, 4], grade = "established", doc = "[public] 16/48, 16/16, 32/32 or 64/64 retrace intervals." }
 ram_enable = { bits = [6, 6], grade = "established", doc = "[public] 1 uses palette RAM when the overlay select bits are 00; 0 uses overlay colour 0." }
 mux_select = { bits = [7, 7], grade = "established", doc = "[public] 1 selects 5:1 multiplexing, matching the five XMAP5 chips." }
+
+[words.TEST]
+width = 8
+grade = "established"
+doc = "Control/test register (addr 7), from the datasheet. Write: only bits 3:0 are kept, the upper four are ignored. Read: bits 7:4 are the four colour bits taken from the DAC input (the nibble bit 3 selects), bits 3:0 are what was last written, so the low nibble reads back and the high nibble is pixel data. All enable bits clear is normal mode, which this board uses; init writes 0."
+[words.TEST.fields]
+red_enable = { bits = [0, 0], grade = "established", doc = "[public] 1 makes the chip take or give data only in the red cycle of a red-green-blue cycle triple." }
+green_enable = { bits = [1, 1], grade = "established", doc = "[public] Same, green cycle." }
+blue_enable = { bits = [2, 2], grade = "established", doc = "[public] Same, blue cycle. At most one enable bit may be set; all clear is normal mode." }
+nibble_select = { bits = [3, 3], grade = "established", doc = "[public] On a read, 1 returns the low nibble and 0 the high nibble of the colour byte at the DAC input in bits 7:4." }

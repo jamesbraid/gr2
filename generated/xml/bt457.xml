@@ -2,7 +2,7 @@
 <!-- generated from devices/bt457/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc -->
+<!-- input sha256 6a7b97077b0120ee93c3f11032551b106ffd2a820ea0028b48c2526a56e635a0 -->
 <genxml unit="bt457" prefix="BT457" title="Brooktree Bt457 RAMDAC as wired on the Express board (three chips, one per colour)">
   <doc>Three single-colour 5:1 multiplexed RAMDACs behind the five XMAP5 chips: red, green and blue, each with its own four-port window. Offsets are within one chip's window; the red, green and blue windows are 0x20 bytes apart (addresses in the README). Each port is one byte at the first byte of a 4-byte stride, so a big-endian CPU addresses the most significant lane. The port numbers follow the datasheet's C1 and C0 inputs: the stride bit 2 is C0 and bit 3 is C1. Grades: established means stated by the published Bt457/Bt458 datasheet or read in full in the shipped Indigo driver or PROM; inferred means a reasoned reading; unknown means nothing settles it. [public] marks the datasheet, [binary] a shipped binary. The datasheet says the command, read-mask, blink-mask and test registers are not initialised at power-up; this page gives no reset values. Nothing was read on a board. Prose in devices/bt457/README.md.</doc>
   <struct name="ADDR" size="1" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -26,6 +26,13 @@
     <field name="overlay0_blink" start="2" size="1" type="uint" grade="established"/>
     <field name="overlay1_display" start="1" size="1" type="uint" grade="established"/>
     <field name="overlay0_display" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="TEST" size="1" grade="established">
+    <doc>Control/test register (addr 7), from the datasheet. Write: only bits 3:0 are kept, the upper four are ignored. Read: bits 7:4 are the four colour bits taken from the DAC input (the nibble bit 3 selects), bits 3:0 are what was last written, so the low nibble reads back and the high nibble is pixel data. All enable bits clear is normal mode, which this board uses; init writes 0.</doc>
+    <field name="nibble_select" start="3" size="1" type="uint" grade="established"/>
+    <field name="blue_enable" start="2" size="1" type="uint" grade="established"/>
+    <field name="green_enable" start="1" size="1" type="uint" grade="established"/>
+    <field name="red_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <constant name="ADDR_BLINK_MASK" value="0x5" grade="established"/>
   <constant name="ADDR_COMMAND" value="0x6" grade="established"/>

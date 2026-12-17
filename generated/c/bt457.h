@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc */
+/* input sha256 6a7b97077b0120ee93c3f11032551b106ffd2a820ea0028b48c2526a56e635a0 */
 /* Brooktree Bt457 RAMDAC as wired on the Express board (three chips, one per
  * colour) */
 #ifndef BT457_GEN_H
@@ -71,6 +71,28 @@
 #define BT457_COMMAND_OVERLAY0_DISPLAY_SHIFT         0 /* established */
 #define BT457_COMMAND_OVERLAY0_DISPLAY_MASK          0x1u
 #define BT457_COMMAND_OVERLAY0_DISPLAY_INPLACE (BT457_COMMAND_OVERLAY0_DISPLAY_MASK << BT457_COMMAND_OVERLAY0_DISPLAY_SHIFT)
+
+/*
+ * Control/test register (addr 7), from the datasheet. Write: only bits 3:0 are
+ * kept, the upper four are ignored. Read: bits 7:4 are the four colour bits
+ * taken from the DAC input (the nibble bit 3 selects), bits 3:0 are what was
+ * last written, so the low nibble reads back and the high nibble is pixel data.
+ * All enable bits clear is normal mode, which this board uses; init writes 0.
+ */
+/* word TEST: 8 bits */
+#define BT457_TEST_WIDTH                             8 /* established */
+#define BT457_TEST_NIBBLE_SELECT_SHIFT               3 /* established */
+#define BT457_TEST_NIBBLE_SELECT_MASK                0x1u
+#define BT457_TEST_NIBBLE_SELECT_INPLACE (BT457_TEST_NIBBLE_SELECT_MASK << BT457_TEST_NIBBLE_SELECT_SHIFT)
+#define BT457_TEST_BLUE_ENABLE_SHIFT                 2 /* established */
+#define BT457_TEST_BLUE_ENABLE_MASK                  0x1u
+#define BT457_TEST_BLUE_ENABLE_INPLACE (BT457_TEST_BLUE_ENABLE_MASK << BT457_TEST_BLUE_ENABLE_SHIFT)
+#define BT457_TEST_GREEN_ENABLE_SHIFT                1 /* established */
+#define BT457_TEST_GREEN_ENABLE_MASK                 0x1u
+#define BT457_TEST_GREEN_ENABLE_INPLACE (BT457_TEST_GREEN_ENABLE_MASK << BT457_TEST_GREEN_ENABLE_SHIFT)
+#define BT457_TEST_RED_ENABLE_SHIFT                  0 /* established */
+#define BT457_TEST_RED_ENABLE_MASK                   0x1u
+#define BT457_TEST_RED_ENABLE_INPLACE (BT457_TEST_RED_ENABLE_MASK << BT457_TEST_RED_ENABLE_SHIFT)
 
 #define BT457_ADDR_BLINK_MASK                        0x5u /* established */
 #define BT457_ADDR_COMMAND                           0x6u /* established */

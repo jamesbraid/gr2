@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc",
+ "input_sha256": "6a7b97077b0120ee93c3f11032551b106ffd2a820ea0028b48c2526a56e635a0",
  "schema": "defs-flat/1",
  "source": "devices/bt457/registers.toml",
  "profile": "public",
@@ -117,6 +117,45 @@
    "unit": "bt457",
    "kind": "field",
    "name": "COMMAND.overlay0_display",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "bt457",
+   "kind": "word",
+   "name": "TEST",
+   "width": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "bt457",
+   "kind": "field",
+   "name": "TEST.nibble_select",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "bt457",
+   "kind": "field",
+   "name": "TEST.blue_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "bt457",
+   "kind": "field",
+   "name": "TEST.green_enable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "bt457",
+   "kind": "field",
+   "name": "TEST.red_enable",
    "hi": 0,
    "lo": 0,
    "grade": "established"

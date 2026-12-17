@@ -75,6 +75,10 @@ The screen therefore stays black after init because the read mask is 0. The driv
 `ctrl = 0xff`. Blank (`Gr2BlankScreen(board, 1)`) writes `ctrl = 0` the same way. Established as stores. The sequence is the same in PROM
 4.0.5D at `0xbfc0e9d4` and `0xbfc2cc00`.
 
+## Test register (address 7)
+
+Datasheet [public], established. Bit 0 red enable, bit 1 green enable, bit 2 blue enable, bit 3 nibble select (1 low, 0 high); bits 7:4 are ignored on a write. A read returns the four colour bits at the DAC input in bits 7:4 and, in bits 3:0, what was last written, so only the low nibble reads back and the high nibble is live pixel data. All three enable bits clear is normal mode; at most one may be set, and that chip then takes data only in its own colour's cycle of a red-green-blue triple ([registers.toml](registers.toml), `TEST`). The board's `ctrl` port is `rw` for this reason. Init writes 0 (normal mode); nothing shipped writes a non-zero value or reads the register (established as stores, [binary]); the diagnostics write four-bit patterns and read them back ([error behaviour](#error-behaviour)).
+
 ## Colour map path
 
 Colour index and RGB pixels do not go through the Bt457 palette in the default state: the XMAP5 chips already produce 24 bits per

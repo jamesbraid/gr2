@@ -1,7 +1,7 @@
 <!-- generated from devices/bt457/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e70d1735c70ebfb40a10bdbfae82173a37248264f8277909d1c208d56f73f0dc -->
+<!-- input sha256 6a7b97077b0120ee93c3f11032551b106ffd2a820ea0028b48c2526a56e635a0 -->
 
 # Brooktree Bt457 RAMDAC as wired on the Express board (three chips, one per colour)
 
@@ -41,6 +41,7 @@ Overlay colour data, entries 0 to 3 selected by addr. Init writes four bytes 0 t
 | Word | Width | Grade | Source |
 |---|---|---|---|
 | `COMMAND` | 8 | established |  |
+| `TEST` | 8 | established |  |
 
 ### Word `COMMAND`
 
@@ -55,6 +56,17 @@ Command register fields, from the datasheet. The board writes 0xc1.
 | 2 | `overlay0_blink` | established |  |  | [public] |
 | 1 | `overlay1_display` | established |  |  | [public] 1 enables overlay plane 1 input. |
 | 0 | `overlay0_display` | established |  |  | [public] 1 enables overlay plane 0 input. |
+
+### Word `TEST`
+
+Control/test register (addr 7), from the datasheet. Write: only bits 3:0 are kept, the upper four are ignored. Read: bits 7:4 are the four colour bits taken from the DAC input (the nibble bit 3 selects), bits 3:0 are what was last written, so the low nibble reads back and the high nibble is pixel data. All enable bits clear is normal mode, which this board uses; init writes 0.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `nibble_select` | established |  |  | [public] On a read, 1 returns the low nibble and 0 the high nibble of the colour byte at the DAC input in bits 7:4. |
+| 2 | `blue_enable` | established |  |  | [public] Same, blue cycle. At most one enable bit may be set; all clear is normal mode. |
+| 1 | `green_enable` | established |  |  | [public] Same, green cycle. |
+| 0 | `red_enable` | established |  |  | [public] 1 makes the chip take or give data only in the red cycle of a red-green-blue cycle triple. |
 
 ## Constants
 
