@@ -1,7 +1,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 -->
+<!-- input sha256 8eb7842a7b294f659871007c7088f3edafbc2b8eb54d3b82c9806c5ad5272c25 -->
 
 # Express board configuration ports and pixel clock control
 
@@ -43,10 +43,11 @@ Read below revision 4: bit 0 is monitor code bit 0; bits 3:2 both set mean no Z 
 
 ### Register `port2`
 
-Board revision below 4 only. Bits 3:2 read back inverted as the backend revision (zero fails the probe); bits 1:0 are monitor code bits 2:1. Not read at revision 4 and up. [binary]
+Board revision below 4 only. Bits 3:2 read back inverted as the backend revision (zero fails the probe); bits 1:0 are monitor code bits 2:1; bits 5:4 are the option video board revision, inverted. Not read at revision 4 and up. [binary]
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 5:4 | `option_rev_n_rev3` | established |  |  | Option video board revision, inverted: 3 on the wires means none fitted and the record byte is 0 (Gr2Probe). [binary] |
 | 3:2 | `backend_rev_n` | established |  |  |  |
 | 1:0 | `monitor_code_hi` | established |  |  |  |
 
@@ -69,13 +70,44 @@ Pixel clock serial or command port. Board revision below 4: 17 command bytes. Re
 | 1 | `last` | established |  |  |  |
 | 0 | `bit` | established |  |  |  |
 
+## Words
+
+| Word | Width | Grade | Source |
+|---|---|---|---|
+| `PORT1_READ_REV4` | 8 | established |  |
+| `PORT1_WRITE_REV3` | 8 | inferred |  |
+
+### Word `PORT1_READ_REV4`
+
+The port1 read-side fields at board revision 4 and up, which differ from the fields the port entry lists for revisions below 4. [binary] Gr2Probe.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5 | `z_present` | established |  |  | Set means a Z buffer is fitted. |
+| 4 | `depth24` | established |  |  | Set means 24-bit colour, clear 8. |
+| 3:2 | `option_rev_n` | established |  |  | Option video board revision, inverted: 3 on the wires means none fitted, 0 in the board record. |
+| 1:0 | `backend_rev` | established |  |  | Backend revision as read; both set fails the probe. |
+
+### Word `PORT1_WRITE_REV3`
+
+The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit but 6 and 0 is always 0 in shipped software. A separate word because the read side of the same port has other fields.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `soft_reset` | inferred |  |  | 1 is reset, 0 not in reset. The driver never sets it. |
+| 6 | `vc1_run` | inferred |  |  | 0 holds the VC1 in reset, 1 releases it. The driver writes 0, loads the clock, then 0x40 (0x41 interlaced). The same shape at revision 4 and up (0 then 1) is inferred. |
+| 5 | `backend_absent` | inferred |  |  | 0 means the expanded back end is installed, 1 not installed. The driver always writes 0. |
+| 4 | `video_tx_off` | inferred |  |  | 0 means video transmit active, 1 inactive. The driver always writes 0. |
+| 3:1 | `shiftreg_sel` | unknown |  |  | The diagnostics name the field shift-register select; the driver always writes 0 and no shipped code sets it. |
+| 0 | `sgi_monitor_off` | inferred |  |  | 0 means SGI monitor active, 1 inactive [source]. The driver writes 1 exactly for an interlaced timing file (0x41), so an interlaced file declares the SGI-monitor mode off; that it selects a sync mode is inferred. |
+
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `BOARD_REV_SPLIT` | 0x4 | established |  | Board revisions below 4 and 4 and above are decoded and clocked differently. [binary] Gr2Probe and Gr2StartClock both compare the board revision (inverted low nibble of port0) with 4. |
 | `COMMAND_BYTES_REV3` | 0x11 | established |  | Board revision below 4: a clock load is 17 command bytes written one at a time to data. [binary] Gr2StartClock; the same table is in the 4.0.5D PROM. |
-| `EXTRA_BYTE_REV3` | 0xa5 | established |  | Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role unknown. [binary] |
+| `EXTRA_BYTE_REV3` | 0xa5 | established |  | Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role: the diagnostics' genlock-off command byte (0xa5, README genlock section) [source]; what it does inside the clock is unknown. [binary] |
 | `LOAD_REV3` | 0x40 | inferred |  | Written to port1 after the 17 command bytes on board revisions below 4 (0x41 when the timing file is interlaced). Role inferred. [binary] Gr2StartClock, Gr2SetMonitor. |
 | `SEL_60HZ` | 0x1 | inferred |  | The value written is established [binary]; the meaning is inferred. Written to port0 before the clock load on board revisions below 4, for every monitor code except 1 and 6: selects the 107.352 MHz crystal (the 60 Hz timing). Role: the IRIX PROM library names the 107.352 MHz crystal at this write [source]; the same 17 command bytes are loaded for the 60 Hz and 72 Hz files because they configure the separate programmable clock. [binary] Gr2StartClock. |
 | `SEL_72HZ` | 0x2 | inferred |  | The value written is established [binary]; the meaning is inferred. Selector written to port0 for monitor code 1 on board revisions below 4; the 72 Hz timing file carries 2. Selects the 132 MHz crystal (so named) by the source comments [source: PROM library comment and the IDE diagnostics' clock-select help]; the oscillator on the one photographed VB1 is marked 130 MHz. [binary] Gr2StartClock. |

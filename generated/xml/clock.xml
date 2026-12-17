@@ -2,7 +2,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 -->
+<!-- input sha256 8eb7842a7b294f659871007c7088f3edafbc2b8eb54d3b82c9806c5ad5272c25 -->
 <genxml unit="clock" prefix="GR2_CLK" title="Express board configuration ports and pixel clock control">
   <doc>The first ports of the display back end form one byte-wide gate-array block that the Indigo boot PROM and kernel driver read to learn the board revision, backend revision, memory slots, Z buffer, colour depth and monitor code, and write to select and load the pixel clock. The read and write sides of a port share one address. Offsets are from the graphics window base (physical 0x1f000000 on the Indigo) and name the byte a big-endian CPU addresses: every port is one byte at the first byte of a 4-byte stride (the most significant lane of the word), and every shipped access is a byte load or store. Grades: established means read in full in the shipped driver or PROM, or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. [binary] marks a software expectation from a shipped binary, [public] a published document or public driver. Nothing was read on a board. Prose in devices/clock/README.md.</doc>
   <struct name="PORT0" size="1" grade="established" register="yes" offset="0x6c000" access="rw" reset="unknown">
@@ -18,7 +18,8 @@
     <field name="low2" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="PORT2" size="1" grade="established" register="yes" offset="0x6c008" access="r" reset="unknown">
-    <doc>Board revision below 4 only. Bits 3:2 read back inverted as the backend revision (zero fails the probe); bits 1:0 are monitor code bits 2:1. Not read at revision 4 and up. [binary]</doc>
+    <doc>Board revision below 4 only. Bits 3:2 read back inverted as the backend revision (zero fails the probe); bits 1:0 are monitor code bits 2:1; bits 5:4 are the option video board revision, inverted. Not read at revision 4 and up. [binary]</doc>
+    <field name="option_rev_n_rev3" start="4" size="2" type="uint" grade="established"/>
     <field name="backend_rev_n" start="2" size="2" type="uint" grade="established"/>
     <field name="monitor_code_hi" start="0" size="2" type="uint" grade="established"/>
   </struct>
@@ -32,6 +33,22 @@
     <doc>Pixel clock serial or command port. Board revision below 4: 17 command bytes. Revision 4 and up: 56 single-bit writes (bit 0 is the data bit, bit 1 set on the last). The chip is not identified. [binary] A qtest can discriminate: count the writes between a port1 write of 0 and the next port1 write (17 or 56).</doc>
     <field name="last" start="1" size="1" type="uint" grade="established"/>
     <field name="bit" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="PORT1_READ_REV4" size="1" grade="established">
+    <doc>The port1 read-side fields at board revision 4 and up, which differ from the fields the port entry lists for revisions below 4. [binary] Gr2Probe.</doc>
+    <field name="z_present" start="5" size="1" type="uint" grade="established"/>
+    <field name="depth24" start="4" size="1" type="uint" grade="established"/>
+    <field name="option_rev_n" start="2" size="2" type="uint" grade="established"/>
+    <field name="backend_rev" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="PORT1_WRITE_REV3" size="1" grade="inferred">
+    <doc>The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit but 6 and 0 is always 0 in shipped software. A separate word because the read side of the same port has other fields.</doc>
+    <field name="soft_reset" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="vc1_run" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="backend_absent" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="video_tx_off" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="shiftreg_sel" start="1" size="3" type="uint" grade="unknown"/>
+    <field name="sgi_monitor_off" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <constant name="BOARD_REV_SPLIT" value="0x4" grade="established"/>
   <constant name="COMMAND_BYTES_REV3" value="0x11" grade="established"/>

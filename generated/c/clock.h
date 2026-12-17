@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22 */
+/* input sha256 8eb7842a7b294f659871007c7088f3edafbc2b8eb54d3b82c9806c5ad5272c25 */
 /* Express board configuration ports and pixel clock control */
 #ifndef GR2_CLK_GEN_H
 #define GR2_CLK_GEN_H
@@ -58,11 +58,15 @@
 
 /*
  * Board revision below 4 only. Bits 3:2 read back inverted as the backend
- * revision (zero fails the probe); bits 1:0 are monitor code bits 2:1. Not read
- * at revision 4 and up. [binary]
+ * revision (zero fails the probe); bits 1:0 are monitor code bits 2:1; bits 5:4
+ * are the option video board revision, inverted. Not read at revision 4 and up.
+ * [binary]
  */
 /* port2: r8, reset unknown */
 #define GR2_CLK_PORT2_OFFSET                         0x6c008u /* established */
+#define GR2_CLK_PORT2_OPTION_REV_N_REV3_SHIFT        4 /* established */
+#define GR2_CLK_PORT2_OPTION_REV_N_REV3_MASK         0x3u
+#define GR2_CLK_PORT2_OPTION_REV_N_REV3_INPLACE (GR2_CLK_PORT2_OPTION_REV_N_REV3_MASK << GR2_CLK_PORT2_OPTION_REV_N_REV3_SHIFT)
 #define GR2_CLK_PORT2_BACKEND_REV_N_SHIFT            2 /* established */
 #define GR2_CLK_PORT2_BACKEND_REV_N_MASK             0x3u
 #define GR2_CLK_PORT2_BACKEND_REV_N_INPLACE (GR2_CLK_PORT2_BACKEND_REV_N_MASK << GR2_CLK_PORT2_BACKEND_REV_N_SHIFT)
@@ -104,6 +108,54 @@
 #define GR2_CLK_DATA_BIT_SHIFT                       0 /* established */
 #define GR2_CLK_DATA_BIT_MASK                        0x1u
 #define GR2_CLK_DATA_BIT_INPLACE (GR2_CLK_DATA_BIT_MASK << GR2_CLK_DATA_BIT_SHIFT)
+
+/*
+ * The port1 read-side fields at board revision 4 and up, which differ from the
+ * fields the port entry lists for revisions below 4. [binary] Gr2Probe.
+ */
+/* word PORT1_READ_REV4: 8 bits */
+#define GR2_CLK_PORT1_READ_REV4_WIDTH                8 /* established */
+#define GR2_CLK_PORT1_READ_REV4_Z_PRESENT_SHIFT      5 /* established */
+#define GR2_CLK_PORT1_READ_REV4_Z_PRESENT_MASK       0x1u
+#define GR2_CLK_PORT1_READ_REV4_Z_PRESENT_INPLACE (GR2_CLK_PORT1_READ_REV4_Z_PRESENT_MASK << GR2_CLK_PORT1_READ_REV4_Z_PRESENT_SHIFT)
+#define GR2_CLK_PORT1_READ_REV4_DEPTH24_SHIFT        4 /* established */
+#define GR2_CLK_PORT1_READ_REV4_DEPTH24_MASK         0x1u
+#define GR2_CLK_PORT1_READ_REV4_DEPTH24_INPLACE (GR2_CLK_PORT1_READ_REV4_DEPTH24_MASK << GR2_CLK_PORT1_READ_REV4_DEPTH24_SHIFT)
+#define GR2_CLK_PORT1_READ_REV4_OPTION_REV_N_SHIFT   2 /* established */
+#define GR2_CLK_PORT1_READ_REV4_OPTION_REV_N_MASK    0x3u
+#define GR2_CLK_PORT1_READ_REV4_OPTION_REV_N_INPLACE (GR2_CLK_PORT1_READ_REV4_OPTION_REV_N_MASK << GR2_CLK_PORT1_READ_REV4_OPTION_REV_N_SHIFT)
+#define GR2_CLK_PORT1_READ_REV4_BACKEND_REV_SHIFT    0 /* established */
+#define GR2_CLK_PORT1_READ_REV4_BACKEND_REV_MASK     0x3u
+#define GR2_CLK_PORT1_READ_REV4_BACKEND_REV_INPLACE (GR2_CLK_PORT1_READ_REV4_BACKEND_REV_MASK << GR2_CLK_PORT1_READ_REV4_BACKEND_REV_SHIFT)
+
+/*
+ * The port1 write-side configuration register below board revision 4, bit by
+ * bit. The names and polarities are the IDE diagnostics' own comment on the
+ * configuration register [source] (software expectation, not a hardware
+ * measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit
+ * but 6 and 0 is always 0 in shipped software. A separate word because the read
+ * side of the same port has other fields.
+ */
+/* word PORT1_WRITE_REV3: 8 bits */
+#define GR2_CLK_PORT1_WRITE_REV3_WIDTH               8 /* inferred */
+#define GR2_CLK_PORT1_WRITE_REV3_SOFT_RESET_SHIFT    7 /* inferred */
+#define GR2_CLK_PORT1_WRITE_REV3_SOFT_RESET_MASK     0x1u
+#define GR2_CLK_PORT1_WRITE_REV3_SOFT_RESET_INPLACE (GR2_CLK_PORT1_WRITE_REV3_SOFT_RESET_MASK << GR2_CLK_PORT1_WRITE_REV3_SOFT_RESET_SHIFT)
+#define GR2_CLK_PORT1_WRITE_REV3_VC1_RUN_SHIFT       6 /* inferred */
+#define GR2_CLK_PORT1_WRITE_REV3_VC1_RUN_MASK        0x1u
+#define GR2_CLK_PORT1_WRITE_REV3_VC1_RUN_INPLACE (GR2_CLK_PORT1_WRITE_REV3_VC1_RUN_MASK << GR2_CLK_PORT1_WRITE_REV3_VC1_RUN_SHIFT)
+#define GR2_CLK_PORT1_WRITE_REV3_BACKEND_ABSENT_SHIFT 5 /* inferred */
+#define GR2_CLK_PORT1_WRITE_REV3_BACKEND_ABSENT_MASK 0x1u
+#define GR2_CLK_PORT1_WRITE_REV3_BACKEND_ABSENT_INPLACE (GR2_CLK_PORT1_WRITE_REV3_BACKEND_ABSENT_MASK << GR2_CLK_PORT1_WRITE_REV3_BACKEND_ABSENT_SHIFT)
+#define GR2_CLK_PORT1_WRITE_REV3_VIDEO_TX_OFF_SHIFT  4 /* inferred */
+#define GR2_CLK_PORT1_WRITE_REV3_VIDEO_TX_OFF_MASK   0x1u
+#define GR2_CLK_PORT1_WRITE_REV3_VIDEO_TX_OFF_INPLACE (GR2_CLK_PORT1_WRITE_REV3_VIDEO_TX_OFF_MASK << GR2_CLK_PORT1_WRITE_REV3_VIDEO_TX_OFF_SHIFT)
+#define GR2_CLK_PORT1_WRITE_REV3_SHIFTREG_SEL_SHIFT  1 /* unknown */
+#define GR2_CLK_PORT1_WRITE_REV3_SHIFTREG_SEL_MASK   0x7u
+#define GR2_CLK_PORT1_WRITE_REV3_SHIFTREG_SEL_INPLACE (GR2_CLK_PORT1_WRITE_REV3_SHIFTREG_SEL_MASK << GR2_CLK_PORT1_WRITE_REV3_SHIFTREG_SEL_SHIFT)
+#define GR2_CLK_PORT1_WRITE_REV3_SGI_MONITOR_OFF_SHIFT 0 /* inferred */
+#define GR2_CLK_PORT1_WRITE_REV3_SGI_MONITOR_OFF_MASK 0x1u
+#define GR2_CLK_PORT1_WRITE_REV3_SGI_MONITOR_OFF_INPLACE (GR2_CLK_PORT1_WRITE_REV3_SGI_MONITOR_OFF_MASK << GR2_CLK_PORT1_WRITE_REV3_SGI_MONITOR_OFF_SHIFT)
 
 #define GR2_CLK_BOARD_REV_SPLIT                      0x4u /* established */
 #define GR2_CLK_COMMAND_BYTES_REV3                   0x11u /* established */

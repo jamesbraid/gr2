@@ -15,7 +15,7 @@ SEL_72HZ = { value = 2, grade = "inferred", doc = "The value written is establis
 SEL_OTHER = { value = 4, grade = "inferred", doc = "The value written is established [binary]; the meaning is inferred. Selector carried by the 30 Hz, 50 Hz, ccir, NTSC, PAL, presenter, rs343a and iris3k timing files (the 48 Hz and st492 files carry 1, 60 Hz 1, 72 Hz 2). Selects the programmable clock, which the IDE diagnostics' clock-select help calls the back end revision 1 programmable clock [source]. The 4.0.5D PROM also writes 4 when the backend revision byte is 1 [binary]." }
 SEL_REV4 = { value = 7, grade = "established", doc = "Written to port0 before a 56-bit clock load on board revisions 4 and up. [binary] Gr2StartClock and Gr2SetMonitor." }
 LOAD_REV3 = { value = 0x40, grade = "inferred", doc = "Written to port1 after the 17 command bytes on board revisions below 4 (0x41 when the timing file is interlaced). Role inferred. [binary] Gr2StartClock, Gr2SetMonitor." }
-EXTRA_BYTE_REV3 = { value = 0xa5, grade = "established", doc = "Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role unknown. [binary]" }
+EXTRA_BYTE_REV3 = { value = 0xa5, grade = "established", doc = "Gr2SetMonitor and Gr2AdjGenlock write 0xa5 to data after loading new timing on board revisions below 4; the byte also sits at index 11 of the 17-byte table. Role: the diagnostics' genlock-off command byte (0xa5, README genlock section) [source]; what it does inside the clock is unknown. [binary]" }
 
 [registers.port0]
 offset = 0x6c000
@@ -53,11 +53,12 @@ ro = 0xff
 reset = "unknown"
 grade = "established"
 from = "gr2_init.o Gr2Probe 0x16c"
-doc = "Board revision below 4 only. Bits 3:2 read back inverted as the backend revision (zero fails the probe); bits 1:0 are monitor code bits 2:1. Not read at revision 4 and up. [binary]"
+doc = "Board revision below 4 only. Bits 3:2 read back inverted as the backend revision (zero fails the probe); bits 1:0 are monitor code bits 2:1; bits 5:4 are the option video board revision, inverted. Not read at revision 4 and up. [binary]"
 
 [registers.port2.fields]
 monitor_code_hi = { bits = [1, 0], grade = "established" }
 backend_rev_n = { bits = [3, 2], grade = "established" }
+option_rev_n_rev3 = { bits = [5, 4], grade = "established", doc = "Option video board revision, inverted: 3 on the wires means none fitted and the record byte is 0 (Gr2Probe). [binary]" }
 
 [registers.port3]
 offset = 0x6c00c
@@ -86,3 +87,25 @@ doc = "Pixel clock serial or command port. Board revision below 4: 17 command by
 [registers.data.fields]
 bit = { bits = [0, 0], grade = "established" }
 last = { bits = [1, 1], grade = "established" }
+
+[words.PORT1_WRITE_REV3]
+width = 8
+grade = "inferred"
+doc = "The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit but 6 and 0 is always 0 in shipped software. A separate word because the read side of the same port has other fields."
+[words.PORT1_WRITE_REV3.fields]
+soft_reset = { bits = [7, 7], grade = "inferred", doc = "1 is reset, 0 not in reset. The driver never sets it." }
+vc1_run = { bits = [6, 6], grade = "inferred", doc = "0 holds the VC1 in reset, 1 releases it. The driver writes 0, loads the clock, then 0x40 (0x41 interlaced). The same shape at revision 4 and up (0 then 1) is inferred." }
+backend_absent = { bits = [5, 5], grade = "inferred", doc = "0 means the expanded back end is installed, 1 not installed. The driver always writes 0." }
+video_tx_off = { bits = [4, 4], grade = "inferred", doc = "0 means video transmit active, 1 inactive. The driver always writes 0." }
+shiftreg_sel = { bits = [3, 1], grade = "unknown", doc = "The diagnostics name the field shift-register select; the driver always writes 0 and no shipped code sets it." }
+sgi_monitor_off = { bits = [0, 0], grade = "inferred", doc = "0 means SGI monitor active, 1 inactive [source]. The driver writes 1 exactly for an interlaced timing file (0x41), so an interlaced file declares the SGI-monitor mode off; that it selects a sync mode is inferred." }
+
+[words.PORT1_READ_REV4]
+width = 8
+grade = "established"
+doc = "The port1 read-side fields at board revision 4 and up, which differ from the fields the port entry lists for revisions below 4. [binary] Gr2Probe."
+[words.PORT1_READ_REV4.fields]
+backend_rev = { bits = [1, 0], grade = "established", doc = "Backend revision as read; both set fails the probe." }
+option_rev_n = { bits = [3, 2], grade = "established", doc = "Option video board revision, inverted: 3 on the wires means none fitted, 0 in the board record." }
+depth24 = { bits = [4, 4], grade = "established", doc = "Set means 24-bit colour, clear 8." }
+z_present = { bits = [5, 5], grade = "established", doc = "Set means a Z buffer is fitted." }

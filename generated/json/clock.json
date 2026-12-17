@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b3e09a0b016ebab1b3a5dfb1fed26b91faeec27bfeeb4f2e7372f11212eada22",
+ "input_sha256": "8eb7842a7b294f659871007c7088f3edafbc2b8eb54d3b82c9806c5ad5272c25",
  "schema": "defs-flat/1",
  "source": "devices/clock/registers.toml",
  "profile": "public",
@@ -96,6 +96,14 @@
   {
    "unit": "clock",
    "kind": "field",
+   "name": "port2.option_rev_n_rev3",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
    "name": "port2.backend_rev_n",
    "hi": 3,
    "lo": 2,
@@ -174,6 +182,100 @@
    "hi": 0,
    "lo": 0,
    "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "word",
+   "name": "PORT1_READ_REV4",
+   "width": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_READ_REV4.z_present",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_READ_REV4.depth24",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_READ_REV4.option_rev_n",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_READ_REV4.backend_rev",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "clock",
+   "kind": "word",
+   "name": "PORT1_WRITE_REV3",
+   "width": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_WRITE_REV3.soft_reset",
+   "hi": 7,
+   "lo": 7,
+   "grade": "inferred"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_WRITE_REV3.vc1_run",
+   "hi": 6,
+   "lo": 6,
+   "grade": "inferred"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_WRITE_REV3.backend_absent",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_WRITE_REV3.video_tx_off",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_WRITE_REV3.shiftreg_sel",
+   "hi": 3,
+   "lo": 1,
+   "grade": "unknown"
+  },
+  {
+   "unit": "clock",
+   "kind": "field",
+   "name": "PORT1_WRITE_REV3.sgi_monitor_off",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
   },
   {
    "unit": "clock",
