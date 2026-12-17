@@ -33,7 +33,7 @@ here, so none is given except the constant probe word. Per-register qtest discri
 | Offset | Name | Access seen in IRIX | Grade |
 |---|---|---|---|
 | `+0x6a000` to `+0x6a03c` | attribute jump table (NetBSD: `ATTRJUMP`) | the microcode loader writes 16 words from image offset `0xfc`, reads them back | established as a 16-word table (`Gr2DownloadHQ2`). Meaning inferred from NetBSD's name. |
-| `+0x6a040` | status (ide: "HQ2 version register"; NetBSD: `VERSION`) | read in `Gr2FIFOHandler` (`gr2.o` `0x2a0`), `Gr2FIFOPollLowater` (`0x158`), `Gr2FIFOTimeoutCallback` (`0x1f8`), `_Gr2UcodeReady`, the DMA triggers and `Gr2SetMonitor`. Decoded in full by the diagnostic program (`gr2_rdHQ2reg`): bit 0 finish flag 3, bit 1 finish flag 2, bit 2 finish flag 1, bits 4:3 DMA sync source, bit 5 FIFO overflow, bits 12:6 FIFO count, bit 13 FIFO low water, bits 15:14 zero, bits 19:16 `ge_ctr`, bits 22:20 `ge_ptr`, bits 31:23 HQ2 version. | established [binary] for the field names and boundaries; the roles of `ge_ctr`, `ge_ptr` and low water are unknown. Question 1 of the old list is settled: the version is bits 31:23, as the PROMs and NetBSD read it. |
+| `+0x6a040` | status (ide: "HQ2 version register"; NetBSD: `VERSION`) | read in `Gr2FIFOHandler` (`gr2.o` `0x2a0`), `Gr2FIFOPollLowater` (`0x158`), `Gr2FIFOTimeoutCallback` (`0x1f8`), `_Gr2UcodeReady`, the DMA triggers and `Gr2SetMonitor`. Decoded in full by the diagnostic program (`gr2_rdHQ2reg`): bit 0 finish flag 3, bit 1 finish flag 2, bit 2 finish flag 1, bits 4:3 DMA sync source, bit 5 FIFO overflow, bits 12:6 FIFO count, bit 13 FIFO low water, bits 15:14 zero, bits 19:16 `ge_ctr`, bits 22:20 `ge_ptr`, bits 31:23 HQ2 version. | established [binary] for the field names and boundaries; the roles of `ge_ctr`, `ge_ptr` and low water are unknown. The diagnostic prints bits 31:23 as the HQ2 version, so the field is nine bits wide; both PROMs store a byte of `word >> 23`, that is bits 30:23, and NetBSD's mask `0xff000000` with shift 23 selects bits 31:24, a different field that nothing else supports. For the value every Indigo shows (0) all three agree. Whether bit 31 belongs to the version is **unknown** (a board that reports a version of 256 or more, or the HQ2 data sheet, would settle it). |
 | `+0x6a044` | `NUMGE` | write: GE count (from `_Gr2ProbeGEs`), or count with bit 4 set when it is 8 (`_Gr2HQ2RegInit` `0xb70`). The diagnostic program reads it back and compares ("HQ2: Wrong NUMGE") | established |
 | `+0x6a048` | `FIN1` (ide: Finish Flag 1) | write 0 by the diagnostic program, the 4.0.5G PROM and the R3000 Indigo PROM before a pixel DMA; clears status bit 2 | established [binary] |
 | `+0x6a04c` | `FIN2` (ide: Finish Flag 2) | write 0 before every context switch, microcode start and DMA command; clears status bit 1 | established [binary] |
@@ -50,7 +50,7 @@ here, so none is given except the constant probe word. Per-register qtest discri
 | `+0x6a078` | `UNSTALL` | `Gr2TpSetup` writes 0 after the microcode loads | established that a 0 is written; the name's meaning is NetBSD's |
 | `+0x6a07c` | probe word (`MYSTERY`) | read in `Gr2Probe` after `badaddr`; must equal `0xdeadbeef` | established (also the PROM probe, via the chips gio page) |
 | `+0x6a080` | `REFRESH` | write `16` | established value; NetBSD's name. Inferred role: the refresh interval of the GE7 microcode DRAM that HQ2 drives (GR4 board schematic sheets 7, 9, 10, [vendor-derived]; [host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)); `registers.toml` still says effect unknown |
-| `+0x6a100` | `FIN3` (NetBSD) | not touched by any shipped program | unknown |
+| `+0x6a100` | `FIN3` (NetBSD) | not touched by any shipped program, and not used by NetBSD's driver either; the third finish flag's write port in every shipped program is `+0x6b000` below, so this is a different address, not a second name for it. Whether it aliases the port or is an error in NetBSD's header is unknown | unknown; a write to it followed by a read of status bit 0 on a board would settle it |
 | `+0x6b000` | Finish Flag 3 write port (ide) | write 0 to clear status bit 0 before a command; `Gr2PcxSwap` restores the saved bit of the incoming context here; the X server clears it before image reads and writes | established [binary] |
 
 The roles of NetBSD's `FIN1`, `FIN2`, `DMASYNC` and `GEDMA` offsets, listed as untouched in the first pass, are settled by the kernel DMA and context
@@ -109,6 +109,10 @@ name and meaning; these rows say which routine reaches it, with what value and w
 | `+0xc10` | word read | The word count of state buffer 0; `Gr2PcxSwap` reallocates the node's buffer when it grows (`0xf58`). | `gr2.o` | established for the read, inferred for the count meaning |
 | `+0x1fffc` | word write | The microcode-ready word. `Gr2Download` stores 0 when the image is rejected or loading fails (`0x1b18`, `0x1b5c`, `0x1bdc`); `Gr2TpSetup` stores 1 once the console image pair is loaded (`gr2_tpucode.o` `0x19c`) and 0 if loading fails (`0x1b4`, `0x1d4`); `Gr2Start` stores 2 after the engines are started (`0x1970`). | `gr2.o` | established for the stores, inferred for the ready role |
 
+## Microcode image format
+
+`hq2.bin` and the console image embedded in the 4.0.5D PROM share the GE7 image's header and record layout ([the GE7 page](../ge7/README.md#microcode-image-format)), with a four-byte data field in place of twenty (the half-word at `0xf8` reads 4, so each record is 10 bytes). Established [binary] from `Gr2DownloadHQ2` and the header of `hq2.bin`: the magic is `0x965e` (the loader returns 0 when the first half-word differs); the u32 at `0x0c` is the offset of the record table (`0x8cc`); a record is a u16 microstore address, a u16 that the loader ignores (1 in every record), a 32-bit word as two half-words (high first) and a checksum half-word the loader ignores; a table ends at an address of `0xffff`. The loader writes each record's word to `+0x60000 + 4 * address`, reads every word back and counts mismatches. Before the records it copies the 16 words at image offset `0xfc` to the attribute jump table at `+0x6a000`. The record checksum is the same sum as the GE7 image's, [Image record checksum](../ge7/README.md#algorithms).
+
 ## What would settle the unknowns
 
 HQ2 reset values: none stated by the PROM, the kernel or the diagnostic program (which only writes and reads back). The sequencer ISA, the
@@ -125,14 +129,13 @@ this page:
   accesses, and the probe word: CONFIRMED.
 - GE7 probe: the count is the highest responding slot plus one, not the first failing slot (WRONG, fixed above).
 - `+0x6a064` read-back mask: `0x03dfffff` (WRONG, fixed above).
-- `+0x6a040`: IRIX also tests bits 1 and 0; no IRIX read looks at bits 31:24, so NetBSD's version byte is unconfirmed (see question 1).
+- `+0x6a040`: IRIX also tests bits 1 and 0; no IRIX read looks at bits 31:24, so NetBSD's version byte is a different field from the diagnostic's bits 31:23 (see the status row above).
   The `+0x6a06c` upper-half revision remains inferred.
 - A qtest that sets up slots 1 and 3 but not 2 would discriminate the probe-count rule (the count would be 4).
 
 ## Review update (host contract, 2026-11-23)
 
-- Question 1 of the survey list (is the top byte of `+0x6a040` an HQ2 version) is settled: yes, bits 31:23, named "HQ2 version" by the diagnostic program,
-  stored by both PROMs and NetBSD; the kernel's `+0x6a06c` upper half is a register the diagnostic program calls unreadable.
+- The top of `+0x6a040` is an HQ2 version: bits 31:23, named "HQ2 version" by the diagnostic program and stored (as bits 30:23) by both PROMs; the kernel's `+0x6a06c` upper half is a register the diagnostic program calls unreadable.
 - The status bits the kernel tests besides the FIFO count and overflow are finish flags 2 and 3 (bit 1 and bit 0), not error bits.
 - `+0x6b000` is the write port of the third finish flag; the HQ2 register page therefore extends over two 4 KiB pages (`+0x6a000`, `+0x6b000`) as NetBSD's
   `+0x6b004` upper bound suggests.
@@ -173,7 +176,7 @@ The kernel's and PROM library's `FIFO_EMPTY_TIMEOUT` differ (255 against 10); bo
 
 - **FIFO line.** The board drives GIO interrupt 0 (INT2 local-0 bit 0), a level that follows the FIFO fill count against `FIFO_FULL`. Established [binary] for the registration and for the polling; the rule "asserted while count is at or above `FIFO_FULL`" is **inferred**, and whether the hardware compare is greater-than or greater-or-equal is **unknown**: both `count + 1` raises in the kernel handler and the diagnostic text suit either. Would be settled by writing `FIFO_FULL` = N, queueing N words with nothing consuming them and reading the line (a board only; nothing shipped does it, and a qtest pins only the model's choice). The model uses greater-or-equal. Detail: [host contract section 1](../../platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears).
 - **The kernel handler** (`Gr2FIFOHandler`) masks INT2 local-0 bit 0 on entry, checks overflow (status bit 5), and either returns or raises `FIFO_FULL` to the count plus one (clamped 40 to 63). It never writes a clear register: the line drops when the count falls below the threshold or the threshold is raised.
-- **`INTR` (`+0x6a074`)** is a host-cleared interrupt bit named by the diagnostic ("Intr bit (cleared by host)"). No driver touches it, and which line it drives is unknown; would be settled by decoding the HQ2 microcode op that sets it, or by the diagnostic's write menu run on a board.
+- **`INTR` (`+0x6a074`)** is a host-cleared interrupt bit named by the diagnostic ("Intr bit (cleared by host)"). No driver touches it, and which line it drives is unknown. The HQ2 op that sets it is not identified: the ops beyond the console set are only partly decoded, and the `0x80` control words that select status bits have unknown bit meanings ([HQ2 words beyond the console set](../../platforms/express/microcode.md#hq2-words-beyond-the-console-set)), so no op can be tied to INTR from the code. Would be settled by the diagnostic's write menu run on a board, or the HQ2 data sheet. Whether either FIFO timeout raises the line is likewise unknown.
 - **Timeouts.** `FIFO_FULL_TIMEOUT` and `FIFO_EMPTY_TIMEOUT` are never read back. Whether a timeout raises the line is unknown. The kernel's "FIFO TIMEOUT" messages come from a software timer (`Gr2FIFOTimeoutCallback`), not from a status bit.
 - **Other lines.** Vertical retrace is GIO line 2 and belongs to the VC1 ([retrace interrupt](../vc1-express/README.md#retrace-interrupt)); the MC graphics DMA done interrupt is the MC's. No other board interrupt is used by shipped software ([host contract section 5](../../platforms/express/host-contract.md#5-board-outputs-to-int2)).
 
@@ -199,7 +202,7 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 - **Microcode load:** attribute jump table, then microstore words (each written then read back); for the GE7: shared-RAM constants, a zero fill of the whole GE7 microstore, then per record the address register, the four window words and last `+0x6a064`; finally `GEPC` = 0 then `UNSTALL` = 0 to run ([bring-up](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order)).
 - **Before any DMA:** `DMASYNC` = 2 and the finish flag cleared, then the command, then the MC start.
 - **Delays the drivers insert:** 10 us low pulse on the graphics reset; a 9 us delay after the console `INIT` token; 1 us poll steps for flags. The PROM gives the pixel-DMA flag 20 polls of 1 ms. No source gives a minimum time between two register writes.
-- **Drain rate:** unknown. Nothing shipped or published gives HQ2 cycles per FIFO word; the Elan technical report gives clock rates only (HQ2 up to 33 MHz, each GE7 32 MFLOPS, RE3 50 MHz). The GE7 routine behind a token runs for hundreds to thousands of microwords, so the engines pace the drain. A model's drain rate is an approximation. Would be settled by cycle counts of the GE7 routines behind the common tokens (stepping them gives a floor) plus the HQ2 front end's own pacing, which needs the HQ2 instruction set.
+- **Drain rate:** unknown. Nothing shipped or published gives HQ2 cycles per FIFO word; the Elan technical report gives clock rates only (HQ2 up to 33 MHz, each GE7 32 MFLOPS, RE3 50 MHz). The GE7 routine behind a token runs for hundreds to thousands of microwords for the GL tokens, and for the console tokens the straight-line lengths are INIT 41, COLOR 7, PNT2I 11, RECTI2D 20, LINE2I 18, CMOV2I 8 and DRAWCHAR 86 microwords (word counts of the PROM image, [console tokens](../../platforms/express/microcode.md#the-console-tokens); **inferred** as a floor, since branches add words). So the engines pace the drain. How long one microword or one HQ2 word takes is **unknown**: the Elan report gives clock rates only, and neither the HQ2 front end's own pacing nor the microword time is stated anywhere held. A model's drain rate is an approximation. Would be settled by the HQ2 and GE7 data sheets or a timed run on a board.
 - **GIO write stall:** a GIO32 slave that holds a write for more than 25 microseconds ends in an arbiter bus error ([GIO specification](../../platforms/express/host-contract.md#the-fifo-rules-a-driver-has-to-obey)): the HQ2 may stall a write for at most that long.
 
 ## Revision differences
@@ -249,7 +252,7 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | [DMA](#dma) and [Byte order](#byte-order): the HQ2 carries pixel and context words unchanged, byte 0 in the most significant byte (inferred); the pixel arithmetic is in the [GE7](../ge7/README.md#pixel-formats-and-arithmetic) and [RE3](../re3/README.md#pixel-formats-and-arithmetic) pages |
-| algorithms | [Image record checksum](../ge7/README.md#microcode-image-format) |
+| algorithms | [Image record checksum](../ge7/README.md#algorithms) and [Microcode image format](#microcode-image-format) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
