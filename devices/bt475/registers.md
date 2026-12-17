@@ -1,11 +1,11 @@
 <!-- generated from devices/bt475/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d6b8e6fa28126630f8c695b0887a0ada76c014270f8f8870c95a8f02fc7ed23d -->
+<!-- input sha256 c69aca56d2ab12d6042e6586ff2fc4c6c949ef0db7824df179dbce401f4bd249 -->
 
 # Brooktree Bt475 and Bt477 RAMDAC: datasheet port map only, no Express use found
 
-The Bt475 and Bt477 triple RAMDACs are described in the published datasheet held in the repository but no shipped Indigo or Express binary reads or writes one, and none of the Express schematics held names one. This page records only the datasheet's control-input truth table so that a later finding can be graded against it; it is not a statement that any Express board carries the part. Grades: established means stated by the published datasheet as a fact about the part; whether the part is on an Express board is unknown. Prose in devices/bt475/README.md.
+The Bt475 and Bt477 triple RAMDACs are described in the published datasheet held in the repository but no shipped Indigo or Express binary reads or writes one, and none of the Indy schematics held (an Elan board and an XZ video board) names one. This page records only the datasheet's control-input truth table so that a later finding can be graded against it; it is not a statement that any Express board carries the part. Grades: established means stated by the published datasheet as a fact about the part; whether the part is on an Express board is unknown. Prose in devices/bt475/README.md.
 
 Unit `bt475`, macro prefix `BT475`.
 Default source: Brooktree Bt475/Bt477 datasheet (docs/Brooktree_Bt475_477.pdf), Table 1.

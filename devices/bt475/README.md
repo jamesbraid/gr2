@@ -8,7 +8,7 @@ documented in the newport repository's `devices/bt479`. A photograph of one Expr
 Also searched as: Bt475, Bt477, BT475, BT477, Brooktree RAMDAC, PS/2 power-down RAMDAC, triple DAC, Bt471-compatible, Bt479 (NetBSD's name for the
 triple DAC at `+0x6c060` and `+0x6c080`; the Bt479 itself is a different part, see the newport repository).
 
-Labels: **established**, **inferred**, **unknown**. **[public]** is the datasheet. Nothing was read on a board.
+Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph). **[public]** is the datasheet; **[vendor-derived]** is a schematic of another board. Nothing was read on a board.
 
 ## Is it on an Express board
 
@@ -69,7 +69,7 @@ Datasheet [public]: Bt475 (six-bit DAC, 18-bit palette) against Bt477 (eight-bit
 ## Pixel formats and arithmetic
 
 Datasheet [public], established. The pixel is an eight-bit index P7:0 ANDed with the pixel read mask, plus four overlay bits; overlay value 0 uses the palette and 1 to 15 an overlay colour. Palette entries are 18 or 24 bits. The
-blanking pedestal is 0 or 7.5 IRE (command bit and SETUP pin ANDed), sync can be added to green only or to any of the three outputs by three command bits, and output levels follow RS-343A or the Personal System/2 level set (Tables 4 to 6).
+blanking pedestal is 0 or 7.5 IRE (the datasheet's pin description says the SETUP pin is ANDed with the command bit; the command register description says the bit is ANDed with the 475/471 pin and that the SETUP pin is disabled while the register operates, which [registers.toml](registers.toml) follows), sync can be added to green only or to any of the three outputs by three command bits, and output levels follow RS-343A or the Personal System/2 level set (Tables 4 to 6).
 
 ## Errata and driver workarounds
 

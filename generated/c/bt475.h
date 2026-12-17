@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d6b8e6fa28126630f8c695b0887a0ada76c014270f8f8870c95a8f02fc7ed23d */
+/* input sha256 c69aca56d2ab12d6042e6586ff2fc4c6c949ef0db7824df179dbce401f4bd249 */
 /* Brooktree Bt475 and Bt477 RAMDAC: datasheet port map only, no Express use
  * found */
 #ifndef BT475_GEN_H
