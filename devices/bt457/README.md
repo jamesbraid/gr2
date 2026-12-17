@@ -49,12 +49,15 @@ passes the first, second and third table of a ramp to the first, second and thir
 | `+0x6c0a0` | byte write | Address register of the red chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1044, 0x1074`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1058`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
 | `+0x6c0a4` | byte write | Palette RAM of the red chip. `Gr2SetGammaRamp` stores the caller's 256-byte red table here, one byte per entry with the address left to advance by itself (`0x1070`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
 | `+0x6c0a8` | byte write | Control registers of the red chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1048`) and `0xff` to show it (`0x1078`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+| `+0x6c0ac` | byte write | Overlay colours of the red chip. `_Gr2DacInit` stores 0 to the address register, then 0, 1, 2, 3 here (init step 6); nothing else writes it. | `gr2_init.o` | established |
 | `+0x6c0c0` | byte write | Address register of the green chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x104c, 0x107c`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x105c`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
 | `+0x6c0c4` | byte write | Palette RAM of the green chip. `Gr2SetGammaRamp` stores the caller's 256-byte green table here, one byte per entry with the address left to advance by itself (`0x1084`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
 | `+0x6c0c8` | byte write | Control registers of the green chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1050`) and `0xff` to show it (`0x1080`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+| `+0x6c0cc` | byte write | Overlay colours of the green chip, same use as the red chip's. | `gr2_init.o` | established |
 | `+0x6c0e0` | byte write | Address register of the blue chip. `Gr2BlankScreen` (`gr2_init.o`) stores 4 here to select the read-mask register before it blanks or unblanks (`0x1054, 0x1084`); `Gr2SetGammaRamp` (`gr2_retrace.o`) stores 0 here to rewind the palette address before it loads 256 entries (`0x1060`); `_Gr2DacInit` stores 4, 5, 6, 7 and 0 here in turn. | `gr2_init.o`, `gr2_retrace.o` | established |
 | `+0x6c0e4` | byte write | Palette RAM of the blue chip. `Gr2SetGammaRamp` stores the caller's 256-byte blue table here, one byte per entry with the address left to advance by itself (`0x1098`); `_Gr2DacInit` stores the identity ramp 0 to 255 the same way. | `gr2_retrace.o`, `gr2_init.o` | established |
 | `+0x6c0e8` | byte write | Control registers of the blue chip, selected by the address register. `Gr2BlankScreen` stores 0 after address 4 to blank the screen (`0x1058`) and `0xff` to show it (`0x108c`); `_Gr2DacInit` stores `0xc1` after address 6 for the command register. | `gr2_init.o` | established |
+| `+0x6c0ec` | byte write | Overlay colours of the blue chip, same use as the red chip's. | `gr2_init.o` | established |
 
 ## Initialisation (`_Gr2DacInit`, established)
 
@@ -119,6 +122,8 @@ command registers, four-bit patterns to the test register, and to each palette a
 through all 256 values. For the control port the full test tries every address 0 to 255, and expects the byte just written to read back at each of them, with nine addresses left out
 (7, 8, 9, `0x6b` to `0x6d`, `0xcf` to `0xd1`; no reason is given). The datasheet says such an address returns undefined data, so that expectation, not the datasheet, is what a model passes if it echoes the last write.
 Whether a real chip echoes it: unknown, settled only by reading a board; whether any board passed the full test is not recorded.
+
+**Palette and overlay reads.** Datasheet [public], established as facts about the part: in normal mode a read of the palette port or the overlay port returns the entry the address register names and then advances the address, wrapping 255 to 0 for the palette and stepping past overlay 3 to 4; reads of the control port do not advance it. No shipped Express code reads the palette or overlay ports (every access in the table above is a store), so no software expectation exists beyond the diagnostics' read-back compares, which expect the value last written.
 
 ## Timing and ordering
 
