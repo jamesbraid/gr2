@@ -16,3 +16,17 @@ SEL_OVERLAY_WRITE = { value = 4, grade = "established", doc = "100: address regi
 SEL_OVERLAY_DATA = { value = 5, grade = "established", doc = "101: overlay colour data. [public]" }
 SEL_COMMAND = { value = 6, grade = "established", doc = "110: command register. [public]" }
 SEL_OVERLAY_READ = { value = 7, grade = "established", doc = "111: address register, overlay read mode. [public]" }
+
+[words.COMMAND]
+width = 8
+grade = "established"
+doc = "Command register (select 110), from the datasheet; operational only while the 475/471 (477/471) pin is high. Not initialised at power-up; the two reserved bits must be written 0 (bit 7) and 1 (bit 6)."
+[words.COMMAND.fields]
+sleep = { bits = [0, 0], grade = "established", doc = "[public] 1 turns the DACs and RAM power off; the RAM keeps its data and stays accessible while the pixel clock runs. About one second to valid video after clearing it." }
+eight_bit = { bits = [1, 1], grade = "established", doc = "[public] Bt477: 1 selects 8-bit, 0 6-bit MPU colour data. Bt475: must be 0." }
+red_sync = { bits = [2, 2], grade = "established", doc = "[public] 1 puts sync on the red output." }
+green_sync = { bits = [3, 3], grade = "established", doc = "[public] 1 puts sync on the green output." }
+blue_sync = { bits = [4, 4], grade = "established", doc = "[public] 1 puts sync on the blue output." }
+setup = { bits = [5, 5], grade = "established", doc = "[public] 1 selects the 7.5 IRE blanking pedestal, 0 selects 0 IRE; ANDed with the 475/471 (477/471) pin, and the SETUP pin is disabled while this register is operating." }
+reserved_one = { bits = [6, 6], grade = "established", doc = "[public] Reserved; write 1." }
+reserved_zero = { bits = [7, 7], grade = "established", doc = "[public] Reserved; write 0." }

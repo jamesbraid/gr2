@@ -36,6 +36,10 @@ extra "control registers" selection (110), and with its 479/471 pin low it acts 
   behaves as a Bt471: six-bit data on D5:0, command register disabled; with it high the command register is available. In six-bit mode D7:6 read as zero.
 - The Bt457's scheme is different (two selects C1 and C0 plus an in-chip control register address, one byte per colour chip): do not substitute one for the other.
 
+## Command register
+
+Datasheet [public], established ([registers.toml](registers.toml), `COMMAND`). Bit 0 SLEEP, bit 1 six or eight bit select (Bt477 only; the Bt475 must write 0), bits 2, 3 and 4 sync on red, green and blue, bit 5 SETUP (7.5 IRE pedestal), bit 6 reserved and written 1, bit 7 reserved and written 0. The register only operates while the 475/471 pin is high. The MPU may read or write it at any time; the datasheet gives no reset value and no read value for the reserved bits.
+
 ## Reset values
 
 The datasheet says the command register is not initialised at power-up (so the SLEEP bit must be written) and the pixel read mask must be initialised by the user; the palette contents are not specified. A model of the part should give no reset values.

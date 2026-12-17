@@ -1,13 +1,13 @@
 """generated from devices/bt475/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 e092e289cdf7071aaa43ac066a8157c9ebaf1861cc18de50147bf970a5c6e882
+input sha256 d6b8e6fa28126630f8c695b0887a0ada76c014270f8f8870c95a8f02fc7ed23d
 Brooktree Bt475 and Bt477 RAMDAC: datasheet port map only, no Express use found"""
 
 UNIT = 'bt475'
 REGISTERS = {}
-WORDS = {}
-FIELDS = {}
+WORDS = {'COMMAND': {'width': 8, 'grade': 'established'}}
+FIELDS = {'COMMAND': {'reserved_zero': (7, 7), 'reserved_one': (6, 6), 'setup': (5, 5), 'blue_sync': (4, 4), 'green_sync': (3, 3), 'red_sync': (2, 2), 'eight_bit': (1, 1), 'sleep': (0, 0)}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {'SEL_ADDR_READ': {'value': 3, 'count': 1, 'stride': 1}, 'SEL_ADDR_WRITE': {'value': 0, 'count': 1, 'stride': 1}, 'SEL_COMMAND': {'value': 6, 'count': 1, 'stride': 1}, 'SEL_OVERLAY_DATA': {'value': 5, 'count': 1, 'stride': 1}, 'SEL_OVERLAY_READ': {'value': 7, 'count': 1, 'stride': 1}, 'SEL_OVERLAY_WRITE': {'value': 4, 'count': 1, 'stride': 1}, 'SEL_PALETTE': {'value': 1, 'count': 1, 'stride': 1}, 'SEL_READ_MASK': {'value': 2, 'count': 1, 'stride': 1}}
