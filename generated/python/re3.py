@@ -1,13 +1,13 @@
 """generated from devices/re3/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 e559fb7a2c82246cdc738e1fe92d4bcc43e2ea7556f489b4fc11622933bb8317
+input sha256 e6d8d442964e340bf1422990663c1f45d480391d3f9a6e48ffc779c73c026152
 RE3 raster engine: host-visible register banks"""
 
 UNIT = 're3'
-REGISTERS = {'bank_27bit': {'offset': 442880, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'unknown'}, 'bank_24bit': {'offset': 443008, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'unknown'}, 'bank_32bit': {'offset': 443904, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'unknown'}}
+REGISTERS = {'revision_word': {'offset': 131040, 'access': 'r', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'bank_27bit': {'offset': 442880, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'unknown'}, 'bank_24bit': {'offset': 443008, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'unknown'}, 'bank_32bit': {'offset': 443904, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'unknown'}}
 WORDS = {}
-FIELDS = {'bank_27bit': {}, 'bank_24bit': {}, 'bank_32bit': {}}
+FIELDS = {'revision_word': {'upper': (7, 4), 'revision': (3, 0)}, 'bank_27bit': {}, 'bank_24bit': {}, 'bank_32bit': {}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {}

@@ -1,11 +1,40 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "e559fb7a2c82246cdc738e1fe92d4bcc43e2ea7556f489b4fc11622933bb8317",
+ "input_sha256": "e6d8d442964e340bf1422990663c1f45d480391d3f9a6e48ffc779c73c026152",
  "schema": "defs-flat/1",
  "source": "devices/re3/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "re3",
+   "kind": "register",
+   "name": "revision_word",
+   "offset": 131040,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "re3",
+   "kind": "field",
+   "name": "revision_word.upper",
+   "hi": 7,
+   "lo": 4,
+   "grade": "unknown"
+  },
+  {
+   "unit": "re3",
+   "kind": "field",
+   "name": "revision_word.revision",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
   {
    "unit": "re3",
    "kind": "register",

@@ -1,7 +1,7 @@
 <!-- generated from devices/re3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e559fb7a2c82246cdc738e1fe92d4bcc43e2ea7556f489b4fc11622933bb8317 -->
+<!-- input sha256 e6d8d442964e340bf1422990663c1f45d480391d3f9a6e48ffc779c73c026152 -->
 
 # RE3 raster engine: host-visible register banks
 
@@ -16,9 +16,19 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
+| `revision_word` | 0x1ffe0 | r | 32 |  |  | unknown | established |  |
 | `bank_27bit` | 0x6c200 | rw | 32 |  |  | unknown | unknown | NetBSD sgimips public driver memory map comment |
 | `bank_24bit` | 0x6c280 | rw | 32 |  |  | unknown | unknown | NetBSD sgimips public driver memory map comment |
 | `bank_32bit` | 0x6c600 | rw | 32 |  |  | unknown | unknown | NetBSD sgimips public driver memory map comment |
+
+### Register `revision_word`
+
+Not an RE3 register: a word of the GE7 shared RAM (the geometry page's shared_ram) that the full microcode writes with the RE3 revision, listed here because the revision is the RE3's. The host reads the low byte and copies it to the board record. [binary] Gr2Start, just before it stores 2 to the ready word, and gr2_earlyinit when the ready word already reads 1. gfxinfo decodes the low nibble 1 to 4 as RE3 revisions A to D, 5 as RE3.1 rev A, anything else unknown. The word is the microcode's output, so a model must have the microcode loaded (or return the revision itself) before the host reads it. Reset value unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:4 | `upper` | unknown |  |  | Not decoded by gfxinfo; nothing shipped reads them separately. |
+| 3:0 | `revision` | established |  |  |  |
 
 ### Register `bank_27bit`
 
