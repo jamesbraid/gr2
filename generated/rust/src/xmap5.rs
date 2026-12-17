@@ -1,7 +1,7 @@
 // @generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 98b64b0d4a5bd519bbd23d5e5f00df599845b7888c62ba03e27921c07b97fc1d
+// input sha256 8b243bcb30babfc489b833c1fcc7413f04057b1b5f7dfd3aa15fe75b1ed4bdc7
 // XMAP5 multimode colour mapper (five per Express board)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -17,7 +17,7 @@ pub mod mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4;
 }
-/// Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry an (established)
+/// Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry, a (established)
 pub mod clut {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x8;

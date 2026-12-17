@@ -56,12 +56,13 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "gr2_init.o _Gr2XMAPInit2 and 3, gr2_tport.o Gr2TpMapcolor; PROM 0xbfc2cce8"
-doc = "Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry and the address then advances to the next entry (the init clear writes 7936 entries from address 256 without resetting the address). [binary] Writes while the status busy bit is set are avoided by the callers. The diagnostic reads an entry back as three consecutive byte reads and expects the bytes it wrote, so the port is readable with the same advance ([source] diagnostic XMAP test; inferred for hardware). A qtest can discriminate: set address 4096, write three bytes, set address 4096 again, write three more and check entry 4097 was not touched."
+doc = "Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry, and so does one 32-bit store from the X server (red, green, blue, then the next entry's red; see the README), and the address then advances to the next entry (the init clear writes 7936 entries from address 256 without resetting the address). [binary] Writes while the status busy bit is set are avoided by the callers. The diagnostic reads an entry back as three consecutive byte reads and expects the bytes it wrote, so the port is readable with the same advance ([source] diagnostic XMAP test; inferred for hardware). A qtest can discriminate: set address 4096, write three bytes, set address 4096 again, write three more and check entry 4097 was not touched."
 
 [registers.crc]
 offset = 0x0c
-access = "rw"
+access = "r"
 width = 8
+ro = 0xff
 reset = "unknown"
 grade = "unknown"
 from = "no shipped code in the driver or PROM touches it; [public] NetBSD names it XMAP5_CRC"
@@ -87,8 +88,9 @@ doc = "High address byte (five bits used for the colour table). Same rules as ad
 
 [registers.bytecount]
 offset = 0x18
-access = "rw"
+access = "r"
 width = 8
+ro = 0xff
 reset = "unknown"
 grade = "unknown"
 from = "no shipped code touches it; NetBSD names it XMAP5_BYTECOUNT [public]"

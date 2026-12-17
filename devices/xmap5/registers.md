@@ -1,7 +1,7 @@
 <!-- generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 98b64b0d4a5bd519bbd23d5e5f00df599845b7888c62ba03e27921c07b97fc1d -->
+<!-- input sha256 8b243bcb30babfc489b833c1fcc7413f04057b1b5f7dfd3aa15fe75b1ed4bdc7 -->
 
 # XMAP5 multimode colour mapper (five per Express board)
 
@@ -18,10 +18,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `misc` | 0x0 | rw | 8 |  |  | unknown | inferred |  |
 | `mode` | 0x4 | rw | 32 |  |  | unknown | established |  |
 | `clut` | 0x8 | rw | 8 |  |  | unknown | established |  |
-| `crc` | 0xc | rw | 8 |  |  | unknown | unknown |  |
+| `crc` | 0xc | r | 8 |  |  | unknown | unknown |  |
 | `addrlo` | 0x10 | rw | 8 |  |  | unknown | established |  |
 | `addrhi` | 0x14 | rw | 8 |  |  | unknown | established |  |
-| `bytecount` | 0x18 | rw | 8 |  |  | unknown | unknown |  |
+| `bytecount` | 0x18 | r | 8 |  |  | unknown | unknown |  |
 | `fifostatus` | 0x1c | r | 8 |  |  | unknown | established |  |
 
 ### Register `misc`
@@ -34,7 +34,7 @@ Mode table port. The target entry is chosen by addrlo (byte address 4 * display 
 
 ### Register `clut`
 
-Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry and the address then advances to the next entry (the init clear writes 7936 entries from address 256 without resetting the address). [binary] Writes while the status busy bit is set are avoided by the callers. The diagnostic reads an entry back as three consecutive byte reads and expects the bytes it wrote, so the port is readable with the same advance ([source] diagnostic XMAP test; inferred for hardware). A qtest can discriminate: set address 4096, write three bytes, set address 4096 again, write three more and check entry 4097 was not touched.
+Colour table data port. Entry n is selected by addrhi = (n >> 8) & 0x1f and addrlo = n & 0xff; three byte writes (red, green, blue) store one entry, and so does one 32-bit store from the X server (red, green, blue, then the next entry's red; see the README), and the address then advances to the next entry (the init clear writes 7936 entries from address 256 without resetting the address). [binary] Writes while the status busy bit is set are avoided by the callers. The diagnostic reads an entry back as three consecutive byte reads and expects the bytes it wrote, so the port is readable with the same advance ([source] diagnostic XMAP test; inferred for hardware). A qtest can discriminate: set address 4096, write three bytes, set address 4096 again, write three more and check entry 4097 was not touched.
 
 ### Register `crc`
 
