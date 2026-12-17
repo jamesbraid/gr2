@@ -20,13 +20,13 @@ in our words). Offsets are from the graphics window base. Nothing was read on a 
 output monitor, run-length encoded windowing tables, and the cursor"; section 4.4.1: a 32 by 32, three-colour cursor glyph, a
 window display ID per pixel in a run-length table, up to 32 window styles, and these monitor types: 72, 60 and 30 Hz at 1280 by
 1024; 72, 60 and 30 Hz at 1024 by 768; NTSC and PAL unencoded; 120 Hz stereo at both sizes. Same chip as the Entry board's
-`L1A6654 VC1` (newport page). VC1 revision: [binary] addrhi 0, addrlo 5, read `testreg`, keep bits 2:0 (`Gr2ProbeVC1`,
+`L1A6654 VC1` (newport page). VC1 revision: [binary] addrhi 0, addrlo 5, read `testreg` (`+0x6c04c`), keep bits 2:0 (`Gr2ProbeVC1`,
 `gr2_init.o` `0x148`; PROM `0xbfc0ed2c`). Unlike LG1 the driver stores the raw value (no subtract one). What a part returns: unknown.
 
 ## Ports (established)
 
 Seven ports on a 4-byte stride from `+0x6c040`: `command` (half-word), `xmapmode` (not touched by the kernel or PROM; the standalone diagnostics use it, see [`xmapmode`](#xmapmode-is-the-display-id-mode-register-file)), `sram` (half-word),
-`testreg` (byte, read-only), `addrlo`, `addrhi`, `sysctl` (bytes). `command` and `sram` auto-advance the 16-bit address pair by 2 per
+`testreg` (byte, `+0x6c04c`; read-only except at address 3, [internal registers](#internal-registers)), `addrlo`, `addrhi`, `sysctl` (bytes). `command` and `sram` auto-advance the 16-bit address pair by 2 per
 half-word (inferred from sequences: `Gr2LoadVC1SRAM` sets the pair once and streams up to 1024 half-words; the cursor x then y
 writes land at 0x22 then 0x24 with one address set). `addrlo`, `addrhi` and `sysctl` read back what was written (the retrace
 shadow reads all three, `Gr2FillVc1Shadow`). The pair addresses either an internal register (small numbers, through `command`) or the
@@ -45,6 +45,7 @@ register go through `addrhi:addrlo` then `command`; SRAM goes through the same p
 |---|---|---|---|---|
 | `+0x6c040` | half-word write | The value of the internal register the address pair names. `_Gr2RegisterInit` sets register `0x26` to 0 (`0x854`), register 0 to `0x800` or `0x900` by width (`0xa00`, `0xa08`), `0x14` to 0 (`0xa30`), `0x40` to `0xb00` (`0xa3c`), `0x42` to `0xb00` plus twice the height (`0xa40`), `0x44` to `0xff04` (`0xa48`) and `0x60` to 0 (`0xa58`); `initGr2Cursor` sets `0x20` to `0xa00` and `0x22`, `0x24`, `0x26` to 0 (`0xb5c` to `0xb6c`; the cursor y rule that `Gr2PositionCursor` applies later is in gr2 commits `10ff2ae` and `5c80099`); `Gr2SetMonitor` rewrites registers 0, `0x14` (`0x2000` for an interlaced file, else 0), `0x40` and `0x44` for the new mode (`0x2b0c`, `0x2b34`, `0x2b44`, `0x2bd0`, `0x2cf8`, `0x2d0c`, `0x2c44`, `0x2eb8`). Register `0x44` holds `(w / 5) << 8 \| (w % 5)` for a width `w` below 1280 and `(w - 1) / 5` the same way for exactly 1280, which gives `0xff04`. | `gr2_init.o`, `gr2.o` | established for the values, inferred for what each register means |
 | `+0x6c048` | half-word write and read | The SRAM data port. `Gr2LoadVC1SRAM` streams a timing image to it, one half-word per store, after setting the pair (`0x624`, `0x62c`, loop `0x634` to `0x648`); `_Gr2RegisterInit` stores 0 and then the width at SRAM `0x9f0` and `0x9f2` (`0x860`, `0x868`); `Gr2SetMonitor` reads SRAM `0x9f0` back to remember the old interlace word (`0x2c88`) and stores 16 and the new width there (`0x2ca8`, `0x2cb0`); `_Gr2CreateDummyDID` reads display-ID words at SRAM `0x12fe` (`0x2790`, `0x2810`) and at a computed address (`0x2674`, `0x26b8`). | `gr2_init.o`, `gr2.o` | established |
+| `+0x6c04c` | byte read | The test register, read once, to probe the VC1 revision: `Gr2ProbeVC1` (`0x148`) writes 0 to the address pair's high byte and 5 to its low byte, reads this port and keeps bits 2:0; the PROM does the same (`0xbfc0ed2c`). No shipped code writes it. | `gr2_init.o` | established |
 | `+0x6c050` | byte write and read | Low byte of the address pair, 0 to 255, written before every register or SRAM access (`Gr2ProbeVC1` writes 5 at `0x158`; `Gr2SetMonitor` writes `0xfc` for SRAM `0x12fc` at `0x2f3c` and `0xf4` for `0x9f4` at `0x2f78`). `Gr2SetMonitor` reads it first and writes it back last (`0x2948`, `0x2d60`), restoring the pair it found; `Gr2FillVc1Shadow` reads it into the shadow (`gr2_retrace.o` `0x914`). | `gr2_init.o`, `gr2.o`, `gr2_retrace.o` | established |
 | `+0x6c054` | byte write and read | High byte of the address pair. Written 0 for the internal registers and SRAM below `0x100`, 9 for the interlace, width and `0x9f4` words (`Gr2SetMonitor` `0x2c80`, `0x2f74`), 18 for the display-ID tail at `0x12fc` and `0x12fe` (`0x2f38`, `0x2788`). Saved and restored by `Gr2SetMonitor` (`0x295c`, `0x2d58`) and shadowed by `Gr2FillVc1Shadow` (`gr2_retrace.o` `0x920`). | `gr2_init.o`, `gr2.o`, `gr2_retrace.o` | established |
 | `+0x6c058` | byte write and read | The system control byte. `_Gr2RegisterInit` stores 1 first (`0x848`) and `0x0c` last (`0xa68`). `Gr2SetMonitor` saves it (`0x2944`), stores 3 while it loads the timing image (`0x296c`), then writes the saved value with bit 6 clear and clears bits 1:0 (`0x2d38`, `0x2d50`). `Gr2AdjGenlock` saves it (`0x30a8`), clears bit 6 while it reprograms the clock (`0x30d0`, `0x3128`), stores 3 during its two SRAM loads (`0x3268`) and restores the saved value with bit 6 set (`0x30ec`, `0x321c`), so bit 6 means genlock is on. | `gr2_init.o`, `gr2.o` | established for the stores, inferred for bit 6 |
@@ -67,7 +68,7 @@ All established, in order:
 8. `sysctl = 0x0c`, then the XMAP5 init ([xmap5](../xmap5/README.md#initialisation-as-shipped)).
 
 The PROM matches except its own tables (its monitor code 1 image sizes are 122, 25, 128, 25 half-words; others 165, 24, 163, 24;
-the data are in the PROM, not in `.u` files), a cursor glyph at SRAM `0x200` (256 half-words), a final `sysctl` of `0x3c` (adds the
+the data are in the PROM, not in `.u` files), a cursor glyph at SRAM `0x200` (a 256-half-word load of which the glyph is the first 128, [below](#cursor-glyph-and-pixel-arithmetic)), a final `sysctl` of `0x3c` (adds the
 cursor logic and cursor display bits), and `0xff04` for register `0x44` at 1280 wide.
 
 ## Monitor codes and the kernel's built-in tables
@@ -101,10 +102,10 @@ One timing file (`.u`) is a block loaded by `Gr2SetMonitor` (`gr2.o` `0x2860`) f
 | `0x874` | 32-bit format id (stored at byte 55 of the board record: 1 60 Hz, 2 NTSC, 9 PAL, 23 72 Hz, ...) |
 | `0x878` | 7 clock bytes (revision 4 and up), 8 bytes with a pad |
 
-Files are 2176 bytes. The built-in sets are exactly `60hz.u` and `72hz.u`. The files held (extracted from the IRIX 6.5 media, sizes
+Every file is 2176 bytes (checked on all of those held). The built-in sets are exactly `60hz.u` and `72hz.u`. The files held (extracted from the IRIX 6.5 media, sizes
 in [references/binaries.md](../../references/binaries.md)):
 
-| File | Size | Interlaced | Cursor x/y adj | Format id | Selector | Rev 4+ clock bytes |
+| File | Resolution | Interlaced | Cursor x/y adj | Format id | Selector | Rev 4+ clock bytes |
 |---|---|---|---|---|---|---|
 | `30hz.u` | 1280x1024 | yes | 130 / 53 | 0 | 4 | `00 20 00 15 18 01 0f` |
 | `48hz.u` | 1280x1024 | no | 250 / 168 | 30 | 1 | `00 10 00 15 18 01 0f` |
@@ -145,7 +146,7 @@ file or monitor code and generate frames at the nominal rate (approximation; nee
 
 ## Display IDs
 
-[binary] `_Gr2RegisterInit`, `_Gr2CreateDummyDID` (`gr2.o` `0x2630`):
+[binary] `_Gr2RegisterInit`, `_Gr2CreateDummyDID` (IRIX 6.5 `IP20boot/gr2.a`, `gr2.o` `0x2630`; the IRIX 5.3 archive's copy is at `0x10002c50`, below):
 
 - DID frame table at SRAM `0xb00`: one half-word per screen line holding the SRAM address of that line's line table. At init every
   line holds `0x1400` except the last, `0x1404`. Registers `0x40 = 0xb00` and `0x42 = 0xb00 + 2 * height` bound the table (`Gr2SetMonitor`, not
@@ -164,7 +165,7 @@ file or monitor code and generate frames at the nominal rate (approximation; nee
   `[1, 0]` for the lines and `[5, 0, 0, 0, 0, 0]` for the last one under a comment that blames a VC1 bug and asks for four dummy IDs ([source] the PROM library's GR2 initialisation code,
   `Gr2RegisterInit`); the diagnostic's table builder copies the last line's runs, adds 4 to the count and appends four zero pairs ([source] the diagnostic's double-buffer test code,
   `gr2_setdid` and the low-resolution table code); the kernel does it in `_Gr2CreateDummyDID` ([binary] IRIX 5.3 `IP20boot/gr2.a` `gr2.o` `0x10002c50`, count store `0x10002d74` to `0x10002d78`,
-  zero fill `0x10002d54` to `0x10002d70`); and the 5.3 X server does it for line 1023 (observed in a model run of the guest: `[5, 0x0003, 0, 0, 0, 0]` with no window at the
+  zero fill `0x10002d54` to `0x10002d70`); and the 5.3 X server does it for line 1023 (software expectation from an emulator run of an IRIX 5.3 guest, which shows what the guest wrote and not what hardware does: `[5, 0x0003, 0, 0, 0, 0]` with no window at the
   bottom edge and `[7, 0x0003, 0x45c6, 0x8e43, 0, 0, 0, 0]` with one, the three real runs being x 0 ID 3, x 558 ID 6 and x 1138 ID 3). So **the count on the last line includes the four
   zero entries; on other lines it does not.** The vendor's reason is only the comment (a VC1 bug); the mechanism is unknown.
   What the chip does with those four entries is not read from anything. The software says three things about them: they are counted, so the chip reads them; they are
@@ -178,7 +179,7 @@ file or monitor code and generate frames at the nominal rate (approximation; nee
 - **Who picks a window's display ID (inferred, read 2026-12-10).** The kernel takes display IDs from the request instead of allocating them. Its load-display-mode routine (`RRM_LoadDisplayMode`, `rrm.o` in the IP20 boot set,
   the whole function) takes the ID from the request, refuses it when it is negative or not below the board's mode count, passes it with the mode word to the board's load-mode entry (two indirect calls, targets not resolved) and keeps the
   request's flags word in a per-ID table. The slot allocator `rrmAllocPcxid` hands out rendering-context slots, not display IDs (by its name and use). So which of the 32 IDs a window of each visual gets is the X server's choice; XMAP5
-  pixel modes 4 and 5 are the 12-bit double-buffered modes and a swap is one mode-word write per window ([xmap5](../xmap5/README.md)). The ID assignment itself (`expvc1ComputeDIDTable`) was not read in full: Unknown; would be settled by reading that routine and its callers.
+  pixel modes 4 and 5 are the 12-bit double-buffered modes and a swap is one mode-word write per window ([xmap5](../xmap5/README.md)). `expvc1ComputeDIDTable` (6.5 `gr2.so`, decompiled listing `gr2_ddx/decomp/exp_vc1.c`) does not choose IDs: for each window it walks the window's box list, keeps the boxes whose start x is below the screen width, and emits `(x << 5) | id` with the ID read from a field of the window's own record (offset 6 of each list entry), then writes the per-line tables into SRAM, switching between two table areas on alternate calls and placing the second downward from `0x8000` (inferred from the decompiled loops; the routine is about 1,350 lines of goto-form output and was read for these points only). So the ID is supplied before it runs. Which routine fills that field, and so which of the 32 IDs a window of each visual receives, is **unknown**; would be settled by tracing the writers of that field in `exp_window.c`.
 
 - Register `0x44` (`0xff04` for 1280 wide) splits the 1280 columns into five-pixel groups; NPIX columns 1276 to 1279 reuse the previous
   group's ID ([vendor-derived] reading of the constant; the arithmetic `(w-1)/5, (w-1)%5` is [binary]).
@@ -289,7 +290,7 @@ What enables it, in three layers:
    `devices/int2` page, section "Vertical-blanking status in VME status bit 0"). `Gr2RetraceHandler` polls it up to ten times at 1 microsecond for a 1 before it
    touches XMAP5, and the 4.0.5G PROM's power-on test spins on it without a bound (0, then 1), so it must change every frame (routing in the chips repository's
    `platforms/ip20/interrupts.md`; [host contract section 5](../../platforms/express/host-contract.md#5-board-outputs-to-int2)). Whether it still toggles while `sysctl` bit 0 is
-   set is unknown (the PROM waits were not traced for the `sysctl` value they run under).
+   set is unknown. The 4.0.5G power-on test's spin is at `0xbfc068f4` to `0xbfc06914` (entered from `0xbfc0715c`); it writes no `sysctl` itself, and the only two `sysctl` stores in the whole image are 1 (`0xbfc11b7c`, early in the graphics init) and `0x3c` (`0xbfc11ee4`, its last act), so the spin runs with bit 0 clear if the init has finished (inferred from call order, not traced). A board read with `sysctl` = 1 would settle it.
 
 The PROM leaves `sysctl` at `0x3c` (bit 0 clear) but does not unmask the INT2 bit, so the latch sets every frame and nothing is taken.
 
@@ -346,7 +347,7 @@ that come in pairs only take the second after the first has been written (`CUR_Y
 
 [source] The diagnostics' name for the `xmapmode` port is the display-ID mode register file: 64 entries of 16 bits, an even half at
 addresses 0x00 to 0x3e and an odd half at 0x40 to 0x7e of the address pair, each entry written as two byte stores, high byte first, and the diagnostic writes `3 + 0x10 * n`
-to entry n with a comment that it reaches both the odd and even XMAP. The kernel and the PROM do not touch the port (the X server's use was not searched), probably because on this board the mode words live in the XMAP5 chips (inferred) ([xmap5](../xmap5/README.md#mode-word)).
+to entry n with a comment that it reaches both the odd and even XMAP. The kernel and the PROM do not touch the port, and neither does the X server: its assembly (`gr2_ddx/asm`, all ten members) has no access at the displacement that reaches `+0x6c044` from the `+0x70000` base it uses for every other VC1 port (zero hits; other base forms are not excluded), probably because on this board the mode words live in the XMAP5 chips (inferred) ([xmap5](../xmap5/README.md#mode-word)).
 Grade: the access protocol is the diagnostics' software expectation; whether the chip forwards the words to the XMAP5 chips or holds them itself is unknown, so a model can store the words and nothing else.
 
 ## Reset state
@@ -374,19 +375,18 @@ Suggested for a model (not hardware behaviour): log the access and return zero. 
 
 ## Timing and ordering
 
-[source], established as the software contract:
+[source], established as the software contract (the chip's own auto-advance is **inferred** from those sequences, as in [Ports](#ports-established)):
 
 - The address pair is set before each register or SRAM access and `command` and `sram` auto-advance it by 2, so a sequence of half-word writes after one pair set fills consecutive registers or SRAM words. The cursor x and y registers are written back to back for this reason, and
   `CUR_YL` only takes effect after `CUR_XL` is written.
 - The timing image loads while `sysctl` has bit 0 and bit 1 set (value 3, VC1 function disabled), and the display runs again when software writes the enable value (`0x3c` in the PROM and diagnostics, `0x0c` in the kernel).
 - A change of the frame-table pointer (register 0, the cursor-threshold crossing) is deferred to vertical blanking by the kernel through a pending flag; the chip's own latching point is unknown.
-- The retrace pulse and the INT2 latch are described in [Retrace interrupt](#retrace-interrupt). The delay from the pixel clock starting to the first retrace: unknown (no capture).
+- The retrace pulse and the INT2 latch are described in [Retrace interrupt](#retrace-interrupt). The delay from the pixel clock starting to the first retrace: unknown (no capture). The frame rate before software loads a table has no source: the kernel and PROM load the 60 Hz built-in set for monitor codes other than 1, 6, 9 and 14 and the 72 Hz set for 1 and 9 ([monitor codes](#monitor-codes-and-the-kernels-built-in-tables)), so a model should take its retrace period from the table it is given and treat a fixed default as an approximation.
 - The pixel clock is started before the timing images load in `Gr2SetMonitor` ([bring-up order](../clock/README.md#bring-up-order) for the board's first start).
 
 ## Revision differences
 
-[binary] Revision is `testreg` bit 2 to 0 (the kernel keeps the raw value; the LG1 driver subtracts one). Known values: the Indigo's part reads 2 (gfxinfo's decode and the captures); revision 1 is a known earlier part
-with the SRAM read-back and divide-pair defects above. The kernel only records the revision and the other software read does not switch on it except the diagnostics, so no other behaviour split is known. Express and Entry boards use the same part with different port sets
+[binary] Revision is `testreg` bit 2 to 0 (the kernel keeps the raw value; the LG1 driver subtracts one). Known values: the Indigo's part reads 2 (gfxinfo's decode and the captures); revision 1 is a value the diagnostics name, with the SRAM read-back and divide-pair defects above, and no board or capture is known to read it (that it is an earlier part is inferred from the diagnostics' comments). The kernel only records the revision and the other software read does not switch on it except the diagnostics, so no other behaviour split is known. Express and Entry boards use the same part with different port sets
 (the first section of this page). The data sheet that would list the revisions is not held; Unknown beyond these: would be settled by the LSI Logic VC1 data sheet.
 
 Observed marking: the held photograph of an Express graphics board (assembly 030-8117-001 revision A; Library `photos/bukosek-indigo/express/indigo_express_gr2_with_missing_ge7_front.jpg`, read 2026-12-13) shows the VC1 as
@@ -409,7 +409,7 @@ Reset state: the VC2 text does not describe the VC1's, so the reset row stays Un
 ## Cursor glyph and pixel arithmetic
 
 [source] The PROM's glyph is a 16 row by 16 column arrow stored as two bit images (fill and outline) of 16 rows by two bytes each. Each row is stored in the first half-word of a 32-pixel row, so the glyph occupies the
-left 16 columns of a 32 by 32 cell, and **the leftmost pixel is the most significant bit of the half-word**. Plane 0 (the fill) goes to SRAM `0x200` and plane 1 (the outline) 64 half-words (128 bytes) after it. The PROM then
+left 16 columns of a 32 by 32 cell, and **the leftmost pixel is the most significant bit of the half-word**. Plane 0 (the fill) goes to SRAM `0x200` and plane 1 (the outline) 64 half-words (128 bytes) after it; the PROM's load call writes 256 half-words at `0x200` (`0xbfc11e7c` to `0xbfc11e84`, established), twice the 128 the glyph needs, and what the second 128 hold was not decoded (inferred zero padding, harmless since the chip reads only the 128 half-words from register `0x20`). The PROM then
 sets cursor colour 1 to red and colour 2 to white in the XMAP5 colour table. So both the PROM and the X server put the foreground (fill) in plane 0 and read it as colour 1, and the background (outline) in plane 1 as colour 2;
 the chip's own code for a pixel set in both planes is unknown (the X server's two planes never overlap; the PROM's fill and outline were not compared).
 
@@ -444,7 +444,7 @@ All [source] or [binary]; the cause in each case is the vendor's comment only, n
 
 [binary] [source] The retrace pulse reaches INT2 as GIO line 2 (local 1 bit 7, cleared through INT2 port bit 3; [Retrace interrupt](#retrace-interrupt)). The chip's SRAM is outboard and reached only through the address pair. The per-pixel display ID goes to the
 XMAP5 chips ([xmap5](../xmap5/README.md)); the cursor reaches them as a code that picks one of their cursor colour entries (inferred from the colour-table writes above, not read from a schematic). The pixel clock is on the [clock](../clock/README.md) page.
-Observed on the held photograph of the graphics board (030-8117-001 revision A): next to the VC1 sits one Paradigm `PDM41256LA15SO` static RAM (U2), the only SRAM beside it, so that is the likely VC1 SRAM (inferred; the traces are not followed). The part number says 256 kilobits, which would be 32 K bytes (organisation not checked against a datasheet); the VC2 specification says the VC1's RAM was below 64 K bytes (above), consistent with that. Unknown: the exact size and which address lines are wired; would be settled by the part's datasheet and the Express board schematic, neither held. The ports sit at `+0x6c040` to `+0x6c058` in the graphics window, 4-byte stride, set by the board's decode
+Observed on the held photograph of the graphics board (030-8117-001 revision A): next to the VC1 sits one Paradigm `PDM41256LA15SO` static RAM (U2), the only SRAM beside it, so that is the likely VC1 SRAM (inferred; the traces are not followed). The part number says 256 kilobits, which would be 32 K bytes (organisation not checked against a datasheet); the VC2 specification says the VC1's RAM was below 64 K bytes (above), consistent with that. The X server's second display-ID table area is placed downward from `0x8000`, which is consistent with 32 K bytes (inferred). Unknown: the exact size and which address lines are wired; would be settled by the part's datasheet and the Express board schematic, neither held. The ports sit at `+0x6c040` to `+0x6c058` in the graphics window, 4-byte stride, set by the board's decode
 ([host contract](../../platforms/express/host-contract.md)).
 
 ## Behaviour checklist
