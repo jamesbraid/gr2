@@ -2,14 +2,14 @@
 <!-- generated from devices/ge7/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0e5dc408e337a56c682e1b4ba0791a0d05d2b09cf0b28c1849a6e637209ef214 -->
+<!-- input sha256 63a57de22cb370150579e3595fde8d530236bce0d86eac64cd3ced67735b1488 -->
 <genxml unit="ge7" prefix="GE7" title="GE7 geometry engines: host window and microcode load registers">
   <doc>Host-visible window of the GE7 geometry engines in the Express graphics slot. Provenance tags in item text: [public] published document or public driver, [binary] shipped IRIX or PROM binary (a software expectation), [vendor-derived] upstream headers (none used here). Routine names, addresses and cross-references are in the unit README.</doc>
   <struct name="SHARED_RAM" size="4" grade="established" register="yes" offset="0x0" access="rw" count="32767" stride="4" reset="unknown">
     <doc>Shared data RAM below the ready flag. [binary] The microcode loader copies the constants block into its first words and reads them back; its error text calls it shared RAM. [public] NetBSD's memory map names it shared data RAM. qtest: a word written reads back.</doc>
   </struct>
   <struct name="UCODE_READY" size="4" grade="established" register="yes" offset="0x1fffc" access="rw" reset="unknown">
-    <doc>Last word of the shared RAM, used as a flag. [binary] The driver stores 1 after the built-in console microcode loads and 0 when a load fails; the consumer is unread, so the meaning "microcode ready" is inferred. qtest: reads back what was written.</doc>
+    <doc>Last word of the shared RAM, used as a flag. [binary] The driver stores 1 after the built-in console microcode loads, 2 after the start call and 0 when a download fails or is refused; the kernel's first early initialisation after boot keeps the board's state when it reads 1 (host contract, reuse test), so "microcode ready" is a software expectation and what the hardware does with the word is unknown. qtest: reads back what was written.</doc>
   </struct>
   <struct name="SLOT0_RAM" size="4" grade="inferred" register="yes" offset="0x68000" access="rw" count="248" stride="4" reset="unknown">
     <doc>Engine 0 storage below the microcode window. [binary] The engine probe takes slot 0 as present and tests only slots 1 to 7, so ordinary storage here is inferred from the other slots. qtest: the first and the last tested offsets read back a written word.</doc>
@@ -24,8 +24,8 @@
     <doc>Microword column 2. [binary] The loader writes record bytes 12 to 15 here and reads them back unmasked. qtest: a full 32-bit value reads back.</doc>
   </struct>
   <struct name="UCODE_D3" size="4" grade="established" register="yes" offset="0x683ec" access="rw" reset="unknown">
-    <doc>Microword column 3. [binary] The loader writes record bytes 8 to 11 here; the verify masks both sides to seven bits, so only seven bits are stored. qtest: writing all ones reads back with the low seven bits set.</doc>
-    <field name="stored" start="0" size="7" type="uint" grade="established"/>
+    <doc>Microword column 3. [binary] The loader writes record bytes 8 to 11 here; its verify masks both sides to seven bits, so only seven bits are inferred to be stored (the microword is 128 bits wide in all). What the other bits read back as is unknown. qtest: the low seven bits read back what was written.</doc>
+    <field name="stored" start="0" size="7" type="uint" grade="inferred"/>
   </struct>
   <struct name="REVISION" size="4" grade="established" register="yes" offset="0x683f4" access="rw" reset="unknown">
     <doc>GE7 revision. [binary] The kernel driver and the PROM probe write zero, read the word back and keep bits 7:5 of the low byte. [public] NetBSD reads another offset in slot 0 and keeps bits 7:4; no shipped binary read touches that offset, so this register is taken as the revision. gfxinfo decodes the field as 1 = A and 2 = B, and every captured Indigo prints B, so the Indigo reads 2 (low byte 0x40) [binary]. That the three bits are a revision number is inferred. qtest: after a write of zero, bits 7:5 read as the configured revision.</doc>

@@ -1,7 +1,7 @@
 // @generated from devices/ge7/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0e5dc408e337a56c682e1b4ba0791a0d05d2b09cf0b28c1849a6e637209ef214
+// input sha256 63a57de22cb370150579e3595fde8d530236bce0d86eac64cd3ced67735b1488
 // GE7 geometry engines: host window and microcode load registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -14,7 +14,7 @@ pub mod shared_ram {
     pub const COUNT: u32 = 32767;
     pub const STRIDE: u64 = 4;
 }
-/// Last word of the shared RAM, used as a flag. [binary] The driver stores 1 after the built-in console microcode loads and 0 when a load fails; the cons (established)
+/// Last word of the shared RAM, used as a flag. [binary] The driver stores 1 after the built-in console microcode loads, 2 after the start call and 0 whe (established)
 pub mod ucode_ready {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1fffc;
@@ -41,11 +41,11 @@ pub mod ucode_d2 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x683e8;
 }
-/// Microword column 3. [binary] The loader writes record bytes 8 to 11 here; the verify masks both sides to seven bits, so only seven bits are stored. qt (established)
+/// Microword column 3. [binary] The loader writes record bytes 8 to 11 here; its verify masks both sides to seven bits, so only seven bits are inferred t (established)
 pub mod ucode_d3 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x683ec;
-    pub mod stored { // bits 6:0, established
+    pub mod stored { // bits 6:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x7f;
         pub const fn get(v: u32) -> u32 {

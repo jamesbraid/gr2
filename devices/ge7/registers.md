@@ -1,7 +1,7 @@
 <!-- generated from devices/ge7/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0e5dc408e337a56c682e1b4ba0791a0d05d2b09cf0b28c1849a6e637209ef214 -->
+<!-- input sha256 63a57de22cb370150579e3595fde8d530236bce0d86eac64cd3ced67735b1488 -->
 
 # GE7 geometry engines: host window and microcode load registers
 
@@ -33,7 +33,7 @@ Array of 32767 registers, stride 4.
 
 ### Register `ucode_ready`
 
-Last word of the shared RAM, used as a flag. [binary] The driver stores 1 after the built-in console microcode loads and 0 when a load fails; the consumer is unread, so the meaning "microcode ready" is inferred. qtest: reads back what was written.
+Last word of the shared RAM, used as a flag. [binary] The driver stores 1 after the built-in console microcode loads, 2 after the start call and 0 when a download fails or is refused; the kernel's first early initialisation after boot keeps the board's state when it reads 1 (host contract, reuse test), so "microcode ready" is a software expectation and what the hardware does with the word is unknown. qtest: reads back what was written.
 
 ### Register `slot0_ram`
 
@@ -55,11 +55,11 @@ Microword column 2. [binary] The loader writes record bytes 12 to 15 here and re
 
 ### Register `ucode_d3`
 
-Microword column 3. [binary] The loader writes record bytes 8 to 11 here; the verify masks both sides to seven bits, so only seven bits are stored. qtest: writing all ones reads back with the low seven bits set.
+Microword column 3. [binary] The loader writes record bytes 8 to 11 here; its verify masks both sides to seven bits, so only seven bits are inferred to be stored (the microword is 128 bits wide in all). What the other bits read back as is unknown. qtest: the low seven bits read back what was written.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:0 | `stored` | established |  |  |  |
+| 6:0 | `stored` | inferred |  |  |  |
 
 ### Register `revision`
 

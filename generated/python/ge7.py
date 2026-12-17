@@ -1,7 +1,7 @@
 """generated from devices/ge7/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 0e5dc408e337a56c682e1b4ba0791a0d05d2b09cf0b28c1849a6e637209ef214
+input sha256 63a57de22cb370150579e3595fde8d530236bce0d86eac64cd3ced67735b1488
 GE7 geometry engines: host window and microcode load registers"""
 
 UNIT = 'ge7'

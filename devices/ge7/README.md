@@ -81,13 +81,12 @@ Established [binary] `Gr2DownloadGE7` (`gr2_init.o` `0xbc0`), `ide.IP20` `gr2_uc
 | `+0x683e0` | microword bits, lowest column | write, read back unmasked |
 | `+0x683e4` | microword bits | write, read back unmasked |
 | `+0x683e8` | microword bits | write, read back unmasked |
-| `+0x683ec` | microword bits, highest column | write; read back masked with `0x7f` (only 7 bits kept) |
-| `+0x6a064` | microword bits, fifth column (HQ2 register) | write; read back masked with `0x03dfffff` |
+| `+0x683ec` | microword bits, highest column | write; the loader's verify masks both sides with `0x7f` |
+| `+0x6a064` | microword bits, fifth column (HQ2 register) | write; the loader's verify masks both sides with `0x03dfffff` |
 
 Order within a word: set the address, write `+0x683e0`, `+0x683e4`, `+0x683e8`, `+0x683ec`, then `+0x6a064` last. The `+0x6a064`
 write being last is **inferred** as the commit: the clear loop and both loaders use that order and no source states which write
-latches the word. The five columns hold 32 + 32 + 32 + 7 + 25 = 128 stored bits, a 128-bit microword; the unstored bits read as zero on the
-masked registers. The microstore is 65536 words deep (the clear loop runs to `0x10000`). The positions of the microword's
+latches the word. The five columns hold 32 + 32 + 32 + 7 + 25 = 128 bits, a 128-bit microword, which is why the masks are read as the widths of the last two columns (inferred: the loader only masks, so what the other bits of those two words read back as is unknown, and settled by a read of `+0x683ec` after a store of all ones on a board). The microstore is 65536 words deep (the clear loop runs to `0x10000`). The positions of the microword's
 fields are mapped in [microcode.md](../../platforms/express/microcode.md#the-field-map): the register-file selects, RAM addresses, ALU and multiplier
 functions and operand selects, the branch condition and the sequencer word at bits 127:103. The ALU and multiplier function fields and the RAM0
 address are **inferred** with strong support from the diagnostic program's known answers; the names and widths of the rest rest on the GR4 board
@@ -106,8 +105,7 @@ NetBSD reads `+0x680fc` and keeps bits 7:4. [public] NetBSD `grtworeg.h` (`GE7_R
 binary read here touches `+0x680fc` (slot 0 offset `0xfc`; the probe skips slot 0, so it never writes there either). The kernel
 and the PROM agree with each other and the NetBSD source stands alone, so the revision register is `+0x683f4` and NetBSD's address is
 an unconfirmed second reading of slot 0 offset `0xfc`, which is one of the five probe-word offsets in the other slots and is not shown to
-be plain storage in slot 0. This settles the question previously filed as "where is the
-GE7 revision": use `+0x683f4`. qtest discriminator: after writing 0 to `+0x683f4`, reading returns the configured revision in
+be plain storage in slot 0. Use `+0x683f4`. qtest discriminator: after writing 0 to `+0x683f4`, reading returns the configured revision in
 bits 7:5.
 
 ### Shared data RAM
@@ -115,7 +113,7 @@ bits 7:5.
 `+0x0` to `+0x1ffff` (128 KiB) is RAM shared between the CPU and the engines. [binary] the loader's error text names it. Its first 512
 words are loaded from the microcode image's constants block (below) and verified; its last word `+0x1fffc` holds a flag the driver
 sets to 1 when the built-in text-port microcode has loaded and to 0 when a load fails (`Gr2TpSetup`, `gr2_tpucode.o` `0x9c`;
-`Gr2Download`, `gr2.o` `0x1ab4`); the flag's consumer is unread. The rest of the RAM is used for context save and DMA descriptors:
+`Gr2Download`, `gr2.o` `0x1ab4`); the kernel's first early initialisation after boot tests it, and keeps the board's console state and skips its reset and downloads when it reads 1; the start call later sets it to 2 and every failed or malformed download request sets it to 0 (established [binary]; [host contract section 10](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order), reuse test). The rest of the RAM is used for context save and DMA descriptors:
 that is the HQ2 page's.
 
 ## Microcode image format
@@ -249,7 +247,7 @@ Every window the host uses is a 32-bit word port, so a value is the same for eit
 
 ## Software expectations
 
-- **Kernel and PROMs:** probe the engine count, load the microstore, read the revision, write the engine count to `NUMGE`; never write a GE7 register other than the probe words, the load window and the two program-counter ports.
+- **Kernel and PROMs:** probe the engine count, load the microstore, read the revision, write the engine count to `NUMGE`; never write a GE7 register other than the probe words, the load window, the revision word's store of 0 and the two program-counter ports.
 - **Diagnostic program (`ide`):** the engines are exercised by microcode tests whose results come back through shared RAM: a shared-RAM test (each engine writes its index into its result slot), an internal-RAM test (two half-tone patterns `0xA5A5A5A5` and `0x5A5A5A5A` over the two engine RAMs and the register file, three results per pattern per engine), a seed ROM and a square-root ROM test, a neighbour-engine bus test, a GE-to-RE3 output test (a ten-pixel span at a known position), sequencer, floating-point condition and special-function tests, and a float operation test that accepts an add, subtract or multiply result within one unit in the last place of the host's. [source] test names and purposes; [binary] for the data. The HQ2 register test shows each engine can read its own index and the engine count from its first RAM words.
 - **GL core and X server:** reach the engines only through the HQ2 FIFO tokens; they never touch a slot. The GE7 results they read back come from shared RAM at `+0x12088` and `+0x1b000` ([host contract](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)).
 

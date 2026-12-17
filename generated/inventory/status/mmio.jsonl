@@ -1,4 +1,4 @@
-{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":0,"section":"Microcode image format","state":"Done"}
+{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":0,"section":"Shared data RAM","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":1,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":2,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":3,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
@@ -190,7 +190,7 @@
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":189,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":190,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":191,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":192,"section":"Microcode image format","state":"Done"}
+{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":192,"section":"Shared data RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":193,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":194,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":195,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
@@ -209,7 +209,7 @@
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":208,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":209,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":210,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":211,"section":"Microcode image format","state":"Done"}
+{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":211,"section":"Shared data RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":212,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":213,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":214,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
