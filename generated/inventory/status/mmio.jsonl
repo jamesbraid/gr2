@@ -193,7 +193,7 @@
 {"doc":"devices/ge7/README.md#microcode-image-format","grade":"understood","row":192,"section":"Microcode image format","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":193,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":194,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#review-2026-11-23","grade":"understood","row":195,"section":"Review (2026-11-23)","state":"Done"}
+{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":195,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":196,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":197,"section":"What the context operands are","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":198,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}

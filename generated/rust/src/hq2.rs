@@ -1,7 +1,7 @@
 // @generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5
+// input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b
 // HQ2 command engine: FIFO window, microstore and host registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -218,7 +218,7 @@ pub mod probe_word {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x6a07c;
 }
-/// Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Effect unknown. [binary] (established)
+/// Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Inferred role: the refresh interval of the  (established)
 pub mod refresh {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x6a080;

@@ -1,7 +1,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5 -->
+<!-- input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b -->
 
 # HQ2 command engine: FIFO window, microstore and host registers
 
@@ -136,7 +136,7 @@ Probe word, always 0xdeadbeef. ide prints it as MYSTERY ADDRESS. [binary] Gr2Pro
 
 ### Register `refresh`
 
-Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Effect unknown. [binary]
+Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Inferred role: the refresh interval of the GE7 microcode DRAM that the HQ2 drives (board schematic, [vendor-derived]); the value 16 itself is established as a store. [binary]
 
 ### Register `fin3_netbsd`
 

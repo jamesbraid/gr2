@@ -119,44 +119,6 @@ HQ2 reset values: none stated by the PROM, the kernel or the diagnostic program 
 meaning of `ge_ctr`, `ge_ptr` and the low-water bit, the two timeout units, and what raises `INTR` need the microcode decoded. Open items:
 [questions/hq2.md](../../questions/hq2.md).
 
-## Review (2026-11-23)
-
-Re-read against `gr2_init.o`, `gr2.o` and `gr2_tpucode.o` (hashes match [references/binaries.md](../../references/binaries.md)) and
-PROM 4.0.5D. Results by area are in the [survey's review](../../platforms/express/README.md#review-2026-11-23); the points for
-this page:
-
-- Register init values (`+0x6a044`, `+0x6a054`..`+0x6a060`, `+0x6a080`), the `+0x6a000` jump table, `+0x6a070` and `+0x683e0`..`+0x683ec`
-  accesses, and the probe word: CONFIRMED.
-- GE7 probe: the count is the highest responding slot plus one, not the first failing slot (WRONG, fixed above).
-- `+0x6a064` read-back mask: `0x03dfffff` (WRONG, fixed above).
-- `+0x6a040`: IRIX also tests bits 1 and 0; no IRIX read looks at bits 31:24, so NetBSD's version byte is a different field from the diagnostic's bits 31:23 (see the status row above).
-  The `+0x6a06c` upper-half revision remains inferred.
-- A qtest that sets up slots 1 and 3 but not 2 would discriminate the probe-count rule (the count would be 4).
-
-## Review update (host contract, 2026-11-23)
-
-- The top of `+0x6a040` is an HQ2 version: bits 31:23, named "HQ2 version" by the diagnostic program and stored (as bits 30:23) by both PROMs; the kernel's `+0x6a06c` upper half is a register the diagnostic program calls unreadable.
-- The status bits the kernel tests besides the FIFO count and overflow are finish flags 2 and 3 (bit 1 and bit 0), not error bits.
-- `+0x6b000` is the write port of the third finish flag; the HQ2 register page therefore extends over two 4 KiB pages (`+0x6a000`, `+0x6b000`) as NetBSD's
-  `+0x6b004` upper bound suggests.
-
-## Review (2026-11-23, host contract)
-
-Independent re-read of `registers.toml`, this page and the host contract against `gr2.a` (June 1998 `IP20boot` members), PROM 4.0.5D and 4.0.5G, the
-Diagnostics 5.2 `ide.IP20` (SHA-256 `744fdebc...df14`; disassembled in full for `gr2_rdHQ2reg` and the write menu) and NetBSD `grtwo.c`/`grtworeg.h`
-(`netbsd-src` in the Library). Results:
-
-- Status field map: CONFIRMED. `ide` masks and shifts exactly bits 0, 1, 2 (finflag3, 2, 1), 4:3 (four named dma_sync strings), 5, 12:6, 13, 15:14,
-  19:16, 22:20 and 31:23, in that print order. The three finish clears (`+0x6a048` flag 1, `+0x6a04c` flag 2, `+0x6b000` flag 3) and `dmasync` `+0x6a050` (values 0..3)
-  are stores in `ide`'s write menu. That bits 4:3 read back `dmasync` is the field name only (inferred).
-- `+0x6a06c`: CONFIRMED as `HQ_GEPC` in `ide`, which reads it. WRONG as "read once": `gr2_error` also reads it and logs the low 16 bits as the GE PC.
-  GRADE: the claim that the kernel byte "is not the revision" is inferred, not established: PROMs and kernel fill the same probe-record byte (`+0x30`) from different
-  registers, and `gfxinfo` very likely prints that byte. The rev-A evidence cannot say which register supplied it.
-- Version field width: the PROMs keep bits 30:23 (byte store of `word >> 23`); NetBSD uses mask `0xff000000` with shift 23, which is not the same field. The
-  host contract's "NetBSD agrees" holds only for value 0.
-- FIFO overflow: WRONG that the handler does nothing else; it calls `gr2_error` (log, flag, kill clients, reset graphics).
-- `Gr2FIFOPollLowater`: WRONG as described earlier; it returns 1 and writes 40 to `+0x6a05c` when the count is below 35, and 0 without a write otherwise.
-
 ## Reset values
 
 Unknown: no shipped program reads an HQ2 register before writing it, so no source states a power-on or reset value for any register, the three finish flags, or the status word; would be settled by reading the register window straight after power-on, before the PROM touches the board (hardware only, not planned). The only constant is the read-only probe word `0xdeadbeef` at `+0x6a07c`. What software does instead is write every register it needs before use. The values it writes, by program:
@@ -172,6 +134,8 @@ Unknown: no shipped program reads an HQ2 register before writing it, so no sourc
 
 The kernel's and PROM library's `FIFO_EMPTY_TIMEOUT` differ (255 against 10); both are established as stores, and the hardware effect of the field is unknown (nothing reads it back). After a graphics reset the kernel writes no finish flag and no `INTR`, so it assumes both are cleared by the reset: inferred, see [host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears). A model may start every register at 0, accept the writes above, and return `0xdeadbeef` from the probe word.
 
+**Status word after reset: unknown.** The FIFO count (bits 12:6) and overflow (bit 5) are only meaningful after software has written the thresholds; an empty FIFO reading count 0 with overflow clear is inferred (a reset is the only recovery the kernel uses after overflow, [Error behaviour](#error-behaviour)). **Bit 13 (FIFO low water) has no source for a reset value or for its condition**: IRIX never reads it and the diagnostic only prints it, so whether it reads 1 or 0 on an empty FIFO is unknown (a low-water flag set when the FIFO is below its mark would read 1, which is inferred from the name only). It would be settled by the HQ2 data sheet or by reading the status word on a board straight after reset.
+
 ## Interrupts
 
 - **FIFO line.** The board drives GIO interrupt 0 (INT2 local-0 bit 0), a level that follows the FIFO fill count against `FIFO_FULL`. Established [binary] for the registration and for the polling; the rule "asserted while count is at or above `FIFO_FULL`" is **inferred**, and whether the hardware compare is greater-than or greater-or-equal is **unknown**: both `count + 1` raises in the kernel handler and the diagnostic text suit either. Would be settled by writing `FIFO_FULL` = N, queueing N words with nothing consuming them and reading the line (a board only; nothing shipped does it, and a qtest pins only the model's choice). The model uses greater-or-equal. Detail: [host contract section 1](../../platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears).
@@ -182,7 +146,7 @@ The kernel's and PROM library's `FIFO_EMPTY_TIMEOUT` differ (255 against 10); bo
 
 ## DMA
 
-The HQ2 never starts a transfer. The host programs the MC graphics DMA engine with the GIO address of `GEDMA` (`+0x6a068`, physical `0x1f06a068`), and the HQ2 answers as a GIO slave, accepting or returning 32-bit pixel or context words in the order the queued board command selects. Established [binary][source] for all shipped software; whether the silicon could master the bus is unknown. The descriptor is the MC's: mode `0x54` (host to board) or `0x56` (board to host: long burst, incrementing address, wait for graphics sync), size, stride, zoom 1, then the GIO address, which starts the run. Handshake: store 2 to `DMASYNC`, store 0 to a finish flag, queue the board command, start the MC, poll the flag (finish flag 2 for the kernel, flag 1 for the PROM and diagnostic). The register-level layout, page-table entry, fault causes and board command operand layouts are in [host contract section 3](../../platforms/express/host-contract.md#3-pixel-dma-gr2_dmao). What the board does when the port is read before its words exist is the open item in [questions/README.md](../../questions/README.md#a-pixel-port-read-before-its-words-exist-2026-12-09).
+The HQ2 never starts a transfer. The host programs the MC graphics DMA engine with the GIO address of `GEDMA` (`+0x6a068`, physical `0x1f06a068`), and the HQ2 answers as a GIO slave, accepting or returning 32-bit pixel or context words in the order the queued board command selects. Established [binary][source] for all shipped software; whether the silicon could master the bus is unknown. The descriptor is the MC's: mode `0x54` (host to board) or `0x56` (board to host: long burst, incrementing address, wait for graphics sync), size, stride, zoom 1, then the GIO address, which starts the run. No shipped IP20 path sets any other mode bit: the driver's own stores are `0x54` and `0x56`, and the kernel's generic virtual-DMA helper that the driver also calls composes the same increment, long-burst and sync bits plus the direction bit [source], so no endian bit is ever set (established for the IP20 driver and that helper; other drivers and the PROMs' pixel DMA were not read for this). Handshake: store 2 to `DMASYNC`, store 0 to a finish flag, queue the board command, start the MC, poll the flag (finish flag 2 for the kernel, flag 1 for the PROM and diagnostic). The register-level layout, page-table entry, fault causes and board command operand layouts are in [host contract section 3](../../platforms/express/host-contract.md#3-pixel-dma-gr2_dmao). What the board does when the port is read before its words exist is the open item in [questions/README.md](../../questions/README.md#a-pixel-port-read-before-its-words-exist-2026-12-09).
 
 ## Byte order
 
@@ -233,9 +197,9 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 - **GR4 board schematic** (Indy Elan, GIO64, a different topology; the chips are the same), read from the page images [vendor-derived]: FIFO-full output pin 209 goes to the connector as `GFX_FIFOFULL_N`, the line software sees as INT2 local-0 bit 0 (inferred from the name); `GRXDLY` pin 216 goes through a register to `PG_GFX_GFXDLY` (write back-pressure); reset input from `GFX_RST_B_N`, made on sheet 2 from the connector's graphics reset and a power-up pulse; microstore is three 8K by 8 static RAMs, the GE7 microstore eight 64K by 16 dynamic RAMs driven by HQ2 (row and column strobes, write enable, 8-bit multiplexed address), with a `GE7STALL` net to the GE7 `REFRESH` pin; the shared RAM is four 32K by 8 static RAMs; an 8-bit display bus with a 4-bit device select and 3-bit register command goes to the DACs, VC1 and XMAP chips ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)). The package pin-to-signal mapping is not verified.
 - **Chip positions on the GR2 board** (rev A, December 1991), from the diagnostic's failure reports [source], as `U` numbers: HQ2 `U68`; HQ2 microcode RAM bytes `U86`, `U87`, `U88`; shared RAM bytes `U57` to `U60`; GE7 engines `U43`, `U35`, `U34`, `U42` (engines 0 to 3); RE3 `U64`; VC1 `U8`; GE7 microcode RAM sixteen-bit slices `U51`, `U56`, `U61`, `U66`, `U67`, `U76`, `U79`, `U84`. The numbers are the diagnostic's labels; no board photograph was held to check them. The later board generation in the same tables uses other numbers and is not the Indigo's.
 
-## Open items moved from the question list
+## Open items
 
-- **The FIFO line condition and timeouts** (was question 3): settled as far as software goes. The model uses `>=`; the hardware compare, the effect of the two timeouts and the action at a full FIFO are unknown, with the route in [Interrupts](#interrupts) and [Error behaviour](#error-behaviour); no further software route exists.
+- **The FIFO line condition and timeouts**: settled as far as software goes. The model uses `>=`; the hardware compare, the effect of the two timeouts and the action at a full FIFO are unknown, with the route in [Interrupts](#interrupts) and [Error behaviour](#error-behaviour); no further software route exists.
 
 ## Behaviour checklist
 

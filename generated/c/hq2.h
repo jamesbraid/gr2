@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5 */
+/* input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b */
 /* HQ2 command engine: FIFO window, microstore and host registers */
 #ifndef HQ2_GEN_H
 #define HQ2_GEN_H
@@ -237,7 +237,9 @@
 
 /*
  * Refresh register. Written 16 by the kernel and both PROMs; the diagnostic
- * program writes it from its menu. Effect unknown. [binary]
+ * program writes it from its menu. Inferred role: the refresh interval of the
+ * GE7 microcode DRAM that the HQ2 drives (board schematic, [vendor-derived]);
+ * the value 16 itself is established as a store. [binary]
  */
 /* refresh: rw32, reset unknown */
 #define HQ2_REFRESH_OFFSET                           0x6a080u /* established */

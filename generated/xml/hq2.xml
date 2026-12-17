@@ -2,7 +2,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 754e138f448e80991bffe50cf2182aab019d6955bbfb2848511aba3241afd6c5 -->
+<!-- input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b -->
 <genxml unit="hq2" prefix="HQ2" title="HQ2 command engine: FIFO window, microstore and host registers">
   <doc>Host-visible window of the HQ2 command engine in the Express graphics slot (physical 0x1f000000 on the Indigo): the FIFO window, the microstore load window and the register page with the finish-flag clear at the finish3 register. Provenance tags in item text: [public] published document or public driver, [binary] shipped IRIX, PROM or diagnostic-program binary (a software expectation, with the routine named), [vendor-derived] upstream headers (none supports any fact here). Register names marked ide are the names the shipped diagnostic program prints; names marked NetBSD are the public driver's. Grades: established means read in full in a shipped binary or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was read on a board and no reset value is stated by any source, so none is given except where noted. Prose in devices/hq2/README.md.</doc>
   <struct name="FIFO_WINDOW" size="4" grade="established" register="yes" offset="0x40000" access="w" count="32768" stride="4" reset="unknown">
@@ -74,7 +74,7 @@
     <doc>Probe word, always 0xdeadbeef. ide prints it as MYSTERY ADDRESS. [binary] Gr2Probe, PROM probe. qtest: a word read returns 0xdeadbeef before and after the microcode load.</doc>
   </struct>
   <struct name="REFRESH" size="4" grade="established" register="yes" offset="0x6a080" access="rw" reset="unknown">
-    <doc>Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Effect unknown. [binary]</doc>
+    <doc>Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Inferred role: the refresh interval of the GE7 microcode DRAM that the HQ2 drives (board schematic, [vendor-derived]); the value 16 itself is established as a store. [binary]</doc>
   </struct>
   <struct name="FIN3_NETBSD" size="4" grade="unknown" register="yes" offset="0x6a100" access="rw" reset="unknown">
     <doc>NetBSD names the fin3_netbsd offset FIN3. No shipped program touches it; the third finish flag is written at the finish3 register in every shipped program (see finish3). [public] Unknown.</doc>

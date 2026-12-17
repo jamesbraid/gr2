@@ -171,7 +171,7 @@ offset = 0x6a080
 access = "rw"
 width = 32
 grade = "established"
-doc = """Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Effect unknown. [binary]"""
+doc = """Refresh register. Written 16 by the kernel and both PROMs; the diagnostic program writes it from its menu. Inferred role: the refresh interval of the GE7 microcode DRAM that the HQ2 drives (board schematic, [vendor-derived]); the value 16 itself is established as a store. [binary]"""
 
 [registers.fin3_netbsd]
 offset = 0x6a100
