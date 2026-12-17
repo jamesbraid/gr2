@@ -1,7 +1,7 @@
 # Bt457: the three colour DACs on the Express board
 
 Three Brooktree Bt457 RAMDACs, one per colour, take the five XMAP5 pixel streams multiplexed 5:1 and produce the analogue video.
-Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**. Source classes: **[public]**
+Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph) and **software expectation** (what shipped software does, not what the hardware does). Source classes: **[public]**
 (the Brooktree Bt457/Bt458 datasheet, `docs/Bt457.pdf`; NetBSD `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` and the PROMs),
 **[vendor-derived]** (upstream headers, not used here), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
 
@@ -110,7 +110,7 @@ textport (`Gr2DacInit` and `Gr2TpBlankscreen`: read mask 0 to blank, `0xff` to s
 exponent taken from the server's gamma option (the same table for red, green and blue), and when a 24-bit colour map is installed or removed it packs that map's
 red, green and blue bytes into three 256-byte tables. Both cases send one 768-byte block (red, then green, then blue) with ioctl request 15006 (`0x3a9e`), which the kernel
 hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
-table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant; the DAC window offsets were not searched). So no other user-space path to the DAC was found.
+table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant). The DAC window offsets were not searched in the library binary: the committed GL-core assembly and decompilation hold none, but they cover only part of the library. So no other user-space path to the DAC was found, and one is not excluded; scanning the binary for a base register plus displacement that reaches `+0x6c0a0`, `+0x6c0c0` or `+0x6c0e0` (the kernel uses `+0x70000` and displacements `-0x3f60`, `-0x3f40` and `-0x3f20`) would settle it.
 
 **Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. The
 overlay input wiring on the Indigo board is a board matter ([board wiring](#board-wiring)).
