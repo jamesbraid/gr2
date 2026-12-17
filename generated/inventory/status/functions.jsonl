@@ -28,7 +28,7 @@
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":1997,"section":"What the context operands are","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":1999,"section":"What the context operands are","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":2000,"section":"What the context operands are","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"named-only","row":2001,"section":"Every access to the five working ports","state":"To do"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"named-only","row":2001,"section":"Every access to the six ports the kernel uses","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2002,"section":"Reading plan","state":"To do"}
 {"doc":"devices/clock/README.md#software-expectations","grade":"named-only","row":2003,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2004,"section":"Reading plan","state":"To do"}
@@ -98,7 +98,7 @@
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":2161,"section":"What the context operands are","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"named-only","row":2163,"section":"What the context operands are","state":"To do"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":2164,"section":"What the context operands are","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"named-only","row":2165,"section":"Every access to the five working ports","state":"To do"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"named-only","row":2165,"section":"Every access to the six ports the kernel uses","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2166,"section":"Reading plan","state":"To do"}
 {"doc":"devices/clock/README.md#software-expectations","grade":"named-only","row":2167,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/express/README.md#reading-plan","grade":"named-only","row":2168,"section":"Reading plan","state":"To do"}
@@ -616,6 +616,7 @@
 {"doc":"questions/vc1-express.md#8-which-display-ids-the-x-server-gives-double-buffered-windows","grade":"named-only","row":16786,"section":"8. Which display IDs the X server gives double-buffered windows","state":"To do"}
 {"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":16787,"section":"Mode word","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16792,"section":"X driver tokens","state":"To do"}
+{"doc":"devices/vc1-express/README.md#software-expectations","grade":"named-only","row":16796,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#what-each-routine-can-write","grade":"named-only","row":16798,"section":"What each routine can write","state":"To do"}
 {"doc":"platforms/express/host-contract.md#13-what-a-driver-loads-in-order-and-who-loads-what","grade":"named-only","row":16803,"section":"13. What a driver loads, in order, and who loads what","state":"To do"}
 {"doc":"devices/vc1-express/README.md#display-ids","grade":"named-only","row":16804,"section":"Display IDs","state":"To do"}

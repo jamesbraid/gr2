@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f */
+/* input sha256 48b64db6479b693309f084fc892076a6bdc2899f5c279a1a90053abbaebc613c */
 /* VC1 video timing, cursor and display-ID controller on the Express board */
 #ifndef VC1X_GEN_H
 #define VC1X_GEN_H
@@ -46,9 +46,11 @@
  * Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored
  * as the VC1 revision. gfxinfo decodes 1 as A and 2 as B and every captured
  * Indigo prints B, so the Indigo's part reads 2 (inferred from the decode and
- * the captures; no direct read). [binary]
+ * the captures; no direct read). [binary] The kernel and PROM only read it. The
+ * standalone diagnostics' register test also writes it, but only at address 3
+ * ([source], software expectation); at address 5 it is the revision.
  */
-/* testreg: r8, reset unknown */
+/* testreg: rw8, reset unknown */
 #define VC1X_TESTREG_OFFSET                          0x6c04cu /* established */
 #define VC1X_TESTREG_REVISION_SHIFT                  0 /* established */
 #define VC1X_TESTREG_REVISION_MASK                   0x7u

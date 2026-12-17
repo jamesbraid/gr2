@@ -34,7 +34,7 @@ REG_CURSOR_Y = { value = 0x24, grade = "established", doc = "Internal register 0
 REG_CURSOR_MODE = { value = 0x26, grade = "inferred", doc = "Internal register 0x26 (CUR_MODE): zeroed at init and by the X server (normal 32 by 32 glyph). The IDE video diagnostics write 0x0100 plus a byte count for a user-sized pattern and 0x0300 for a crosshair, in the half-word that also holds CUR_BX [source]; the mode bit meanings are inferred from those names and comments." }
 REG_CURSOR_BX = { value = 0x27, grade = "inferred", doc = "CUR_BX, 8 bits, the byte after CUR_MODE: the diagnostics' comment calls it the byte count of the special pattern. Offset established by the diagnostics' read-back table (CUR_MODE and CUR_BX share one half-word)." }
 REG_CURSOR_LY = { value = 0x28, grade = "inferred", doc = "CUR_LY, 11 bits: the row count of the special cursor pattern (diagnostic comment). Offset from the width-derived layout." }
-REG_CURSOR_YC = { value = 0x2a, grade = "inferred", doc = "CUR_YC, 12 bits. Offset derived as for VID_LC (the dummy entry at 0x2c anchors it). Never written; role unknown." }
+REG_CURSOR_YC = { value = 0x2a, grade = "inferred", doc = "CUR_YC, 12 bits. Offset derived as for VID_LC (the dummy entry at 0x2c anchors it). Never written by the kernel or PROM; the diagnostics read it as the current video line count to wait for vertical blanking [source, software expectation]; the chip's own definition is unknown." }
 REG_CURSOR_CC = { value = 0x2e, grade = "inferred", doc = "CUR_CC, 8 bits. Offset derived as for VID_LC. Never written; role unknown." }
 REG_CURSOR_RC = { value = 0x30, grade = "inferred", doc = "CUR_RC, 12 bits. Offset derived as for VID_LC. Never written; role unknown." }
 REG_DID_EP = { value = 0x40, grade = "established", doc = "Internal register 0x40: SRAM address of the display-ID frame table. [binary]" }
@@ -84,13 +84,12 @@ doc = "External SRAM data port. The SRAM is addressed by byte; each half-word tr
 
 [registers.testreg]
 offset = 0x6c04c
-access = "r"
+access = "rw"
 width = 8
-ro = 0xff
 reset = "unknown"
 grade = "established"
 from = "gr2_init.o Gr2ProbeVC1 0x148; PROM 0xbfc0ed2c"
-doc = "Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored as the VC1 revision. gfxinfo decodes 1 as A and 2 as B and every captured Indigo prints B, so the Indigo's part reads 2 (inferred from the decode and the captures; no direct read). [binary]"
+doc = "Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored as the VC1 revision. gfxinfo decodes 1 as A and 2 as B and every captured Indigo prints B, so the Indigo's part reads 2 (inferred from the decode and the captures; no direct read). [binary] The kernel and PROM only read it. The standalone diagnostics' register test also writes it, but only at address 3 ([source], software expectation); at address 5 it is the revision."
 
 [registers.testreg.fields]
 revision = { bits = [2, 0], grade = "established" }

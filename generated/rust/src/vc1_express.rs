@@ -1,7 +1,7 @@
 // @generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f
+// input sha256 48b64db6479b693309f084fc892076a6bdc2899f5c279a1a90053abbaebc613c
 // VC1 video timing, cursor and display-ID controller on the Express board
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

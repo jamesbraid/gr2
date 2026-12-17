@@ -1,7 +1,7 @@
 <!-- generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bb9cf5bce466a0fec59925e92da9c431a2d3e2b6bb02c6216f1a67eeb49f8f3f -->
+<!-- input sha256 48b64db6479b693309f084fc892076a6bdc2899f5c279a1a90053abbaebc613c -->
 
 # VC1 video timing, cursor and display-ID controller on the Express board
 
@@ -18,7 +18,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `command` | 0x6c040 | rw | 16 |  |  | unknown | established |  |
 | `xmapmode` | 0x6c044 | rw | 8 |  |  | unknown | inferred |  |
 | `sram` | 0x6c048 | rw | 16 |  |  | unknown | established |  |
-| `testreg` | 0x6c04c | r | 8 |  |  | unknown | established |  |
+| `testreg` | 0x6c04c | rw | 8 |  |  | unknown | established |  |
 | `addrlo` | 0x6c050 | rw | 8 |  |  | unknown | established |  |
 | `addrhi` | 0x6c054 | rw | 8 |  |  | unknown | established |  |
 | `sysctl` | 0x6c058 | rw | 8 |  |  | unknown | established |  |
@@ -37,7 +37,7 @@ External SRAM data port. The SRAM is addressed by byte; each half-word transfer 
 
 ### Register `testreg`
 
-Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored as the VC1 revision. gfxinfo decodes 1 as A and 2 as B and every captured Indigo prints B, so the Indigo's part reads 2 (inferred from the decode and the captures; no direct read). [binary]
+Revision read: after addrhi = 0 and addrlo = 5, the low three bits are stored as the VC1 revision. gfxinfo decodes 1 as A and 2 as B and every captured Indigo prints B, so the Indigo's part reads 2 (inferred from the decode and the captures; no direct read). [binary] The kernel and PROM only read it. The standalone diagnostics' register test also writes it, but only at address 3 ([source], software expectation); at address 5 it is the revision.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@ System control byte; readable (read-modify-write by the retrace handler and Gr2S
 | `REG_CURSOR_RC` | 0x30 | inferred |  | CUR_RC, 12 bits. Offset derived as for VID_LC. Never written; role unknown. |
 | `REG_CURSOR_X` | 0x22 | established |  | Internal register 0x22: cursor x coordinate, followed by 0x24 for y, written as two consecutive half-words. [binary] retrace handler, Gr2PositionCursor. |
 | `REG_CURSOR_Y` | 0x24 | established |  | Internal register 0x24: cursor y coordinate. [binary] |
-| `REG_CURSOR_YC` | 0x2a | inferred |  | CUR_YC, 12 bits. Offset derived as for VID_LC (the dummy entry at 0x2c anchors it). Never written; role unknown. |
+| `REG_CURSOR_YC` | 0x2a | inferred |  | CUR_YC, 12 bits. Offset derived as for VID_LC (the dummy entry at 0x2c anchors it). Never written by the kernel or PROM; the diagnostics read it as the current video line count to wait for vertical blanking [source, software expectation]; the chip's own definition is unknown. |
 | `REG_DID_DIV` | 0x44 | established |  | Internal register 0x44: horizontal grouping, (width-1)/5 in the high byte and (width-1)%5 in the low byte for a 1280-wide screen (the constant 65284). [binary] Gr2SetMonitor, _Gr2RegisterInit. |
 | `REG_DID_END` | 0x42 | established |  | Internal register 0x42: address of the end of the display-ID frame table, 2 * lines past its start. [binary] |
 | `REG_DID_EP` | 0x40 | established |  | Internal register 0x40: SRAM address of the display-ID frame table. [binary] |

@@ -3,12 +3,12 @@
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":2,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":3,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
 {"doc":"devices/clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port","grade":"understood","row":4,"section":"Every access to ports 1 to 3 and the clock data port","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":5,"section":"Every access to the five working ports","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":6,"section":"Every access to the five working ports","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"understood","row":5,"section":"Every access to the six ports the kernel uses","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"understood","row":6,"section":"Every access to the six ports the kernel uses","state":"Done"}
 {"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":7,"section":"What the context operands are","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":8,"section":"Every access to the five working ports","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":9,"section":"Every access to the five working ports","state":"Done"}
-{"doc":"devices/vc1-express/README.md#every-access-to-the-five-working-ports","grade":"understood","row":10,"section":"Every access to the five working ports","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"understood","row":8,"section":"Every access to the six ports the kernel uses","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"understood","row":9,"section":"Every access to the six ports the kernel uses","state":"Done"}
+{"doc":"devices/vc1-express/README.md#every-access-to-the-six-ports-the-kernel-uses","grade":"understood","row":10,"section":"Every access to the six ports the kernel uses","state":"Done"}
 {"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":11,"section":"Every access to the three windows","state":"Done"}
 {"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":12,"section":"Every access to the three windows","state":"Done"}
 {"doc":"devices/bt457/README.md#every-access-to-the-three-windows","grade":"understood","row":13,"section":"Every access to the three windows","state":"Done"}

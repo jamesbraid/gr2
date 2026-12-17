@@ -36,7 +36,7 @@ Differences from LG1 (newport page): LG1 uses a selector and byte data with a "G
 half-word data; SRAM addresses are byte addresses here as there; the cursor glyph is at SRAM `0xa00` (kernel; PROM `0x200`) rather
 than `0x3000`; the display-ID tables are half-word lists, not byte records (below).
 
-## Every access to the five working ports
+## Every access to the six ports the kernel uses
 
 One row per port, read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2.o`, `gr2_retrace.o`; `.text` offsets, whole routines). Writes to an internal
 register go through `addrhi:addrlo` then `command`; SRAM goes through the same pair then `sram`.
@@ -57,7 +57,7 @@ All established, in order:
 1. Pulse INT2 port register `0x1fb801df` bit 3 (clear, then set): the retrace interrupt latch clear (chips interrupts page).
 2. Initialise the three Bt457 DACs ([bt457](../bt457/README.md)).
 3. `sysctl = 1`, `addrhi = 0`, `addrlo = 0x26`, `command = 0` (internal register 0x26, cursor mode); `addrhi = 9`, `addrlo = 0xf0`,
-   `sram = 0` (interlace half-word at `0x9f0`), then `sram = width` (at `0x9f2`; width from the probe: 1280, or 1024 for monitor code 6).
+   `sram = 0` (interlace half-word at `0x9f0`), then `sram = width` (at `0x9f2`; the probe's width: 1280, or 1024 for monitor code 6; `Gr2SetMonitor` later stores the timing file's width, 1025 for the 1024-class files, so the two sites differ by one for the same mode: established as stores, the reason unknown).
 4. Load timing images by monitor code (next section) with `Gr2LoadVC1SRAM(addr, image, count)`: set `addrhi:addrlo` to the SRAM
    address, then write `count` half-words to `sram`.
 5. Set register 0 (`VID_EP`) to the frame table pointer: `0x800` if the width is below 1026, else `0x900`.
@@ -84,7 +84,7 @@ The monitor code is read from the board configuration ports ([clock](../clock/RE
 
 So on an unconfigured board the codes mean (inferred from the match): 1 and 9 are 72 Hz 1280 by 1024, 6 and 14 await a user timing
 file, all others are 60 Hz 1280 by 1024. The probe sets the screen to 1024 by 768 only for code 6 (revision below 4) and 1280 by 1024
-otherwise. Which physical monitor each code means: unknown (no document ties code to monitor).
+otherwise. Which physical monitor each code means: unknown (no document ties code to monitor). The port-derived codes are 0 to 15 ([clock](../clock/README.md#decoding-established-as-software-expectation)); `0x82` is not one of them: the IP22 kernel and PROM store it in the board record in place of the port code when a flat panel answers on the I2C window (record value only, set in [IP22 start-up](../../platforms/express/ip22-startup.md)), and it selects a 1025 by 768 timing set.
 
 ## Timing image format
 
@@ -122,7 +122,7 @@ in [references/binaries.md](../../references/binaries.md)):
 | `pal.u` | 780x575 | yes | 90 / 20 | 9 | 4 | `00 20 00 04 18 03 39` |
 | `rs343a.u` | 1280x960 | yes | 150 / 26 | 14 | 4 | `00 20 00 15 2c 01 1e` |
 
-(All established as bytes, read in full. A 1024-wide mode is stored with width 1025. The `00 10`/`00 20` leading bytes of the
+(All established as bytes, read in full. A 1024-wide mode is stored in the timing file with width 1025; the probe's own width for monitor code 6 is 1024. The `00 10`/`00 20` leading bytes of the
 revision 4 clock stream track progressive versus interlaced; meaning inferred.) 120 Hz stereo and the 1024 by 768 60 and 72 Hz
 files named in the TR are not among the files held; the held `iris3k.u` and `presenter.u` are 1024-class.
 
@@ -140,7 +140,7 @@ Frame table entries, established as bytes and as a shape: a header byte (4 for t
 2 at `0x2f`, 1 at `0x5c`, 34 at `0xbe`, 1 at `0xf1`, eight records of 126 lines at `0xf1`, 15 at `0x185`; the program addresses fall on
 line-program boundaries. **Unestablished**: the line-count total (1105 for 60 Hz; 72 Hz sums to 1101 up to the 15-line record and 1103 with its two trailing one-line records) does not match a conventional
 1066 or 1072 line total, so whether the field is a count, a count minus one or a repeat is unknown, and the line-program word
-encoding (the images are 237 and 200 half-words) is **unknown**. [vendor-derived] `VC1.h` proposes a word layout (duration, sync bits,
+encoding (the images are 237 and 200 half-words) is **unknown**; it would be settled by the LSI Logic VC1 data sheet (not held) or by decoding a held image against the known line and pixel counts of its monitor mode. [vendor-derived] `VC1.h` proposes a word layout (duration, sync bits,
 end-of-line flag); no binary evidence confirms it. A QEMU model can skip timing programs: pick width and height from the loaded
 file or monitor code and generate frames at the nominal rate (approximation; needs the stated limitation).
 
@@ -259,7 +259,7 @@ and in `Gr2SetMonitor` (`0x2bdc`) the 769 test at `0x3164`, height plus 255 at `
   VC1's per-picture line count (register `0x40` starts the line table at the picture's first line in both cases). Each constant above is established; that they
   mean this is a reading, and the X server's input code, which fills the queue (`Xsgi`), was not traced to confirm the pointer space.
 - **A datum that does not fit.** The IP22 PROM's RECTCOPY (`0xbfc3e1a0`) flips y with 768 on a panel and with 1024 otherwise and adds no 256; if the
-  panel picture is rows 256 to 1023 the copy routine must add the offset itself (GE routine 201, not decoded for this), and for a short CRT the PROM's 1024 would be wrong.
+  panel picture is rows 256 to 1023 the copy routine must add the offset itself, and for a short CRT the PROM's 1024 would be wrong. Whether the GE7 routine does (routine 201 in the Indigo PROM's image, 208 in the IP22 pair, 44 words) is **unknown**: the microword layout is not known, so neither was stepped. Decoding those words once the layout is known, or running them in a model, settles it.
   The PROM does not use the cursor term at all (its cursor routine `0xbfc3e0cc` only adds the timing file's adjustments). A model that supports
   only the 1280 by 1024 modes is unaffected.
 
@@ -332,7 +332,8 @@ registers that the kernel or PROM writes (0, 0x14, 0x20 to 0x26, 0x40 to 0x44, 0
 | `0x26` | `CUR_MODE` | 8 | yes | cursor mode: 0 normal 32 by 32, high byte 1 plus a byte count a user-sized pattern, 3 a crosshair (diagnostics only) |
 | `0x27` | `CUR_BX` | 8 | diag | bytes per row of the special pattern |
 | `0x28` | `CUR_LY` | 11 | diag | rows of the special pattern |
-| `0x2a` `0x2e` `0x30` | `CUR_YC`, `CUR_CC`, `CUR_RC` | 12, 8, 12 | no | unknown |
+| `0x2a` | `CUR_YC` | 12 | diag reads | the diagnostics read it as the current video line count, to wait for vertical blanking before touching the XMAP5 chips ([xmap5](../xmap5/README.md#adjacent-window-0x6c1c0-to-0x6c1fc)); software expectation, the chip's own definition is unknown |
+| `0x2e` `0x30` | `CUR_CC`, `CUR_RC` | 8, 12 | no | unknown |
 | `0x40` `0x42` | `DID_EP`, `DID_END_EP` | 16 | yes | display-ID frame table start and end |
 | `0x44` `0x45` | `DID_HOR_DIV`, `DID_HOR_MOD` | 8, 3 | yes | columns per display-ID group and the remainder |
 | `0x46` `0x48` `0x4a` `0x4c` | `DID_LP`, `DID_LS_EP`, `DID_WC`, `DID_RC` | 16 each | no | unknown |
@@ -423,7 +424,7 @@ Arithmetic with fixed answers ([binary] and [source]): the display-ID column div
 
 - **Kernel** (`Gr2Probe`, `_Gr2RegisterInit`, `Gr2SetMonitor`, `Gr2PositionCursor`, the retrace handler): everything in this page's tables and sequences.
 - **PROM** (both held PROMs and the 6.5.7 PROM library source): the same init with its own tables, the glyph above, a final `sysctl` of `0x3c`.
-- **X server** (`gr2.so`, [binary]): loads the glyph and sets the hot spot by ioctl, builds the display-ID tables (`expvc1ComputeDIDTable`, the routine the [Display IDs](#display-ids) section notes as not read in full) and writes the cursor glyph and the cursor registers itself ([Cursor](#cursor)); whether it reads a VC1 register was not checked.
+- **X server** (`gr2.so`, [binary]): loads the glyph and sets the hot spot by ioctl, builds the display-ID tables (`expvc1ComputeDIDTable`, the routine the [Display IDs](#display-ids) section notes as not read in full) and writes the cursor glyph and the cursor registers itself ([Cursor](#cursor)); it reads two kinds of VC1 state and no other port (a search of all ten members of the listing in `gr2_ddx/asm` for loads at the port displacements from its `+0x70000` base; other base forms are not excluded). `expvc1ComputeDIDTable` reads the SRAM half-words at `0x9f0` (tests bit 4, the interlace flag the driver stores as 16) and `0x9f2` (the width) through the data port with the address pair set to `0x9f0`, and `expBlankScreen` and the cursor routines read `sysctl` and write it back with bits 5:4 changed (`0x30` set to unblank or show the cursor, cleared with mask `0xcf` to blank). Nothing reads `testreg`, `addrlo`, `addrhi` or `command`. Established as stores and loads [binary]; that bits 5:4 are the cursor logic and display bits is the same reading as the PROM's `0x3c`.
 - **Standalone diagnostics** ([source]): read every internal register back through the width masks, test the SRAM by half-word patterns (0, 0x5555, 0xaaaa, 0xffff; the full test walks addresses 0 to 0xffff, the short test starts at
   0x8000), and load the timing and display-ID tables for a high-resolution, low-resolution and interlaced mode. Those tables point every line at the default line table and give the last visible line (and, interlaced,
   the one before it) the dummy-ID table.
