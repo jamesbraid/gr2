@@ -1,7 +1,7 @@
 // @generated from devices/clock/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8eb7842a7b294f659871007c7088f3edafbc2b8eb54d3b82c9806c5ad5272c25
+// input sha256 95122ab72ca77505a5537b33d6d84f09fb759ee33f6d03a802a6a1963b028cf9
 // Express board configuration ports and pixel clock control
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -32,7 +32,7 @@ pub mod port0 {
         }
     }
 }
-/// Read below revision 4: bit 0 is monitor code bit 0; bits 3:2 both set mean no Z buffer. Read at revision 4 and up: bits 1:0 backend revision as read ( (established)
+/// Read below revision 4: bit 0 is monitor code bit 0; bit 1 is the Z DRAM type, read only by the diagnostic program [source]; bits 3:2 both set mean no  (established)
 pub mod port1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x6c004;

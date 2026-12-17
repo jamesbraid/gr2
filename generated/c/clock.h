@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8eb7842a7b294f659871007c7088f3edafbc2b8eb54d3b82c9806c5ad5272c25 */
+/* input sha256 95122ab72ca77505a5537b33d6d84f09fb759ee33f6d03a802a6a1963b028cf9 */
 /* Express board configuration ports and pixel clock control */
 #ifndef GR2_CLK_GEN_H
 #define GR2_CLK_GEN_H
@@ -13,13 +13,15 @@
 /*
  * Read: board revision and, on revision 4 and up, the monitor code. Bits 3:0
  * read back inverted (board revision is the complement, zero means no board).
- * On revision 4 and up bits 7:4, not inverted, are the monitor code. Write:
- * pixel clock source below revision 4 (1 the 107.352 MHz crystal, 2 the 132 MHz
- * crystal, 4 the programmable clock [source]); 7 or 0x47 at revision 4 and up.
- * The read and write sides are different functions at one address. [binary] A
- * qtest can discriminate: a byte read returns the board revision complemented
- * in bits 3:0; a word read has the byte in the most significant lane (NetBSD
- * masks the low bits instead, see section 12 of
+ * On revision 4 and up bits 7:4, not inverted, are the monitor code. Below
+ * revision 4 bit 5 is read only by the diagnostic program, as two render
+ * engines when set (software expectation [source]); bits 7:6 and 4 are not read
+ * there. Write: pixel clock source below revision 4 (1 the 107.352 MHz crystal,
+ * 2 the 132 MHz crystal, 4 the programmable clock [source]); 7 or 0x47 at
+ * revision 4 and up. The read and write sides are different functions at one
+ * address. [binary] A qtest can discriminate: a byte read returns the board
+ * revision complemented in bits 3:0; a word read has the byte in the most
+ * significant lane (NetBSD masks the low bits instead, see section 12 of
  * platforms/express/host-contract.md).
  */
 /* port0: rw8, reset unknown */
@@ -32,8 +34,9 @@
 #define GR2_CLK_PORT0_BOARD_REV_N_INPLACE (GR2_CLK_PORT0_BOARD_REV_N_MASK << GR2_CLK_PORT0_BOARD_REV_N_SHIFT)
 
 /*
- * Read below revision 4: bit 0 is monitor code bit 0; bits 3:2 both set mean no
- * Z buffer. Read at revision 4 and up: bits 1:0 backend revision as read (both
+ * Read below revision 4: bit 0 is monitor code bit 0; bit 1 is the Z DRAM type,
+ * read only by the diagnostic program [source]; bits 3:2 both set mean no Z
+ * buffer. Read at revision 4 and up: bits 1:0 backend revision as read (both
  * set fails the probe), bit 4 set means 24-bit colour (clear means 8), bit 5
  * set means Z buffer present. Write: configuration register. Below revision 4
  * bit 6 is the VC1 reset (0 holds it in reset, 1 releases it) per the IDE
