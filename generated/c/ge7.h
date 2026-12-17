@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e30b0fdf775c51b8fdeab63c9fca6fbdcc7b0ebfdb6d0844c750cd3ef14767df */
+/* input sha256 0e5dc408e337a56c682e1b4ba0791a0d05d2b09cf0b28c1849a6e637209ef214 */
 /* GE7 geometry engines: host window and microcode load registers */
 #ifndef GE7_GEN_H
 #define GE7_GEN_H
@@ -91,7 +91,8 @@
 #define GE7_REVISION_REV_INPLACE (GE7_REVISION_REV_MASK << GE7_REVISION_REV_SHIFT)
 
 /*
- * Engine slots 1 to 7, 1 KiB each. [binary] The engine probe writes five words
+ * Engine slots 1 to 7, 1 KiB each (the size is inferred; only the five probed
+ * words per slot are established). [binary] The engine probe writes five words
  * per slot at slot offsets 0x0, 0x7c, 0xfc, 0x17c and 0x1fc and reads them
  * back; each slot that returns all five sets the count to its index plus one.
  * An absent slot's reply (bus error or data), storage beyond the last probed
@@ -100,7 +101,7 @@
  * the engine count and not above.
  */
 /* slot_ram: rw32, reset unknown */
-#define GE7_SLOT_RAM_OFFSET                          0x68400u /* established */
+#define GE7_SLOT_RAM_OFFSET                          0x68400u /* inferred */
 #define GE7_SLOT_RAM_COUNT                           1792
 #define GE7_SLOT_RAM_STRIDE                          4
 

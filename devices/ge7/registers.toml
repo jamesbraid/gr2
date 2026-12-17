@@ -73,5 +73,5 @@ offset = 0x68400
 access = "rw"
 width = 32
 count = 1792
-grade = "established"
-doc = """Engine slots 1 to 7, 1 KiB each. [binary] The engine probe writes five words per slot at slot offsets 0x0, 0x7c, 0xfc, 0x17c and 0x1fc and reads them back; each slot that returns all five sets the count to its index plus one. An absent slot's reply (bus error or data), storage beyond the last probed offset, and whether the load window and revision register repeat in these slots are unknown. qtest: slot n returns the five written words for n below the engine count and not above."""
+grade = "inferred"
+doc = """Engine slots 1 to 7, 1 KiB each (the size is inferred; only the five probed words per slot are established). [binary] The engine probe writes five words per slot at slot offsets 0x0, 0x7c, 0xfc, 0x17c and 0x1fc and reads them back; each slot that returns all five sets the count to its index plus one. An absent slot's reply (bus error or data), storage beyond the last probed offset, and whether the load window and revision register repeat in these slots are unknown. qtest: slot n returns the five written words for n below the engine count and not above."""

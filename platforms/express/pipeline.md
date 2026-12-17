@@ -1048,7 +1048,7 @@ are unknown). Operand layouts of the rectangle, span, point, line, copy, image a
 
 ## Review (2026-11-23)
 
-Independent check against `hq2.bin`, `ge7.bin`, the 4.0.5D PROM, `gr2_tpucode.o` and the n32 `libGLcore.so` (SHA-256 `b6731da1...` confirmed; the survey's binaries list carried a different hash for it and is corrected). Details for the GE7 side are in [devices/ge7](../../devices/ge7/README.md#review-2026-11-23).
+Independent check against `hq2.bin`, `ge7.bin`, the 4.0.5D PROM, `gr2_tpucode.o` and the n32 `libGLcore.so` (SHA-256 `b6731da1...` confirmed; the survey's binaries list carried a different hash for it and is corrected).
 
 - CONFIRMED: slot = bits 10:2; console tokens at 401 to 409 with 403 absent in both images and 409 absent in `hq2.bin`; the six console GE starts; `hq2.bin` attribute reading of slot 99 (empty, resolved through the table) as stated; PROM flow control (`0xbfb801c3` bit 0 polled before the token store); RECTI2D and RECTCOPY operand order and the `1024 - y - height` flip; 4864/width budget; entries 3073 and 3074 written by `0xbfc0f590` as (255,0,0) and (255,255,255); data ports `+0x40000` (PROM) and `+0x4077c` (kernel image); HQ2 loader copies 16 words from `0xfc` to `+0x6a000` and writes records to `+0x60000 + 4 * address`; INIT at `+0x40644`.
 - CONFIRMED: every row of the table reproduces its slot and GE routine from `hq2.bin` (script, 131 rows). Twelve function names confirmed in the GL core.

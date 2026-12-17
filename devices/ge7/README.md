@@ -31,7 +31,7 @@ Binaries read (SHA-256 in [references/binaries.md](../../references/binaries.md)
 - What it computes: model-view and normal transforms, up to eight lights with material terms, clipping against six planes plus
   user planes (Cohen-Sutherland when needed), perspective divide, polygon decomposition into triangles, and the per-triangle or
   per-line parameters the raster engine iterates (lowest pixel centre, edge slopes, parameter slopes in X and Y). [public] Elan TR 4.2.
-- On the Indy Elan board (GR4, fab 034-8234-002) the published schematic has sheets named "GE7 Ucode & Shared RAM", "2GE7 ASIC (cavity
+- On the Indy Elan board (GR4, fab 034-8234-002; a different product from the Indigo Elan this page covers) the published schematic has sheets named "GE7 Ucode & Shared RAM", "2GE7 ASIC (cavity
   up)" and "2GE7 ASIC (cavity down)": two packages of two engines each, which fits four on the board. [vendor-derived] GR4 schematic, sheet index (an OCR'd scan of unstated origin, so not tagged public)
   (the scan text is poor; the page names are legible). The package count is inferred from the names.
 
@@ -212,24 +212,6 @@ the microcode writes are **unknown**; see [questions/ge7.md](../../questions/ge7
 **Established**: probe, load registers and masks, record format, image sizes, revision register location, engine counts of the shipped Indigo boards. **Inferred**: engine
 work distribution, constants block roles, dispatch-to-entry rule, page structure, microword commit order.
 **Unknown**: whether an eight-engine Indigo board shipped, microword field layout, per-engine RAM size, absent-slot behaviour, what `+0x683f8` to `+0x683ff` do.
-
-## Review (2026-11-23)
-
-Independent re-read of `gr2_init.o` (disassembly), PROMs 4.0.5D, `ge7.bin`, `hq2.bin` and `ide.IP20` (hashes match [references/binaries.md](../../references/binaries.md)).
-
-- CONFIRMED: probe loop (five words, slots 1 to 7 all tried, count is highest responding slot plus one, `_Gr2ProbeGEs` `0x50` to `0x104`).
-- CONFIRMED: revision at `+0x683f4`: `sw zero` at `0x130`, `lw` at `0x134`, `andi 0xff`, `srl 5`; same sequence in PROM 4.0.5D at `0xbfc0ed0c` and `0xbfc0ed14`. NetBSD `GE7_REVISION 0x680fc`, mask `0xf0` read from the public header.
-- CONFIRMED: load registers and order (`+0x683e0`, `e4`, `e8`, `ec`, then `+0x6a064`), mask `0x03dfffff` (25 bits) on `+0x6a064`, `0x7f` on `+0x683ec`, so the stored microword is 32 + 32 + 32 + 7 + 25 = 128 bits. Clear loop runs `0` to `0xffff` through `+0x6a070`.
-- CONFIRMED: `ge7.bin` header words, 23429 records, addresses 0 to 36194 ascending, 101 runs starting `0, 0x102, 0x302, 0x502, ...`, second half-word always 1, constants block 500 words, header `0x18` = 253 = last non-zero constant index plus one. The build date text is 1996 in `ge7.bin` and 1992 in the PROM images.
-- CONFIRMED: both PROM console images are plain (uncompressed): HQ2 at `0xbfc49840` (magic `0x965e`, 149 records), GE7 at `0xbfc4a6f4` (magic `0x966e`, 301 records, two runs 0 to 1 and 10 to 308). The stated sizes 3752 and 10104 are the record table plus terminator (3744, 10080 bytes) plus an 8 and a 24 byte trailer, the same trailer length `hq2.bin` and `ge7.bin` carry. The routines at `0xbfc0f180` and `0xbfc0f1b0` return the image start after calling a helper with the version text, so they also check the version string.
-- CONFIRMED: HQ2 slot is bits 10:2 of the FIFO offset (`+0x40644` is slot 401 and so on); PROM image records sit at 401, 402, 404 to 409 (403 has no handler; 417 to 419 are the three unexplained ones); `hq2.bin` has 426 occupied words below 512, 363 reach a word whose byte at bits 23:16 is `0xd8`, 233 distinct addresses (recomputed with a separate script, same rule). Console GE starts 35931, 35979, 35986, 35997, 36017, 36035 read directly from the `0xd8` words.
-- CONFIRMED: "no shipped program accesses `+0x6c200` to `+0x6c7ff`" for the six kernel objects and PROM 4.0.5D (displacement scan, zero hits); `ide.IP20` has no access in that range (its nearby accesses are `+0x6c1c0` to `+0x6c1fc`). Same caveat as the page: base-pointer forms are not excluded. PROM 4.0.5G was not scanned.
-- CONFIRMED: data ports: PROM RECTI2D stores data to `+0x40000` and the token to `+0x40654`; `gr2_tpucode.o` stores INIT at `+0x40644` and data at `+0x4077c`. GL core stores through `0x42000 + 0x77c` (n32 build). The X server's `+0x4077c` was not checked (the object is not held).
-- Token to routine table: all 131 addresses in pipeline.md reproduce their slot and GE routine (or `HQ2`/`-`) from `hq2.bin`. Twelve entries were also checked against `libGLcore.so` (n32; inferred, source build not located): PassBlendFunc, PassFog, PassMatrix, UpdateMatrixState, PassLineWidth, EnableDepthTest, PassPointSize, EndLLoop, GetOrigin, UpdateViewport, PassLogicOp, EnableStencilTest, BeginPolygon all contain the named offset. Two defects: see [pipeline.md](../../platforms/express/pipeline.md#review-2026-11-23).
-- WRONG (small): the page's role label "30 (buffer swap)" rests on the `+0x42000` table row, which is a base address, not a stored token; the label is inferred from a name and is weaker than the page says. Slot 0 is also the PROM's data port, so what routine 30 does is unknown.
-- GRADE: `slot_ram` in registers.toml is graded established for 1792 words, but only five words per slot are read back; established is true for the first `0x200` bytes of each slot and inferred beyond. `ucode_ready` is established as the store only (the page already says so).
-- UNVERIFIED: no copy in the media inventory matches the n32 `libGLcore.so` hash recorded in binaries.md, so those twelve checks rest on a build not located; the o32 build, the X server driver and PROM 4.0.5G were not read.
-- No fact graded established rests on [vendor-derived] alone in this page or its registers.toml.
 
 ## Reset values
 

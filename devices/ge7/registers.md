@@ -1,7 +1,7 @@
 <!-- generated from devices/ge7/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e30b0fdf775c51b8fdeab63c9fca6fbdcc7b0ebfdb6d0844c750cd3ef14767df -->
+<!-- input sha256 0e5dc408e337a56c682e1b4ba0791a0d05d2b09cf0b28c1849a6e637209ef214 -->
 
 # GE7 geometry engines: host window and microcode load registers
 
@@ -23,7 +23,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ucode_d2` | 0x683e8 | rw | 32 |  |  | unknown | established |  |
 | `ucode_d3` | 0x683ec | rw | 32 |  |  | unknown | established |  |
 | `revision` | 0x683f4 | rw | 32 |  |  | unknown | established |  |
-| `slot_ram` | 0x68400 | rw | 32 | 1792 |  | unknown | established |  |
+| `slot_ram` | 0x68400 | rw | 32 | 1792 |  | unknown | inferred |  |
 
 ### Register `shared_ram`
 
@@ -71,6 +71,6 @@ GE7 revision. [binary] The kernel driver and the PROM probe write zero, read the
 
 ### Register `slot_ram`
 
-Engine slots 1 to 7, 1 KiB each. [binary] The engine probe writes five words per slot at slot offsets 0x0, 0x7c, 0xfc, 0x17c and 0x1fc and reads them back; each slot that returns all five sets the count to its index plus one. An absent slot's reply (bus error or data), storage beyond the last probed offset, and whether the load window and revision register repeat in these slots are unknown. qtest: slot n returns the five written words for n below the engine count and not above.
+Engine slots 1 to 7, 1 KiB each (the size is inferred; only the five probed words per slot are established). [binary] The engine probe writes five words per slot at slot offsets 0x0, 0x7c, 0xfc, 0x17c and 0x1fc and reads them back; each slot that returns all five sets the count to its index plus one. An absent slot's reply (bus error or data), storage beyond the last probed offset, and whether the load window and revision register repeat in these slots are unknown. qtest: slot n returns the five written words for n below the engine count and not above.
 
 Array of 1792 registers, stride 4.
