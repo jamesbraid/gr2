@@ -1,7 +1,7 @@
 """generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 48b64db6479b693309f084fc892076a6bdc2899f5c279a1a90053abbaebc613c
+input sha256 71e4c8b5b5918bb02242c1ca7164043944e0cdcc7d7cb8b6bc3f969f704cad7e
 VC1 video timing, cursor and display-ID controller on the Express board"""
 
 UNIT = 'vc1_express'

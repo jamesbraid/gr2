@@ -71,7 +71,7 @@ width = 8
 reset = "unknown"
 grade = "inferred"
 from = "NetBSD names it VC1_XMAPMODE; no shipped kernel, PROM or X server code touches it; the IDE diagnostics (vc1tools and video timing) do"
-doc = "Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e, odd 0x40 to 0x7e), each written as two byte stores, high byte first. The kernel, PROM and X server never touch it because the Express XMAP5 chips hold the mode words. Established as the access protocol the diagnostics use [source]; the role is inferred from their names."
+doc = "Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e, odd 0x40 to 0x7e), each written as two byte stores, high byte first. The kernel, PROM and X server never touch it, probably because the Express XMAP5 chips hold the mode words (inferred). Established as the access protocol the diagnostics use [source]; the role is inferred from their names."
 
 [registers.sram]
 offset = 0x6c048
@@ -123,7 +123,7 @@ doc = "System control byte; readable (read-modify-write by the retrace handler a
 
 [registers.sysctl.fields]
 interrupt = { bits = [0, 0], grade = "inferred" }
-timing = { bits = [1, 1], grade = "unknown" }
+timing = { bits = [1, 1], grade = "inferred" }
 core = { bits = [2, 2], grade = "inferred" }
 did = { bits = [3, 3], grade = "inferred" }
 cursor = { bits = [4, 4], grade = "inferred" }

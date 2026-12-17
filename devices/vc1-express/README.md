@@ -138,11 +138,11 @@ or interlaced file) then width at `0x9f2`; rebuild the display-ID tables; restor
 Frame table entries, established as bytes and as a shape: a header byte (4 for the 1280 files), then 3-byte records
 (line count, 16-bit line-program address in the first list), ending with `ff ff`. The 60 Hz table decodes as 41 lines at `0x5c`, 3 at `0x0`,
 2 at `0x2f`, 1 at `0x5c`, 34 at `0xbe`, 1 at `0xf1`, eight records of 126 lines at `0xf1`, 15 at `0x185`; the program addresses fall on
-line-program boundaries. **Unestablished**: the line-count total (1105 for 60 Hz; 72 Hz sums to 1101 up to the 15-line record and 1103 with its two trailing one-line records) does not match a conventional
+line-program boundaries. A reading that fits the numbers (inferred, from arithmetic on the decoded records, not from a source): the table opens with a 16-bit total line count, so the 60 Hz file's `04` and first count 41 are the two bytes of `0x0429` = 1065, and the records are then a 16-bit line-program address followed by a repeat count, which re-reads the records above as repeats of 3, 2, 1, 34, 1, 126 (eight times) and 15, 1064 in all, one short of 1065 (so a last record would carry the final line); that is a conventional frame length. The VC2 specification's note that the VC1 frame table carried a line count per entry ([below](#what-the-vc2-specification-says-about-the-vc1)) fits a repeat count. What stays unestablished: the final record, the shift of each address by one record, and how the total ends the table, and whether the same split holds for the 72 Hz file. Re-decoding the 60 and 72 Hz files from their first words and their last records, with the held `60hz.u` and `72hz.u`, would settle it. **Unestablished** under the first decode above: the line-count total (1105 for 60 Hz; 72 Hz sums to 1101 up to the 15-line record and 1103 with its two trailing one-line records) does not match a conventional
 1066 or 1072 line total, so whether the field is a count, a count minus one or a repeat is unknown, and the line-program word
 encoding (the images are 237 and 200 half-words) is **unknown**; it would be settled by the LSI Logic VC1 data sheet (not held) or by decoding a held image against the known line and pixel counts of its monitor mode. [vendor-derived] `VC1.h` proposes a word layout (duration, sync bits,
-end-of-line flag); no binary evidence confirms it. A QEMU model can skip timing programs: pick width and height from the loaded
-file or monitor code and generate frames at the nominal rate (approximation; needs the stated limitation).
+end-of-line flag); no binary evidence confirms it. A model can skip the timing programs: pick width and height from the loaded
+file or monitor code and generate frames at the nominal rate (an approximation).
 
 ## Display IDs
 
@@ -280,8 +280,7 @@ What enables it, in three layers:
    value written while tables load has it set. The IRIX 6.5.7 PROM library (its GR2 initialisation code) writes
    `0x1` under a comment that says it disables the interrupt to the VC1 and blacks out the display, and the diagnostic video-timing
    routines (the diagnostic's double-buffer test code) name `0x3` "disable interrupt and VC1 function" and `0x3c` "enable".
-   So bit 0 is an active-high **disable** for the VC1's vertical interrupt: set masks it, clear lets it through. This answers the
-   earlier puzzle of an interrupt arriving with the kernel's final `0x0c`. Grade: established for the values [binary]; the polarity
+   So bit 0 is an active-high **disable** for the VC1's vertical interrupt: set masks it, clear lets it through. Grade: established for the values [binary]; the polarity
    rests on the source comments [source], so inferred as a hardware statement. Bit 1 is set together with bit 0 in the same two
    places (`0x3`) and is read as the timing-generator or video-output disable: inferred, no code writes it alone.
 3. **The latch.** The pulse is a latch in INT2 local 1 bit 7 that stays set until the host pulses INT2 port bit 3 low and high
@@ -294,7 +293,7 @@ What enables it, in three layers:
 
 The PROM leaves `sysctl` at `0x3c` (bit 0 clear) but does not unmask the INT2 bit, so the latch sets every frame and nothing is taken.
 
-For a QEMU model: while `sysctl` bit 0 is clear (and the timing generator runs), set the INT2 local 1 bit 7 latch once per frame at
+For a model of the board: while `sysctl` bit 0 is clear (and the timing generator runs), set the INT2 local 1 bit 7 latch once per frame at
 the start of vertical retrace and, in the same instant, raise INT2 VME status bit 0 for the blanking interval; clear the latch only on the INT2 port bit 3 pulse;
 let the INT2 mask decide whether the CPU is interrupted.
 A qtest can write `sysctl = 1`, confirm no latch sets across a frame, write `0x0c`, and confirm it sets again.
@@ -303,7 +302,7 @@ A qtest can write `sysctl = 1`, confirm no latch sets across a frame, write `0x0
 
 Established: ports and offsets, address-pair behaviour, SRAM map for the loaded images, init and `Gr2SetMonitor` sequences, the
 two built-in images, the timing-file layout and contents of the 14 held files, DID table shapes, cursor register sequence.
-Inferred: monitor code meaning, sysctl bit roles other than bits 0, 5 and 6, offsets of the internal registers that no software writes, what
+Inferred: monitor code meaning, sysctl bit roles other than bit 5 (the polarity of bit 0 and the meaning of bit 6 included), offsets of the internal registers that no software writes, what
 the chip does with the four trailing display-ID entries. Unknown: line-program format, line-count semantics, reset values, SRAM size,
 what the VC1 returns on a read of a register it does not implement.
 
@@ -354,7 +353,7 @@ Grade: the access protocol is the diagnostics' software expectation; whether the
 ## Reset state
 
 Unknown: the VC1's own power-on contents (internal registers, `sysctl`, the address pair, the SRAM); would be settled by the LSI Logic VC1 data sheet (searched under `VC1`, `L1A6654` and
-the Library, not held) or, last resort, a read-only dump of a real board straight after reset (physical test, needs James's agreement).
+the Library, not held) or, last resort, a read-only dump of a real board straight after reset (a physical test, which needs the repository owner's agreement).
 
 What is known: the VC1 has its own reset line, driven by bit 6 of the board configuration register at `+0x6c004` (low holds it in reset, high lets it run; [clock](../clock/README.md#port-bit-roles)), and the graphics reset
 is followed by a full rewrite of the VC1's state ([host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears)). The code read (kernel, PROMs, diagnostics) reads a VC1 register to probe the revision,
@@ -387,7 +386,7 @@ Suggested for a model (not hardware behaviour): log the access and return zero. 
 
 ## Revision differences
 
-[binary] Revision is `testreg` bit 2 to 0 (the kernel keeps the raw value; the LG1 driver subtracts one). Known values: the Indigo's part reads 2 (gfxinfo's decode and the captures); revision 1 is a value the diagnostics name, with the SRAM read-back and divide-pair defects above, and no board or capture is known to read it (that it is an earlier part is inferred from the diagnostics' comments). The kernel only records the revision and the other software read does not switch on it except the diagnostics, so no other behaviour split is known. Express and Entry boards use the same part with different port sets
+[binary] Revision is `testreg` bit 2 to 0 (the kernel keeps the raw value; the LG1 driver subtracts one). Known values: the Indigo's part reads 2 (inferred from gfxinfo's decode and the captures; no direct read); revision 1 is a value the diagnostics name, with the SRAM read-back and divide-pair defects above, and no board or capture is known to read it (that it is an earlier part is inferred from the diagnostics' comments). The kernel only records the revision and the other software read does not switch on it except the diagnostics, so no other behaviour split is known. Express and Entry boards use the same part with different port sets
 (the first section of this page). The data sheet that would list the revisions is not held; Unknown beyond these: would be settled by the LSI Logic VC1 data sheet.
 
 Observed marking: the held photograph of an Express graphics board (assembly 030-8117-001 revision A; Library `photos/bukosek-indigo/express/indigo_express_gr2_with_missing_ge7_front.jpg`, read 2026-12-13) shows the VC1 as
