@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be */
+/* input sha256 98b64b0d4a5bd519bbd23d5e5f00df599845b7888c62ba03e27921c07b97fc1d */
 /* XMAP5 multimode colour mapper (five per Express board) */
 #ifndef XMAP5_GEN_H
 #define XMAP5_GEN_H
@@ -106,9 +106,11 @@
  * burst, so bit 2 reads 1 when there is no overflow, and its names for bits 0
  * and 1 (empty, half full) fit active-low flags; an idle chip reads 0x06
  * (inferred), and 0x02 also passes every kernel poll. FIFO depth 512 entries
- * per the diagnostic header. A qtest can discriminate: read after reset has bit
- * 0 clear and bits 1 and 2 set; during a burst of colour writes bit 0 may be
- * observed set.
+ * per the diagnostic header. The later flat-panel board's init also stores to
+ * this offset in each chip window (values 12 to 15); that is a flat-panel-board
+ * matter, not a fifostatus write, and what answers it is unknown. A qtest can
+ * discriminate: read after reset has bit 0 clear and bits 1 and 2 set; during a
+ * burst of colour writes bit 0 may be observed set.
  */
 /* fifostatus: r8, reset unknown */
 #define XMAP5_FIFOSTATUS_OFFSET                      0x1cu /* established */

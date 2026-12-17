@@ -1,7 +1,7 @@
 <!-- generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be -->
+<!-- input sha256 98b64b0d4a5bd519bbd23d5e5f00df599845b7888c62ba03e27921c07b97fc1d -->
 
 # XMAP5 multimode colour mapper (five per Express board)
 
@@ -54,7 +54,7 @@ Named byte count by NetBSD. Never accessed by shipped drivers; the diagnostic ca
 
 ### Register `fifostatus`
 
-Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0 set means busy: callers poll until it clears before mode, colour table and DAC writes (Gr2BlankScreen, Gr2SetGammaRamp, the retrace swap; 10 ms bound in the first). Bit 1 set means room for a burst: _Gr2XMAPInit3 waits up to 10 ms for it to be set before each 256-entry block. An idle FIFO therefore reads bit 1 set and bit 0 clear. The kernel's polls are established; what the bits mean in hardware is a software expectation, so the field grades are inferred. [source] The diagnostic prints Overflow when bit 2 is clear after a burst, so bit 2 reads 1 when there is no overflow, and its names for bits 0 and 1 (empty, half full) fit active-low flags; an idle chip reads 0x06 (inferred), and 0x02 also passes every kernel poll. FIFO depth 512 entries per the diagnostic header. A qtest can discriminate: read after reset has bit 0 clear and bits 1 and 2 set; during a burst of colour writes bit 0 may be observed set.
+Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0 set means busy: callers poll until it clears before mode, colour table and DAC writes (Gr2BlankScreen, Gr2SetGammaRamp, the retrace swap; 10 ms bound in the first). Bit 1 set means room for a burst: _Gr2XMAPInit3 waits up to 10 ms for it to be set before each 256-entry block. An idle FIFO therefore reads bit 1 set and bit 0 clear. The kernel's polls are established; what the bits mean in hardware is a software expectation, so the field grades are inferred. [source] The diagnostic prints Overflow when bit 2 is clear after a burst, so bit 2 reads 1 when there is no overflow, and its names for bits 0 and 1 (empty, half full) fit active-low flags; an idle chip reads 0x06 (inferred), and 0x02 also passes every kernel poll. FIFO depth 512 entries per the diagnostic header. The later flat-panel board's init also stores to this offset in each chip window (values 12 to 15); that is a flat-panel-board matter, not a fifostatus write, and what answers it is unknown. A qtest can discriminate: read after reset has bit 0 clear and bits 1 and 2 set; during a burst of colour writes bit 0 may be observed set.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

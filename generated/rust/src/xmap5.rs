@@ -1,7 +1,7 @@
 // @generated from devices/xmap5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9379d701850d4dba001644619f2dd89b569ace44b0dd125978950e178580b1be
+// input sha256 98b64b0d4a5bd519bbd23d5e5f00df599845b7888c62ba03e27921c07b97fc1d
 // XMAP5 multimode colour mapper (five per Express board)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

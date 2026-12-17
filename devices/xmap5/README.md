@@ -66,14 +66,13 @@ The pair (addrhi, addrlo) is a 13-bit pointer into whichever table the next data
 - **Mode table** (`mode`, word): 32 entries, one per display ID, **byte-addressed** as `4 * ID` (so addrhi 0, addrlo 0 to 124).
   [binary] `Gr2SetDisplayMode` (`gr2_retrace.o` `0x480`) and the retrace swap loop write `addrlo = ID << 2`, `addrhi = 0`, then
   store the 32-bit word. [public] TR 4.4.1: up to 32 simultaneous window styles. The driver sets the address before every
-  write, so whether it advances after a write is **unknown**.
+  write, so the driver does not depend on an advance. The diagnostic assumes a word access advances it by 4 ([Software expectations](#software-expectations)); that is inferred for the hardware, not read.
 - **Colour table** (`clut`, bytes R, G, B): index = `(addrhi << 8) | addrlo`, addrhi masked to five bits, so 8192 entries of
   24 bits. [binary] `Gr2TpMapcolor` (`gr2_tport.o` `0x8`) writes index = 4096 + colour as `addrhi = (index & 0x1f00) >> 8`,
   `addrlo = index`, then R, G, B. [public] NetBSD uses the same mask. The pointer advances after the B byte (established from the init
   clear: 31 passes of 256 entries with no address write between them, `_Gr2XMAPInit3` `0x6e0`), carrying from low into high.
 - **Misc** (`misc`, bytes): after `addrhi = addrlo = 0`, `_Gr2XMAPInit1` writes five bytes `0, 0, 0, 14, 0` to the one port, so it
-  auto-increments through at least five internal registers (inferred). What they are is **[vendor-derived]** only
-  (blackout colour R, G, B, a 4-bit popup page value, cursor index); no shipped reader or writer after init was found.
+  auto-increments through at least five internal registers (inferred). The IRIX diagnostic's XMAP5 test and header name them (blackout colour R, G, B, a popup page value, a cursor value) [source]; the upstream header agrees. The names are a software expectation and the roles are inferred; no shipped reader or writer after init was found.
 
 All three tables share the one pointer, so a write sequence must set the pair first. A qtest can discriminate: after a CLUT write
 the pointer reads back advanced by one entry; the mode and misc increments are unknown.
@@ -87,7 +86,7 @@ the pointer reads back advanced by one entry; the mode and misc increments are u
   a bound; each does so before XMAP or DAC writes. Established for the polls; the meaning "busy" is a software expectation.
 - Bit 1 set means the FIFO has room for a burst: `_Gr2XMAPInit3` waits for it to be set before every 256-entry block of CLUT
   writes, giving up after 10000 microseconds and writing anyway. Established for the poll; the meaning "room" is a software expectation.
-- An idle chip therefore reads bit 0 clear and bit 1 set. A model that returns `0x02` always satisfies every shipped poll.
+- An idle chip therefore reads bit 0 clear and bit 1 set. `0x02` satisfies every poll in the kernel and PROMs; the diagnostic also needs bit 2 set (next bullet), so the idle value is `0x06` (inferred as hardware from the diagnostic).
 - **[source]** The diagnostic program's XMAP5 test names bit 0 "empty", bit 1 "half full" and bit 2 "overflow" and gives the FIFO a depth of 512 entries. Its uses fix the polarity of all three: before every chip access it waits while bit 0 is set (matching the kernel's "busy"); after a burst of writes it prints "Overflow" when bit 2 is **clear**; and the kernel waits for bit 1 to be **set** before a burst. So each bit reads 1 when the named condition is false: bit 0 set means not empty (busy), bit 1 set means not half full (room), bit 2 set means no overflow. An idle chip then reads bits 0, 1 and 2 as 0, 1, 1, that is `0x06`; the kernel only tests bits 0 and 1, so `0x02` satisfies every kernel poll and `0x06` satisfies the diagnostic too. Established [source] for the three uses; the active-low reading is inferred from them. Bit 2 is read only by the diagnostic; no kernel or PROM code reads it.
 NetBSD [public] never polls it; `grtwo_wait_gfifo` waits on the INT2 FIFO line instead.
 
@@ -119,7 +118,7 @@ Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2_retrace.o
 | Offset | Access | What is written or read, and when | Source | Grade |
 |---|---|---|---|---|
 | `+0x6c11c` | byte read | Chip 0's status. `_Gr2XMAPInit3` waits for bit 1 before each 256-entry block of colour table writes (`0x728`); `Gr2BlankScreen` (`0x100c`), `Gr2SetGammaRamp` (`0x101c`, `0x10f4`, `0x1110`, `0x1134`) and `Gr2RetraceHandler` (`0x130`, `0x458`) wait for bit 0 to clear before they touch the DACs, the address pair or the mode table. | `gr2_init.o`, `gr2_retrace.o` | established |
-| `+0x6c11c` | byte write | Flat panels only. The IP22 `_Gr2RegisterInit` stores 15 here at `0xee0`, after `_Gr2XMAPInit3`, when the monitor code is `0x82` or `0x83`, or when its low three bits are 7 and board byte 57 (the panel marker) is `0xff`. The flag that gates the stores (`beqz` at `0xed0`) is set at `0x1030` on the `0x82` path (branch at `0xc8c`) and at `0xff4` on the other two (branches at `0xc94` and `0xcb0`); no shipped code reads it back. | `gr2_init.o` (IP22) | established for the store, inferred for the condition |
+| `+0x6c11c` | byte write | Flat panels only; chip 0's window offset `0x1c` is `fifostatus`, which the diagnostic treats as read-only, so these five stores (this row and the four below, each at its chip's window offset `0x1c`) are not XMAP5 register writes as far as the XMAP5 test is concerned. What answers them on the IP22 flat-panel board, and whether the XMAP5 ignores them, is unknown (topology does not transfer from the Indigo board; the schematic is not held). The IP22 `_Gr2RegisterInit` stores 15 here at `0xee0`, after `_Gr2XMAPInit3`, when the monitor code is `0x82` or `0x83`, or when its low three bits are 7 and board byte 57 (the panel marker) is `0xff`. The flag that gates the stores (`beqz` at `0xed0`) is set at `0x1030` on the `0x82` path (branch at `0xc8c`) and at `0xff4` on the other two (branches at `0xc94` and `0xcb0`); no shipped code reads it back. | `gr2_init.o` (IP22) | established for the store, inferred for the condition |
 | `+0x6c13c` | byte write | Chip 1, flat panels only. `_Gr2RegisterInit` (IP22) stores 12 here, the sysctl value it has just written, at `0xee4`. | `gr2_init.o` (IP22) | established for the store |
 | `+0x6c15c` | byte write | Chip 2, flat panels only. `_Gr2RegisterInit` (IP22) stores 13 here at `0xee8`. | `gr2_init.o` (IP22) | established for the store |
 | `+0x6c17c` | byte write | Chip 3, flat panels only. `_Gr2RegisterInit` (IP22) stores 14 here at `0xeec`. | `gr2_init.o` (IP22) | established for the store |
@@ -261,11 +260,11 @@ Source: XMAP9 Specification, revision 2.1, 29 October 1993 (two copies in the Li
 - **Revision register.** Read-only, hardwired, counting from 0 (section 3.1.2.2, page 13).
 - **Not transferable.** The XMAP9 configuration register is zero after reset, but that is its own register; no XMAP5 reset value follows.
 
-## Open items moved from the question list
+## Open items
 
-- **Pointer advance after a mode or misc access** (was question 2, first half): answered above: the diagnostic assumes a word access to `mode` advances the pointer by 4, and misc advances by one per byte; both are the diagnostic's expectation (inferred for hardware). The cursor colours' role (second half) stays open below.
-- **FIFO depth and write stalls** (was question 4): the depth is the diagnostic's 512 entries; what a write to a full FIFO does is unknown with the route in [Error behaviour](#error-behaviour); no software route exists.
-- **`crc` port; the sixth misc byte** (was question 3): the diagnostic sizes misc at six bytes and refuses writes past index 6, so a sixth byte (and possibly a seventh) exists; no program names or uses them. Unknown; the diagnostic's misc test is the only code that names the size, nothing shipped that was read writes a sixth byte, and the XMAP5 data sheet is not held, which would settle it. The `crc` port is read-only and may hold a revision ([Revision differences](#revision-differences)).
+- **Pointer advance after a mode or misc access**: answered above: the diagnostic assumes a word access to `mode` advances the pointer by 4, and misc advances by one per byte; both are the diagnostic's expectation (inferred for hardware). The cursor colours' role (second half) stays open below.
+- **FIFO depth and write stalls**: the depth is the diagnostic's 512 entries; what a write to a full FIFO does is unknown with the route in [Error behaviour](#error-behaviour); no software route exists.
+- **`crc` port; the sixth misc byte**: the diagnostic sizes misc at six bytes and refuses writes past index 6, so a sixth byte (and possibly a seventh) exists; no program names or uses them. Unknown; the diagnostic's misc test is the only code that names the size, nothing shipped that was read writes a sixth byte, and the XMAP5 data sheet is not held, which would settle it. The `crc` port is read-only and may hold a revision ([Revision differences](#revision-differences)).
 
 ## Behaviour checklist
 
@@ -287,16 +286,3 @@ Source: XMAP9 Specification, revision 2.1, 29 October 1993 (two copies in the Li
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
-
-## Review (2026-11-23)
-
-Independent re-read of `gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o` and PROM 4.0.5D (disassembly), plus the public NetBSD `grtworeg.h`.
-
-- CONFIRMED: every XMAP access in the six kernel objects uses `+0x6c110`, `+0x6c114`, `+0x6c11c` (chip 0) or `+0x6c1a0` to `+0x6c1b4` (broadcast); no other offset in `+0x6c100` to `+0x6c1bf` is touched. The broadcast address pair is `+0x6c1b0` and `+0x6c1b4` everywhere; NetBSD's `+0x6c190` and `+0x6c194` are window offsets `+0x10` and `+0x14` of chip 4 (arithmetic checked), so the page's resolution holds.
-- CONFIRMED: `_Gr2XMAPInit1` store sequence (addrlo/addrhi 0, mode word `0x82000000` at `+0x6c1a4`, five misc bytes `0 0 0 14 0` at `+0x6c1a0`); `_Gr2XMAPInit2` (addrhi 16, eight three-byte entries); `_Gr2XMAPInit3` (addrhi 1, status bit 1 wait, 31 blocks of exactly 256 entries, so 7936 entries and no address write between blocks, 10000 microsecond bound).
-- CONFIRMED: mode entry address is `ID << 2` with addrhi 0 (`Gr2SetDisplayMode` `gr2_retrace.o` `0x480`, retrace swap loop); text-port colour `4096 + n` with `addrhi = (index & 0x1f00) >> 8` (`Gr2TpMapcolor`, `gr2_tport.o` `0x8`); status bit 0 polls (`0x130`, `0x458`, `Gr2BlankScreen`, `Gr2SetGammaRamp`) and bit 1 (`_Gr2XMAPInit3`); the PROM's console colours go to indices 3073 and 3074 (`0xbfc0f590`).
-- CONFIRMED: "CLUT 8192 entries of 24 bits": inferred from the 13-bit pointer and the init clear to index 8191; the pointer advancing after the third byte is established from the 31 unaddressed blocks.
-- GRADE (fixed in this review): "broadcast writes update all five chips" was marked established; no binary or public text states the fan-out, so it is inferred. Reworded.
-- GRADE (fixed): the X server decompilation bullet was tagged [binary] while saying it was not re-checked and came from the upstream decompilation. Retagged unverified; the fields it names stay inferred and must not be cited as [binary].
-- UNVERIFIED: the mode-word field meanings other than the boot word (as the page says), the auxiliary colour block at `0x1c00` (vendor-derived only), the PROM 20000 microsecond retrace wait, PROM 4.0.5G.
-- The registers.toml grades match the page; `misc` is correctly inferred and tagged vendor-derived; `fifostatus` established rests on binary reads, with only bit 2 vendor-derived.
