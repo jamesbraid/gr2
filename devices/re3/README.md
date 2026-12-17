@@ -52,8 +52,8 @@ Most boards carry one RE3. [public] Elan TR 4.3 speaks of one raster engine; [ve
 diagnostic program from Diagnostics 5.2 keeps a count `GBL_RE3Count` and sets it: for board revision 4 or later, **2 when the
 engine count is 8, else 1**; for board revisions below 4, from bit 5 of the byte it reads at `+0x6c000`. [binary] `ide.IP20`,
 `gr2_boardvers` (`0x8852f118`) and `print_hinv` (`0x8852f470` to `0x8852f4bc`). The value stored for revision 4 and later is
-established; that the global at `0x890` is the engine count is inferred (its store was not traced); what bit 5 means for the
-older boards is unknown. So an Elan board (four engines) has one RE3, a hypothetical eight-engine board two. Established for the
+established; that the global at `0x890` is the engine count is inferred (its store was not traced); the diagnostic
+takes bit 5 of that byte as two RE3s when set and one when clear, and what the board drives on the bit is unknown ([clock page](../clock/README.md#port-bit-roles)). So an Elan board (four engines) has one RE3, a hypothetical eight-engine board two. Established for the
 branch, inferred for the reading.
 
 ## The host window
@@ -93,7 +93,7 @@ for a ten-pixel span. Per-routine order is in [microcode.md](../../platforms/exp
 
 **The values are decoded.** Each write sends the ALU result of the word two before it, and ALUA = 5 on those words reads the image's constants block (not an immediate; the
 [data path](../../platforms/express/microcode.md#the-data-path) gives the evidence). Stepping the routines on that model (reproduced by its built-in check) gives the values below. The earlier statement
-here that INIT's constants "differ between builds: build-relative pointers" is withdrawn: they are indices into each build's own constants block, and the values that the two builds write agree at nine addresses.
+here that INIT's constants "differ between builds: build-relative pointers" is withdrawn: they are indices into each build's own constants block, and the PROM and diagnostic builds write the same value at eleven addresses (seven of them non-zero).
 Grades: the values are established [binary] (read from the images; the model run reproduces them), and the delay and constants-block reading are **inferred** (three independent known answers each); the roles are **inferred** where the diagnostic program's span test or RECTI2D's per-coordinate dependency fixes them and **unknown** elsewhere.
 
 | Address | Value written | Role |
@@ -134,7 +134,7 @@ INIT (PROM image 4.0.5D, GE7 10 to 50; the diagnostic image's own INIT in bracke
 | `0x6e`, `0x70`, `0x71`, `0x7b`, `0x7c`, `0x7d`, `0x7e` | `0` | |
 | `0x46` to `0x49`, `0x4c` to `0x4f`, `0x52` to `0x55` | `0` | three groups of four |
 
-Nine addresses (`0x60`, `0x61`, `0x62`, `0x64`, `0x66`, `0x6d`, `0x72`, `0x73`, `0x74`) are written the same by the PROM build and the diagnostic build; two of them (`0x61`, `0x62`) are zero, so seven non-zero values agree. The values are reset or configuration data for the raster engine, so a model that
+Eleven addresses (`0x60`, `0x61`, `0x62`, `0x64`, `0x66`, `0x68`, `0x6b`, `0x6d`, `0x72`, `0x73`, `0x74`) are written the same by the PROM build and the diagnostic build; four of them (`0x61`, `0x62`, `0x68`, `0x6b`) are zero, so seven non-zero values agree. The values are reset or configuration data for the raster engine, so a model that
 reads them back should return them after INIT; the bit fields of `0x63`, `0x65` and `0x66` that GL state tokens set (blend, logic op, dither, shade model, depth function and test, stencil) are in [arithmetic.md](../../platforms/express/arithmetic.md#mode-word-fields), read from the GL core's token operands; `0x67` is the pixel-DMA direction word (rows above) and `0x6d` the line-stipple word ([line draw](../../platforms/express/pipeline.md)), both **inferred**; the remaining bits of each, including the bits the two builds differ in, are **unknown**, and a reset value must not be taken from them (a register read after firmware initialisation is not a reset value).
 The `0x5f` write is paired with the condition-11 sequencer word in 13 of the 14 places the full `ge7.bin` uses that condition, so it is the flush
 that waits for the output FIFO ([microcode.md](../../platforms/express/microcode.md)); inferred.
@@ -159,8 +159,7 @@ the token names in the GL core and the report's text; the operand formats are in
 ## Grades
 
 **Established**: nothing in this page is read from a raster-engine register. The facts established are the published chip description,
-the NetBSD bank addresses as a driver comment, the RE3-count branch in the diagnostic program, and the absence of host accesses
-(inferred, negative search). **Inferred**: the engine count reading, the register widths, how state reaches the engine. **Unknown**:
+the NetBSD bank addresses as a driver comment, the RE3-count branch in the diagnostic program, the revision byte's path from the microcode's shared-RAM word to the board record, and the values the console microcode writes. **Inferred**: the absence of host accesses (negative search, base-pointer forms not excluded), the engine count reading, the register widths, how state reaches the engine. **Unknown**:
 the register layout, reset state, the meaning of most of the addresses the microcode writes (the values are in the table above), the framebuffer bank packing.
 The open questions and the routes tried are in [questions/re3.md](../../questions/re3.md).
 

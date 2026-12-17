@@ -7,7 +7,7 @@ deleted here. Grades and provenance tags as in [AGENTS.md](../AGENTS.md).
 
 Nothing but a public driver's comment gives their existence, widths and addresses. Routes tried: pattern search of the PROMs (4.0.5D
 disassembled in full), the six IP20 kernel driver objects, the n32 and o32 GL cores, the X server driver and the diagnostic program for
-any access in `+0x6c200` to `+0x6c7ff`: none found (base-pointer forms excluded from the search). The Elan Technical Report sections 1 to 4
+any access in `+0x6c200` to `+0x6c7ff`: none found (base-pointer forms were not searched, so they are not ruled out). The Elan Technical Report sections 1 to 4
 (architecture only). The IRIX diagnostic source (bit-plane, Z and DMA tests) drives the engine by FIFO tokens, shared RAM and DMA and names no RE3 register. Next, in order: (a) the diagnostic program's raster tests (`gr2_re3dma`, `gr2_shramre3dma`, `gr2_zb`, `gr2_chkpixels`,
 `gr2_chkoffset`, `gr2_bitp` and the pixel check routines), which exercise the engine through FIFO tokens and shared RAM and may name
 the registers a token loads, read in full; (b) the GR4 and VB3 board schematics in `docs/` (scans of unstated origin, so vendor-derived): the RE3 sheet lists its
