@@ -1,7 +1,7 @@
 // @generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b
+// input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb
 // HQ2 command engine: FIFO window, microstore and host registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -32,7 +32,7 @@ pub mod attr_jump {
 pub mod status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x6a040;
-    pub mod version { // bits 31:23, established
+    pub mod version { // bits 31:23, inferred
         pub const SHIFT: u32 = 23;
         pub const MASK: u32 = 0x1ff;
         pub const fn get(v: u32) -> u32 {
@@ -233,7 +233,7 @@ pub mod finish3 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x6b000;
 }
-pub const FIFO_DEPTH_LIMIT: u32 = 0x3f; // inferred
+pub const FIFO_DEPTH_LIMIT: u32 = 0x3f; // software expectation
 pub const FIFO_FULL_INIT: u32 = 0x28; // established
 pub const FIFO_SPACE_CHECK: u32 = 0x23; // established
 pub const PROBE_WORD: u32 = 0xdeadbeef; // established

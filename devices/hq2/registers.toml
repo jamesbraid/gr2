@@ -7,7 +7,7 @@ public_from = ["NetBSD sgimips grtworeg.h and grtwo.c", "Elan Graphics Technical
 name_source = "ours"
 
 [constants]
-FIFO_DEPTH_LIMIT = { value = 63, grade = "inferred", doc = "Largest fill level the kernel ever programs into the FIFO_FULL threshold (it clamps level plus one to 63). [binary] Gr2FIFOHandler. The status count field is seven bits wide, so the real depth is not shown by this." }
+FIFO_DEPTH_LIMIT = { value = 63, grade = "software expectation", doc = "FIFO depth. The developer header of the IRIX 5.3 and 6.2 discs defines the maximum depth as 63, commented as the hardware limit (40 high water, 35 low water), and the kernel clamps a raised FIFO_FULL threshold to 63 (Gr2FIFOHandler). The count field is seven bits wide, so the field would hold more; no measurement shows the real depth. [binary]" }
 FIFO_FULL_INIT = { value = 40, grade = "established", doc = "Value both PROMs and the kernel write to FIFO_FULL at initialisation; the kernel writes it again when it waits for the FIFO to drain. [binary] _Gr2HQ2RegInit, Gr2FIFOPollLowater." }
 FIFO_SPACE_CHECK = { value = 35, grade = "established", doc = "Fill level below which the kernel treats the FIFO as having room (Gr2FIFOPollLowater answers yes and re-arms FIFO_FULL only below 35, and no at 35 or more). [binary] Gr2FIFOPollLowater." }
 PROBE_WORD = { value = 0xdeadbeef, grade = "established", doc = "Value every probe expects at the probe_word register. [binary] Gr2Probe, PROM probe." }
@@ -55,7 +55,7 @@ fifo_lowater = { bits = [13, 13], grade = "established", doc = "ide FIFO low wat
 zero = { bits = [15, 14], grade = "established", doc = "ide zero. Printed as a field that reads zero. [binary]" }
 ge_ctr = { bits = [19, 16], grade = "established", doc = "ide ge_ctr. Role unknown; four bits. [binary]" }
 ge_ptr = { bits = [22, 20], grade = "established", doc = "ide ge_ptr. Role unknown; three bits, wide enough to count eight engines. [binary]" }
-version = { bits = [31, 23], grade = "established", doc = "ide HQ2 version. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public]" }
+version = { bits = [31, 23], grade = "inferred", doc = "ide HQ2 version: the diagnostic prints bits 31:23 under that name (established), the PROMs keep bits 30:23, so whether bit 31 belongs to the field is unknown. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public]" }
 
 [registers.numge]
 offset = 0x6a044

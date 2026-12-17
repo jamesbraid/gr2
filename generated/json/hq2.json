@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b",
+ "input_sha256": "279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb",
  "schema": "defs-flat/1",
  "source": "devices/hq2/registers.toml",
  "profile": "public",
@@ -64,7 +64,7 @@
    "name": "status.version",
    "hi": 31,
    "lo": 23,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "hq2",
@@ -386,7 +386,7 @@
    "name": "FIFO_DEPTH_LIMIT",
    "value": 63,
    "count": 1,
-   "grade": "inferred"
+   "grade": "software expectation"
   },
   {
    "unit": "hq2",

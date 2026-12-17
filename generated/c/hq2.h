@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b */
+/* input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb */
 /* HQ2 command engine: FIFO window, microstore and host registers */
 #ifndef HQ2_GEN_H
 #define HQ2_GEN_H
@@ -62,7 +62,7 @@
  */
 /* status: r32, reset unknown */
 #define HQ2_STATUS_OFFSET                            0x6a040u /* established */
-#define HQ2_STATUS_VERSION_SHIFT                     23 /* established */
+#define HQ2_STATUS_VERSION_SHIFT                     23 /* inferred */
 #define HQ2_STATUS_VERSION_MASK                      0x1ffu
 #define HQ2_STATUS_VERSION_INPLACE (HQ2_STATUS_VERSION_MASK << HQ2_STATUS_VERSION_SHIFT)
 #define HQ2_STATUS_GE_PTR_SHIFT                      20 /* established */
@@ -263,7 +263,8 @@
 /* finish3: w32, reset unknown */
 #define HQ2_FINISH3_OFFSET                           0x6b000u /* established */
 
-#define HQ2_FIFO_DEPTH_LIMIT                         0x3fu /* inferred */
+/* software expectation */
+#define HQ2_FIFO_DEPTH_LIMIT                         0x3fu
 #define HQ2_FIFO_FULL_INIT                           0x28u /* established */
 #define HQ2_FIFO_SPACE_CHECK                         0x23u /* established */
 /* established */

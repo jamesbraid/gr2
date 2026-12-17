@@ -2,7 +2,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b -->
+<!-- input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb -->
 <genxml unit="hq2" prefix="HQ2" title="HQ2 command engine: FIFO window, microstore and host registers">
   <doc>Host-visible window of the HQ2 command engine in the Express graphics slot (physical 0x1f000000 on the Indigo): the FIFO window, the microstore load window and the register page with the finish-flag clear at the finish3 register. Provenance tags in item text: [public] published document or public driver, [binary] shipped IRIX, PROM or diagnostic-program binary (a software expectation, with the routine named), [vendor-derived] upstream headers (none supports any fact here). Register names marked ide are the names the shipped diagnostic program prints; names marked NetBSD are the public driver's. Grades: established means read in full in a shipped binary or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was read on a board and no reset value is stated by any source, so none is given except where noted. Prose in devices/hq2/README.md.</doc>
   <struct name="FIFO_WINDOW" size="4" grade="established" register="yes" offset="0x40000" access="w" count="32768" stride="4" reset="unknown">
@@ -16,7 +16,7 @@
   </struct>
   <struct name="STATUS" size="4" grade="established" register="yes" offset="0x6a040" access="r" reset="unknown">
     <doc>Status word. The diagnostic program names it the HQ2 version register and prints the fields below; the kernel and PROMs read it by word load and use the fields marked. The ide field names are those it prints. Bits 2:0 are three finish flags set by microcode and cleared by host stores (finish_flag3 by the finish3 register, finish_flag2 by the fin2 register, finish_flag1 by the fin1 register). The fill count and overflow bit are the kernel's FIFO flow control. [binary] qtest: after a store at the fin2 register of 0 bit 1 reads 0; the count field equals the number of words queued and not consumed; version is 0 on every board seen only if the PROM byte matches what gfxinfo prints (HQ2 rev A, [public] Usenet postings; see the version field).</doc>
-    <field name="version" start="23" size="9" type="uint" grade="established"/>
+    <field name="version" start="23" size="9" type="uint" grade="inferred"/>
     <field name="ge_ptr" start="20" size="3" type="uint" grade="established"/>
     <field name="ge_ctr" start="16" size="4" type="uint" grade="established"/>
     <field name="zero" start="14" size="2" type="uint" grade="established"/>
@@ -82,7 +82,7 @@
   <struct name="FINISH3" size="4" grade="established" register="yes" offset="0x6b000" access="w" reset="unknown">
     <doc>Finish flag 3 write port (ide Finish Flag 3). The kernel and X server store 0 to clear status bit 0 before a command and poll the bit afterwards; Gr2PcxSwap restores the saved bit of the incoming context by storing it here (so a store of 1 sets the flag). [binary] Gr2PcxSwap, Gr2DestroyDDRN, Gr2SetMonitor; expReadImage, expDrawImage. qtest: store 0 clears status bit 0; store 1 sets it.</doc>
   </struct>
-  <constant name="FIFO_DEPTH_LIMIT" value="0x3f" grade="inferred"/>
+  <constant name="FIFO_DEPTH_LIMIT" value="0x3f" grade="software expectation"/>
   <constant name="FIFO_FULL_INIT" value="0x28" grade="established"/>
   <constant name="FIFO_SPACE_CHECK" value="0x23" grade="established"/>
   <constant name="PROBE_WORD" value="0xdeadbeef" grade="established"/>

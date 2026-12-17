@@ -1,7 +1,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 225e70c0e0c2f558fe4ea842be7d9beb1c66706cb9324d73790431e4f94c4b6b -->
+<!-- input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb -->
 
 # HQ2 command engine: FIFO window, microstore and host registers
 
@@ -62,7 +62,7 @@ Status word. The diagnostic program names it the HQ2 version register and prints
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:23 | `version` | established |  |  | ide HQ2 version. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public] |
+| 31:23 | `version` | inferred |  |  | ide HQ2 version: the diagnostic prints bits 31:23 under that name (established), the PROMs keep bits 30:23, so whether bit 31 belongs to the field is unknown. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public] |
 | 22:20 | `ge_ptr` | established |  |  | ide ge_ptr. Role unknown; three bits, wide enough to count eight engines. [binary] |
 | 19:16 | `ge_ctr` | established |  |  | ide ge_ctr. Role unknown; four bits. [binary] |
 | 15:14 | `zero` | established |  |  | ide zero. Printed as a field that reads zero. [binary] |
@@ -150,7 +150,7 @@ Finish flag 3 write port (ide Finish Flag 3). The kernel and X server store 0 to
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `FIFO_DEPTH_LIMIT` | 0x3f | inferred |  | Largest fill level the kernel ever programs into the FIFO_FULL threshold (it clamps level plus one to 63). [binary] Gr2FIFOHandler. The status count field is seven bits wide, so the real depth is not shown by this. |
+| `FIFO_DEPTH_LIMIT` | 0x3f | software expectation |  | FIFO depth. The developer header of the IRIX 5.3 and 6.2 discs defines the maximum depth as 63, commented as the hardware limit (40 high water, 35 low water), and the kernel clamps a raised FIFO_FULL threshold to 63 (Gr2FIFOHandler). The count field is seven bits wide, so the field would hold more; no measurement shows the real depth. [binary] |
 | `FIFO_FULL_INIT` | 0x28 | established |  | Value both PROMs and the kernel write to FIFO_FULL at initialisation; the kernel writes it again when it waits for the FIFO to drain. [binary] _Gr2HQ2RegInit, Gr2FIFOPollLowater. |
 | `FIFO_SPACE_CHECK` | 0x23 | established |  | Fill level below which the kernel treats the FIFO as having room (Gr2FIFOPollLowater answers yes and re-arms FIFO_FULL only below 35, and no at 35 or more). [binary] Gr2FIFOPollLowater. |
 | `PROBE_WORD` | 0xdeadbeef | established |  | Value every probe expects at the probe_word register. [binary] Gr2Probe, PROM probe. |
