@@ -87,9 +87,13 @@ Established [binary] `Gr2DownloadGE7` (`gr2_init.o` `0xbc0`), `ide.IP20` `gr2_uc
 Order within a word: set the address, write `+0x683e0`, `+0x683e4`, `+0x683e8`, `+0x683ec`, then `+0x6a064` last. The `+0x6a064`
 write being last is **inferred** as the commit: the clear loop and both loaders use that order and no source states which write
 latches the word. The five columns hold 32 + 32 + 32 + 7 + 25 = 128 stored bits, a 128-bit microword; the unstored bits read as zero on the
-masked registers. The microstore is 65536 words deep (the clear loop runs to `0x10000`). The assignment of microword bit
-fields to functions (op codes, register selects, immediate and branch fields) is **unknown**; see
-[questions/ge7.md](../../questions/ge7.md).
+masked registers. The microstore is 65536 words deep (the clear loop runs to `0x10000`). The positions of the microword's
+fields are mapped in [microcode.md](../../platforms/express/microcode.md#the-field-map): the register-file selects, RAM addresses, ALU and multiplier
+functions and operand selects, the branch condition and the sequencer word at bits 127:103. The ALU and multiplier function fields and the RAM0
+address are **inferred** with strong support from the diagnostic program's known answers; the names and widths of the rest rest on the GR4 board
+schematic (a different board with the same chip, [vendor-derived]) and stay inferred; the sample strobes, the result-bus and register-destination selects and
+the exact effect of the shared-word select are **unknown**. Would settle the rest: a datasheet or gate-level description of the GE7, or known-answer tests that
+use those selects.
 
 ### Revision
 
@@ -162,7 +166,7 @@ integer constants: small enumerations, bit masks (`0xffff`, `0x3ffff`, `0x7fffff
 values the console microcode writes to the raster engine (mode words, the clip limits `1279 << 11` and `1023 << 10`; the table is
 in [devices/re3](../re3/README.md#addresses-the-microcode-writes)). They are data, not jump targets: the microcode reads them with
 the ALU operand select that names the shared word at the microword's 16-bit field on control `0x3f` words, and that field is a branch
-target only on branch words ([microcode.md](../../platforms/express/microcode.md#the-data-path)). The state words that store and read-back words name (the drawing colour at `0x1d`, the position at `0x3c` and `0x3d`) are numerically inside this block but are not these constants: `ge7.bin` reads 44 constants that stores also name, so state accesses use a separate namespace, mechanism unknown (second memory or base offset). The diagnostic image's block carries
+target only on branch words ([microcode.md](../../platforms/express/microcode.md#the-data-path)). The state words that store and read-back words name (the drawing colour at `0x1d`, the position at `0x3c` and `0x3d`) are numerically inside this block but are not these constants: `ge7.bin` reads 44 constants that stores also name, so state accesses use a separate namespace (**inferred**, strong for the negative: a single namespace would let the 55 routine tails that store a computed value overwrite the constant 5 that 66 words read). No numeric state address is shown to share the constants block's index space; the mechanism, a second memory or a base offset, is **unknown** and no known-answer test separates them. A gate-level description of the GE7 or a board read of shared RAM during a run would settle it. The diagnostic image's block carries
 a table of small numbers (`C[27 + n] = n`) that its function test loads as ALU function numbers. Each image has its own block: the
 console INIT in the PROM image and in the diagnostic image load the same values from indices that differ by `0x2d`. The split between
 float and integer data and the screen-size constants is established [binary] by inspection of the block; that the microcode reads the
@@ -190,7 +194,7 @@ This is the functional level that the tools support without decoding the instruc
    strips and fans, quads, quad strips and polygons start the routines that gather vertices and run the pipeline. The vertex, colour,
    normal and index tokens carry no first-level GE7 start of their own (their dispatch slot is empty or goes through the attribute
    jump table at `+0x6a000`); they feed the engine that the current primitive was assigned to. Inferred.
-4. **Address-space layout.** Entry addresses grouped by role: 30 (reset of the RE3 mode words, [arithmetic.md](../../platforms/express/arithmetic.md#set-up-and-the-hand-off)), 206 to 1012 (matrix, viewport, clip and
+4. **Address-space layout.** Entry addresses grouped by role: 30 (role unknown; the HQ2 words that start it store nothing, and [arithmetic.md](../../platforms/express/arithmetic.md#set-up-and-the-hand-off) reads it as the RE3 mode-word reset only under one flag-line assumption, so that label is weak and inferred), 206 to 1012 (matrix, viewport, clip and
    state), 1284 to 2797 (state setters and queries), 3074 (polygons), 4610 to 7940 (triangle and quad ends, generic end), 13406 to 13711
    (point and swap), 14338 to 15620 (lines), 15694 to 16460 (lighting), 24248 to 25322 (pixel copy and clears), 26475 to 27323 (pixel
    reads and writes), 28674 and 30210 (strips and fans), 31242 (texture span), 31835 to 35514 (X server entries), and the console
@@ -233,7 +237,7 @@ Unknown: no shipped program or source states what a slot, the shared RAM, the mi
 
 ## Interrupts
 
-No shipped program uses a GE7 interrupt: the kernel, the PROMs, the diagnostic and the GL core never read or enable one, and the two board lines software handles are the HQ2 FIFO line (GIO 0) and the VC1 retrace line (GIO 2) ([HQ2 interrupts](../hq2/README.md#interrupts)). Engines report completion through words in shared RAM and, via HQ2 microcode, the three finish flags ([finish flags](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)). Whether the GE7 package has an interrupt output at all is unknown; would be settled by the pin list on the GR4 schematic's GE7 ASIC sheets, which was not read for this page.
+No shipped program uses a GE7 interrupt: the kernel, the PROMs, the diagnostic and the GL core never read or enable one, and the two board lines software handles are the HQ2 FIFO line (GIO 0) and the VC1 retrace line (GIO 2) ([HQ2 interrupts](../hq2/README.md#interrupts)). Engines report completion through words in shared RAM and, via HQ2 microcode, the three finish flags ([finish flags](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)). Whether the GE7 package has an interrupt output: the pin list on the GR4 schematic's GE7 ASIC sheet (sheet 10, read as an image) names no interrupt pin. Its outputs are a FIFO-full line, flag outputs, a ready line, the data outputs and a bus-grant output (read at low resolution). **Inferred** that the GE7 has none ([vendor-derived], and the Indigo GE7 is the same chip on a different board); the chip's data sheet would settle it.
 
 ## Byte order
 
@@ -288,7 +292,7 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 
 ## Board wiring
 
-- **Slots:** engine `n` is at `+0x68000 + 0x400 * n`; the load window and revision register are at slot 0 offsets `0x3e0` to `0x3f4` (`+0x683e0` ... `+0x683f4`). Whether each populated slot has its own window and revision register is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
+- **Slots:** engine `n` is at `+0x68000 + 0x400 * n`; the load window and revision register are at slot 0 offsets `0x3e0` to `0x3f4` (`+0x683e0` ... `+0x683f4`). Whether each populated slot has its own window and revision register is unknown ([questions/ge7.md](../../questions/ge7.md), item 4): the kernel objects and both PROM images (4.0.5D and 4.0.5G) never address `+0x683e0 + 0x400 * n` through `+0x683f4 + 0x400 * n` for n from 1 to 7 (a scan of every load and store whose base is formed from `+0x70000`: no hit outside slot 0; the diagnostic program and base-pointer forms were not scanned), so no software expectation exists. A board read of one of those offsets would settle it.
 - **GR4 board schematic** (Indy Elan, GIO64, a different topology; same chips) [vendor-derived]: sheets "GE7 Ucode & Shared RAM", "2GE7 ASIC (cavity up)" and "2GE7 ASIC (cavity down)", so two packages of two engines; reset input `RESET` on net `GFX_RST_A_N`; the `REFRESH` pin on net `GE7STALL`; microstore eight 64K by 16 dynamic RAMs, shared RAM four 32K by 8 static RAMs ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)).
 - **GR2 board positions** (rev A, December 1991), from the diagnostic's failure reports [source]: engines 0 to 3 at `U43`, `U35`, `U34`, `U42` (four more slots are unused on this board), microcode RAM in eight sixteen-bit slices `U51`, `U56`, `U61`, `U66`, `U67`, `U76`, `U79`, `U84` (microword bits 0 to 127 in that order), shared RAM in four byte lanes `U57` to `U60`. The numbers are the diagnostic's labels.
 - **Interrupt pins:** none is used by software ([Interrupts](#interrupts)); GIO lines 0 and 2 belong to the HQ2 FIFO and the VC1.
