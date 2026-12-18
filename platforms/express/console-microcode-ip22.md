@@ -26,7 +26,7 @@ Ratings: as in [AGENTS.md](../../AGENTS.md), **established** is a fact read from
 
 The 6.5 base `IP26boot` and `IP28boot` archives (`d3e04881336eb5efc014fdc32b130eabe7d84b6f966de18453478951af1531b4`, `659d7fb3e842d542c73fc40e8918898aeb55fd972927fe9f140388ab760cd72a`) carry the same image bytes in their own `gr2_tpucode.o` (`31587d19ee80dba947df41ad72fe6184e4d62d86b4441018769255b8115325d9`, `d2872e969141b1b3d1ce0d2c1f65a656899ac95278183e4f415b1c04fd1496b2`). The two 6.5 base objects (`IP20boot`, `IP22boot`) differ only in their debug sections (`.debug_info`, `.debug_pubnames` and the relocations against `.debug_info`); code, data and relocations match. The 6.5.22 object was rebuilt (its `.text` is 472 bytes against 480) and its `.data`, which holds both images, is identical to the others. Established by comparing every section.
 
-An earlier page ([ip22-slot-comparison.md](ip22-slot-comparison.md#microcode)) recorded `04930f71...` as the hash of a `gr2_tpucode.o` shared by `IP20boot` and `IP22boot`. No held copy reproduces it: the two objects above differ from each other, and neither equals it, nor does the hash of the two images concatenated in either order or of the `.data` section. The page's claim that the two objects are byte-identical is withdrawn; the claim that the images are identical stands.
+The hash `04930f71...` is given ([ip22-slot-comparison.md](ip22-slot-comparison.md#microcode)) for a `gr2_tpucode.o` shared by `IP20boot` and `IP22boot`. No held copy reproduces it: the two objects above differ from each other, and neither equals it, nor does the hash of the two images concatenated in either order or of the `.data` section. The two objects are not byte-identical; the two images are identical.
 
 ### Recipe
 

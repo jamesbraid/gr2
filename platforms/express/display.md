@@ -82,7 +82,7 @@ VC1 `xmapmode` port, and cursor colour storage are unknown and must stay observa
 
 Questions: [xmap5](../../questions/xmap5.md), [vc1-express](../../questions/vc1-express.md), [display](../../questions/display.md).
 
-## Review (2026-11-23)
+## Independent check of the display page
 
 Independent re-read of `gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o`, `gr2.o` (`Gr2SetMonitor`), PROM 4.0.5D, the 14 held `.u` files, the Bt457 datasheet text and the public NetBSD header.
 

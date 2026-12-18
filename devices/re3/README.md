@@ -92,8 +92,7 @@ is **unknown**. The console microcode in the 4.0.5D PROM writes: `0x00` and `0x0
 for a ten-pixel span. Per-routine order is in [microcode.md](../../platforms/express/microcode.md#the-re3-output-path).
 
 **The values are decoded.** Each write sends the ALU result of the word two before it, and ALUA = 5 on those words reads the image's constants block (not an immediate; the
-[data path](../../platforms/express/microcode.md#the-data-path) gives the evidence). Stepping the routines on that model (reproduced by its built-in check) gives the values below. The earlier statement
-here that INIT's constants "differ between builds: build-relative pointers" is withdrawn: they are indices into each build's own constants block, and the PROM and diagnostic builds write the same value at eleven addresses (seven of them non-zero).
+[data path](../../platforms/express/microcode.md#the-data-path) gives the evidence). Stepping the routines on that model (reproduced by its built-in check) gives the values below. INIT's constants are indices into each build's own constants block, not build-relative pointers, and the PROM and diagnostic builds write the same value at eleven addresses (seven of them non-zero).
 Grades: the values are established [binary] (read from the images; the model run reproduces them), and the delay and constants-block reading are **inferred** (three independent known answers each); the roles are **inferred** where the diagnostic program's span test or RECTI2D's per-coordinate dependency fixes them and **unknown** elsewhere.
 
 | Address | Value written | Role |

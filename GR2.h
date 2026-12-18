@@ -783,8 +783,8 @@ struct gr2_data {
  *   - loaders: kernel gr2_init.o Gr2DownloadHQ2 (0x13e0) reads data[] with
  *     "lw 252(a1)" (0xFC) and the record stride with "lh 248(a1)" (0xF8).
  *     The Indy PROM does the same (lh 0xf8 @0x16d74).
- * The earlier version of this struct put data[] at 0xE0. That was wrong:
- * 0xE0..0xFB is a second, mostly-zero header block (f_dataoff points at it).
+ * 0xE0..0xFB is a second, mostly-zero header block (f_dataoff points at it),
+ * not data[].
  *
  * Observed field values:        HQ image      GE image
  *   f_nscns                     1             1

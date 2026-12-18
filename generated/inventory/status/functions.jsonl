@@ -51,7 +51,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2030,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2031,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2032,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":2033,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/express/README.md#independent-check-of-the-survey","grade":"named-only","row":2033,"section":"Independent check of the survey","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2034,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2035,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2037,"section":"Chips and what is known","state":"To do"}
@@ -61,7 +61,7 @@
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2042,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2045,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2047,"section":"Ports (established)","state":"To do"}
-{"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2050,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/express/display.md#independent-check-of-the-display-page","grade":"named-only","row":2050,"section":"Independent check of the display page","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2051,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#bt457-the-three-colour-dacs-on-the-express-board","grade":"named-only","row":2052,"section":"Bt457: the three colour DACs on the Express board","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2053,"section":"Cursor","state":"To do"}
@@ -123,7 +123,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2197,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2198,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2199,"section":"Chips and what is known","state":"To do"}
-{"doc":"platforms/express/README.md#review-2026-11-23","grade":"named-only","row":2200,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/express/README.md#independent-check-of-the-survey","grade":"named-only","row":2200,"section":"Independent check of the survey","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2201,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2202,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2204,"section":"Chips and what is known","state":"To do"}
@@ -133,7 +133,7 @@
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2209,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2212,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#ports-established","grade":"named-only","row":2214,"section":"Ports (established)","state":"To do"}
-{"doc":"platforms/express/display.md#review-2026-11-23","grade":"named-only","row":2217,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/express/display.md#independent-check-of-the-display-page","grade":"named-only","row":2217,"section":"Independent check of the display page","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2218,"section":"Cursor","state":"To do"}
 {"doc":"devices/bt457/README.md#bt457-the-three-colour-dacs-on-the-express-board","grade":"named-only","row":2219,"section":"Bt457: the three colour DACs on the Express board","state":"To do"}
 {"doc":"devices/vc1-express/README.md#cursor","grade":"named-only","row":2220,"section":"Cursor","state":"To do"}

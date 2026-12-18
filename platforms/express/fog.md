@@ -83,7 +83,7 @@ Question from the Indigo emulation: does the GE7 divide the eye position by w in
 | Fog is the same. `d` is row 2 of the inverse projection dotted with the clip vector ([below](#where-d-comes-from)); because clip = projection x eye, that is the eye vector's third component, again undivided. | inferred (the inverse is read, not run) |
 | So the two paths are consistent: both use the undivided eye coordinates. For a vertex with w = 1 and an affine modelview they equal the true eye coordinates. For glVertex4 with w other than 1, or a projective modelview, both are scaled by the eye w, so a local light's distance and direction and the fog distance differ from the divided values. | inferred |
 
-Second pass, on the core's matrix setup and the specification (o32 `libGLcore.so` `db8d0331...3487`; the 1.2.1 specification in the Library):
+Matrix setup in the core and in the specification (o32 `libGLcore.so` `db8d0331...3487`; the 1.2.1 specification in the Library):
 
 | Claim | Grade |
 |---|---|

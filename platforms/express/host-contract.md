@@ -103,7 +103,7 @@ The same record carries three more chip revisions. The decode tables are in `gfx
 | `0x32` RE3 | low byte of shared-RAM word `+0x1ffe0`, copied in `Gr2Start` and on the reuse path; the microcode writes it (`Gr2Start`'s failure message is "RE version read back failed") | low nibble 1 to 4 = A to D (RE3), 5 = A (RE3.1), else unknown | XS24 and the IP12 Elan 4D/30 posting: D and C; XZ postings: "unknown" | 4 for rev D; the INIT routine must leave it |
 | `0x33` VC1 | `testreg` low three bits after `addr = 5` (`Gr2ProbeVC1`) | 1 = A, 2 = B, else unknown | "VC1 rev B" on all | 2 |
 
-An earlier version of this page and of the GE7 and VC1 register maps said the value for rev B was 1; the decode above shows A is 1 and B is 2.
+Rev A reads 1 and rev B reads 2.
 
 ## 2. Context save and swap (`_Gr2CXSaveRestore`, `Gr2PcxSwap`)
 
@@ -139,7 +139,7 @@ are inferred unless a row says otherwise. HQ2 operand counts are the 6.5 `hq2.bi
 | Item | What the kernel does | Grade |
 |---|---|---|
 | Render-node tag (slot 496, `+0x407c0`) | `[S496 <- node address - RRMrn]` (`0xeb0` to `0xec4`): the **byte distance from the start of the resource manager's node array**, not a small index; then `D <- context type, size class` (`0xecc`, `0xed0`), then a wait for finish flag 2. The slot's HQ2 walk reads one operand, yet three words are sent, so something other than the slot walk takes the two data words | Established for the stores; the walk mismatch is a finding, its cause unknown |
-| Tag read-back | After a capture the kernel reads the shared word `+0xc0c`, adds it to the same node-array base and treats the sum as a node pointer (`0x131c` to `0x1330`); it then allocates `4 * (word at +0xc08)` bytes for that node's initial image, dumps it with token 481 and stores the pointer and size in the node's device record (`+8`, `+0xc`). So **`+0xc0c` is a node tag the microcode hands back, and `+0xc08` is a word count**; an earlier version of this page took `+0xc0c` for a size | Established for the code; the microcode returning the last tag it was given is inferred |
+| Tag read-back | After a capture the kernel reads the shared word `+0xc0c`, adds it to the same node-array base and treats the sum as a node pointer (`0x131c` to `0x1330`); it then allocates `4 * (word at +0xc08)` bytes for that node's initial image, dumps it with token 481 and stores the pointer and size in the node's device record (`+8`, `+0xc`). So **`+0xc0c` is a node tag the microcode hands back, and `+0xc08` is a word count** | Established for the code; the microcode returning the last tag it was given is inferred |
 | Type and size class | The device record is `0x74` bytes (`Gr2CreateDDRN`): type at `+4` starts 0; size class at `+8` and `+0xc` is 0, or 2 when a test on the node's group passes. `Gr2PcxSwap` refuses a type of 4 or more and a size class of 3 or more ("Invalid gfx context type/size"), skips a negative type (kill), writes type 1 after a load (`0x153c`) and type 2 after an initial-state capture, or when the board reports no state words (`0x15cc`, `0x166c`). The private request 0x3aa3 (`Gr2ChangeCXSize`) accepts only 0 and 1. What a class changes on the board is not shown; the per-window flag goes through token 486 for one class and 480 for the others (the per-window flag row below) | Established for the stores and limits; meanings unknown |
 | State buffer 0 (tokens 483 and 484, operand 0) | Pointer and word count in the device record (`+0x4c`, `+0x50`); the count is the shared word at `+0xc10` and the kernel reallocates when it grows (`0xf54` to `0xfcc`). 483 takes one operand (the buffer number), 484 two (the buffer number, then the word count on the data port) | Established |
 | State buffers 1 to 3 | Present only when added by private request 0x3aa7 (`Gr2AllocCXData`, mask bits 1, 2 and 3): record `+0x58`/`+0x5c` sized `0x12c0` bytes (operand 1), `+0x60`/`+0x64` sized `0x400` (operand 2), `+0x68`/`+0x6c` sized `0x400` (operand 3); bit n of the record word `+0x48` says buffer n is live. The GL core asks for mask 4 only, for spot lights | Established for the sizes and offsets; the operand-to-buffer mapping is read from the `0x1e3` and `0x1e4` calls (`0x1288`, `0x12c4`, `0x1098`, `0x1110`) |
@@ -547,13 +547,13 @@ The kernel's built-in console images, the PROM's console images and the full ima
 
 **What the kernel and the X server do not load.** The RE3 and the GE7 registers are never written by the kernel or the PROM; microcode writes them. The kernel loads no timing file other than its two built-in sets; a mode other than 60 or 72 Hz reaches VC1 only through `Gr2SetMonitor` from user space. Neither loads genlock data without `setmon`. Open: the 6.5 kernel's own copy of the console pair against the PROM's, `Gr2SetMonitor`'s ioctl number, and the X server's XMAP5 mode-table writes against its machine code.
 
-## Review (2026-11-23)
+## Independent check of the host contract
 
-Independent review of the first host-contract revision against `gr2.a` (`gr2.o`, `gr2_dma.o`, `gr2_init.o`), PROMs 4.0.5D and 4.0.5G, `ide.IP20`
+Independent check against `gr2.a` (`gr2.o`, `gr2_dma.o`, `gr2_init.o`), PROMs 4.0.5D and 4.0.5G, `ide.IP20`
 (`744fdebc...df14`), NetBSD `grtwo.c` and the Library mail archive. Disassembly was done directly from the binaries.
 
 1. `+0x6a040` map: CONFIRMED (all fields, finish clears, `dmasync` write values). FIFO line `>=` vs `>`: UNVERIFIED in hardware; the handler's `sltu count, threshold`
-   is a software expectation of `>=` (added). Overflow handling: WRONG (it calls `gr2_error`); fixed.
+   is a software expectation of `>=`. Overflow handling calls `gr2_error`.
 2. `+0x6a06c`: CONFIRMED as `hq_gepc`; WRONG that it is read once (`gr2_error` logs its low 16 bits); "not a revision" downgraded to unsettled.
 3. Context switch: CONFIRMED slots 481 to 484 and 496 (`+0x407c0` carries the render-node index), finish-flag save and restore through bit 0 and `+0x6b000`, MC DMA through `vdma_kv` or `fakePICdma`.
    WRONG that every slot gets `token_operand`: 481 stores 0, 482 the word count; fixed.

@@ -149,7 +149,7 @@ Order matters: the host window is closed first, then the microcode that sits beh
 Boards to reconcile once 1 and 2 are done: revision below 4 versus 4 and up probe branches (two board generations, both
 handled by the IP20 driver), and what the extra bytes of the probe record mean for Elan, XZ and XS.
 
-## Review (2026-11-23)
+## Independent check of the survey
 
 Independent review of this survey against the shipped objects (`gr2.a` sha256 `c768b3a4...`, every member hash matches
 [references/binaries.md](../../references/binaries.md), re-disassembled with relocations), PROM 4.0.5D, NetBSD `grtwo.c` and

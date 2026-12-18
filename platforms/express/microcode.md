@@ -116,7 +116,7 @@ The map below comes from two independent sources that agree wherever both speak.
 | 95-102 (C2[31], C1[6:0]) | READDR | 8 | raster-engine register address | schematic; see the RE3 section |
 | 103-127 (C0) | sequencer | 25 | target, control, condition | below |
 
-The earlier readings are folded in: the "input slot" is RAM0AD, and the "C1 register select qualified by C2[31:30]" is READDR with
+The "input slot" is RAM0AD, and the "C1 register select qualified by C2[31:30]" is READDR with
 FIFOEN. The default pair (C3[15:8] = 0x90, C2[7:0] = 0x48) is "FALUOP = FPASSA, FMPYOP = 2, ALUA = ALUB = 4": the engine passes a
 value and does nothing else.
 
@@ -131,9 +131,9 @@ select, see [the data path](#the-data-path) for the operand selects, the registe
 
 ### The data path
 
-Decoded in the fifth pass from the diagnostic program's known answers, with a data-flow model, run by stepping the program
+Decoded from the diagnostic program's known answers, with a data-flow model, run by stepping the program
 (and the "data path" checks of the built-in check). Everything here is **inferred**: each rule is checked against known
-host-side answers (the numbers are given), none is read from a document. It corrects the earlier reading that ALUA = 5 is a 16-bit immediate.
+host-side answers (the numbers are given), none is read from a document. ALUA = 5 is not a 16-bit immediate.
 
 **A constants block, not an immediate.** On a control `0x3f` word, ALUA = 5 selects shared-RAM word C0[15:0], which the loader filled from the
 image's constants block ([devices/ge7](../../devices/ge7/README.md#the-constants-block): 500 words copied to shared RAM `+0x0`). Evidence, all in
@@ -141,8 +141,7 @@ the diagnostic image: (1) the 45 loads that precede the FpuCondTest tests hold t
 45; the old "function + 27" is the index offset); the three loads at 1571 to 1573 hold `0x100`, `0x200`, `0x400`, the flag index shifted left 8 that
 the host decodes from the failure record (`sra 8`); (2) GeSeqTest's register 1 comes from `C[0x1c]` = 1 and the host expects 1; the SeedRom and
 SqRom loops load `C[0x5d]` = 128, the host's stride; (3) GeFifoTest loads `C[0x62]` = `0x800`, `C[0x25]` = 10 and `C[0x1d]` = 2 and writes a ten-pixel span
-(below); (4) the console INIT in the PROM image and the diagnostic INIT write the same values to nine RE3 addresses although their load indices differ (the old "shifted
-by `0x2d`, build-relative pointers" reading is withdrawn: the indices differ because the two images' constants blocks differ); (5) every one of the 3142
+(below); (4) the console INIT in the PROM image and the diagnostic INIT write the same values to nine RE3 addresses although their load indices differ (the indices differ because the two images' constants blocks differ); (5) every one of the 3142
 nonzero `0x3f` fields of `ge7.bin` is below `0xfc` (max `0xfb`), inside the 253 constants in use. On other control values ALUA = 5 with field 0 (1544 words of `ge7.bin`, 1499 of them control `0x36` or `0x37`) reads
 the shared word at an address register that a control `0x31` word loaded earlier (PNT2I word 66 reads the stored colour at `0x1d` that word 63 named); the distance
 between the two words is not fixed (1 to 7), so the exact timing is open.
@@ -250,9 +249,7 @@ Seventh pass. The host side is `pix_dma` (flag 1 and a write with its second arg
 ### Sequencer: C0
 
 The third decode corrects the first two. The 16-bit field C0[15:0] is **not always a branch target**: it is also a read address of the
-shared RAM and its constants block (below and [the data path](#the-data-path)), and the first decode read those as jump targets. Everything that followed from that (the "jump
-chain 65, 125, 126, 127", INIT "jumping to 160", RECTCOPY "jumping to 233 then 152", the "shared tail at 124 to 127") was an artefact and
-is withdrawn. Method: the stepping model, whose built-in check re-checks the statements marked "(test)".
+shared RAM and its constants block (below and [the data path](#the-data-path)), and the first decode read those as jump targets. Those chains (the "jump chain 65, 125, 126, 127", INIT "jumping to 160", RECTCOPY "jumping to 233 then 152", the "shared tail at 124 to 127") are artefacts of that reading. Method: the stepping model, whose built-in check re-checks the statements marked "(test)".
 
 - **ALUA = 5 selects shared-RAM word C0[15:0] as the ALU's A operand; on a control `0x3f` word that is a constants-block index.** [binary] Inferred,
   strong; evidence in [the data path](#the-data-path). ALUB is never 5 in any of the 23429 + 2203 + 301 words of `ge7.bin`, the diagnostic image and the PROM image (test);
@@ -294,9 +291,7 @@ is withdrawn. Method: the stepping model, whose built-in check re-checks the sta
   words that do not branch: the shift count of SLLBR/SLRBR/SARBR (SeedRom words 916, 920, 924: `0x17`, `0x10`, `0x10`; GeFifoTest: `0xb`,
   `0xf`) and strobe-like values (`0x7a` to `0x7e`, `0x72`, `0x73`) next to FIFOEN writes and the sample strobes.
 - **Polarity.** Inferred. The branch sense of conditions 3, 4, 7 and 8 and the lines of `0x62`, `0x63`, `0x64`, `0x68`, `0x69`, `0x6b` are in [the data path](#the-data-path) (reading R2: all four branch when the line is high,
-  the five named lines are active low); conditions 1 and 5 always branch, 2 and 6 never (superseded: conditions 2, 6 and 8 are calls, see [calls and returns](#calls-and-returns)). The test word for each ALU function is built from the constants block: the number loaded before it is the function number (`C[index]` = number; the doc's
-  earlier "function + 27" is the index offset), which also fixes the multiplier operations: FMPYOP 0 IMPY, 1 FMPY, 2 MPASSA, 3 MPASSB (the tests numbered 16 to 19). The earlier statement that no sign predicate fits `0x63` and `0x6b` is
-  withdrawn: they test the sign of the selected operand before a negate or absolute value, and "B was selected", not the sign of the result. The earlier "condition 8 is taken when its flag is clear" (R1) is one of two readings that fit FpuCondTest.
+  the five named lines are active low); conditions 1 and 5 always branch, and conditions 2, 6 and 8 are calls (see [calls and returns](#calls-and-returns)). The test word for each ALU function is built from the constants block: the number loaded before it is the function number (`C[index]` = number, with index = function + 27), which also fixes the multiplier operations: FMPYOP 0 IMPY, 1 FMPY, 2 MPASSA, 3 MPASSB (the tests numbered 16 to 19). The sign predicates for `0x63` and `0x6b` test the sign of the selected operand before a negate or absolute value, and "B was selected", not the sign of the result. Condition 8 taken when its flag is clear (R1) is one of two readings that fit FpuCondTest.
 - **Condition 10 with no target is the stall, and it ends a routine.** [binary] Inferred (a software expectation), now with three independent supports. The word waits, the next word is the `0x31`
   or `0x11` word of the pair. Seen as the idle pair at address 0 and 1, as the end of every routine, and in the failure words of GeSeqTest. In the drawing routines the stall word
   and the word after it carry FIFOEN writes (READDR `0x5f`, then `0x40`, `0x08` or `0x7e`): the closing write after the stall. (1) Routine boundaries: of the 263 distinct start addresses of `hq2.bin`, 167 sit exactly two
@@ -587,7 +582,7 @@ Can an engine take every command's word count from the loaded HQ2 image? Mostly,
 
 So the image fixes the count for the large majority of tokens (312 of the 426 slots in 6.5 start a GE7 routine after a plain walk), a model that runs the HQ2 words can derive it, and a fixed table must still key the families above by address bits and treat 479 as a stream. Slot 261 is the cautionary case: its count changes with the microcode release, so a table keyed on the slot alone is wrong for one of 5.3, 6.2 and 6.5.
 
-## Review (2026-11-23)
+## Independent check of the decode
 
 Independent check of the decode above, against the PROM 4.0.5D images, `hq2.bin`, `ge7.bin` and the four images in `ide.IP20` (hashes as
 in [references/binaries.md](../../references/binaries.md)), with a separate parser and field decoder written from the format and field map,
@@ -650,9 +645,9 @@ bit 12, C1 bit 6); they are inferred and vendor-derived. (4) READDR observed val
 (fields below `0x8000`, 8 of 99 not records, never with a condition, followed by stores and the routine's stall). (3) MPYA and MPYB values 0, 1 and 3 now have binary support (FloatOps arms, FpuCondTest multiplier tests); BUSEL, REGWR with REGFDEST = 3, RAM1DEST = 1 and 3 and SHFTSRC = 3 have it too, as the data path
 describes; the sample strobes, REGE and RAM2 still do not. (4) Unchanged.
 
-## Review (round 5, 2026-11-23)
+## Independent check of the fifth decode
 
-Independent check of the fifth pass (`8fb4d42` to `f5cfc9c`) against the four images in `ide.IP20` (Diagnostics 5.2, SHA-256 `744fdebc...df14`), the 4.0.5D PROM image, `hq2.bin` and `ge7.bin`, with a separate parser and field extractor written from the format and field map (not from the stepping code), plus the host routines in `ide.IP20` read from a disassembly. Grades stay **inferred**: every rule below is a fit to the diagnostic program's known answers, none is read from a document.
+Independent check of the fifth decode (`8fb4d42` to `f5cfc9c`) against the four images in `ide.IP20` (Diagnostics 5.2, SHA-256 `744fdebc...df14`), the 4.0.5D PROM image, `hq2.bin` and `ge7.bin`, with a separate parser and field extractor written from the format and field map (not from the stepping code), plus the host routines in `ide.IP20` read from a disassembly. Grades stay **inferred**: every rule below is a fit to the diagnostic program's known answers, none is read from a document.
 
 **Confirmed.**
 - *Constants block behind ALUA = 5.* The diagnostic loader copies 512 words from image offset `0xfc` to shared word 0 (`gr2_load_ge_ucode`, same loop as the console loader). The 45 loads before FpuCondTest's tests (41 ALU functions, 4 multiplier operations) hold the function number at `C[index]`, and the word that follows the load runs exactly that function (41 of 41; FMPYOP 0 to 3 for the four multiplier tests). `C[27 + n] = n` in the diagnostic block, so a 16-bit immediate would give the host `n + 27`; the host indexes its name table by the low byte of the record. The flag loads at 1571 to 1573 are `0x100`, `0x200`, `0x400`; the host decodes the record with `sra 8` for the flag name and `andi 0xff` for the function (`gr2_FpuCondTest`), and the failure writers at 1900, 1903 and 1906 OR in registers 9, 10 and 11, which the register-write delay of one word fills with those three values. GeSeqTest register 1 is `C[0x1c]` = 1; SeedRom and SqRom load `C[0x5d]` = 128 (words 918 and 934) as their counter, one pass per count; GeFifoTest loads `C[0x62]` = `0x800`, `C[0x25]` = 10, `C[0x1d]` = 2. INIT's `0x6d`, `0x73` and `0x74` values (`0xffff01`, `0x27f800`, `0xffc00`) cannot be 16-bit immediates.
