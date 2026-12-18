@@ -46,7 +46,7 @@ The datasheet says the command register is not initialised at power-up (so the S
 
 ## Bring-up
 
-Datasheet [public]: after power-up write the command register (SLEEP clear, six or eight bit select, setup select, sync enables; the two reserved bits must be written 0 and 1 as the datasheet says) and the pixel read mask,
+Datasheet [public]: after power-up write the command register (SLEEP clear, six or eight bit select, setup select, sync enables; bit 7 is reserved and written 0, bit 6 reserved and written 1, as the datasheet says) and the pixel read mask,
 then load palette and overlay. After leaving sleep about one second passes before valid video appears (depends on the compensation capacitor). No Express software performs any of this ([is it on an Express board](#is-it-on-an-express-board)).
 
 ## Byte order
