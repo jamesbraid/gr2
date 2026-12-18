@@ -26,9 +26,9 @@ values against counts in the file (the `0x18` word matches the number of constan
 ## 4. Slots 1 to 7 and the unprobed offsets of slot 0
 
 **Partly answered.** The shipped probe stores to and loads from absent slots with no bus-error guard, so the drivers rely on no fault
-(inferred; [host contract section 4](../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant)). Still open: does an absent slot read zero or echo a value? Do the load window and the revision register exist in each populated slot
-or only slot 0? What are the offsets `+0x683f8` to `+0x683ff` and the storage between the probed offsets and the window? Routes
-tried: every access to `+0x68000` to `+0x69fff` in the PROM, the kernel objects and the diagnostic program. Next: the diagnostic
+(inferred; [host contract section 4](../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant)). Still open: does an absent slot read zero or echo a value? Do the load window and the revision read exist in each populated slot
+or only slot 0 (the `+0x3f4` word itself exists per slot: the diagnostic's manufacturing-only RAM dump writes it for engines 0 to 7, see the GE7 page)? What are the offsets `+0x683f8` to `+0x683ff` and the storage between the probed offsets and the window? Routes
+tried: every access to `+0x68000` to `+0x69fff` in the PROM, the kernel objects and the diagnostic program. The absent-slot answer needs a load from an unpopulated slot on a board with fewer engines (hardware); no shipped software depends on it. Next: the diagnostic
 program's per-engine tests (`gr2_GeBusTest`, `gr2_GeFifoTest`, `gr2_GeSeqTest`, `gr2_FloatOpsTest`, `gr2_Ram12Test`, `gr2_ShramTest`,
 `gr2_SeedRomTest`, `gr2_SqRomTest`) read in full: their names suggest the per-engine RAM, FIFO and ROMs they exercise.
 

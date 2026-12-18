@@ -16,6 +16,7 @@ given), **unknown**.
 
 - `[public]`: published document or public driver (Elan Graphics Technical Report, NetBSD `grtwo`).
 - `[binary]`: shipped binary, cited by object, routine and address. A software expectation, not a hardware measurement.
+- `[source]`: IRIX standalone diagnostic and PROM library code, read and restated in own words. A software expectation, not a hardware measurement.
 - `[vendor-derived]`: rests on the upstream headers or on the GR4 schematic scan (origin unstated). `GE7.h` was not consulted for this page.
 
 Binaries read (SHA-256 in [references/binaries.md](../../references/binaries.md) except where given): kernel objects `gr2_init.o`
@@ -66,7 +67,7 @@ that order. A failing slot does not end the loop: slots 1 to 7 are all tried, an
 byte to its index plus one, so the count is the highest responding slot plus one (equal to one plus the run of responding slots
 only when the responding slots are contiguous). Established [binary], whole routine read. The diagnostic program's `Gr2ProbeGEs` (`ide.IP20` `0x8852ef84`) uses the same five addresses. Each slot
 therefore has at least 0x200 bytes of ordinary read/write storage. An absent slot must not fault the kernel's probe, and must not echo what was written: a slot that echoed would be counted present (software expectation, [host-contract.md](../../platforms/express/host-contract.md)). What an absent slot returns on a load, and which byte lane a narrow probe read takes: unknown
-(plain loads, no fault catcher). qtest discriminator: slot `n` returns what was written at the five offsets when it is present and not when it is absent, and
+(plain loads, no fault catcher; no shipped software depends on the value, and only a load from an unpopulated slot on a board with fewer engines, hardware, would settle it). qtest discriminator: slot `n` returns what was written at the five offsets when it is present and not when it is absent, and
 the reported count is the highest present slot plus one.
 
 ### Microcode load registers
@@ -99,7 +100,7 @@ use those selects.
 The GE7 revision is the register at **`+0x683f4`**: write zero, read it back, keep bits 7:5 of the low byte. Established [binary]: the
 kernel does this in `_Gr2ProbeChipRev` (`gr2_init.o` `0x108`, store at `0x130`, load at `0x134`) and the PROM does the same in the
 4.0.5D probe (`0xbfc0ecec`, store `0xbfc0ed0c`, load `0xbfc0ed14`); both keep the three bits as a record byte. That the three bits
-are a revision number rather than a feature code is inferred from the record layout.
+are a revision number rather than a feature code is inferred from the record layout. The same word is also a RAM select: the stand-alone diagnostic's manufacturing-only RAM dump writes 1 or 2 to it in the slot of the engine being dumped, to map that engine's second or third internal RAM over words 0 to 63 of the slot, and writes 0 afterwards (software expectation [source]). That fits the kernel's store of 0 before the read: 0 selects no extra RAM and the word then reads as the revision (inferred).
 
 NetBSD reads `+0x680fc` and keeps bits 7:4. [public] NetBSD `grtworeg.h` (`GE7_REVISION 0x680fc`, mask `0xf0`). No shipped
 binary read here touches `+0x680fc` (slot 0 offset `0xfc`; the probe skips slot 0, so it never writes there either). The kernel
@@ -226,7 +227,7 @@ Every window the host uses is a 32-bit word port, so a value is the same for eit
 ## Error behaviour
 
 - **Loader read-back.** `Gr2DownloadGE7` counts differences in the 512 constants words and in every microword it wrote (compared under the masks above) and makes the load fail when any differ; the kernel then stores 0 to the ready word at shared RAM `+0x1fffc` and the download request fails. The PROM library source (its GR2 initialisation code) counts the same differences but returns success regardless, printing the count only in a debug build. Established [binary] for the kernel, [source] for the PROM library; the two disagree and a model that returns correct read-back sees no difference.
-- **Absent slot.** The probe is unguarded: an absent slot must neither fault nor echo the written words (a slot that echoed would count as present). What an absent slot returns on a load is unknown ([questions/ge7.md](../../questions/ge7.md), item 4).
+- **Absent slot.** The probe is unguarded: an absent slot must neither fault nor echo the written words (a slot that echoed would count as present). What an absent slot returns on a load is unknown and no shipped software depends on it; a load from an unpopulated slot on a board with fewer engines would settle it (hardware, [questions/ge7.md](../../questions/ge7.md), item 4).
 - **Engine not responding.** The diagnostic program's `diag_finish` sends a command, waits a caller-chosen delay and prints "GE7 not responding" if finish flag 2 is still clear. That is software, not a status bit.
 - **Arithmetic exceptions:** denormals, infinities, NaN and division by zero have no stated behaviour and no shipped test exercises them; see [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format) for the experiment that would settle them. No shipped program shows an exception or trap path to the host.
 
@@ -247,7 +248,7 @@ Every window the host uses is a 32-bit word port, so a value is the same for eit
 
 ## Software expectations
 
-- **Kernel and PROMs:** probe the engine count, load the microstore, read the revision, write the engine count to `NUMGE`; never write a GE7 register other than the probe words, the load window, the revision word's store of 0 and the two program-counter ports.
+- **Kernel and PROMs:** probe the engine count, load the microstore, read the revision, write the engine count to `NUMGE`; never write a GE7 register other than the probe words, the load window, the revision word's store of 0 and the two program-counter ports. The diagnostic's manufacturing-only RAM dump also stores 1 or 2 to the `0x3f4` word of the slot it dumps ([Revision](#revision)).
 - **Diagnostic program (`ide`):** the engines are exercised by microcode tests whose results come back through shared RAM: a shared-RAM test (each engine writes its index into its result slot), an internal-RAM test (two half-tone patterns `0xA5A5A5A5` and `0x5A5A5A5A` over the two engine RAMs and the register file, three results per pattern per engine), a seed ROM and a square-root ROM test, a neighbour-engine bus test, a GE-to-RE3 output test (a ten-pixel span at a known position), sequencer, floating-point condition and special-function tests, and a float operation test that accepts an add, subtract or multiply result within one unit in the last place of the host's. [source] test names and purposes; [binary] for the data. The HQ2 register test shows each engine can read its own index and the engine count from its first RAM words.
 - **GL core and X server:** reach the engines only through the HQ2 FIFO tokens; they never touch a slot. The GE7 results they read back come from shared RAM at `+0x12088` and `+0x1b000` ([host contract](../../platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism)).
 
@@ -272,7 +273,7 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 
 ## Board wiring
 
-- **Slots:** engine `n` is at `+0x68000 + 0x400 * n`; the load window and revision register are at slot 0 offsets `0x3e0` to `0x3f4` (`+0x683e0` ... `+0x683f4`). Whether each populated slot has its own window and revision register is unknown ([questions/ge7.md](../../questions/ge7.md), item 4): the kernel objects and both PROM images (4.0.5D and 4.0.5G) never address `+0x683e0 + 0x400 * n` through `+0x683f4 + 0x400 * n` for n from 1 to 7 (a scan of every load and store whose base is formed from `+0x70000`: no hit outside slot 0; the diagnostic program and base-pointer forms were not scanned), so no software expectation exists. A board read of one of those offsets would settle it.
+- **Slots:** engine `n` is at `+0x68000 + 0x400 * n`; the load window and revision register are at slot 0 offsets `0x3e0` to `0x3f4` (`+0x683e0` ... `+0x683f4`). Each populated slot has its own word at slot offset `0x3f4` (the RAM select above): the stand-alone diagnostic's manufacturing-only RAM dump writes it for engine numbers 0 to 7 (software expectation [source]). Whether the microword load window (`0x3e0` to `0x3ec`) and the revision read also exist in every populated slot is unknown ([questions/ge7.md](../../questions/ge7.md), item 4): the kernel objects and both PROM images (4.0.5D and 4.0.5G) never address `+0x683e0 + 0x400 * n` through `+0x683f4 + 0x400 * n` for n from 1 to 7 (a scan of every load and store whose base is formed from `+0x70000`: no hit outside slot 0; the diagnostic program and base-pointer forms were not scanned), so no software expectation exists for the load window or the revision outside slot 0. A board read of those offsets in slot 1 of a two-engine board would settle it.
 - **GR4 board schematic** (Indy Elan, GIO64, a different topology; same chips) [vendor-derived]: sheets "GE7 Ucode & Shared RAM", "2GE7 ASIC (cavity up)" and "2GE7 ASIC (cavity down)", so two packages of two engines; reset input `RESET` on net `GFX_RST_A_N`; the `REFRESH` pin on net `GE7STALL`; microstore eight 64K by 16 dynamic RAMs, shared RAM four 32K by 8 static RAMs ([host contract section 11](../../platforms/express/host-contract.md#11-across-a-little-endian-restart)).
 - **GR2 board positions** (rev A, December 1991), from the diagnostic's failure reports [source]: engines 0 to 3 at `U43`, `U35`, `U34`, `U42` (four more slots are unused on this board), microcode RAM in eight sixteen-bit slices `U51`, `U56`, `U61`, `U66`, `U67`, `U76`, `U79`, `U84` (microword bits 0 to 127 in that order), shared RAM in four byte lanes `U57` to `U60`. The numbers are the diagnostic's labels.
 - **Interrupt pins:** none is used by software ([Interrupts](#interrupts)); GIO lines 0 and 2 belong to the HQ2 FIFO and the VC1.
