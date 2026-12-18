@@ -14,7 +14,7 @@ DAC" read and write pair at `+0x6c060` and `+0x6c080`. [binary] The IP20 driver 
 windows (`_Gr2DacInit`, `gr2_init.o` `0x5a0`; `Gr2BlankScreen` `0xfe8`; `Gr2SetGammaRamp`, `gr2_retrace.o` `0xfe8`; PROM `0xbfc0e9d4`,
 `0xbfc2cc00`) and never the `+0x6c060` and `+0x6c080` addresses (greps of all five driver objects and both PROM images: the only hit is
 data). So the Indigo Express boards carry **three Bt457**, one per channel; a Bt479 on any Express board is unknown and not
-modelled. The Bt475/Bt477 datasheet in `docs/` has no match in any shipped Express binary or in the Indy XZ schematic
+modelled (a photograph of a VB1.1 board or the Indigo back end schematics, neither held, would settle it). The Bt475/Bt477 datasheet in `docs/` has no match in any shipped Express binary or in the Indy XZ schematic
 (`VB-3_Schematic.pdf` names three BT457 on sheets 14 to 16, red, green and blue): see [bt475](../bt475/README.md).
 
 Board facts, [public]: the Elan TR (4.4.3) describes DACs fed with up to 24 bits per pixel, eight per colour, multiplexed to handle
@@ -110,7 +110,7 @@ textport (`Gr2DacInit` and `Gr2TpBlankscreen`: read mask 0 to blank, `0xff` to s
 exponent taken from the server's gamma option (the same table for red, green and blue), and when a 24-bit colour map is installed or removed it packs that map's
 red, green and blue bytes into three 256-byte tables. Both cases send one 768-byte block (red, then green, then blue) with ioctl request 15006 (`0x3a9e`), which the kernel
 hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
-table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant). The DAC window offsets were not searched in the library binary: the committed GL-core assembly and decompilation hold none, but they cover only part of the library. So no other user-space path to the DAC was found, and one is not excluded; scanning the binary for a base register plus displacement that reaches `+0x6c0a0`, `+0x6c0c0` or `+0x6c0e0` (the kernel uses `+0x70000` and displacements `-0x3f60`, `-0x3f40` and `-0x3f20`) would settle it.
+table is the identity ramp for gamma 1 is inferred from the shape of the computation. The `libGLcore.so` disassembly has no use of the request number (searched for the constant). A scan of the whole `.text` of the Express `libGLcore.so` (IP12GR232) found no `+0x6c0a0`, `+0x6c0c0` or `+0x6c0e0` constant, no byte store or load at the kernel's displacements (`-0x3f60`, `-0x3f40`, `-0x3f20` from `+0x70000`) and no byte access at displacements 0xa0, 0xc0 and 0xe0 or their four-byte-stride neighbours that pairs the three chips (the only hits are single fields of a context structure at offset 0xe0). So no user-space path to the DAC windows through that library was found (inferred: a displacement scan cannot exclude an address built another way). `libgl.so` was not scanned.
 
 **Overlay colours.** Init stores 0 to 3 into the four overlay entries and nothing reads or changes them afterwards; command bit 0 enables overlay 0 and bit 1 disables overlay 1. The
 overlay input wiring on the Indigo board is a board matter ([board wiring](#board-wiring)).
@@ -124,7 +124,7 @@ code read (kernel, both PROMs, the X server's DAC paths) has no check of a DAC f
 The diagnostics do check. [source] The IDE diagnostics' power-on test and full DAC test write 0, `0x55`, `0xaa`, `0xff` (and every value 0 to 255 in the full test) to the read mask, blink mask and
 command registers, four-bit patterns to the test register, and to each palette and overlay entry, read each back and compare; the full test also walks the address register
 through all 256 values. For the control port the full test tries every address 0 to 255, and expects the byte just written to read back at each of them, with nine addresses left out
-(7, 8, 9, `0x6b` to `0x6d`, `0xcf` to `0xd1`; no reason is given). The datasheet says such an address returns undefined data, so that expectation, not the datasheet, is what a model passes if it echoes the last write.
+(7, 8, 9, `0x6b` to `0x6d`, `0xcf` to `0xd1`; neither the routine nor its callers say why; address 7 is the test register whose high nibble reads live pixel data, so it cannot echo, inferred; the other eight have no stated or inferable reason). The datasheet says such an address returns undefined data, so that expectation, not the datasheet, is what a model passes if it echoes the last write.
 Whether a real chip echoes it: unknown, settled only by reading a board; whether any board passed the full test is not recorded.
 
 **Palette and overlay reads.** Datasheet [public], established as facts about the part: in normal mode a read of the palette port or the overlay port returns the entry the address register names and then advances the address, wrapping 255 to 0 for the palette and stepping past overlay 3 to 4; reads of the control port do not advance it. No shipped Express code reads the palette or overlay ports (every access in the table above is a store), so no software expectation exists beyond the diagnostics' read-back compares, which expect the value last written.
