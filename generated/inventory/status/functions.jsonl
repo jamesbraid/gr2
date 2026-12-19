@@ -216,7 +216,7 @@
 {"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":2450,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
 {"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":2452,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2454,"section":"What each address carries in the GL core","state":"To do"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":2455,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":2455,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2456,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":2458,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":2460,"section":"1.2 First make-current","state":"To do"}
@@ -435,7 +435,7 @@
 {"doc":"platforms/express/host-contract.md#finish-flags-and-the-finish--sync-mechanism","grade":"named-only","row":9562,"section":"Finish flags and the FINISH / sync mechanism","state":"To do"}
 {"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"named-only","row":9564,"section":"Constant words the host stores to each address","state":"To do"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9566,"section":"What each address carries in the GL core","state":"To do"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"named-only","row":9567,"section":"What each address carries in the GL core","state":"To do"}
+{"doc":"platforms/express/host-contract.md#3-pixel-dma-gr2_dmao","grade":"named-only","row":9567,"section":"3. Pixel DMA (`gr2_dma.o`)","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9568,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-drawpixels-and-copypixels","grade":"named-only","row":9570,"section":"GL DrawPixels and CopyPixels","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#12-first-make-current","grade":"named-only","row":9572,"section":"1.2 First make-current","state":"To do"}

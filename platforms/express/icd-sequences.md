@@ -198,7 +198,7 @@ What the board must provide for this: the microcode implements tokens 481 to 484
 | The slot 1 store in `Gr2PcxSwap` (IP12 object) | read the IP20 6.5 `gr2.a` member at the same place; trace the register's source at `.text` 0x301c |
 | Software-transform stream (`mips_*` routines) | not catalogued; read those routines with the same tool |
 | The two data-segment constants and the last integer of the texture span header (slot 41), and the enable masks `__glExpPickPrimDispatch` tests | read the core's `.rodata` words at the two global-pointer offsets named in `__glExpTextureSpan`, and the context's enable bit layout from the DWARF or a core that names them |
-| Argument words of the DMA board command (origin, size) | decode GE7 26475 to 27323 with the stepping model ([microcode.md](microcode.md#the-pixel-dma-routines-as-known-answers)) |
+| The RE3 rectangle values the draw-pixel and copy routines (GE7 26475 to 27323) write; the argument words themselves are in [host-contract.md](host-contract.md#3-pixel-dma-gr2_dmao) | a stepping model that follows calls and returns and fixes flag line `0x6f` and the polarity of lines `0x60` to `0x63` ([microcode.md](microcode.md#the-pixel-dma-routines-as-known-answers)) |
 
 ## 8. Textures, display lists and the software paths
 
