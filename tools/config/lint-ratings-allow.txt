@@ -3,7 +3,6 @@ devices/bt457/README.md	partial-list	1	existing when the check was added
 devices/bt475/README.md	partial-list	1	existing when the check was added
 devices/vc1-express/README.md	partial-list	1	existing when the check was added
 devices/xmap5/README.md	partial-list	1	existing when the check was added
-devices/xmap5/README.md	table-cell	3	existing when the check was added
 platforms/express/arithmetic.md	table-cell	1	existing when the check was added
 platforms/express/display.md	partial-list	1	existing when the check was added
 platforms/express/fog.md	table-cell	5	existing when the check was added
