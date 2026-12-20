@@ -6,5 +6,4 @@ platforms/express/host-contract.md	label-line	1	existing when the check was adde
 platforms/express/microcode.md	heading-check-record	2	existing when the check was added
 platforms/express/microcode.md	label-line	2	existing when the check was added
 platforms/express/pipeline.md	heading-check-record	1	existing when the check was added
-questions/README.md	heading-dated	1	existing when the check was added
 references/history-rewrite-20261125.md	heading-dated	1	existing when the check was added
