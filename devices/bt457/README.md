@@ -1,7 +1,7 @@
 # Bt457: the three colour DACs on the Express board
 
 Three Brooktree Bt457 RAMDACs, one per colour, take the five XMAP5 pixel streams multiplexed 5:1 and produce the analogue video.
-Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph) and **software expectation** (what shipped software does, not what the hardware does). Source classes: **[public]**
+Registers: [registers.toml](registers.toml). Labels: **established**, **observed** (a held photograph), **software expectation** (what shipped software does, not what the hardware does), **inferred**, **approximation** (a simplification with its limit stated) and **unknown**. Source classes: **[public]**
 (the Brooktree Bt457/Bt458 datasheet, `docs/Bt457.pdf`; NetBSD `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` and the PROMs),
 **[vendor-derived]** (upstream headers, not used here), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
 

@@ -3,7 +3,7 @@
 How the Indigo's Express (GR2) boards turn frame-buffer bits into video, what the PROM and the IRIX IP20 driver do to bring it up, and
 what a QEMU model has to implement. Chip pages: [VC1](../../devices/vc1-express/README.md), [XMAP5](../../devices/xmap5/README.md),
 [Bt457](../../devices/bt457/README.md), [clock and board ports](../../devices/clock/README.md), [Bt475](../../devices/bt475/README.md).
-The survey is [README.md](README.md); the command side (HQ2, GE7, RE3) is elsewhere. Labels: **established**, **inferred**, **unknown**;
+The survey is [README.md](README.md); the command side (HQ2, GE7, RE3) is elsewhere. Labels: **established**, **observed**, **software expectation**, **inferred**, **approximation** or **unknown**;
 sources **[public]**, **[binary]**, **[vendor-derived]** as defined in each chip page. Nothing was read on a board.
 
 ## The path

@@ -8,7 +8,7 @@ documented in the newport repository's `devices/bt479`. A photograph of one Expr
 Also searched as: Bt475, Bt477, BT475, BT477, Brooktree RAMDAC, PS/2 power-down RAMDAC, triple DAC, Bt471-compatible, Bt479 (NetBSD's name for the
 triple DAC at `+0x6c060` and `+0x6c080`; the Bt479 itself is a different part, see the newport repository).
 
-Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph). **[public]** is the datasheet; **[vendor-derived]** is a schematic of another board. Nothing was read on a board.
+Labels: **established**, **observed** (a held photograph), **software expectation** (what shipped software does), **inferred**, **approximation** (a simplification with its limit stated) and **unknown**. **[public]** is the datasheet; **[vendor-derived]** is a schematic of another board. Nothing was read on a board.
 
 ## Is it on an Express board
 

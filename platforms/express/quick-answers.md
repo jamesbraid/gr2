@@ -1,6 +1,6 @@
 # Express (GR2) quick answers
 
-Short answers to the questions people most often bring to this repository about the GR2 graphics family (Express, Elan, XS, XS24, XZ; chips HQ2, GE7, RE3, VC1, XMAP5, Bt457, Bt479; the Indigo's IP20 and IP12 slot, with the Indy XZ and Indigo2 boards noted where they differ). Each answer has its rating and a link to the page that holds the evidence. Ratings are those of [AGENTS.md](../../AGENTS.md): established, inferred, unknown. "Unknown" always says what would settle it. Nothing here was measured on a board.
+Short answers to the questions people most often bring to this repository about the GR2 graphics family (Express, Elan, XS, XS24, XZ; chips HQ2, GE7, RE3, VC1, XMAP5, Bt457, Bt479; the Indigo's IP20 and IP12 slot, with the Indy XZ and Indigo2 boards noted where they differ). Each answer has its rating and a link to the page that holds the evidence. Ratings are those of [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation or unknown. "Unknown" always says what would settle it. Nothing here was measured on a board.
 
 ## HQ2 command engine, FIFO and finish flags
 

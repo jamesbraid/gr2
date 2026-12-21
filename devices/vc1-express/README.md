@@ -8,7 +8,7 @@ page (the newport repository); this page does not repeat it and notes only where
 Also searched as: VC1, L1A6654, video timing controller, video controller, cursor and display ID chip, vc1 `sysctl`, `testreg`, `addrlo`, `addrhi`,
 `xmapmode`, `VID_ENAB`, `CUR_MODE`, `DID_HOR_DIV`, `BLKOUT`, dummy display ID, run-length window table.
 
-Labels: **established**, **inferred**, **unknown** ([AGENTS.md](../../AGENTS.md)). Source classes: **[public]** (published docs and
+Labels: **established**, **observed**, **software expectation**, **inferred**, **approximation** or **unknown** ([AGENTS.md](../../AGENTS.md)). Source classes: **[public]** (published docs and
 public NetBSD `grtwo.c`/`grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` members `gr2_init.o`, `gr2.o`, `gr2_retrace.o`,
 the `usr/gfx/ucode/GR2/vof` timing files, PROMs `070-8116-004` 4.0.5D and `070-8116-005` 4.0.5G), **[vendor-derived]** (upstream
 `VC1.h`; hypothesis only), **[source]** (the IRIX 6.5.7 PROM library and the standalone diagnostics, read in 2026-12 and restated
