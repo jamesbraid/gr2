@@ -2,7 +2,7 @@
 
 What the IRIX 6.5 kernel's own Express driver for the Indy (IP24) and Indigo2 (IP22) does to find a board, read its configuration, start its clock, reset it and route its interrupts, set against the Indigo (IP20) driver that [host-contract.md](host-contract.md) reads. Written for a Windows NT display driver that has to repeat the start-up on these two hosts. The console images are in [console-microcode-ip22.md](console-microcode-ip22.md); the slot-numbering comparison of the GL cores is in [ip22-slot-comparison.md](ip22-slot-comparison.md).
 
-Ratings: **established** is a fact read from a held file with a tool (a table, a symbol, a value in a header), including what the shipped IRIX code does. **Inferred** is a reasoned reading, with the reasoning, and includes a claim about hardware behaviour that rests only on what software does. **Unknown** has what would settle it. Nothing was run on a board, and no physical read was made.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run on a board, and no physical read was made.
 
 ## Sources
 
