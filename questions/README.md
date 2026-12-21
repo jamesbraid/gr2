@@ -31,6 +31,6 @@ os.a, kernel.o, lg1.a). Routes tried: the disassembly of `Gr2PixelDma` (`gr2_dma
 tables of the members of gr2.a, io.a, os.a, kernel.o, lg1.a and the other kernel objects. Next: find the caller of `Gr2PixelDma` in the kernel objects to see what its frame holds, or a shipped object
 that defines `mcgdma` (the GL core or the MC library, not yet in the evidence).
 
-## A pixel-port read before its words exist
+## A pixel-port read before its words exist (2026-12-09)
 
 - **What the Express board does when GIO reads the gedma port before the pixel words are written.** Unknown. [host-contract.md](../platforms/express/host-contract.md) gives the write stall (SLVDLY, about 25 us before the arbiter gives up) and says the shipped driver starts the board command before it reads, so the case does not arise in shipped software. Whether the board holds the read until data exists, returns garbage or refuses is not stated by any page here. A stall until data exists fits the bus protocol, but no page or binary establishes it. Routes tried: the host contract, the driver's start-up order and the pixel-DMA set-up in the IP20 PROM. Next route: the GIO and memory-controller specification sections on slave read wait states, cited by section, then a check against the PROM's first pixel read.

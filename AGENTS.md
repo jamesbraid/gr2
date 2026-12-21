@@ -14,7 +14,7 @@ The layout and working style follow [gr4](https://github.com/techomancer/gr4) an
 - **Chips**: HQ2 (command engine, FIFO, microcode sequencer), GE7 (geometry), RE3 (raster), VC1 (video timing, cursor, display IDs), XMAP5 (window and colour mapper), the Bt457 and Bt479 colour DACs, and the VM2 video memory and Z buffer boards. Block names are the names software and published documents use; a role stays unknown until a labelled description replaces it.
 - **Host-visible first**: what the PROM and the IRIX kernel touch through the GIO window, then what the microcode does behind it.
 
-Every fact is labelled **established** (read in full from a binary, a published document or a public driver, with object, function, address or page), **observed** (what a published capture or dump from real hardware shows, for that machine only), **software expectation** (what shipped software or a public driver, read in full, expects the chip to do; it says the code is established, not the silicon), **inferred** (a reasoned reading, with the reasoning), **approximation** (a simplification with its limit stated) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other reimplementations.
+Every fact is labelled **established** (read in full from a binary, a published document or a public driver, with object, function, address or page), **inferred** (a reasoned reading, with the reasoning) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other reimplementations.
 
 ## Binaries
 

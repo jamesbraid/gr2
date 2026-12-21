@@ -9,7 +9,7 @@ The same LSI Logic part as the Indigo Entry board's VC1 (see the newport reposit
 
 Unit `vc1_express`, macro prefix `VC1X`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, software expectation, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

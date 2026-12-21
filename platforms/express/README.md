@@ -6,7 +6,8 @@ and kernel touch is started in [devices/hq2](../../devices/hq2/README.md).
 
 [Quick answers](quick-answers.md) gives one short rated answer, with a link to its evidence, for each question people most often ask about the HQ2 status word and FIFO, finish flags, pixel DMA, tokens, VC1 and XMAP5, the probe, and RE3 and GE7 arithmetic.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The upstream headers in this repository are notes from another project and are not cited as
+Labels follow [AGENTS.md](../../AGENTS.md): **established** (read in full, with object, address or page), **inferred** (reasoned,
+reasoning given), **unknown**. The upstream headers in this repository are notes from another project and are not cited as
 evidence; where one of them disagrees with a finding the disagreement is in [questions](../../questions/README.md).
 
 Sources, in order used:

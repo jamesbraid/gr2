@@ -2,7 +2,7 @@
 
 What the five XMAP5 chips do between the VC1 and the DACs, where the host reaches them, and what the Indigo PROM and IRIX IP20
 driver write. Registers and grades are in [registers.toml](registers.toml). Labels follow [AGENTS.md](../../AGENTS.md):
-**established**, **observed**, **software expectation**, **inferred**, **approximation** or **unknown**. Every fact also carries a source class: **[public]** (published datasheets and the
+**established**, **inferred**, **unknown**. Every fact also carries a source class: **[public]** (published datasheets and the
 Elan Graphics Technical Report, the public NetBSD `grtwo.c` and `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` members
 `gr2_init.o`, `gr2.o`, `gr2_retrace.o`, `gr2_tport.o`, PROM 4.0.5D `070-8116-004` and 4.0.5G `070-8116-005`), **[source]** (the IRIX 6.5.7 diagnostic program's XMAP5 test, its test file and the small header beside it, in the IRIX source tree; first-rank evidence under [AGENTS.md](../../AGENTS.md)), or
 **[vendor-derived]** (the upstream `XMAP5.h`, generated from vendor source: a hypothesis only, never the sole support of an

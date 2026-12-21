@@ -10,7 +10,7 @@ Host window of the RE3 raster engine in the Express graphics slot. Only the thre
 Unit `re3`, macro prefix `RE3`.
 Default source: NetBSD sgimips public driver memory map comment.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, software expectation, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

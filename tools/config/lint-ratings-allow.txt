@@ -2,3 +2,4 @@
 platforms/express/arithmetic.md	table-cell	1	existing when the check was added
 platforms/express/fog.md	table-cell	5	existing when the check was added
 platforms/express/host-contract.md	table-cell	1	existing when the check was added
+platforms/express/microcode.md	table-cell	1	existing when the check was added

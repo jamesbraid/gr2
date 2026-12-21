@@ -9,7 +9,7 @@ The first ports of the display back end form one byte-wide gate-array block that
 
 Unit `clock`, macro prefix `GR2_CLK`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, software expectation, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
