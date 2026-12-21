@@ -11,8 +11,7 @@ Also searched as: GE7, GE, GEs, geometry engine, geometry subsystem, geometry pr
 
 ## Conventions
 
-Every fact carries one provenance tag. Grades are the repository's: **established** (read in full), **inferred** (reasoned, reasoning
-given), **unknown**.
+Every fact carries one provenance tag. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 - `[public]`: published document or public driver (Elan Graphics Technical Report, NetBSD `grtwo`).
 - `[binary]`: shipped binary, cited by object, routine and address. A software expectation, not a hardware measurement.

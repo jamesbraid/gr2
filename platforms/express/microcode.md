@@ -14,8 +14,7 @@ catalogue are in [pipeline.md](pipeline.md). Method: a decoder checks the images
 Facts are `[binary]` unless tagged: the shipped images (`usr/gfx/ucode/hq2.bin`, `ge7.bin`, hashes in [references/binaries.md](../../references/binaries.md)),
 the 4.0.5D PROM `070-8116-004` (HQ2 image at file offset `0x49840` = `0xbfc49840`, GE7 image at `0x4a6f4`) and the diagnostic program
 `ide.IP20`. The field names and widths of the GE7 microword also rest on the GR4 board schematic, tagged `[vendor-derived]` (see
-[the schematic sheets](#the-schematic-sheets)); no upstream header was read. Grades as in [AGENTS.md](../../AGENTS.md): **established** is read in the images as stated, **inferred** is a reading checked
-against known behaviour, **unknown** is not decoded. No microcode bytes or listings are committed here; values quoted are field values.
+[the schematic sheets](#the-schematic-sheets)); no upstream header was read. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No microcode bytes or listings are committed here; values quoted are field values.
 
 ## Image format additions
 
