@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb */
+/* input sha256 952041d765c49ccaf92ca716255fb449d53687eb7216fc22aa7c73c5730be7d3 */
 /* HQ2 command engine: FIFO window, microstore and host registers */
 #ifndef HQ2_GEN_H
 #define HQ2_GEN_H
@@ -28,8 +28,8 @@
  * HQ2 microstore, one 32-bit word per address, address = word index from the
  * window base. [binary] Gr2DownloadHQ2 writes each loaded word and reads it
  * back unmasked. The 8192-word size is NetBSD's span [public]; the largest
- * address the shipped image writes is not checked. qtest: a written word reads
- * back.
+ * address the shipped 6.5 image writes is 5910 (5,642 records) and the console
+ * image's is 629. qtest: a written word reads back.
  */
 /* ucode_store: rw32, reset unknown */
 #define HQ2_UCODE_STORE_OFFSET                       0x60000u /* established */

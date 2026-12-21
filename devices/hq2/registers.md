@@ -1,7 +1,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb -->
+<!-- input sha256 952041d765c49ccaf92ca716255fb449d53687eb7216fc22aa7c73c5730be7d3 -->
 
 # HQ2 command engine: FIFO window, microstore and host registers
 
@@ -46,7 +46,7 @@ Array of 32768 registers, stride 4.
 
 ### Register `ucode_store`
 
-HQ2 microstore, one 32-bit word per address, address = word index from the window base. [binary] Gr2DownloadHQ2 writes each loaded word and reads it back unmasked. The 8192-word size is NetBSD's span [public]; the largest address the shipped image writes is not checked. qtest: a written word reads back.
+HQ2 microstore, one 32-bit word per address, address = word index from the window base. [binary] Gr2DownloadHQ2 writes each loaded word and reads it back unmasked. The 8192-word size is NetBSD's span [public]; the largest address the shipped 6.5 image writes is 5910 (5,642 records) and the console image's is 629. qtest: a written word reads back.
 
 Array of 8192 registers, stride 4.
 

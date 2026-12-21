@@ -1,8 +1,8 @@
 # HQ2: the host-visible window
 
 What the Indigo PROM and the IRIX IP20 kernel driver touch in the HQ2's part of the graphics slot, as offsets from the board
-base (`0x1f000000`). This is the window only; the HQ2's instruction set, token numbering and DMA engine are not covered. No
-board context is in [the survey](../../platforms/express/README.md); the register map is [registers.toml](registers.toml) (generated reference
+base (`0x1f000000`). This is the window only; the HQ2's instruction set, token numbering and DMA engine are not covered (the operand count and
+GE7 start of each FIFO slot, per IRIX release, are in [the slot table](../../platforms/express/hq2-slot-table.md)). The board as a whole is described in [the survey](../../platforms/express/README.md); the register map is [registers.toml](registers.toml) (generated reference
 [registers.md](registers.md)) and the host-side contract (flow control, completion flags, context switch, pixel DMA, probe answers) is
 [platforms/express/host-contract.md](../../platforms/express/host-contract.md). The shipped IRIX diagnostic program names every HQ2 register and
 status field; its names are used below next to NetBSD's. Provenance: `[binary]` shipped binary, `[public]` NetBSD or published document.
@@ -22,10 +22,10 @@ here, so none is given except the constant probe word. Per-register qtest discri
 | Offset | Size | Region | Grade and source |
 |---|---|---|---|
 | `+0x00000` | `0x20000` | Shared data RAM (CPU and GE7 communication). The microcode loader writes 512 constant words at its start; its last word `+0x1fffc` is a flag the driver writes 0 or 1 to. | established for the accesses (`Gr2DownloadGE7`, `Gr2TpSetup`, `Gr2Download`); the role as "shared with the GE7" is NetBSD's and the loader's error text. |
-| `+0x40000` | `0x20000` | Graphics FIFO. A write to `+0x40644` (init), `+0x40648` (colour), `+0x4064c`, `+0x40650`, `+0x40654`, `+0x40658`, `+0x4065c`, `+0x40660`, `+0x40664` selects a command, and `+0x4077c` takes data words. | NetBSD offsets; kernel touches `+0x40644`, `+0x40648`, `+0x40654`, `+0x4077c` (`gr2_tpucode.o` `Gr2TpSetup`). Role of each token: inferred. |
-| `+0x60000` | `0x8000` | HQ2 microcode store, 32-bit words, address = `(offset - 0x60000) / 4`. The loader writes then reads back each word it loaded. | established (`Gr2DownloadHQ2` `0xeac`). Size from NetBSD's map; the largest address the image uses is unread. |
+| `+0x40000` | `0x20000` | Graphics FIFO. Address bits 10:2 select the microcode entry (the slot), bits 15:12 and bit 16 an attribute shape, and the stored value is the first operand; further operands go to the data port, slot 479 (`+0x4077c`) or slot 0. A write to `+0x40644` (init), `+0x40648` (colour), `+0x4064c`, `+0x40650`, `+0x40654`, `+0x40658`, `+0x4065c`, `+0x40660`, `+0x40664` selects a command, and `+0x4077c` takes data words. | NetBSD offsets; kernel touches `+0x40644`, `+0x40648`, `+0x40654`, `+0x4077c` (`gr2_tpucode.o` `Gr2TpSetup`). Role of each token: inferred. The bit split is inferred ([modifier bits](../../platforms/express/host-contract.md#modifier-bits)). No source held shows software reading the window other than the pixel read-back through the data port, so what a read returns is unknown. |
+| `+0x60000` | `0x8000` | HQ2 microcode store, 32-bit words, address = `(offset - 0x60000) / 4`. The loader writes then reads back each word it loaded. | established (`Gr2DownloadHQ2` `0xeac`). Size from NetBSD's map (8,192 words). The records of the 6.5 `hq2.bin` (5,642 of them) reach address `0x1716` and those of the kernel's console image reach 629 ([console image table](../../platforms/express/console-microcode-ip22.md)), so both fit; whether the part decodes the whole span is unknown. |
 | `+0x68000` | `0x2000` | Eight GE7 slots of `0x400` bytes each. See below. | established for the probe and load accesses (`_Gr2ProbeGEs`, `Gr2DownloadGE7`). |
-| `+0x6a000` | | HQ2 registers. See below. | |
+| `+0x6a000` | `0x2000` | HQ2 registers (`+0x6a000` to `+0x6a080`) and the finish-flag-3 port at `+0x6b000`. See below. | established for each offset in the next two tables; NetBSD's `+0x6a100` is unknown. |
 | `+0x6c000` | | Board revision (read) and clock (write); DACs, VC1, XMAP5 and RE3 windows. Outside this page. | See the survey. |
 
 ## HQ2 registers (`+0x6a000`)
@@ -138,7 +138,7 @@ The kernel's and PROM library's `FIFO_EMPTY_TIMEOUT` differ (255 against 10); bo
 
 ## Interrupts
 
-- **FIFO line.** The board drives GIO interrupt 0 (INT2 local-0 bit 0), a level that follows the FIFO fill count against `FIFO_FULL`. Established [binary] for the registration and for the polling; the rule "asserted while count is at or above `FIFO_FULL`" is **inferred**, and whether the hardware compare is greater-than or greater-or-equal is **unknown**: both `count + 1` raises in the kernel handler and the diagnostic text suit either. Would be settled by writing `FIFO_FULL` = N, queueing N words with nothing consuming them and reading the line (a board only; nothing shipped does it, and a qtest pins only the model's choice). The model uses greater-or-equal. Detail: [host contract section 1](../../platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears).
+- **FIFO line.** The board drives GIO interrupt 0 (INT2 local-0 bit 0), a level that follows the FIFO fill count against `FIFO_FULL`. Established [binary] for the registration and for the polling; the rule "asserted while count is at or above `FIFO_FULL`" is **inferred**, and whether the hardware compare is greater-than or greater-or-equal is **unknown**: both `count + 1` raises in the kernel handler and the diagnostic text suit either. Would be settled by writing `FIFO_FULL` = N, queueing N words with nothing consuming them and reading the line (a board only; nothing shipped does it, and a qtest pins only the model's choice). The model uses greater-or-equal. The kernel installs the line's handler (`setgiovector`) after `Gr2Init` has stored `FIFO_FULL` ([host contract section 10](../../platforms/express/host-contract.md#10-boot-sequence-what-the-kernel-writes-in-order)), and the PROMs poll the line before each console token, which follows their register init (inferred), so no shipped software is known to observe the line while `FIFO_FULL` still holds its power-on value. What a board does then (a threshold of 0 would assert a literal `>=` at count 0) is **unknown**; a board read of INT2 local 0 straight after power-on would settle it. Detail: [host contract section 1](../../platforms/express/host-contract.md#what-raises-the-fifo-interrupt-and-how-it-clears).
 - **The kernel handler** (`Gr2FIFOHandler`) masks INT2 local-0 bit 0 on entry, checks overflow (status bit 5), and either returns or raises `FIFO_FULL` to the count plus one (clamped 40 to 63). It never writes a clear register: the line drops when the count falls below the threshold or the threshold is raised.
 - **`INTR` (`+0x6a074`)** is a host-cleared interrupt bit named by the diagnostic ("Intr bit (cleared by host)"). No driver touches it, and which line it drives is unknown. The HQ2 op that sets it is not identified: the ops beyond the console set are only partly decoded, and the `0x80` control words that select status bits have unknown bit meanings ([HQ2 words beyond the console set](../../platforms/express/microcode.md#hq2-words-beyond-the-console-set)), so no op can be tied to INTR from the code. Would be settled by the diagnostic's write menu run on a board, or the HQ2 data sheet. Whether either FIFO timeout raises the line is likewise unknown.
 - **Timeouts.** `FIFO_FULL_TIMEOUT` and `FIFO_EMPTY_TIMEOUT` are never read back. Whether a timeout raises the line is unknown. The kernel's "FIFO TIMEOUT" messages come from a software timer (`Gr2FIFOTimeoutCallback`), not from a status bit.
@@ -222,3 +222,16 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 437f2683af01 on 2026-12-21: 6 gaps fixed, 5 hardware-only, 8 model approximations listed below.
+
+- Status bit 13 (low water) reads 1 from reset whatever the count; the page leaves the condition unknown.
+- The FIFO count drains one word every 121 ns of machine time; no source gives a drain rate ([timing and ordering](#timing-and-ordering)).
+- The FIFO line is held low while `FIFO_FULL` is 0, so a literal `>=` never asserts it at power-on ([interrupts](#interrupts)).
+- `+0x6a100` is decoded as the same finish flag as the port at `+0x6b000`; the page leaves the offset unknown.
+- Both revision words return 0 (the status field and `HQ_GEPC` bits 23:16), and the GE7 revision at `+0x683f4` reads revision A although every capture held prints B ([the GE7 page](../ge7/README.md)).
+- 8, 16 and 64-bit accesses are accepted, and a 64-bit store is taken as two words; shipped software uses only byte probe loads and 32-bit accesses.
+- Reads of the FIFO window and of offsets no register decodes answer 0 and stray stores are dropped.
+- The microcode is stored and read back but not run: the command words are interpreted directly.

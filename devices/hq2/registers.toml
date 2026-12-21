@@ -26,7 +26,7 @@ access = "rw"
 width = 32
 count = 8192
 grade = "established"
-doc = """HQ2 microstore, one 32-bit word per address, address = word index from the window base. [binary] Gr2DownloadHQ2 writes each loaded word and reads it back unmasked. The 8192-word size is NetBSD's span [public]; the largest address the shipped image writes is not checked. qtest: a written word reads back."""
+doc = """HQ2 microstore, one 32-bit word per address, address = word index from the window base. [binary] Gr2DownloadHQ2 writes each loaded word and reads it back unmasked. The 8192-word size is NetBSD's span [public]; the largest address the shipped 6.5 image writes is 5910 (5,642 records) and the console image's is 629. qtest: a written word reads back."""
 
 [registers.attr_jump]
 offset = 0x6a000

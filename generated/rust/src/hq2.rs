@@ -1,7 +1,7 @@
 // @generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 279900c0ab56cabe0f2dd1c15903618713cc52c763242bea5b5ca21fe355ffbb
+// input sha256 952041d765c49ccaf92ca716255fb449d53687eb7216fc22aa7c73c5730be7d3
 // HQ2 command engine: FIFO window, microstore and host registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
