@@ -1,5 +1,5 @@
 {
-  "checklist_key": "bbf67b53833ecb65624a63e45b0db7b0bc0e893809332da049ac48437b14908b",
+  "checklist_key": "532507ec94c40acd2821a93128343ed04bf4e5901f0966946092c33bc4dd2588",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -456,10 +456,10 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 31,
+        "named-only": 30,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 3847
+        "undocumented": 3848
       },
       "multi_unit": 10,
       "out_of_scope": 0,
@@ -506,10 +506,10 @@
       "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 31,
+        "named-only": 30,
         "no-software-dependency": 0,
         "understood": 0,
-        "undocumented": 3832
+        "undocumented": 3833
       },
       "multi_unit": 4,
       "out_of_scope": 0,
@@ -553,18 +553,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 0,
+      "done": 1,
       "grades": {
-        "located": 1,
+        "located": 0,
         "named-only": 43,
         "no-software-dependency": 0,
-        "understood": 0,
+        "understood": 1,
         "undocumented": 655
       },
       "multi_unit": 0,
       "out_of_scope": 0,
-      "partial": 1,
-      "pct_done": "0.0",
+      "partial": 0,
+      "pct_done": "0.1",
       "pct_mentioned": "6.3",
       "pct_partial_or_done": "0.1",
       "reused": 0,
@@ -573,7 +573,7 @@
       "table": "functions in usr/lib/X11/dyDDX/gr2.so",
       "templated": 0,
       "to_do": 698,
-      "understood_distinct": 0,
+      "understood_distinct": 1,
       "understood_with_open": 0
     }
   ],
@@ -614,18 +614,18 @@
     {
       "address_unknown": 0,
       "copies": 17440,
-      "copies_done": 10,
-      "done": 5,
+      "copies_done": 11,
+      "done": 6,
       "grades": {
-        "located": 6,
-        "named-only": 566,
+        "located": 5,
+        "named-only": 564,
         "no-software-dependency": 0,
-        "understood": 5,
-        "undocumented": 16157
+        "understood": 6,
+        "undocumented": 16159
       },
       "multi_unit": 104,
       "out_of_scope": 0,
-      "partial": 6,
+      "partial": 5,
       "pct_done": "0.0",
       "pct_done_copies": "0.1",
       "pct_mentioned": "3.4",
@@ -636,21 +636,21 @@
       "table": "functions",
       "templated": 0,
       "to_do": 16723,
-      "understood_distinct": 5,
+      "understood_distinct": 6,
       "understood_with_open": 1
     },
     {
-      "done": 5,
+      "done": 6,
       "grades": {
-        "located": 4,
-        "named-only": 340,
+        "located": 3,
+        "named-only": 339,
         "no-software-dependency": 0,
-        "understood": 5,
-        "undocumented": 9871
+        "understood": 6,
+        "undocumented": 9872
       },
       "out_of_scope": 0,
-      "partial": 4,
-      "pct_done": "0.0",
+      "partial": 3,
+      "pct_done": "0.1",
       "pct_mentioned": "3.4",
       "pct_partial_or_done": "0.1",
       "reused": 0,
@@ -658,7 +658,7 @@
       "table": "functions (distinct names)",
       "templated": 0,
       "to_do": 10211,
-      "understood_distinct": 5,
+      "understood_distinct": 6,
       "understood_with_open": 1
     },
     {

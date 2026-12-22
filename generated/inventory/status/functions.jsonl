@@ -364,7 +364,6 @@
 {"doc":"","grade":"named-only","row":7593,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":7623,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":7633,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":7635,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":7641,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":7699,"section":"","state":"To do"}
 {"doc":"platforms/express/flat-primitives.md#gl-bitmaps","grade":"named-only","row":9425,"section":"GL bitmaps","state":"To do"}
@@ -583,7 +582,6 @@
 {"doc":"","grade":"named-only","row":14751,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":14781,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":14791,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":14793,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":14799,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":14857,"section":"","state":"To do"}
 {"doc":"AGENTS.md#branches-and-the-upstream-files","grade":"named-only","row":16512,"section":"Branches and the upstream files","state":"To do"}
@@ -606,7 +604,7 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16772,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16773,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16774,"section":"X driver tokens","state":"To do"}
-{"doc":"platforms/express/x-server-tokens.md#image-read","grade":"located","row":16775,"section":"Image read","state":"Partial"}
+{"doc":"platforms/express/x-server-tokens.md#image-read","grade":"understood","row":16775,"section":"Image read","state":"Done"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16776,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16777,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16778,"section":"X driver tokens","state":"To do"}
