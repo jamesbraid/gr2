@@ -1,7 +1,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 952041d765c49ccaf92ca716255fb449d53687eb7216fc22aa7c73c5730be7d3 -->
+<!-- input sha256 438f94ba766183d224f587634355433d4c4591830d39c2d7affb0ef53c4eb53a -->
 
 # HQ2 command engine: FIFO window, microstore and host registers
 
@@ -104,7 +104,7 @@ FIFO full threshold. Written 40 at init. The INT2 FIFO line (GIO line 0) is asse
 
 ### Register `fifo_empty`
 
-FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the likely consumer (inferred). [binary]
+FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the consumer (inferred). [binary]
 
 ### Register `ge7_load_ucode`
 

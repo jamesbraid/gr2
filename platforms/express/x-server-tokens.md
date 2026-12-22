@@ -121,7 +121,7 @@ starts. Established for the record fields read (the kernel reads them in `Gr2MCP
 
 `expReadImage` (`0x5ef4df8c`), for results up to 4096 bytes: preamble with raster op 3 and a mask of `0xffffff`, `[S337 <- 2]` and `D <- alignment`, then per group of rows:
 store 0 to `+0x6b000` (clear finish flag 3), `[S344 <- words per row]`, `D <- x1, y, width, rows`, poll HQ2 status bit 0 (finish flag 3, [host-contract.md](host-contract.md#finish-flags-and-the-finish--sync-mechanism)), and copy the
-words from shared RAM starting at `+0x1b000`. Larger reads take another branch (`0x5ef4e354`) that was not read; it presumably uses the DMA path. The server unpacks the four-to-a-word bytes itself.
+words from shared RAM starting at `+0x1b000`. Larger reads take another branch (`0x5ef4e354`) that was not read; it uses the DMA path (inferred). The server unpacks the four-to-a-word bytes itself.
 
 ## Clip ID draw
 

@@ -127,8 +127,8 @@ INIT (PROM image 4.0.5D, GE7 10 to 50; the diagnostic image's own INIT in bracke
 | `0x68`, `0x6b` | `0` | agree |
 | `0x66` | `0x100070` | agrees |
 | `0x72` | `5` | agrees |
-| `0x73` | `0x27f800` = 1279 << 11 | agrees; 1279 is the last pixel of a 1280-wide screen, so probably the x clip limit in the same fixed point as `0x20` |
-| `0x74` | `0xffc00` = 1023 << 10 | agrees; 1023 is the last line of a 1024-line screen, probably the y limit (note the shift 10, not 11) |
+| `0x73` | `0x27f800` = 1279 << 11 | agrees; 1279 is the last pixel of a 1280-wide screen, so the x clip limit in the same fixed point as `0x20` (inferred) |
+| `0x74` | `0xffc00` = 1023 << 10 | agrees; 1023 is the last line of a 1024-line screen, so the y limit (inferred; note the shift 10, not 11) |
 | `0x6a` | `0x44` | the diagnostic build writes a different value (the project's microcode stepping model, `tools/ge7-step.py`, computes `0x807d` from the diagnostic image; no host read or emulator confirms it, so the value is **inferred** and the role of `0x6a` is unknown) |
 | `0x6e`, `0x70`, `0x71`, `0x7b`, `0x7c`, `0x7d`, `0x7e` | `0` | |
 | `0x46` to `0x49`, `0x4c` to `0x4f`, `0x52` to `0x55` | `0` | three groups of four |

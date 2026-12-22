@@ -24,7 +24,7 @@ column goes to which chip is **inferred** (x modulo 5; the VC1's width divider i
 
 Chip count per variant: five is established for the Elan ([public] TR; the board schematic of the Indy XZ set, `VB-3_Schematic.pdf`,
 shows XMAP LUT channels A to E, but that is a different host and board, so it only corroborates the part count). The IP20 driver
-does not branch on variant for any XMAP5 access (it uses the broadcast window and chip 0), so XS, XS24 and XZ presumably carry
+does not branch on variant for any XMAP5 access (it uses the broadcast window and chip 0), so XS, XS24 and XZ carry
 five as well; that is **inferred**, nothing shipped counts XMAPs.
 
 ## Addressing: five windows and a broadcast window
@@ -265,7 +265,7 @@ Source: XMAP9 Specification, revision 2.1, 29 October 1993 (two copies in the Li
 
 - **Pointer advance after a mode or misc access**: answered above: the diagnostic assumes a word access to `mode` advances the pointer by 4, and misc advances by one per byte; both are the diagnostic's expectation (inferred for hardware). The cursor colours' role (second half) stays open below.
 - **FIFO depth and write stalls**: the depth is the diagnostic's 512 entries; what a write to a full FIFO does is unknown with the route in [Error behaviour](#error-behaviour); no software route exists.
-- **`crc` port; the sixth misc byte**: the diagnostic sizes misc at six bytes and refuses writes past index 6, so a sixth byte (and possibly a seventh) exists; no program names or uses them. Unknown; the diagnostic's misc test is the only code that names the size, nothing shipped that was read writes a sixth byte, and the XMAP5 data sheet is not held, which would settle it. The `crc` port is read-only and may hold a revision ([Revision differences](#revision-differences)).
+- **`crc` port; the sixth misc byte**: the diagnostic sizes misc at six bytes and refuses writes past index 6, so a sixth byte exists (a seventh is unknown); no program names or uses them. Unknown; the diagnostic's misc test is the only code that names the size, nothing shipped that was read writes a sixth byte, and the XMAP5 data sheet is not held, which would settle it. The `crc` port is read-only; whether it holds a revision is unknown ([Revision differences](#revision-differences)).
 
 ## Behaviour checklist
 

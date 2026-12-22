@@ -111,7 +111,7 @@ offset = 0x6a060
 access = "rw"
 width = 32
 grade = "established"
-doc = """FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the likely consumer (inferred). [binary]"""
+doc = """FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the consumer (inferred). [binary]"""
 
 [registers.ge7_load_ucode]
 offset = 0x6a064

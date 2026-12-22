@@ -1,7 +1,7 @@
 <!-- generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 71e4c8b5b5918bb02242c1ca7164043944e0cdcc7d7cb8b6bc3f969f704cad7e -->
+<!-- input sha256 1c3e3da1241aae877dcd4c39af169e25e8a2207bf00214a484dcc7b8e96e2f7e -->
 
 # VC1 video timing, cursor and display-ID controller on the Express board
 
@@ -29,7 +29,7 @@ Internal register data port. Set the address pair to an internal register number
 
 ### Register `xmapmode`
 
-Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e, odd 0x40 to 0x7e), each written as two byte stores, high byte first. The kernel, PROM and X server never touch it, probably because the Express XMAP5 chips hold the mode words (inferred). Established as the access protocol the diagnostics use [source]; the role is inferred from their names.
+Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries (the IDE diagnostics call them DID mode registers and MODE_REG_n_E and _O), addressed by the address pair at 2 * n (even entries 0x00 to 0x3e, odd 0x40 to 0x7e), each written as two byte stores, high byte first. The kernel, PROM and X server never touch it, which is inferred to be because the Express XMAP5 chips hold the mode words. Established as the access protocol the diagnostics use [source]; the role is inferred from their names.
 
 ### Register `sram`
 

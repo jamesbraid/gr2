@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 952041d765c49ccaf92ca716255fb449d53687eb7216fc22aa7c73c5730be7d3 */
+/* input sha256 438f94ba766183d224f587634355433d4c4591830d39c2d7affb0ef53c4eb53a */
 /* HQ2 command engine: FIFO window, microstore and host registers */
 #ifndef HQ2_GEN_H
 #define HQ2_GEN_H
@@ -163,7 +163,7 @@
 
 /*
  * FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is
- * the likely consumer (inferred). [binary]
+ * the consumer (inferred). [binary]
  */
 /* fifo_empty: rw32, reset unknown */
 #define HQ2_FIFO_EMPTY_OFFSET                        0x6a060u /* established */

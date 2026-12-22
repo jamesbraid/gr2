@@ -163,7 +163,7 @@ MPYB = 6 is the previous ALU result (inferred, strong: the three pixel-DMA routi
 **MPYB = 4 and 5 are the seed and square-root ROMs, addressed by REGB** (inferred, strong). The ROM output is read in bits 22:16 (7 bits). The seed ROM address is REGB bits 22:16 (the seven mantissa bits), the square-root ROM address is bit 23 and bits 22:17
 (exponent low bit and six mantissa bits). The loops build the address as `0x3f800000 | (i << 16)` (seed) and `0x3f000000 | (i << 17)` (square root), `i` = 0 to 127, and the host's tables are the closed forms of
 [SeedRom, SqRom and GeBus](#seedrom-sqrom-and-gebus); the model's ROM operand uses those forms, so the check is of the addressing and the output position, not of the table values. What the other output bits (31:23 and 15:0) are is unknown:
-the 199 GL words with FMPY and MPYB = 4 (27 MPASSB words with MPYB = 5) probably use the whole word as a float, which no known answer shows. MPYA = 4 has no data check: it is the same shared word as ALUA = 5 on all 556 control `0x3f` words that ALUA does not read (field statistics only), and no known answer consumes such a multiplier output.
+the 199 GL words with FMPY and MPYB = 4 (27 MPASSB words with MPYB = 5) use the whole word as a float (inferred; no known answer shows it). MPYA = 4 has no data check: it is the same shared word as ALUA = 5 on all 556 control `0x3f` words that ALUA does not read (field statistics only), and no known answer consumes such a multiplier output.
 BUSEL = 1 puts the multiplier on the result bus
 (FloatOps IMPY and FMPY arms), and the COLOR word (BUSEL = 1, no multiplier operand) takes the host's data word, as the HQ2 `read-last` delivers it (inferred).
 
@@ -282,7 +282,7 @@ shared RAM and its constants block (below and [the data path](#the-data-path)), 
   reads, not counterexamples); PNT2I (63), RECTI2D (84), LINE2I (90) and DRAWCHAR (123) carry `0x1d` and read the colour back (PNT2I word 66, control `0x36`, ALUA = 5, field 0, reads the word named
   at 63). The same pairing holds in `hq2.bin`/`ge7.bin` (COLOR, PNT2I, RECTI2D, LINE2I `0x1d`, CMOV2I `0x3c`, DRAWCHAR `0x3c 0x3d 0x3c ... 0x1d`). So `0x1d` is the current drawing colour and
   `0x3c`/`0x3d` the current position, in a state namespace that is not the constants block ([the data path](#the-data-path)). The 0x31 word of RECTCOPY (244, field `0x8d`) names a constants-block word (PROM `C[0x8d]` = 0x17, an
-  enumeration), the field being a read address there. `0x32` fields (15218 to 16418 on most words, 32000 and 24550 on two) name a wider area, probably the output or feedback buffer that the 
+  enumeration), the field being a read address there. `0x32` fields (15218 to 16418 on most words, 32000 and 24550 on two) name a wider area, inferred to be the output or feedback buffer that the 
   stores of the vertex routines fill; the field `0x4022` words are followed by two stores of result words. The `0x34` words carry a one-hot code (2, 4, 8, 16): see the stall bullet.
 - **BRCOND is a flag select for conditions 3, 4, 7 and 8 only.** [binary] Established as an encoding fact: of the 2535 words with those conditions
   in `ge7.bin` none has BRCOND 0 (counted from the condition fields), while conditions 1, 2, 5 and 6 have BRCOND 0 on 606 of 659. So 1, 2, 5, 6
@@ -319,7 +319,7 @@ shared RAM and its constants block (below and [the data path](#the-data-path)), 
   precedes a store: the next word has a RAM0 destination in 17% of cases against 7% of all words, and in FpuCondTest's
   three failure writers (1901, 1904, 1907) it is the IADD that the SHFTSRC = 3 store (1902, 1905, 1908) follows; reading: it sets the
   address of the next store (inferred, unverified; the store counter of the data path counts up by itself, and CMOV2I has no cond 9 word, so cond 9 is not needed for that). Its FpuCondTest instance, word 1901, is also the IADD that increments the failure count in register `0xd`.
-- **C0[21] is probably not stored.** The stored microword is 128 bits ([devices/ge7](../../devices/ge7/README.md): 32 + 32 + 32 + 7 + 25), so
+- **C0[21] is not stored (inferred).** The stored microword is 128 bits ([devices/ge7](../../devices/ge7/README.md): 32 + 32 + 32 + 7 + 25), so
   the 25 stored bits of C0 cannot cover the 26 bits (25:0) that the records use, and the read-back mask `0x03dfffff` drops exactly bit 21.
   Inferred. The images set it in 88% of words (control `0x36` and `0x37`; `0x16` and `0x17` are the clear forms). It correlates with SHFTSRC: 2610 of the 2810 words
   with the bit clear have SHFTSRC = 3, against 108 of 20619 with it set. The correlation is not exact, so the bit is not simply

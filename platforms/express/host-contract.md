@@ -338,7 +338,7 @@ Slots and the functions that store them, from the shipped X driver's own functio
 | `+0x4059c` to `+0x405a8` | 359 to 362 | `expAttachXvc` | 0 |
 | `+0x407a8` | 490 | `expDrawMonoImage`, `expValidateVisual`, `expLineSS` (181 sites) | 0 |
 
-From the names: slots 331 and 309 are the most frequent state tokens (they appear in nearly every drawing function, likely write-mask or colour setup); 332 and 304 carry three or four operands. The X server's image functions follow the sequence in section 1 (store 0 to `finish3`, token, operands, poll, read shared RAM at `+0x1b000`). Operand field meanings are not decoded without the microcode (GE7 and HQ2 instruction sets unknown).
+From the names: slots 331 and 309 are the most frequent state tokens (they appear in nearly every drawing function, inferred to be write-mask or colour setup); 332 and 304 carry three or four operands. The X server's image functions follow the sequence in section 1 (store 0 to `finish3`, token, operands, poll, read shared RAM at `+0x1b000`). Operand field meanings are not decoded without the microcode (GE7 and HQ2 instruction sets unknown).
 
 ### IP22 library slot numbering
 

@@ -2,7 +2,7 @@
 <!-- generated from devices/hq2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 952041d765c49ccaf92ca716255fb449d53687eb7216fc22aa7c73c5730be7d3 -->
+<!-- input sha256 438f94ba766183d224f587634355433d4c4591830d39c2d7affb0ef53c4eb53a -->
 <genxml unit="hq2" prefix="HQ2" title="HQ2 command engine: FIFO window, microstore and host registers">
   <doc>Host-visible window of the HQ2 command engine in the Express graphics slot (physical 0x1f000000 on the Indigo): the FIFO window, the microstore load window and the register page with the finish-flag clear at the finish3 register. Provenance tags in item text: [public] published document or public driver, [binary] shipped IRIX, PROM or diagnostic-program binary (a software expectation, with the routine named), [vendor-derived] upstream headers (none supports any fact here). Register names marked ide are the names the shipped diagnostic program prints; names marked NetBSD are the public driver's. Grades: established means read in full in a shipped binary or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was read on a board and no reset value is stated by any source, so none is given except where noted. Prose in devices/hq2/README.md.</doc>
   <struct name="FIFO_WINDOW" size="4" grade="established" register="yes" offset="0x40000" access="w" count="32768" stride="4" reset="unknown">
@@ -50,7 +50,7 @@
     <doc>FIFO full threshold. Written 40 at init. The INT2 FIFO line (GIO line 0) is asserted while the fill count is at or above it, inferred from the PROM's wait-until-clear before every token, from the kernel handler raising it to level plus one to deassert the line, and from the handler's own test, which treats count less than the saved threshold as drained (software expectation of &gt;=; no read settles the hardware compare). Written 40 by Gr2FIFOPollLowater when it sees the count below 35; the handler writes max(40, min(count + 1, 63)). [binary] qtest: with the threshold at N the INT2 local-0 bit 0 equals (fifo_count &gt;= N).</doc>
   </struct>
   <struct name="FIFO_EMPTY" size="4" grade="established" register="yes" offset="0x6a060" access="rw" reset="unknown">
-    <doc>FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the likely consumer (inferred). [binary]</doc>
+    <doc>FIFO empty (low water) threshold. Written 1. Effect unknown; status bit 13 is the consumer (inferred). [binary]</doc>
   </struct>
   <struct name="GE7_LOAD_UCODE" size="4" grade="established" register="yes" offset="0x6a064" access="rw" reset="unknown">
     <doc>GE7 microcode load word (the fifth word of each record; see devices/ge7). Read back with mask 0x03dfffff. [binary] Gr2DownloadGE7; ide reads and writes it.</doc>
