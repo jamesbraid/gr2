@@ -3,7 +3,7 @@
 Three Brooktree Bt457 RAMDACs, one per colour, take the five XMAP5 pixel streams multiplexed 5:1 and produce the analogue video.
 Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph) and **software expectation** (what shipped software does, not what the hardware does). Source classes: **[public]**
 (the Brooktree Bt457/Bt458 datasheet, `docs/Bt457.pdf`; NetBSD `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` and the PROMs),
-**[vendor-derived]** (upstream headers, not used here), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
+**[vendor-derived]** (vendor schematics and headers from the Library, used only for board wiring), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
 
 Also searched as: Bt457, BT457, Brooktree RAMDAC, colour DAC, RAMDAC, gamma table, colour palette, palette RAM, read mask, `reddac`, `grndac`, `bluedac`, `paltram`, `cmd2`, `ovrlay`, `_Gr2DacInit`, `Gr2SetGammaRamp`, `Gr2BlankScreen`, the three DACs at `+0x6c0a0`, `+0x6c0c0`, `+0x6c0e0`.
 
@@ -145,8 +145,7 @@ waited on is not stated; the wait fits keeping DAC writes from racing pixels sti
 
 The Bt457 is the single-channel part of the Bt457/Bt458 pair, pin and software compatible with the triple-channel Bt458 (datasheet [public]). It differs in its control/test register:
 with the three enable bits clear the part loads one byte per cycle ("normal mode", which this board uses) and with one set it takes only its own colour out of a red-green-blue cycle
-("RGB mode"). The 1991 Brooktree product databook's entry (Library `graphics/brooktree-1991-product-databook.pdf`, PDF pages 305 to 337) agrees on every register and port statement used here and lists only the 165, 125, 110 and 80 MHz grades, so the 135 MHz grade came later. Datasheet revisions I to M (Revision History) change only speed grades (80, 110, 125, 135, 165 MHz), layout advice, supply-current limits and timing numbers, not
-registers. Which speed grade the board fits: **135 MHz**, observed. The held photograph of one Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three chips marked `Bt457KPJ135 RAMDAC 01 572 9239` (date code 1992 week 39). In the Bt457 ordering information `KPJ` is the 84-pin plastic J-lead package and `135` the 135 MHz speed grade (`docs/Bt457_Bt458.pdf`). Other revisions of the board may differ.
+("RGB mode"). The 1991 Brooktree product databook's entry (Library `graphics/brooktree-1991-product-databook.pdf`, PDF pages 305 to 337) agrees on every register and port statement used here and lists only the 165, 125, 110 and 80 MHz grades, so the 135 MHz grade came later. Datasheet revisions I to N (Revision History, `docs/Bt457_Bt458.pdf` section 5.5) change only speed grades (80, 110, 125, 135, 165 MHz), layout advice, supply-current limits, PLL feedback circuitry and timing numbers, not registers. Which speed grade the board fits: **135 MHz**, observed. The held photograph of one Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three chips marked `Bt457KPJ135 RAMDAC 01 572 9239` (date code 1992 week 39). In the Bt457 ordering information `KPJ` is the 84-pin plastic J-lead package and `135` the 135 MHz speed grade (`docs/Bt457_Bt458.pdf`). Other revisions of the board may differ.
 
 ## Pixel formats and arithmetic
 
@@ -167,7 +166,7 @@ palette (a power-up value is unspecified); keep the blink mask 0 and overlay bli
 Software expectation [binary]: the drivers address three byte windows, red `+0x6c0a0`, green `+0x6c0c0`, blue `+0x6c0e0`, with the datasheet's C0 and C1 select inputs taken from window offset bits 2 and 3 (inferred from the stride and the datasheet's port table; the board decode is not held) ([windows and ports](#windows-and-ports)).
 Observed on the VB1 revision D photograph: three Bt457 (red, green, blue by the windows) sit beside the five LSI XMAP5 chips, one Bt438 clock generator (U31) and two crystal oscillators ([clock](../clock/README.md#pixel-clock-sources)).
 [vendor-derived] the VB-3 schematic of the Indy XZ video board (a different board, its sheets 14 to 16 hold the three Bt457) decodes the red, green and blue strobes as display-bus
-devices 5, 6 and 7, which is the same spacing as the Indigo windows ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); the topology does not transfer. The same board carries a
+devices 5, 6 and 7, ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); the topology does not transfer. The same board carries a
 Bt438 clock generator, the part the datasheet recommends for the clock and load signals and the fixed pipeline delay (Brooktree 1991 databook, PDF pages 979 to 982); the Indigo VB1 revision D photograph has one too (observed, U31), so the Bt438 feeds the Bt457 clock and load pins by inference. Unknown for the Indigo board: how the chips' overlay, sync, blank, PLL and load pins are connected. It would be settled by the Indigo back end schematics (not held).
 
 ## Qtests
@@ -196,3 +195,7 @@ ramp loaded by init leaves colours unchanged.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 85bef52ffd97 on 2026-12-23: 3 gaps fixed, 4 hardware-only, 0 model approximations listed below. Partial: whether a Bt479 is fitted on any Express board, and the overlay, sync, blank, PLL and load pin wiring on the Indigo board. The Library was not searched for the Indigo back-end schematics.
