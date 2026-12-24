@@ -91,6 +91,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -128,6 +129,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
