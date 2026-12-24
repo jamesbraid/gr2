@@ -1,19 +1,20 @@
-# Bt475 and Bt477: datasheet only, no Express use found
+# Bt475 and Bt477: datasheet only, fitted to no listed Express video board
 
-The repository holds the Brooktree Bt475/Bt477 datasheet (`docs/Brooktree_Bt475_477.pdf`, revision J; the 1991 Brooktree product databook in the Library, `graphics/brooktree-1991-product-databook.pdf`, PDF pages 737 to 762, carries the same part). No shipped Indigo or Express binary reads
+The repository holds the Brooktree Bt475/Bt477 datasheet (`docs/Brooktree_Bt475_477.pdf`, revision J; the 1991 Brooktree product databook in the Library, `graphics/brooktree-1991-product-databook.pdf`, PDF pages 737 to 762, is an older revision of the same datasheet). No shipped Indigo or Express binary reads
 or writes such a part: the IP20 driver and both PROMs address only the three Bt457 windows ([bt457](../bt457/README.md)), and the
 Indy XZ board schematic (`VB-3_Schematic.pdf`) shows three BT457 and no BT475. The Entry (LG1) board uses a separate colour map
-documented in the newport repository's `devices/bt479`. A photograph of one Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`) shows no Bt475, Bt477 or Bt479 on it: the DAC sites hold three Bt457 chips and its back side carries only test points. So the status is **not fitted to that board**, and unknown for other revisions (VB1.1 is not photographed). None of this is needed to model the Express display path.
+documented in the newport repository's `devices/bt479`. SGI's parts lists for the Express video boards VB1, VB1.1, VB1.2, VB2, VB2-XSM and VB3 name three Bt457 RAMDACs, one Bt438 clock generator and no other RAMDAC, so the part is **not fitted** to any of them ([is it on an Express board](#is-it-on-an-express-board)). None of this is needed to model the Express display path.
 
 Also searched as: Bt475, Bt477, BT475, BT477, Brooktree RAMDAC, PS/2 power-down RAMDAC, triple DAC, Bt471-compatible, Bt479 (NetBSD's name for the
 triple DAC at `+0x6c060` and `+0x6c080`; the Bt479 itself is a different part, see the newport repository).
 
-Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph). **[public]** is the datasheet; **[vendor-derived]** is a schematic of another board. Nothing was read on a board.
+Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph). **[public]** is the datasheet; **[vendor-derived]** is a vendor parts list or a schematic of another board. Nothing was read on a board.
 
 ## Is it on an Express board
 
-**Not on the one VB1 photographed (observed); other revisions unknown.** Routes tried: every IP20 driver object and both PROM images (no store to `+0x6c060` or `+0x6c080`, which NetBSD's map gives to a Bt479 pair), the IRIX source's
-Express standalone code and diagnostics (only the Bt457 is named), a Library search of the NetBSD and OpenBSD GR2 sources (their `grtworeg.h` memory-map comment lists the Bt479 addresses; the search finds no other mention) and the Indy XZ schematic. The photograph named above (read 2026-12-13: five LSI XMAP5, three Bt457KPJ135, one Bt438KPJ, two crystal oscillators, two Motorola ECL parts, no other DAC) settles the VB1 revision D board only. A VB1.1 photograph or the Indigo back end schematics (not held) would settle the later board.
+**No, on every Express video board in SGI's parts lists** (established, [vendor-derived]). The lists for VB1 (`030-8061-001`), VB1.1 (`030-8093-001` and `-002`), VB1.2 (`030-8113-001`), VB2 (`030-8105-001` to `-006`), VB2-XSM (`030-8125-001` and `-002`) and VB3 (`030-8235-001` and `-002`) each name three Bt457 RAMDACs, one Bt438 clock generator and no other RAMDAC, and no parts list on the same CD names a Bt475, Bt477 or Bt479 (OASIS III 2.1.1 CD, March 1995, `parts/boms/<part number>`; Library `irix-mirrors`, `jrra.zone/sgi/tar/`). A board revision issued after that CD is not covered.
+
+Other evidence agrees. No IP20 driver object or PROM image stores to `+0x6c060` or `+0x6c080`, which NetBSD's map gives to a Bt479 pair; the IRIX Express standalone code and diagnostics name only the Bt457; the Indy XZ schematic shows no such part. A photograph of a VB1.1 board (`030-8093-002` revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three Bt457KPJ135, one Bt438KPJ and no other DAC (observed).
 
 ## Bt479 and the windows NetBSD gives it
 
@@ -38,11 +39,11 @@ extra "control registers" selection (110), and with its 479/471 pin low it acts 
 
 ## Command register
 
-Datasheet [public], established ([registers.toml](registers.toml), `COMMAND`). Bit 0 SLEEP, bit 1 six or eight bit select (Bt477 only; the Bt475 must write 0), bits 2, 3 and 4 sync on red, green and blue, bit 5 SETUP (7.5 IRE pedestal), bit 6 reserved and written 1, bit 7 reserved and written 0. The register only operates while the 475/471 pin is high. The MPU may read or write it at any time; the datasheet gives no reset value and no read value for the reserved bits.
+Datasheet [public], established ([registers.toml](registers.toml), `COMMAND`). Bit 0 SLEEP, bit 1 six or eight bit select (Bt477 only; the Bt475 must write 0), bits 2, 3 and 4 sync on red, green and blue, bit 5 SETUP (7.5 IRE pedestal), bit 6 reserved and written 1, bit 7 reserved and written 0. The register only operates while the 475/471 pin is high. The MPU may read or write it at any time; the datasheet gives no reset value. Unknown: what the reserved bits read back; writing each way and reading a part would settle it.
 
 ## Reset values
 
-Datasheet [public]: the command register is not initialised at power-up (so the SLEEP bit must be written), the pixel read mask must be initialised by the user, and the palette contents are not specified. The datasheet gives no power-up value for the address register, its hidden counter bits or the reserved command bits. Those values are unknown; the cold read list at the end says what a model picks.
+Datasheet [public]: the command register is not initialised at power-up (so the SLEEP bit must be written), the pixel read mask must be initialised by the user, and the palette contents are not specified. The datasheet gives no power-up value for the address register, its hidden counter bits or the reserved command bits. Unknown: those values; a power-up read of a part before any write would settle them.
 
 ## Bring-up
 
@@ -65,8 +66,8 @@ Datasheet [public]: in six-bit mode D7:6 of every colour read are zero and D7:6 
 
 ## Timing and ordering
 
-Datasheet [public]: the MPU port is asynchronous to the pixel clock, but the pixel clock must be running for palette accesses. Transfers between the palette RAM and the RGB registers take place between MPU accesses, and the chip holds
-the previous output colour during a transfer so the screen does not sparkle. The RAM powers up for each MPU read or write and shuts down when the access ends, so it is readable and writable in sleep while the clock runs (printed page 4-103). Sleep turns the DACs off only when a voltage reference, internal or external, is used; with an external current reference the board must switch that reference off itself (page 4-98). The datasheet also says to stop the pixel clock in sleep to cut power (page 4-103).
+Datasheet [public]: the MPU port is asynchronous to the pixel clock, but the pixel clock must be running for palette accesses (page 4-97). Transfers between the palette RAM and the RGB registers take place between MPU accesses, and the chip holds
+the previous output colour during a transfer so the screen does not sparkle. The RAM powers up for each MPU read or write and shuts down when the access ends, so it is readable and writable in sleep while the clock runs (printed page 4-103). Sleep turns the DACs off only when a voltage reference, internal or external, is used; with an external current reference the board must switch that reference off itself (page 4-98). The datasheet also says to stop the pixel clock in sleep to cut power (page 4-103). Unknown: what an access does with the clock stopped; only a test on a part would settle it.
 
 ### AC characteristics
 
@@ -74,6 +75,7 @@ Datasheet [public], AC Characteristics (printed pages 4-116 and 4-117), for the 
 
 - Pipeline delay: 4 clocks in every grade.
 - RS0 to RS2 setup 3 ns and hold 3 ns. Pixel and control setup 3 ns and hold 3 ns.
+- RD and WR high (the gap between accesses): at least six pixel clock periods, in every grade.
 - Read: RD asserted to data valid 40 ns maximum; RD negated to data bus 3-stated 20 ns maximum; read data hold 5 ns minimum.
 - Write: write data setup 10 ns, hold 3 ns.
 - RD and WR low pulse 50 ns minimum.
@@ -83,10 +85,12 @@ Datasheet [public], AC Characteristics (printed pages 4-116 and 4-117), for the 
 
 Datasheet [public]: Bt475 (six-bit DAC, 18-bit palette) against Bt477 (eight-bit DAC, 24-bit palette, six or eight bit MPU data selectable); speed grades 35 to 110 MHz; the 475/471 pin selects Bt471-compatible or full mode. In six-bit mode the Bt477's full-scale output current is about 1.5 percent lower than in eight-bit mode, because the two LSBs of each DAC are logical zero (printed page 4-97). No other part of this family is held here.
 
+The 1991 databook prints an older revision of the datasheet (revision history ends at E; printed page 4-480) with slower MPU timing: RS0 to RS2 setup and hold 10 ns and write data hold 10 ns, against 3 ns for each in revision J. Its current-reference constants also differ (for example 3.170 against 3.013 for a Bt475 with sync and 7.5 IRE pedestal). Its history records that revision C limited command bit 5 to the time the command register is operational, and revision D made bit 6 a required one (all [public]).
+
 ## Pixel formats and arithmetic
 
 Datasheet [public], established. The pixel is an eight-bit index P7:0 ANDed with the pixel read mask, plus four overlay bits; overlay value 0 uses the palette and 1 to 15 an overlay colour. Palette entries are 18 or 24 bits. The
-blanking pedestal is 0 or 7.5 IRE. The Frame Buffer Interface section (printed page 4-98) says the SETUP pin is ANDed with the SETUP command bit; the command register description (page 4-102) says that bit is ANDed with the 475/471 pin and that the SETUP pin is disabled while the register operates. [registers.toml](registers.toml) follows the command register description. Sync can be added to green only or to any of the three outputs by three command bits, and output levels follow RS-343A or the Personal System/2 level set (Tables 4 to 6).
+blanking pedestal is 0 or 7.5 IRE. The Frame Buffer Interface section (printed page 4-98) says the SETUP pin is ANDed with the SETUP command bit; the command register description (page 4-102) says that bit is ANDed with the 475/471 pin and that the SETUP pin is disabled while the register operates. [registers.toml](registers.toml) follows the command register description. The 1991 databook revision carries both statements too. Unknown: whether the SETUP pin still affects the pedestal while the command register operates; a pedestal measurement on a part with the pin low and bit 5 set would settle it. Sync can be added to green only or to any of the three outputs by three command bits, and output levels follow RS-343A or the Personal System/2 level set (Tables 4 to 6).
 
 Datasheet [public], pin descriptions: P0 to P7, OL0 to OL3, SYNC* and BLANK* are latched on the rising edge of CLOCK. BLANK* at zero drives the analog outputs to the blanking level and makes the pixel and overlay inputs ignored. SYNC* at zero switches off the 40 IRE sync current, does not override the other inputs, and should be asserted only in the blanking interval; it is tied to GND when no sync is wanted.
 
@@ -96,11 +100,11 @@ The datasheet states none, and no shipped software that was read drives the part
 
 ## Software expectations
 
-None: no IRIX kernel object, PROM image, X server module or diagnostic read for this work touches the part, and the NetBSD and OpenBSD drivers show no use either ([is it on an Express board](#is-it-on-an-express-board)).
+None: no IRIX kernel object, PROM image, X server module or diagnostic read for this work touches the part. NetBSD's `grtwo.c` writes only the XMAP5 colour map and no RAMDAC. OpenBSD's `grtwo.c` programs the Bt457s; it also has a comment announcing Bt479 setup, but the code under it writes the XMAP5 colour map and accesses no Bt479 ([is it on an Express board](#is-it-on-an-express-board)).
 
 ## Board wiring
 
-Observed: not present on the VB1 revision D board in the held photograph, which carries three Bt457 as its DACs; a later VB1.1 board is not photographed and stays unknown ([is it on an Express board](#is-it-on-an-express-board)). No driver or PROM read for this work addresses a Bt475, Bt477 or Bt479 window.
+No Express video board in SGI's parts lists carries the part (established, [vendor-derived]), so there is no Express pin assignment, clock, reference or interrupt wiring to describe ([is it on an Express board](#is-it-on-an-express-board)).
 
 ## Behaviour checklist
 
@@ -119,16 +123,15 @@ Observed: not present on the VB1 revision D board in the held photograph, which 
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Unknown: whether any Express board other than the photographed VB1 revision D fits the part (see [Board wiring](#board-wiring)); would be settled by a VB1.1 photograph or the Indigo back-end schematics (not held) |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at a2c4472d5dba on 2026-12-24: 9 gaps fixed, 6 hardware-only, 5 model approximations listed below. Partial: power-up values of COMMAND, the address register, palette RAM and the pixel read mask; read-back of reserved COMMAND bits 7 and 6; whether the SETUP pin is ANDed with the SETUP bit while the command register operates; palette access with the pixel clock stopped; which reference a board wires for sleep; whether any Express board other than VB1 revision D fits the part.
+Last read at 8f49b1f2b349 on 2026-12-24: 6 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: power-up values of COMMAND, the address register, palette RAM and the pixel read mask; read-back of reserved COMMAND bits 7 and 6; whether the SETUP pin affects the pedestal while the command register operates; what a palette access does with the pixel clock stopped.
 
-- Power-up values of COMMAND, the address register, palette RAM and pixel read mask: a model would start all at zero. Partial: the power-up values, settled only by a power-up read of a part.
-- Reserved COMMAND bits 7 and 6 on read: a model would return the written value. Partial: whether they read back as written.
-- SETUP pin while the command register operates: a model would follow the command register and ignore the pin. Partial: whether the pin is also ANDed with the SETUP bit, settled by a pedestal measurement on a part.
-- Palette access with the pixel clock stopped: a model would let it proceed. Partial: what a part does with no clock.
-- Sleep: a model would keep the palette readable and writable and leave the DAC output unchanged, since DAC shutdown depends on the board's reference. Partial: the reference a given board wires.
+- Power-up values of COMMAND, the address register, palette RAM and pixel read mask: a model would start all at zero.
+- Reserved COMMAND bits 7 and 6 on read: a model would return the written value.
+- SETUP pin while the command register operates: a model would follow the command register and ignore the pin.
+- Palette access with the pixel clock stopped: a model would let it proceed.
