@@ -158,7 +158,7 @@ the token names in the GL core and the report's text; the operand formats are in
 ## Grades
 
 **Established**: nothing in this page is read from a raster-engine register. The facts established are the published chip description,
-the NetBSD bank addresses as a driver comment, the RE3-count branch in the diagnostic program, the revision byte's path from the microcode's shared-RAM word to the board record, and the values the console microcode writes. **Inferred**: the absence of host accesses (negative search, base-pointer forms not excluded), the engine count reading, the register widths, how state reaches the engine. **Unknown**:
+the NetBSD bank base addresses as a driver comment (the registers inside those banks are unknown, see [registers.md](registers.md)), the RE3-count branch in the diagnostic program, the revision byte's path from the microcode's shared-RAM word to the board record, and the values the console microcode writes. **Inferred**: the absence of host accesses (negative search, base-pointer forms not excluded), the engine count reading, the register widths, how state reaches the engine. **Unknown**:
 the register layout, reset state, the meaning of most of the addresses the microcode writes (the values are in the table above), the framebuffer bank packing.
 The open questions and the routes tried are in [questions/re3.md](../../questions/re3.md).
 
@@ -260,3 +260,15 @@ No RE3 erratum or driver workaround is recorded in the IRIX kernel, the PROMs, t
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at a2c4472d5dba on 2026-12-24: 1 gaps fixed, 4 hardware-only, 7 model approximations listed below. Partial: whether a read of a register bank in the model returns its last write (not checked in the RE3 model code, which is pinned to an iris commit outside the QEMU tree).
+
+- The microcode is stored and read back, not run (QEMU `gr2.rst`, Model limits), so the writes in the tables above do not drive the model's RE3. Its register layout is the engine's own, not the hardware's (iris `crates/sgi-gr2/docs/provenance.md` at the pinned `9cfac1c725a9`).
+- The model draws by interpreting command words, not through the microcode's register writes. Slot 354 stippled lines are taken and not drawn, and commands outside the console, X 2D and shipped GL sets are not modelled.
+- The revision word at `0x1ffe0` is not written, so `gfxinfo` would print an unknown RE3 revision (`gr2.rst`, The probe). The captures on this page print D or C.
+- The model decodes `0x6c200` to `0x6c2ff` and `0x6c600` as RE3 registers and data port; this page gives only the bank base addresses and leaves their extents unknown.
+- Every reset value in the model is an approximation.
+- The eight-engine board (two RE3s) is not modelled, so the two-RE3 branch has no model.
+- An engine fault, or a host wait over 30 s, stops the machine. Hardware has no such stop, and its error behaviour is unknown.
