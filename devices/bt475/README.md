@@ -42,12 +42,18 @@ Datasheet [public], established ([registers.toml](registers.toml), `COMMAND`). B
 
 ## Reset values
 
-The datasheet says the command register is not initialised at power-up (so the SLEEP bit must be written) and the pixel read mask must be initialised by the user; the palette contents are not specified. A model of the part should give no reset values.
+Datasheet [public]: the command register is not initialised at power-up (so the SLEEP bit must be written), the pixel read mask must be initialised by the user, and the palette contents are not specified. The datasheet gives no power-up value for the address register, its hidden counter bits or the reserved command bits. Those values are unknown; the cold read list at the end says what a model picks.
 
 ## Bring-up
 
-Datasheet [public]: after power-up write the command register (SLEEP clear, six or eight bit select, setup select, sync enables; bit 7 is reserved and written 0, bit 6 reserved and written 1, as the datasheet says) and the pixel read mask,
-then load palette and overlay. After leaving sleep about one second passes before valid video appears (depends on the compensation capacitor). No Express software performs any of this ([is it on an Express board](#is-it-on-an-express-board)).
+Datasheet [public]: the command register and the pixel read mask must be written after power-up, and the SLEEP bit must be written 0. The datasheet gives no order for these writes; the order below is this page's own.
+
+1. Start the pixel clock. Palette RAM access needs it (printed page 4-97).
+2. Write the command register, which works only while the 475/471 pin is high: SLEEP clear, six or eight bit select, setup select, sync enables; bit 7 written 0 and bit 6 written 1, as the datasheet says.
+3. Write the pixel read mask.
+4. Load the palette and overlay.
+
+After leaving sleep about one second passes before valid video appears (depends on the compensation capacitor). No Express software performs any of this ([is it on an Express board](#is-it-on-an-express-board)).
 
 ## Byte order
 
@@ -60,20 +66,33 @@ Datasheet [public]: in six-bit mode D7:6 of every colour read are zero and D7:6 
 ## Timing and ordering
 
 Datasheet [public]: the MPU port is asynchronous to the pixel clock, but the pixel clock must be running for palette accesses. Transfers between the palette RAM and the RGB registers take place between MPU accesses, and the chip holds
-the previous output colour during a transfer so the screen does not sparkle. Sleep mode turns the DACs and RAM power off; the RAM stays readable and writable while the clock runs.
+the previous output colour during a transfer so the screen does not sparkle. The RAM powers up for each MPU read or write and shuts down when the access ends, so it is readable and writable in sleep while the clock runs (printed page 4-103). Sleep turns the DACs off only when a voltage reference, internal or external, is used; with an external current reference the board must switch that reference off itself (page 4-98). The datasheet also says to stop the pixel clock in sleep to cut power (page 4-103).
+
+### AC characteristics
+
+Datasheet [public], AC Characteristics (printed pages 4-116 and 4-117), for the 110 MHz grade unless noted. Cycle time by grade: 9, 12.5, 15.15, 20 and 28 ns for 110, 80, 66, 50 and 35 MHz.
+
+- Pipeline delay: 4 clocks in every grade.
+- RS0 to RS2 setup 3 ns and hold 3 ns. Pixel and control setup 3 ns and hold 3 ns.
+- Read: RD asserted to data valid 40 ns maximum; RD negated to data bus 3-stated 20 ns maximum; read data hold 5 ns minimum.
+- Write: write data setup 10 ns, hold 3 ns.
+- RD and WR low pulse 50 ns minimum.
+- SENSE* output delay typically 1 µs.
 
 ## Revision differences
 
-Datasheet [public]: Bt475 (six-bit DAC, 18-bit palette) against Bt477 (eight-bit DAC, 24-bit palette, six or eight bit MPU data selectable); speed grades 35 to 110 MHz; the 475/471 pin selects Bt471-compatible or full mode. No other part of this family is held here.
+Datasheet [public]: Bt475 (six-bit DAC, 18-bit palette) against Bt477 (eight-bit DAC, 24-bit palette, six or eight bit MPU data selectable); speed grades 35 to 110 MHz; the 475/471 pin selects Bt471-compatible or full mode. In six-bit mode the Bt477's full-scale output current is about 1.5 percent lower than in eight-bit mode, because the two LSBs of each DAC are logical zero (printed page 4-97). No other part of this family is held here.
 
 ## Pixel formats and arithmetic
 
 Datasheet [public], established. The pixel is an eight-bit index P7:0 ANDed with the pixel read mask, plus four overlay bits; overlay value 0 uses the palette and 1 to 15 an overlay colour. Palette entries are 18 or 24 bits. The
-blanking pedestal is 0 or 7.5 IRE (the datasheet's pin description says the SETUP pin is ANDed with the command bit; the command register description says the bit is ANDed with the 475/471 pin and that the SETUP pin is disabled while the register operates, which [registers.toml](registers.toml) follows), sync can be added to green only or to any of the three outputs by three command bits, and output levels follow RS-343A or the Personal System/2 level set (Tables 4 to 6).
+blanking pedestal is 0 or 7.5 IRE. The Frame Buffer Interface section (printed page 4-98) says the SETUP pin is ANDed with the SETUP command bit; the command register description (page 4-102) says that bit is ANDed with the 475/471 pin and that the SETUP pin is disabled while the register operates. [registers.toml](registers.toml) follows the command register description. Sync can be added to green only or to any of the three outputs by three command bits, and output levels follow RS-343A or the Personal System/2 level set (Tables 4 to 6).
+
+Datasheet [public], pin descriptions: P0 to P7, OL0 to OL3, SYNC* and BLANK* are latched on the rising edge of CLOCK. BLANK* at zero drives the analog outputs to the blanking level and makes the pixel and overlay inputs ignored. SYNC* at zero switches off the 40 IRE sync current, does not override the other inputs, and should be asserted only in the blanking interval; it is tied to GND when no sync is wanted.
 
 ## Errata and driver workarounds
 
-The datasheet states none, and no shipped software that was read drives the part. The 475/471 pin and the two reserved command bits are the only configuration traps the datasheet names.
+The datasheet states none, and no shipped software that was read drives the part. Configuration traps it names include the 475/471 pin (command register off when low), the reserved command bits 7 and 6, bit 1 must be 0 on a Bt475, SLEEP must be 0 for normal operation, the pixel read mask must be initialised, SETUP should not float, and SYNC* should be asserted only in the blanking interval (tied to GND when unused).
 
 ## Software expectations
 
@@ -88,7 +107,7 @@ Observed: not present on the VB1 revision D board in the held photograph, which 
 | Section | Answer |
 |---|---|
 | register map | [Datasheet facts](#datasheet-facts) |
-| reset values | [Reset values](#reset-values) |
+| reset values | Unknown: power-up values of COMMAND, the address register, palette RAM and the pixel read mask (see [Reset values](#reset-values)); would be settled by a power-up read of a part before any write |
 | bring-up sequence | [Bring-up](#bring-up) |
 | interrupts | Not applicable: the part has no interrupt output (SENSE* is a comparator level) |
 | DMA and descriptor formats | Not applicable: the part is a bus slave with no bus master |
@@ -100,6 +119,16 @@ Observed: not present on the VB1 revision D board in the held photograph, which 
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Board wiring](#board-wiring) |
+| board wiring | Unknown: whether any Express board other than the photographed VB1 revision D fits the part (see [Board wiring](#board-wiring)); would be settled by a VB1.1 photograph or the Indigo back-end schematics (not held) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at a2c4472d5dba on 2026-12-24: 9 gaps fixed, 6 hardware-only, 5 model approximations listed below. Partial: power-up values of COMMAND, the address register, palette RAM and the pixel read mask; read-back of reserved COMMAND bits 7 and 6; whether the SETUP pin is ANDed with the SETUP bit while the command register operates; palette access with the pixel clock stopped; which reference a board wires for sleep; whether any Express board other than VB1 revision D fits the part.
+
+- Power-up values of COMMAND, the address register, palette RAM and pixel read mask: a model would start all at zero. Partial: the power-up values, settled only by a power-up read of a part.
+- Reserved COMMAND bits 7 and 6 on read: a model would return the written value. Partial: whether they read back as written.
+- SETUP pin while the command register operates: a model would follow the command register and ignore the pin. Partial: whether the pin is also ANDed with the SETUP bit, settled by a pedestal measurement on a part.
+- Palette access with the pixel clock stopped: a model would let it proceed. Partial: what a part does with no clock.
+- Sleep: a model would keep the palette readable and writable and leave the DAC output unchanged, since DAC shutdown depends on the board's reference. Partial: the reference a given board wires.
