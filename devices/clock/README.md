@@ -58,7 +58,7 @@ f and the low nibble carries a value, one command per nibble of a register file.
 they are the same family of command stream, not the same table (inferred). The 17-byte table is identical in the 60 Hz and 72 Hz
 files; the difference between them is the `port0` selector (1 versus 2), so below revision 4 the pixel frequency is chosen by
 the `port0` selector, which picks one of two crystals or the programmable clock ([pixel clock sources](#pixel-clock-sources), established [source]), and the 17 command bytes configure the programmable clock, which the driver loads even when a crystal is selected. The other timing files change
-only bytes 1 to 3, 5, 6 and 10.
+only bytes 1 to 3, 5, 6 and 10, counting from 0 (read in the 14 timing files extracted from the IRIX 6.5 media).
 
 **Revision 4 and up** (`Gr2StartClock` `0x500` onward): `port0 = 7`; then seven bytes (a different table per monitor, below)
 sent as 56 single-bit writes to `data`, least significant bit first, the last bit with bit 1 also set;
@@ -79,7 +79,7 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 | `+0x6c008` | byte read | Below revision 4 only. Bits 3:2 inverted are the backend revision and zero fails the probe (`Gr2Probe` at `0x224`); bits 1:0 shifted left one are monitor code bits 2:1 (`0x2cc`); bits 5:4 inverted are the option-board revision (`0x2ec`). Revision 4 and up never reads it. | `gr2_init.o` | established |
 | `+0x6c00c` | byte read | Below revision 4 only. Bits 1:0, 3:2 and 5:4 are the presence fields of frame-buffer slots A, B and C, empty when both bits of a field are set (`Gr2Probe` at `0x264`, `0x27c`, `0x294`): all three present gives 24 bit colour, A and B give 16, anything else 8. | `gr2_init.o` | established |
 | `+0x6c020` | byte write | The clock data port. Below revision 4 it takes the 17 bytes of the clock table, one store each (`Gr2StartClock` loop at `0x4b8` to `0x4c4`; `Gr2SetMonitor` stores the timing file's 17 bytes at `0x2a98`), and `0xa5` after a timing change (`0x2d24`). Revision 4 and up it takes seven bytes as 56 single bit stores, low bit first, with bit 1 also set on the last bit (`0x558`, `0x588`; `Gr2SetMonitor` `0x2a3c`, `0x2a70`). | `gr2_init.o`, `gr2.o` | established for the stores; what the bytes program is inferred |
-| `+0x6c020` | byte write, genlock | `Gr2AdjGenlock` reloads the clock the same way. Below revision 4 it stores `0xa5` (`0x30c8`, `0x3248`), the first ten bytes of the 17-byte genlock clock table, then `0x94` for timing id 2 or `0x93` for id 9 in place of the eleventh byte (other ids send none), then the last six (`0x3158`, `0x357c` to `0x35a0`), and `0xa6` last (`0x3504`, `0x35bc`). Revision 4 and up it stores the same seven-byte sets as `Gr2StartClock` bit by bit (`0x31d4`, `0x3358`). | `gr2.o` | inferred (the flag word that selects each path is only partly traced) |
+| `+0x6c020` | byte write, genlock | `Gr2AdjGenlock`. Below revision 4 it stores only single command bytes: `0xa5` (`0x30c8` on the short reload, `0x3248` before the image loads) and `0xa6` (`0x35bc`, and `0x3504` last). Revision 4 and up it stores the first ten bytes of the 17-byte genlock clock table, then `0x94` for timing id 2 or `0x93` for id 9 in place of the eleventh byte (other ids send none), then the last six (`0x3158` to `0x3190`, `0x32d4` to `0x331c`, `0x3574` to `0x35a0`), followed by seven bytes bit by bit (`0x31d4`, `0x3358`). | `gr2.o` | inferred (the flag word that selects each path is only partly traced) |
 
 ## Which part
 
@@ -90,7 +90,7 @@ For revision 4 and up a 56-bit serial load, **inferred only** to match the ICS15
 pixel clock generator that sheet 20 of the Indy XZ video board schematic (`VB-3_Schematic.pdf`, sheet title "Pixel Clock: ICS1562")
 carries, together with a Bt438 clock part on sheet 22 (the same Bt438 that sits on the Indigo VB1 revision D photograph, above). That board is the Indy XZ (GR4 plus VB3) not the Indigo's, so
 topology does not transfer; board revision 4 and up is only the driver's name for a later generation of the Express back end. No
-ICS1562 datasheet is held in the Library (searched `ICS1562` again on 2026-12-13: no hit), so the 56-bit word is not decoded.
+ICS1562 datasheet is held in the Library (searched `ICS1562` on 2026-12-13 and again on 2026-12-24: no datasheet among the hits; the 2026-12-24 search was degraded, its public-inbox backend refused the connection). The public Linux and NetBSD TGA drivers name the part in their sources, a lead for the word format; the 56-bit word is not decoded here.
 What each byte set programs is partly known: the IRIX source names the two seven-byte sets for 132 MHz and 107 MHz and the 17-byte table for 107 MHz, and the two crystals are 107.352 and 132 MHz ([pixel clock sources](#pixel-clock-sources)).
 The exact frequency of a word, and the word's field layout, stay unknown until the part's data sheet is found.
 
@@ -126,7 +126,7 @@ value 2 (inferred from the source comments). The crystal frequencies are therefo
 The read ports show board straps, so they have no reset value of their own. [vendor-derived] On the Indy XZ's video board the version byte comes from jumper-strapped lines and the monitor-type lines
 ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)), which fits a read that never changes; whether the Indigo's ports are strapped the same way is inferred, not read. After the graphics reset (MC `cpuctrl0` bit 10 pulsed low, 10 microseconds)
 the shipped code rewrites every write-side port before relying on it ([host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears)). Unknown: the power-up and post-reset values of the write-side ports, and whether a read of `port0` or `port1` after a write
-still returns the strap bits. Would be settled by the Indigo back end schematics (not held) or a read on a board (not permitted).
+still returns the strap bits. Would be settled by the Indigo back end schematics (not held); no other route is held, so the model keeps it as an approximation.
 
 ## Bring-up order
 
@@ -158,7 +158,7 @@ Software expectation [source]: the programmable clock must always be loaded (abo
 ## Genlock
 
 Partly known, mechanism unknown. [source] The standalone diagnostics switch genlock with two fixed commands. Below revision 4 they clear `sysctl` bit 6 (the VC1 genlock-sync bit, [vc1-express](../vc1-express/README.md#ports-established)), send a single command byte to the programmable clock's data port (`0xa6` turns genlock on, `0xa5` off) and then set bit 6 again when it is on. `Gr2SetMonitor` ends every timing change with `0xa5`, so it leaves genlock off (inferred from those labels). At revision 4 and up the diagnostics write `port0` = `0xc2` and `port1` = `5` to turn it on, and `port0` = `0xc7` and `port1` = `5` to turn it off (the diagnostic's own labels; what the upper `port0` bits mean is unknown). What the command byte does inside the clock, and the flags word that selects each path in the kernel, are not decoded. `Gr2AdjGenlock` (`gr2.o`) reprograms the clock the same way as `Gr2StartClock`, loads two SRAM images of half-words at VC1 SRAM `0` and `0x800` with `sysctl = 3` (as `Gr2SetMonitor` loads timing), restores `sysctl` with bit 6 set, and at revision 4 and up
-writes other values to `port0` and `port1`; the flags word that selects each path is only partly decoded. From the control flow, one bit (0x10) selects a short reload (the clock command `0xa5`, a 15 microsecond wait, then `sysctl` restored), another (0x01) the long reload with the clock bytes and the two image loads, and 0x40 marks an interlaced file (`port1` = `0x41`); **inferred**, because the decompiler left the register that carries the word unset, so which ioctl field supplies it is not established.
+writes other values to `port0` and `port1`; the flags word that selects each path is only partly decoded. In the listing (`gr2.c`, from line 2523) both traced bits split by revision. Bit 0x10 is a short reload: below revision 4, `clock` = `0xa5` with `sysctl` bit 6 clear, `port1` = `0x41` only when bit 0x40 is set, a 15 microsecond wait, then `sysctl` restored; at revision 4 and up it writes `port0` instead (`0x01` on the first graphics board, `0x41` on another, each ORed with `0x82` when bit 0x40 is set) with the same wait. Bit 0x01: below revision 4 it sends `0xa6` the same way; at revision 4 and up it is the long reload, with `port1` = `0x15` (line 2557), the clock bytes, then `port0` = `0x82` on the first graphics board or `0xc2` on another (lines 2627 and 2630). The two SRAM images are loaded when the ioctl passes a length for them. Which ioctl field carries the flags word is not established (the decompiler left that register unset), so the bit-to-path mapping is **inferred**.
 
 `adjntsc.bin` and `adjpal.bin` are not binary images: each is ASCII text, a list of comma-separated hexadecimal byte constants in the style of a C array initialiser (`0x04, 0x70, 0xcd, ...`), 760 bytes for NTSC and 866 for PAL, ending `0xff, 0xff`. The byte values (`0x2c`, `0xb7`, `0x84`, runs of zeros and the same shape of line program) look like the VC1 line programs in the timing files ([vc1-express](../vc1-express/README.md)), **inferred**; the kernel takes a byte buffer and a length from the ioctl, so a user program must turn the text into bytes first, and no such program is in the shipped tree read. Would be settled by that program, or by running `Gr2AdjGenlock` on a board, and by the programmable clock part's data sheet (the part is unnamed).
 
@@ -182,12 +182,12 @@ writes, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z
 | Section | Answer |
 |---|---|
 | register map | [Port bit roles](#port-bit-roles) |
-| reset values | Unknown: the power-up and post-reset values of the write-side ports, and whether a read after a write still returns the strap bits; would be settled by the Indigo back end schematics (not held) or a read-only test on a real board, which needs agreement first ([Reset state](#reset-state)) |
+| reset values | Unknown: the power-up and post-reset values of the write-side ports, and whether a read after a write still returns the strap bits; would be settled by the Indigo back end schematics (not held), the only route held ([Reset state](#reset-state)) |
 | bring-up sequence | [Bring-up order](#bring-up-order) |
 | interrupts | Unknown: whether the gate array behind the ports can raise an interrupt; no shipped software takes one from them (the only board lines used are the FIFO on GIO line 0 and retrace on GIO line 2, [host contract section 5](../../platforms/express/host-contract.md#5-board-outputs-to-int2)); would be settled by the Indigo back end schematics (not held) |
 | DMA and descriptor formats | Not applicable: the ports are byte registers and the clock load is a loop of 17 or 56 CPU byte stores ([write side](#write-side-clock-select-and-load)), with no table in memory for the board to fetch |
 | byte order | [Read side](#read-side-the-byte-lane-the-shipped-software-reads) |
-| error behaviour | Unknown: what a read returns mid clock load and whether an address between the ports gives a bus error; would be settled by a read-only test on a real board, which needs agreement first ([Error behaviour](#error-behaviour)) |
+| error behaviour | Unknown: what a read returns mid clock load and whether an address between the ports gives a bus error; would be settled by the Indigo back end schematics (not held), the only route held ([Error behaviour](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Decoding](#decoding-established-as-software-expectation) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
@@ -197,3 +197,11 @@ writes, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at a2c4472d5dba on 2026-12-24: 3 gaps fixed, 2 hardware-only, 3 model approximations listed below. Partial: the 56-bit word's layout (the public TGA driver sources that name ICS1562 were not opened).
+
+- Clock port `+0x6c020`: the model accepts the bytes and does not decode them, so the port0 selector and the clock load do not change the pixel rate.
+- Byte lane: the model answers a byte read at any offset in a port's word with the port value, and a word read carries it in the low byte; the hardware's lane is unknown.
+- Probe ports 0 to 3 are fixed configuration values handed to the engine; writes to them are stored and never change a later read.
