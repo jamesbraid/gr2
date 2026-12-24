@@ -16,7 +16,7 @@ in our words). Offsets are from the graphics window base. Nothing was read on a 
 
 ## Chip identity
 
-[public] Elan Graphics Technical Report section 2.1: VC1 is a 50,000 gate, 50 MHz design providing "video timing control for the
+[public] Elan Graphics Technical Report (`docs/ElanTR - Elan Graphics Technical Report.html`) section 2.1: VC1 is a 50,000 gate design (the report gives no clock rate for it) providing "video timing control for the
 output monitor, run-length encoded windowing tables, and the cursor"; section 4.4.1: a 32 by 32, three-colour cursor glyph, a
 window display ID per pixel in a run-length table, up to 32 window styles, and these monitor types: 72, 60 and 30 Hz at 1280 by
 1024; 72, 60 and 30 Hz at 1024 by 768; NTSC and PAL unencoded; 120 Hz stereo at both sizes. Same chip as the Entry board's
@@ -179,7 +179,7 @@ file or monitor code and generate frames at the nominal rate (an approximation).
 - **Who picks a window's display ID (inferred, read 2026-12-10).** The kernel takes display IDs from the request instead of allocating them. Its load-display-mode routine (`RRM_LoadDisplayMode`, `rrm.o` in the IP20 boot set,
   the whole function) takes the ID from the request, refuses it when it is negative or not below the board's mode count, passes it with the mode word to the board's load-mode entry (two indirect calls, targets not resolved) and keeps the
   request's flags word in a per-ID table. The slot allocator `rrmAllocPcxid` hands out rendering-context slots, not display IDs (by its name and use). So which of the 32 IDs a window of each visual gets is the X server's choice; XMAP5
-  pixel modes 4 and 5 are the 12-bit double-buffered modes and a swap is one mode-word write per window ([xmap5](../xmap5/README.md)). `expvc1ComputeDIDTable` (6.5 `gr2.so`, decompiled listing `gr2_ddx/decomp/exp_vc1.c`) does not choose IDs: for each window it walks the window's box list, keeps the boxes whose start x is below the screen width, and emits `(x << 5) | id` with the ID read from a field of the window's own record (offset 6 of each list entry), then writes the per-line tables into SRAM, switching between two table areas on alternate calls and placing the second downward from `0x8000` (inferred from the decompiled loops; the routine is about 1,350 lines of goto-form output and was read for these points only). So the ID is supplied before it runs. Which routine fills that field, and so which of the 32 IDs a window of each visual receives, is **unknown**; would be settled by tracing the writers of that field in `exp_window.c`.
+  pixel modes 4 and 5 are the 12-bit double-buffered modes and a swap is one mode-word write per window ([xmap5](../xmap5/README.md)). `expvc1ComputeDIDTable` (6.5 `gr2.so`, decompiled listing `gr2_ddx/decomp/exp_vc1.c`) does not choose IDs: for each window it walks the window's box list, keeps the boxes whose start x is below the screen width, and emits `(x << 5) | id` with the ID read from a field of the window's own record (offset 6 of each list entry), then writes the per-line tables into SRAM, switching between two table areas on alternate calls and placing the second downward from `0x8000` (inferred from the decompiled loops; the routine is about 1,350 lines of goto-form output and was read for these points only). So the ID is supplied before it runs. Which routine fills that field, and so which of the 32 IDs a window of each visual receives, is **unknown**; would be settled by tracing the writers of that field in the window routines (`gr2_ddx/decomp/exp_window.c` and `gr2_ddx/asm`).
 
 - Register `0x44` (`0xff04` for 1280 wide) splits the 1280 columns into five-pixel groups; NPIX columns 1276 to 1279 reuse the previous
   group's ID ([vendor-derived] reading of the constant; the arithmetic `(w-1)/5, (w-1)%5` is [binary]).
@@ -470,7 +470,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at a2c4472d5dba on 2026-12-24: 4 gaps fixed, 2 hardware-only, 6 model approximations listed below. Partial: the 50,000-gate and run-length figures from the Elan technical report (the library search returned no hits and its public-inbox backend refused the connection); the `sysctl` description in registers.toml does not yet say the bit 0 polarity is inferred (the fix needs the TOML and its generated files); whether the SGI symbol and source-path names (for example `_Gr2RegisterInit`, `tp_ptr_x_hot`, `gr2_ddx/asm/exp_cursor.s`) must be dropped from the page.
+Last read at 8f49b1f2b349 on 2026-12-24: 3 gaps fixed, 2 hardware-only, 6 model approximations listed below. Partial: the `sysctl` description in registers.toml still states the bit 0 polarity without "inferred" (the field table in registers.md grades `interrupt` inferred; rewording needs `defs-gen`, which also rewrites files under `generated/`).
 
 - Once a built-in timing is programmed, the retrace period is 60 or 72 Hz by monitor code (`monitor-type`), not read from the loaded tables (engine `refresh_hz`, QEMU `gr2_follow_timing`).
 - The retrace status is held high for a fixed 40/1065 of the frame period whatever the timing and `sysctl` (`GR2_BLANK_LINES`, `GR2_FRAME_LINES`); this page gives no source for the 40.
