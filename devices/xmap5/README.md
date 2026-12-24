@@ -72,10 +72,10 @@ The pair (addrhi, addrlo) is a 13-bit pointer into whichever table the next data
   `addrlo = index`, then R, G, B. [public] NetBSD uses the same mask. The pointer advances after the B byte (established from the init
   clear: 31 passes of 256 entries with no address write between them, `_Gr2XMAPInit3` `0x6e0`), carrying from low into high.
 - **Misc** (`misc`, bytes): after `addrhi = addrlo = 0`, `_Gr2XMAPInit1` writes five bytes `0, 0, 0, 14, 0` to the one port, so it
-  auto-increments through at least five internal registers (inferred). The IRIX diagnostic's XMAP5 test and header name them (blackout colour R, G, B, a popup page value, a cursor value) [source]; the upstream header agrees. The names are a software expectation and the roles are inferred; no shipped reader or writer after init was found.
+  auto-increments through at least five internal registers (inferred). The IRIX diagnostic's XMAP5 test and header name them (blackout colour R, G, B, a popup page value, a cursor value) [source]; the upstream header agrees. The names are a software expectation and the roles are inferred; the only shipped reader or writer after init found is the 4.0.5G PROM's [XMAP5 test](#initialisation-as-shipped).
 
 All three tables share the one pointer, so a write sequence must set the pair first. A qtest can discriminate: after a CLUT write
-the pointer reads back advanced by one entry; the mode and misc increments are unknown.
+the pointer reads back advanced by one entry; the mode and misc increments are the diagnostic's expectation (inferred; see [Open items](#open-items)).
 
 ## fifostatus
 
@@ -83,7 +83,7 @@ the pointer reads back advanced by one entry; the mode and misc increments are u
 
 - Bit 0 set means busy: `Gr2BlankScreen` (`gr2_init.o` `0xfe8`) polls up to 10000 times with a 1 microsecond delay for it to clear
   before touching the DACs; the retrace handler (`gr2_retrace.o` `0x130`, `0x458`) and `Gr2SetGammaRamp` (`0xfe8`) poll without
-  a bound; each does so before XMAP or DAC writes. Established for the polls; the meaning "busy" is a software expectation.
+  a bound; each does so before XMAP or DAC writes. Established for the polls; the meaning "busy" is a software expectation. The PROM 4.0.5G graphics test (routine `0xbfc0687c`, called from `0xbfc0715c` with window base `0xbf000000`) also polls bit 0 here with no bound, then polls the VME status at `0xbfb801d3` ([binary], read in the held 4.0.5G image; the QEMU gr2 manual page, Retrace status section, records the same poll).
 - Bit 1 set means the FIFO has room for a burst: `_Gr2XMAPInit3` waits for it to be set before every 256-entry block of CLUT
   writes, giving up after 10000 microseconds and writing anyway. Established for the poll; the meaning "room" is a software expectation.
 - An idle chip therefore reads bit 0 clear and bit 1 set. `0x02` satisfies every poll in the kernel and PROMs; the diagnostic also needs bit 2 set (next bullet), so the idle value is `0x06` (inferred as hardware from the diagnostic).
@@ -110,6 +110,17 @@ which adds 4096 to the colour number exactly as `Gr2TpMapcolor` does. So after t
 whatever the power-on state was, plus the text port's colours. Mode entries 1 to 31 and CLUT entries below 4096 are unspecified
 after either path.
 
+The 4.0.5G image also has an XMAP5 test, the routine at `0xbfc0687c` that polls the status ([binary], read in full). It writes through
+the broadcast window and reads back from chip 0, waiting on status bit 0 and the retrace status in between:
+
+- the address pair, with the values `0x00`, `0x55`, `0xaa`, `0xff` (high byte masked to five bits);
+- the mode word at address 0, the same four values, comparing the low byte read back;
+- five `misc` bytes, with byte 3 written as four bits and byte 4 as five;
+- the eight text-port colours at CLUT index 4096, read back as 24 consecutive bytes with the address set only once.
+
+It saves and restores the five `misc` bytes. Of mode entry 0 it saves only the low byte and writes that back as the word, so after a boot word of
+`0x82000000` the entry is left 0 unless something rewrites it. These are the test's expectations, not evidence of what the chip does.
+
 ## Every access to the status, address, data and mode ports
 
 Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2_retrace.o`, `gr2_tport.o`) and, for the flat-panel rows, the base set's `IP22boot/gr2.a`
@@ -117,7 +128,7 @@ Read from the IRIX 6.5 base set's `IP20boot/gr2.a` (`gr2_init.o`, `gr2_retrace.o
 
 | Offset | Access | What is written or read, and when | Source | Grade |
 |---|---|---|---|---|
-| `+0x6c11c` | byte read | Chip 0's status. `_Gr2XMAPInit3` waits for bit 1 before each 256-entry block of colour table writes (`0x728`); `Gr2BlankScreen` (`0x100c`), `Gr2SetGammaRamp` (`0x101c`, `0x10f4`, `0x1110`, `0x1134`) and `Gr2RetraceHandler` (`0x130`, `0x458`) wait for bit 0 to clear before they touch the DACs, the address pair or the mode table. | `gr2_init.o`, `gr2_retrace.o` | established |
+| `+0x6c11c` | byte read | Chip 0's status. `_Gr2XMAPInit3` waits for bit 1 before each 256-entry block of colour table writes (`0x728`); `Gr2BlankScreen` (`0x100c`), `Gr2SetGammaRamp` (`0x101c`, `0x10f4`, `0x1110`, `0x1134`) and `Gr2RetraceHandler` (`0x130`, `0x458`) wait for bit 0 to clear before they touch the DACs, the address pair or the mode table. The PROM 4.0.5G graphics test (`0xbfc0687c`) waits for bit 0 to clear with no bound ([binary]). | `gr2_init.o`, `gr2_retrace.o`, PROM 4.0.5G | established |
 | `+0x6c11c` | byte write | Flat panels only; chip 0's window offset `0x1c` is `fifostatus`, which the diagnostic treats as read-only, so these five stores (this row and the four below, each at its chip's window offset `0x1c`) are not XMAP5 register writes as far as the XMAP5 test is concerned. What answers them on the IP22 flat-panel board, and whether the XMAP5 ignores them, is unknown (topology does not transfer from the Indigo board; the schematic is not held). The IP22 `_Gr2RegisterInit` stores 15 here at `0xee0`, after `_Gr2XMAPInit3`, when the monitor code is `0x82` or `0x83`, or when its low three bits are 7 and board byte 57 (the panel marker) is `0xff`. The flag that gates the stores (`beqz` at `0xed0`) is set at `0x1030` on the `0x82` path (branch at `0xc8c`) and at `0xff4` on the other two (branches at `0xc94` and `0xcb0`); no shipped code reads it back. | `gr2_init.o` (IP22) | established for the store, inferred for the condition |
 | `+0x6c13c` | byte write | Chip 1, flat panels only. `_Gr2RegisterInit` (IP22) stores 12 here, the sysctl value it has just written, at `0xee4`. | `gr2_init.o` (IP22) | established for the store |
 | `+0x6c15c` | byte write | Chip 2, flat panels only. `_Gr2RegisterInit` (IP22) stores 13 here at `0xee8`. | `gr2_init.o` (IP22) | established for the store |
@@ -160,7 +171,7 @@ What this answers for a driver or model:
 - **Display IDs and clip IDs:** the per-pixel 5-bit display ID comes from the VC1's line tables and selects the mode-table entry ([VC1](../vc1-express/README.md#display-ids)); the XMAP5 mode word has no clip-ID field. Clip IDs are a separate four-bit plane set that the X server draws into with rectangle tokens ([x-server-tokens.md](../../platforms/express/x-server-tokens.md#clip-id-draw)), so the XMAP does not see them.
 - **Writing a window's word at run time:** the X server's `expValidateMode` assembles the word and asks the kernel to apply it (`ioctl` request 1017, `RRM_LOADDISPLAYMODE` in the shipped `sys/rrm.h`, with a five-word record: a context word, the X window id, the display ID, the mode word and the flags); `Gr2SetDisplayMode` writes `addrlo = ID << 2`, `addrhi = 0`, then the word; that the request reaches it through the resource manager is inferred. The kernel's `RRM_LoadDisplayMode` (`rrm.o`) was read: it range-checks the display ID from word 2 of the request against a per-board count and applies the mode word through the board's load-mode entry, and does not choose the ID ([open question 8](../../questions/vc1-express.md)). A double-buffer swap rewrites the word for the window at the next retrace (below).
 
-The `misc` bytes: the same diagnostic names the first three blackout red, green and blue, the fourth a popup page value and the fifth a cursor value, and sizes the file at six bytes [source]. Init writes `0, 0, 0, 14, 0`, so it sets the popup page value to 14 and the cursor value to 0 where the diagnostic uses 0 and 15. Inferred roles; no shipped code reads them back.
+The `misc` bytes: the same diagnostic names the first three blackout red, green and blue, the fourth a popup page value and the fifth a cursor value, and sizes the file at six bytes [source]. Init writes `0, 0, 0, 14, 0`, so it sets the popup page value to 14 and the cursor value to 0 where the diagnostic uses 0 and 15. Inferred roles; no shipped code but the 4.0.5G PROM's test reads them back.
 
 ## Double-buffer swap
 
@@ -177,7 +188,7 @@ Open items: [questions/xmap5.md](../../questions/xmap5.md).
 
 ## Reset values
 
-Unknown: no shipped program reads an XMAP5 register before writing it, so no source states what the mode table, the colour table, the misc bytes, the address pointer or the status register hold after power-on or reset; would be settled by reading the chips straight after power-on, before the PROM touches the board (hardware only, not planned). What software does: the PROM and kernel write mode entry 0 (`0x82000000`) and five misc bytes; the kernel also writes CLUT entries 256 to 8191 with zero. CLUT entries 0 to 255 and mode entries 1 to 31 are never written by shipped init, so a program that wants them defined must write them. The status register reads busy-clear and room-set when idle ([fifostatus](#fifostatus)).
+Unknown: no shipped program reads an XMAP5 register before writing it, so no source states what the mode table, the colour table, the misc bytes, the address pointer or the status register hold after power-on or reset; would be settled by reading the chips straight after power-on, before the PROM touches the board (hardware only, not planned). What software does: the PROM and kernel write mode entry 0 (`0x82000000`) and five misc bytes; the kernel also writes CLUT entries 256 to 8191 with zero. CLUT entries 0 to 255 and mode entries 1 to 31 are never written by shipped init, so a program that wants them defined must write them. The status register reads busy-clear and room-set when idle (inferred; [fifostatus](#fifostatus)).
 
 ## Interrupts
 
@@ -204,7 +215,7 @@ The `mode` port takes a 32-bit word, and the X server also stores a 32-bit word 
 - **Before touching a chip,** the retrace handler, `Gr2BlankScreen` and `Gr2SetGammaRamp` wait for status bit 0 to clear (bounded in `Gr2BlankScreen`, 10000 polls of 1 microsecond; unbounded in the retrace handler and gamma writer). The kernel's CLUT clear waits for bit 1 before each 256-entry block (10000 microseconds, then writes anyway).
 - **Set the pointer first.** The address pair is written before the first data byte or word; the pointer is then advanced by the chip ([above](#the-address-pair-and-the-three-data-ports)).
 - **Single-chip accesses in the diagnostic wait for vertical blanking.** Before every access to one chip's window (not the broadcast window) the diagnostic polls the VC1 internal register it names `GR2_CUR_YC` (read as the current line count; its variable is `lncount`) and proceeds only when the count is at or above 1059 or at or below 29 (its constants `1059` for the start of the front porch and `34` for the end of the back porch less 5). Established [source] for the loop; the reason (an access during active video disturbs the picture, or the mode table is only safe to read then) is not stated and is unknown. The shipped drivers write only the broadcast window, and only after the status poll, with the double-buffer mode writes done in the retrace handler.
-- **Mode updates land at retrace** for double-buffered windows ([Double-buffer swap](#double-buffer-swap)); a program that writes a window's mode outside the handler takes effect when the chip applies the write (immediately as far as any source shows).
+- **Mode updates land at retrace** for double-buffered windows ([Double-buffer swap](#double-buffer-swap)); a program that writes a window's mode outside the handler takes effect when the chip applies the write (immediately as far as any source shows; inferred).
 - **Clock:** 25 MHz per chip (Technical Report). Whether a mode word takes effect on the next pixel or the next line after the write is unknown for the XMAP5. The XMAP9 holds queued mode writes until blanking ([XMAP9 comparison](#the-xmap9-specification-compared)); that the XMAP5 does the same is inferred and fits the diagnostic's wait for blanking, but no XMAP5 source states it.
 
 ## Revision differences
@@ -219,7 +230,7 @@ The `mode` port takes a 32-bit word, and the X server also stores a 32-bit word 
 - **IRIX kernel:** broadcast-window writes only; chip 0's status polled; chip 0's address pair saved and restored around the retrace handler; mode, CLUT and address as in [Every access](#every-access-to-the-status-address-data-and-mode-ports).
 - **PROMs:** the same three-step init (4.0.5D only the first step) plus the text port's two console colours.
 - **X server:** builds mode words from window records and asks the kernel to apply them; writes colour table entries itself, one 32-bit store each through the broadcast `clut` port, and cursor and overlay colours as ordinary entries ([Mode word](#mode-word); [the store](#every-access-to-the-status-address-data-and-mode-ports)).
-- **Diagnostic program** (the only reader of per-chip ports) expects, per chip and also through the broadcast window: the address pair reads back what was written (low byte 0 to 255, high byte 0 to 31); the pointer advances by 4 after each `mode` access and by one after each three CLUT bytes (reading `mode` 64 times carries the low byte into the high byte); misc takes 6 bytes where byte index 3 keeps 4 bits and index 4 keeps 5 bits (the popup page and cursor value, read back masked) and the rest all 8 bits; each of the 32 mode words reads back what was written; each CLUT entry reads back three equal bytes written; `fifostatus`, `bytecount` and `crc` are read-only. [source] the test file and its header; established as the diagnostic's expectation, **inferred** as hardware behaviour. Whether a read of `mode` also advances the pointer is inferred from the loop that carries the high byte by reading it.
+- **Diagnostic program** (with the 4.0.5G PROM's [XMAP5 test](#initialisation-as-shipped), which reads chip 0 only, the only reader of the data ports) expects, per chip and also through the broadcast window: the address pair reads back what was written (low byte 0 to 255, high byte 0 to 31); the pointer advances by 4 after each `mode` access and by one after each three CLUT bytes (reading `mode` 64 times carries the low byte into the high byte); misc takes 6 bytes where byte index 3 keeps 4 bits and index 4 keeps 5 bits (the popup page and cursor value, read back masked) and the rest all 8 bits; each of the 32 mode words reads back what was written; each CLUT entry reads back three equal bytes written; `fifostatus`, `bytecount` and `crc` are read-only. [source] the test file and its header; established as the diagnostic's expectation, **inferred** as hardware behaviour. Whether a read of `mode` also advances the pointer is inferred from the loop that carries the high byte by reading it.
 - **NetBSD:** loads colours 0 to 7 via the pointer; not evidence for the other behaviour.
 
 ## Pixel formats and arithmetic
@@ -287,3 +298,18 @@ Source: XMAP9 Specification, revision 2.1, 29 October 1993 (two copies in the Li
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at a2c4472d5dba on 2026-12-24: 5 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+
+- Power-on values of the mode table, CLUT, misc bytes, pointer and status: model zeroes them and reads status `0x06` at reset.
+- Mode entries 1 to 31 and CLUT entries 0 to 255 before any write: model zeroes them.
+- Write FIFO overflow: model never sets status bit 2 and accepts every write.
+- Out-of-range pointers and port writes: model masks addrhi to five bits and ignores writes past the misc, mode and CLUT ranges.
+- Broadcast-window reads: model returns chip 0's value.
+- `crc`, `bytecount` and any revision read: model returns 0.
+- Alternate video (bits 19:18), popup bits and mode bit 7: model stores them and acts on none.
+- Mode and CLUT write timing: model applies a write at once, with no blanking queue. Partial: whether a mode write takes effect on the next pixel or the next line.
+- Pointer advance after a mode or misc access: model advances by 4 for mode and 1 per byte for misc, as the diagnostic expects. Partial: whether a read of the mode port advances the pointer.
+- Colour-index path: model uses the Technical Report's 12-bit-in, 24-bit-out lookup, cursor over overlay over image.
