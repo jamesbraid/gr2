@@ -76,6 +76,8 @@ microcode side below is inferred from them.
 
 ## The GE7 microword
 
+What each slot and routine reads and writes, worked out by `tools/ge7-effects.py`, is in [routine-effects.md](routine-effects.md).
+
 128 bits, loaded as five words. Numbering: C0 to C4 are the five 32-bit words of a record in file order (they go to `+0x6a064`,
 `+0x683ec`, `+0x683e8`, `+0x683e4`, `+0x683e0`), and microword bit 0 is C4[0], bit 31 C4[31], bit 63 C3[31], bit 95 C2[31],
 bits 102:96 C1[6:0] (7 stored bits) and bits 127:103 the 25 stored bits of C0 (the read-back mask `0x03dfffff` leaves out bit 21).

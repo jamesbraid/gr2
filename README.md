@@ -27,7 +27,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | mmio | 218 | 0 | 0 | 218 | 100.0 | - |
 | tokens | 122 | 0 | 0 | 122 | 100.0 | - |
 | ioctls | 0 | 0 | 0 | 0 | 0.0 | - |
-| ucode | 662 | 370 | 7 | 285 | 43.1 | - |
+| ucode | 662 | 181 | 196 | 285 | 43.1 | - |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 | - |
 
 Checklist key `532507ec94c4` (42 files in scope); cross-workspace check: kona 4f7b988ce39e, newport 99a085c15f09.
