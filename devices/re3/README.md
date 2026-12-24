@@ -263,12 +263,13 @@ Checklist: complete
 
 ## Cold read
 
-Last read at a2c4472d5dba on 2026-12-24: 1 gaps fixed, 4 hardware-only, 7 model approximations listed below. Partial: whether a read of a register bank in the model returns its last write (not checked in the RE3 model code, which is pinned to an iris commit outside the QEMU tree).
+Last read at 8f49b1f2b349 on 2026-12-24: 2 gaps fixed, 4 hardware-only, 8 model approximations listed below.
 
 - The microcode is stored and read back, not run (QEMU `gr2.rst`, Model limits), so the writes in the tables above do not drive the model's RE3. Its register layout is the engine's own, not the hardware's (iris `crates/sgi-gr2/docs/provenance.md` at the pinned `9cfac1c725a9`).
 - The model draws by interpreting command words, not through the microcode's register writes. Slot 354 stippled lines are taken and not drawn, and commands outside the console, X 2D and shipped GL sets are not modelled.
 - The revision word at `0x1ffe0` is not written, so `gfxinfo` would print an unknown RE3 revision (`gr2.rst`, The probe). The captures on this page print D or C.
 - The model decodes `0x6c200` to `0x6c2ff` and `0x6c600` as RE3 registers and data port; this page gives only the bank base addresses and leaves their extents unknown.
+- A register read in the model returns the last CPU or HQ2 write cut to the model's per-register mask (indices 0 to 3 and 63 read 0; packed colour, packed XY and HQ2 mode-word writes also set their component registers), after the engines go idle; `0x6c280` and `0x6c600` are the data port, which during a host-read stream returns the latched pixel instead, and the read advances the stream (iris `iris-gr2/src/board.rs` `re3_read` and `re3.rs` `write_reg`, `REGMASK`, at `9cfac1c725a9`). Hardware read-back is unknown.
 - Every reset value in the model is an approximation.
 - The eight-engine board (two RE3s) is not modelled, so the two-RE3 branch has no model.
 - An engine fault, or a host wait over 30 s, stops the machine. Hardware has no such stop, and its error behaviour is unknown.
