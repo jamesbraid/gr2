@@ -85,6 +85,8 @@ Established [binary] `Gr2DownloadGE7` (`gr2_init.o` `0xbc0`), `ide.IP20` `gr2_uc
 | `+0x683ec` | microword bits, highest column | write; the loader's verify masks both sides with `0x7f` |
 | `+0x6a064` | microword bits, fifth column (HQ2 register) | write; the loader's verify masks both sides with `0x03dfffff` |
 
+`+0x683f0`, between the fourth column and the revision word, is named by no reader this page cites, so its role is **unknown**; a scan of the kernel and PROM loads and stores for that offset would settle whether anything uses it.
+
 Order within a word: set the address, write `+0x683e0`, `+0x683e4`, `+0x683e8`, `+0x683ec`, then `+0x6a064` last. The `+0x6a064`
 write being last is **inferred** as the commit: the clear loop and both loaders use that order and no source states which write
 latches the word. The five columns hold 32 + 32 + 32 + 7 + 25 = 128 bits, a 128-bit microword, which is why the masks are read as the widths of the last two columns (inferred: the loader only masks, so what the other bits of those two words read back as is unknown, and settled by a read of `+0x683ec` after a store of all ones on a board). The microstore is 65536 words deep (the clear loop runs to `0x10000`). The positions of the microword's
@@ -141,7 +143,7 @@ data field instead of twenty.
 **Record layout** (length is `((u16 at 0xf8) + 6) rounded down to even`, 26 bytes here): a u16 microstore address; a u16 the loader
 never reads (value 1 in every record of both images); five 32-bit words at record offsets 4, 8, 12, 16 and 20; a u16 the loader never
 reads: a checksum, the sum modulo 65536 of the record's address, its second half-word and every byte of its five data words (holds for every record of both PROM images, `hq2.bin` and `ge7.bin`; established [binary], checked over every record; see [microcode.md](../../platforms/express/microcode.md)). The two files hold one image each: 5,642 HQ2 records and 23,429 GE7 records, 29,071 in all (established [binary], the same check). Each 32-bit word is two half-words, high first. The
-words go to `+0x6a064` (offset 4), `+0x683ec` (8), `+0x683e8` (12), `+0x683e4` (16) and `+0x683e0` (20). Established [binary].
+offsets map to `+0x6a064` (offset 4), `+0x683ec` (8), `+0x683e8` (12), `+0x683e4` (16) and `+0x683e0` (20). That is the field map, not the write order, which is under [microcode load registers](#microcode-load-registers). Established [binary].
 The loader then walks the table a second time, sets the address, and compares all five registers with the table under the masks
 above, counting mismatches.
 
@@ -210,7 +212,7 @@ the microcode writes are **unknown**; see [questions/ge7.md](../../questions/ge7
 
 **Established**: probe, load registers and masks, record format, image sizes, revision register location, engine counts of the shipped Indigo boards. **Inferred**: engine
 work distribution, constants block roles, dispatch-to-entry rule, page structure, microword commit order.
-**Unknown**: whether an eight-engine Indigo board shipped, microword field layout, per-engine RAM size, absent-slot behaviour, what `+0x683f8` to `+0x683ff` do.
+**Unknown**: whether an eight-engine Indigo board shipped, microword field layout, per-engine RAM size, absent-slot behaviour, what `+0x683f0` and `+0x683f8` to `+0x683ff` do.
 
 ## Reset values
 
@@ -259,8 +261,8 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 ## Algorithms
 
 - **Image record checksum:** the sum modulo 65536 of the record's address half-word, its second half-word and every byte of its five data words equals the record's trailing half-word (established [binary], checked over all 29,071 records of both images; [microcode.md](../../platforms/express/microcode.md)).
-- **Reciprocal and inverse square root:** seed ROM entries `seed[i] = min(127, round(128 * (2 / (1 + i/128) - 1)))` and a square-root ROM given in [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format), followed by correction steps (inferred Newton iteration).
-- **Exponential table:** constants 0 to 62 of the constants block are `exp(-a i)` with a = 0.08658224285 (established values, inferred closed form), used with linear interpolation for fog and attenuation.
+- **Reciprocal and inverse square root:** seed ROM entries `seed[i] = min(127, round(128 * (2 / (1 + i/128) - 1)))` and a square-root ROM given in [arithmetic.md](../../platforms/express/arithmetic.md#ge7-number-format), followed by correction steps (inferred Newton iteration). The seed formula is established [binary]; the decode is in the arithmetic page linked above.
+- **Exponential table:** constants 0 to 62 of the constants block are `exp(-a i)` with a = 0.08658224285 (established values, inferred closed form), used with linear interpolation for fog and attenuation. Checked against the block in `ge7.bin`: the fit's worst relative error is 4.9e-8, while ln(2)/8 is off by 3.8e-3, so that is not the constant.
 - **Record walk and address page structure:** see [Microcode image format](#microcode-image-format).
 
 ## Errata and driver workarounds
@@ -298,3 +300,14 @@ The engines are binary32 floating-point units with a 128-entry seed ROM and a sq
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at a2c4472d5dba on 2026-12-24: 4 gaps fixed, 6 hardware-only, 6 model approximations listed below.
+
+- Revision: the model reads revision A (field 1); the captures on this page print B (field 2).
+- Absent slot: the model drops stores and reads zero on load; the page leaves that load value unknown.
+- Reset: the model clears the whole board, shared RAM and microstore included, on a graphics or machine reset; the page leaves what survives unknown.
+- Microcode: the model stores and reads back GE7 microcode but never runs it; command words are interpreted directly.
+- Engine count: no eight-engine product in the model, so the count-8 branch cannot be reached.
+- Address 0x680fc: the model keeps ordinary storage there; the page leaves the NetBSD read address unknown.
