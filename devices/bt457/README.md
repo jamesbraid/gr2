@@ -183,7 +183,15 @@ Bt438 clock generator, the part the datasheet recommends for the clock and load 
 | PLL | ground |
 | CE*, R/W, C0, C1, D0 to D7 | that chip's strobe from the display decoder, the display-bus read/write line, command bits 1:0 and the display data bus |
 
-Unknown for the Indigo boards (VB1, VB1.1, VB1.2): how the overlay, sync, blank, PLL and load pins are connected. It would be settled by the VB1 schematics (for VB1.1, `032-8093-002` in its parts list; not held) or continuity tracing on a board.
+**The same pins on the Indigo boards** (VB1, VB1.1, VB1.2; no schematic held, so none of this is read off a netlist):
+
+| Bt457 pins | Indigo boards |
+|---|---|
+| CLOCK, CLOCK*, LD* | from the Bt438 (inferred, above) |
+| BLANK* | driven from the VC1's video timing, possibly through board logic (inferred: the VB1.1 photograph shows no VC1 on the video board, the VC1 is on the graphics board ([vc1-express](../vc1-express/README.md#revision-differences)), and no other timing generator is seen) |
+| OL0, OL1 | OL0 stays low during normal display (inferred: init's command byte `0xc1` enables OL0, so a high OL0 would replace the pixel with overlay colour 1, which init loads with the near-black value 1). The same byte masks OL1 to 0, so its level is not seen. Whether the pins are grounded or driven by a source that stays idle does not change what software sees |
+| PLL | unused (inferred: the output only serves subpixel synchronisation through an external PLL and the datasheet says to ground it otherwise, `docs/Bt457.pdf`, PLL pin description; the VB1.1 photograph shows a Bt438 and no PLL part for it) |
+| SYNC* | Unknown: whether composite sync reaches it (sync on green), on which channel, and whether it is switchable. No DAC access in the table above selects it, so the DAC's register model does not depend on it. It would be settled by the VB1 schematics (for VB1.1, `032-8093-002` in its parts list; not held) or a measurement on a board |
 
 ## Qtests
 
@@ -214,4 +222,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at a2c4472d5dba on 2026-12-24: 3 gaps fixed, 3 hardware-only, 0 model approximations listed below. Partial: how the overlay, sync, blank, PLL and load pins are connected on the Indigo boards (VB1, VB1.1, VB1.2).
+Last read at 8f49b1f2b349 on 2026-12-24: 3 gaps fixed, 3 hardware-only, 0 model approximations listed below. Partial: whether composite sync reaches the SYNC* pins on the Indigo boards (VB1, VB1.1, VB1.2), on which channel, and whether it is switchable.
