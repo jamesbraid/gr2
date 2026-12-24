@@ -86,13 +86,25 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 Unknown for revision below 4: no source, binary or held photograph names the programmable clock generator that the 17 bytes configure ([pixel clock sources](#pixel-clock-sources)). The photographed VB1 revision D carries a Bt438 (U31, marked Bt438KPJ), but that is the RAMDAC clock and load generator, not the programmable part: the Brooktree databook entry (Library
 `graphics/brooktree-1991-product-databook.pdf`, PDF pages 979 to 982) describes it as taking an ECL oscillator and dividing it by 3, 4, 5 or 8 for the load signals through two TTL divide pins, with no serial or byte-wide programming port. A divide by 5 would match the Bt457's 5:1 multiplexing (inferred). The programmable part would be settled by the photograph of a back end that has it
 (VB1.1 is not held) or the Indigo back end schematics (not held).
-For revision 4 and up a 56-bit serial load, **inferred only** to match the ICS1562
-pixel clock generator that sheet 20 of the Indy XZ video board schematic (`VB-3_Schematic.pdf`, sheet title "Pixel Clock: ICS1562")
-carries, together with a Bt438 clock part on sheet 22 (the same Bt438 that sits on the Indigo VB1 revision D photograph, above). That board is the Indy XZ (GR4 plus VB3) not the Indigo's, so
-topology does not transfer; board revision 4 and up is only the driver's name for a later generation of the Express back end. No
-ICS1562 datasheet is held in the Library (searched `ICS1562` on 2026-12-13 and again on 2026-12-24: no datasheet among the hits; the 2026-12-24 search was degraded, its public-inbox backend refused the connection). The public Linux and NetBSD TGA drivers name the part in their sources, a lead for the word format; the 56-bit word is not decoded here.
-What each byte set programs is partly known: the IRIX source names the two seven-byte sets for 132 MHz and 107 MHz and the 17-byte table for 107 MHz, and the two crystals are 107.352 and 132 MHz ([pixel clock sources](#pixel-clock-sources)).
-The exact frequency of a word, and the word's field layout, stay unknown until the part's data sheet is found.
+For revision 4 and up a 56-bit serial load into what is **inferred** to be an ICS1562 (serial variant, ICS1562B-201 or its predecessor). Three things agree. Sheet 20 of the Indy XZ video board schematic (`VB-3_Schematic.pdf`, "Pixel Clock: ICS1562") wires an ICS1562 with its DATA pin on display bus bit 0 and HOLD on bit 1, the two bits the driver stores, and clocks it from a 22.75 MHz oscillator (Y1). The part takes 56 bits shifted in first bit first, with HOLD high on the last (ICS1562B datasheet, Integrated Circuit Systems, pages 3, 6 and 11 to 14, from the Internet Archive's 2019-08-24 copy of `idt.com/document/dst/1562b-datasheet`, sha256 `95cd9722...72b5b6`; not in the Library). And the driver's two words decode into its fields with every reserved bit zero. That board is the Indy XZ (GR4 plus VB3), not the Indigo's; board revision 4 and up is only the driver's name for a later generation of the Express back end.
+
+Datasheet bit 1 is bit 0 of the first byte. The output is `22.75 MHz * N / (R + 1) / post`, where `N = (M + 1) * 6 + A`, or `(M + 1) * 7` when `A` is 0.
+
+| Bits | Field | `00 00 00 04 05 04 06` | `00 10 00 15 18 01 0f` |
+|---|---|---|---|
+| 1-4 | LOAD output divider code | 0 (divide by 3) | 0 |
+| 13-14 | post-scaler (1, 2, 4) | 1 | 2 |
+| 25-27 | VCO gain code | 4 | 5 |
+| 29-30 | phase detector gain | 0 | 1 |
+| 33-38 | M | 5 | 24 |
+| 41-44 | A | 4 | 1 |
+| 49-55 | R | 6 | 15 |
+| all others | reset, mode and polarity controls, phase detector tuning, second divider | 0 | 0 |
+| | N, output | 40, 130.000 MHz | 151, 107.352 MHz |
+
+Both VCO frequencies (130 and 214.7 MHz) are a little above the datasheet's limit for their gain code (120 and 200 MHz). The public Linux TGA driver (`drivers/video/fbdev/tgafb.c`, `tgafb_set_pll`, Linux commit db2ddb871435) builds the same 56-bit layout for its ICS1562 with bit 1 also set on the last store, against a 14.318 MHz reference.
+
+The same sheet also draws, marked not fitted, a National DP8531 clock generator with address inputs A0 to A3 on display bus bits 4 to 7 and data inputs D0 to D3 on bits 0 to 3. The 17-byte stream below revision 4 (address in the high nibble, value in the low) fits that port: **inferred**, on the port shape alone.
 
 ## Port bit roles
 
@@ -105,7 +117,7 @@ names in the last column are the IDE diagnostics' own comment for the configurat
 | `port1` `+0x6c004` | below 4: bit 0 monitor code bit 0, bits 3:2 Z board; 4 and up: bits 1:0 backend revision, bit 4 depth, bit 5 Z board | configuration register (word `PORT1_WRITE_REV3` in registers.toml): bit 7 soft reset (1 = reset), **bit 6 VC1 reset (0 = in reset, 1 = running)**, bit 5 expanded back end (0 = installed), bit 4 video transmit (0 = active), bits 3:1 shift-register select, bit 0 SGI monitor (0 = active). The driver stores `0` (VC1 held in reset), loads the clock, then `0x40`; `0x41` for an interlaced file, the driver sets bit 0 exactly for an interlaced file (`0x41`): the diagnostic's comment gives it as "SGI monitor", 0 active and 1 inactive, so an interlaced (video-rate) timing declares the SGI-monitor mode off (software expectation [source]; that the pin selects a sync mode is inferred). | `0`, wait 3 microseconds, `1` (`5` for an interlaced file); genlock writes `0x15` and others. Roles unknown (the same reset-then-run shape, inferred) |
 | `port2` `+0x6c008` | below 4: backend revision, monitor code bits 2:1, option-board revision; revision 4 and up never read | never written | never written |
 | `port3` `+0x6c00c` | below 4: frame-buffer slot presence; revision 4 and up never read | never written | never written |
-| data `+0x6c020` | never read | the 17 command bytes, `0xa5` tail | seven bytes as 56 serial bits |
+| data `+0x6c020` | never read | the 17 command bytes, `0xa5` tail | seven bytes as 56 serial bits: bit 0 data, bit 1 set on the last (HOLD, **inferred**, [which part](#which-part)) |
 
 ## Pixel clock sources
 
@@ -113,8 +125,7 @@ Software expectation [source] (vendor source comments, not a hardware measuremen
 for selector values `1` and `2`, and that **the programmable clock must be initialised even when a crystal is chosen, or it runs at its maximum speed and may disturb the system**. So the 17 command bytes of the built-in table
 (named for 107 MHz in the PROM library) configure the programmable clock generator and are loaded on every board below revision 4 except for monitor code 6; the 60 Hz file selects the 107.352 MHz crystal
 and the 72 Hz file the 132 MHz crystal, and the timing files with selector 4 (30 Hz, 50 Hz, the two PAL and NTSC files, the 1024-class files, `rs343a`) run from the programmable clock with their own 17 bytes. Revision 4 and up has no crystals in the driver's
-view: its two seven-byte sets are named for 132 MHz (`00 00 00 04 05 04 06`, monitor code 1, the 72 Hz timing) and 107 MHz (`00 10 00 15 18 01 0f`, the other codes). That those words really produce those frequencies is not checked: the part and its word format
-are unknown ([which part](#which-part)).
+view: its two seven-byte sets are named for 132 MHz (`00 00 00 04 05 04 06`, monitor code 1, the 72 Hz timing) and 107 MHz (`00 10 00 15 18 01 0f`, the other codes). Decoded as ICS1562 words against a 22.75 MHz reference they give 130.000 and 107.352 MHz (**inferred**, [which part](#which-part)), so "132 MHz" is a loose name for 130.
 
 **What a photograph of the board shows (observed).** The one held photograph of an Express video board (VB1, assembly 030-8093-002 revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) carries two crystal oscillators, marked
 107.352 MHz and **130 MHz**, not 132. So the source comments' "132 MHz crystal" and the board's marking disagree by 2 MHz: the comments may round, or that board differs from the one the PROM comments describe. The same photograph has no programmable clock
@@ -164,7 +175,7 @@ writes other values to `port0` and `port1`; the flags word that selects each pat
 
 ## What revision 4 and up is
 
-Unknown. The driver treats it as a later back end with four monitor-code bits, a serial clock word and (in the IP22 kernel) two flat-panel byte sets ([IP22 start-up](../../platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code)). Every Indigo report seen reads revision 2, so revision 4 and up is **inferred** to be another product (an absence of reports, not a measurement).
+Unknown as a product. Its two clock words decode cleanly for the ICS1562 and 22.75 MHz oscillator of the Indy XZ's VB3 ([which part](#which-part)), which fits that back end (**inferred**). The driver treats it as a later back end with four monitor-code bits, a serial clock word and (in the IP22 kernel) two flat-panel byte sets ([IP22 start-up](../../platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code)). Every Indigo report seen reads revision 2, so revision 4 and up is **inferred** to be another product (an absence of reports, not a measurement).
 Whether it is the back end the Indy XZ and Indigo2 boards share is unproved, since topology does not transfer. Would be settled by the IP22 and IP24 PROMs' start-up code and a `gfxinfo` capture from an Indy or Indigo2 with Express graphics.
 
 ## Board wiring
@@ -200,7 +211,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at a2c4472d5dba on 2026-12-24: 3 gaps fixed, 2 hardware-only, 3 model approximations listed below. Partial: the 56-bit word's layout (the public TGA driver sources that name ICS1562 were not opened).
+Last read at 8f49b1f2b349 on 2026-12-24: 1 gaps fixed, 2 hardware-only, 3 model approximations listed below.
 
 - Clock port `+0x6c020`: the model accepts the bytes and does not decode them, so the port0 selector and the clock load do not change the pixel rate.
 - Byte lane: the model answers a byte read at any offset in a port's word with the port value, and a word read carries it in the low byte; the hardware's lane is unknown.
