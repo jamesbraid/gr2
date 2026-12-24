@@ -83,7 +83,7 @@ The monitor code is read from the board configuration ports ([clock](../clock/RE
 | everything else | set A: 474, 50, 436 and 50 bytes at the same four addresses | `vof/60hz.u` (byte for byte, checked) |
 
 So on an unconfigured board the codes mean (inferred from the match): 1 and 9 are 72 Hz 1280 by 1024, 6 and 14 await a user timing
-file, all others are 60 Hz 1280 by 1024. The probe sets the screen to 1024 by 768 only for code 6 (revision below 4) and 1280 by 1024
+file, all others are 60 Hz 1280 by 1024. The probe sets the screen to 1024 by 768 only for code 6 (at any board revision) and 1280 by 1024
 otherwise. Which physical monitor each code means: unknown (no document ties code to monitor). The port-derived codes are 0 to 15 ([clock](../clock/README.md#decoding-established-as-software-expectation)); `0x82` is not one of them: the IP22 kernel and PROM store it in the board record in place of the port code when a flat panel answers on the I2C window (record value only, set in [IP22 start-up](../../platforms/express/ip22-startup.md)), and it selects a 1025 by 768 timing set.
 
 ## Timing image format
@@ -289,7 +289,7 @@ What enables it, in three layers:
    `devices/int2` page, section "Vertical-blanking status in VME status bit 0"). `Gr2RetraceHandler` polls it up to ten times at 1 microsecond for a 1 before it
    touches XMAP5, and the 4.0.5G PROM's power-on test spins on it without a bound (0, then 1), so it must change every frame (routing in the chips repository's
    `platforms/ip20/interrupts.md`; [host contract section 5](../../platforms/express/host-contract.md#5-board-outputs-to-int2)). Whether it still toggles while `sysctl` bit 0 is
-   set is unknown. The 4.0.5G power-on test's spin is at `0xbfc068f4` to `0xbfc06914` (entered from `0xbfc0715c`); it writes no `sysctl` itself, and the only two `sysctl` stores in the whole image are 1 (`0xbfc11b7c`, early in the graphics init) and `0x3c` (`0xbfc11ee4`, its last act), so the spin runs with bit 0 clear if the init has finished (inferred from call order, not traced). A board read with `sysctl` = 1 would settle it.
+   set is unknown (hardware-only: no document or shipped code read for this page settles it). The 4.0.5G power-on test's spin is at `0xbfc068f4` to `0xbfc06914` (entered from `0xbfc0715c`); it writes no `sysctl` itself, and the only two `sysctl` stores in the whole image are 1 (`0xbfc11b7c`, early in the graphics init) and `0x3c` (`0xbfc11ee4`, its last act), so the spin runs with bit 0 clear if the init has finished (inferred from call order, not traced).
 
 The PROM leaves `sysctl` at `0x3c` (bit 0 clear) but does not unmask the INT2 bit, so the latch sets every frame and nothing is taken.
 
@@ -353,7 +353,7 @@ Grade: the access protocol is the diagnostics' software expectation; whether the
 ## Reset state
 
 Unknown: the VC1's own power-on contents (internal registers, `sysctl`, the address pair, the SRAM); would be settled by the LSI Logic VC1 data sheet (searched under `VC1`, `L1A6654` and
-the Library, not held) or, last resort, a read-only dump of a real board straight after reset (a physical test, which needs the repository owner's agreement).
+the Library, not held). No board read is proposed, so this is hardware-only: the model starts from zero, an approximation.
 
 What is known: the VC1 has its own reset line, driven by bit 6 of the board configuration register at `+0x6c004` (low holds it in reset, high lets it run; [clock](../clock/README.md#port-bit-roles)), and the graphics reset
 is followed by a full rewrite of the VC1's state ([host contract section 6](../../platforms/express/host-contract.md#6-what-the-graphics-reset-clears)). The code read (kernel, PROMs, diagnostics) reads a VC1 register to probe the revision,
@@ -452,7 +452,7 @@ Observed on the held photograph of the graphics board (030-8117-001 revision A):
 | Section | Answer |
 |---|---|
 | register map | [Internal registers](#internal-registers) |
-| reset values | Unknown: the VC1's own power-on contents; would be settled by the LSI Logic VC1 data sheet (not held) or a read-only dump from a real board straight after reset |
+| reset values | Unknown: the VC1's own power-on contents; would be settled by the LSI Logic VC1 data sheet (not held); hardware-only, no board read proposed |
 | bring-up sequence | [Init](#init-kernel-_gr2registerinit-gr2_inito-0x7a8-prom-0xbfc0ed5c) |
 | interrupts | [Retrace interrupt](#retrace-interrupt) |
 | DMA and descriptor formats | [Frame table and line programs](#frame-table-and-line-programs): the chip reads its own tables from its SRAM, the CPU stores them word by word, and the display-ID tables are under [Display IDs](#display-ids); there is no bus mastering |
@@ -467,3 +467,14 @@ Observed on the held photograph of the graphics board (030-8117-001 revision A):
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at a2c4472d5dba on 2026-12-24: 4 gaps fixed, 2 hardware-only, 6 model approximations listed below. Partial: the 50,000-gate and run-length figures from the Elan technical report (the library search returned no hits and its public-inbox backend refused the connection); the `sysctl` description in registers.toml does not yet say the bit 0 polarity is inferred (the fix needs the TOML and its generated files); whether the SGI symbol and source-path names (for example `_Gr2RegisterInit`, `tp_ptr_x_hot`, `gr2_ddx/asm/exp_cursor.s`) must be dropped from the page.
+
+- Once a built-in timing is programmed, the retrace period is 60 or 72 Hz by monitor code (`monitor-type`), not read from the loaded tables (engine `refresh_hz`, QEMU `gr2_follow_timing`).
+- The retrace status is held high for a fixed 40/1065 of the frame period whatever the timing and `sysctl` (`GR2_BLANK_LINES`, `GR2_FRAME_LINES`); this page gives no source for the 40.
+- The shell fires the retrace pulse without reading `sysctl` bit 0 (`gr2_retrace`), where this page says the latch is gated.
+- Before a built-in timing is programmed the period is 60 Hz (`GR2_DEFAULT_HZ`); this page gives that value no source.
+- Timing line programs and loaded timing files are not decoded; an interlaced mode or a loaded file keeps the previous period.
+- A board reset or power-on clears the VC1's registers, `sysctl`, address pair and SRAM to zero; the real power-on contents are unknown.
