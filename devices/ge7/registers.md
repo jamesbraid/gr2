@@ -8,6 +8,7 @@
 Host-visible window of the GE7 geometry engines in the Express graphics slot. Provenance tags in item text: [public] published document or public driver, [binary] shipped IRIX or PROM binary (a software expectation), [vendor-derived] upstream headers (none used here). Routine names, addresses and cross-references are in the unit README.
 
 Unit `ge7`, macro prefix `GE7`.
+Default source: IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program.
 
 Every item has a grade: established, software expectation, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,15 +16,15 @@ Every item has a grade: established, software expectation, inferred or unknown. 
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `shared_ram` | 0x0 | rw | 32 | 32767 |  | unknown | established |  |
-| `ucode_ready` | 0x1fffc | rw | 32 |  |  | unknown | established |  |
-| `slot0_ram` | 0x68000 | rw | 32 | 248 |  | unknown | inferred |  |
-| `ucode_d0` | 0x683e0 | rw | 32 |  |  | unknown | established |  |
-| `ucode_d1` | 0x683e4 | rw | 32 |  |  | unknown | established |  |
-| `ucode_d2` | 0x683e8 | rw | 32 |  |  | unknown | established |  |
-| `ucode_d3` | 0x683ec | rw | 32 |  |  | unknown | established |  |
-| `revision` | 0x683f4 | rw | 32 |  |  | unknown | established |  |
-| `slot_ram` | 0x68400 | rw | 32 | 1792 |  | unknown | inferred |  |
+| `shared_ram` | 0x0 | rw | 32 | 32767 |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `ucode_ready` | 0x1fffc | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `slot0_ram` | 0x68000 | rw | 32 | 248 |  | unknown | inferred | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `ucode_d0` | 0x683e0 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `ucode_d1` | 0x683e4 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `ucode_d2` | 0x683e8 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `ucode_d3` | 0x683ec | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `revision` | 0x683f4 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
+| `slot_ram` | 0x68400 | rw | 32 | 1792 |  | unknown | inferred | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |
 
 ### Register `shared_ram`
 
@@ -59,7 +60,7 @@ Microword column 3. [binary] The loader writes record bytes 8 to 11 here; its ve
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:0 | `stored` | inferred |  |  |  |
+| 6:0 | `stored` | inferred |  | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |  |
 
 ### Register `revision`
 
@@ -67,7 +68,7 @@ GE7 revision. [binary] The kernel driver and the PROM probe write zero, read the
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:5 | `rev` | inferred |  |  |  |
+| 7:5 | `rev` | inferred |  | IRIX IP20 kernel driver, IP20 PROM 4.0.5D, IRIX diagnostic program |  |
 
 ### Register `slot_ram`
 

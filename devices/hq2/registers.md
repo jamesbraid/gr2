@@ -8,6 +8,7 @@
 Host-visible window of the HQ2 command engine in the Express graphics slot (physical 0x1f000000 on the Indigo): the FIFO window, the microstore load window and the register page with the finish-flag clear at the finish3 register. Provenance tags in item text: [public] published document or public driver, [binary] shipped IRIX, PROM or diagnostic-program binary (a software expectation, with the routine named), [vendor-derived] upstream headers (none supports any fact here). Register names marked ide are the names the shipped diagnostic program prints; names marked NetBSD are the public driver's. Grades: established means read in full in a shipped binary or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was read on a board and no reset value is stated by any source, so none is given except where noted. Prose in devices/hq2/README.md.
 
 Unit `hq2`, macro prefix `HQ2`.
+Default source: IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so.
 
 Every item has a grade: established, software expectation, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,28 +16,28 @@ Every item has a grade: established, software expectation, inferred or unknown. 
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `fifo_window` | 0x40000 | w | 32 | 32768 |  | unknown | established |  |
-| `ucode_store` | 0x60000 | rw | 32 | 8192 |  | unknown | established |  |
-| `attr_jump` | 0x6a000 | rw | 32 | 16 |  | unknown | established |  |
-| `status` | 0x6a040 | r | 32 |  |  | unknown | established |  |
-| `numge` | 0x6a044 | rw | 32 |  |  | unknown | established |  |
-| `fin1` | 0x6a048 | w | 32 |  |  | unknown | established |  |
-| `fin2` | 0x6a04c | w | 32 |  |  | unknown | established |  |
-| `dmasync` | 0x6a050 | rw | 32 |  |  | unknown | established |  |
-| `fifo_full_timeout` | 0x6a054 | rw | 32 |  |  | unknown | established |  |
-| `fifo_empty_timeout` | 0x6a058 | rw | 32 |  |  | unknown | established |  |
-| `fifo_full` | 0x6a05c | rw | 32 |  |  | unknown | established |  |
-| `fifo_empty` | 0x6a060 | rw | 32 |  |  | unknown | established |  |
-| `ge7_load_ucode` | 0x6a064 | rw | 32 |  |  | unknown | established |  |
-| `gedma` | 0x6a068 | rw | 32 |  |  | unknown | established |  |
-| `hq_gepc` | 0x6a06c | r | 32 |  |  | unknown | inferred |  |
-| `gepc` | 0x6a070 | w | 32 |  |  | unknown | established |  |
-| `intr` | 0x6a074 | rw | 32 |  |  | unknown | inferred |  |
-| `unstall` | 0x6a078 | w | 32 |  |  | unknown | established |  |
-| `probe_word` | 0x6a07c | r | 32 |  |  | 0xdeadbeef (inferred) | established |  |
-| `refresh` | 0x6a080 | rw | 32 |  |  | unknown | established |  |
-| `fin3_netbsd` | 0x6a100 | rw | 32 |  |  | unknown | unknown |  |
-| `finish3` | 0x6b000 | w | 32 |  |  | unknown | established |  |
+| `fifo_window` | 0x40000 | w | 32 | 32768 |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `ucode_store` | 0x60000 | rw | 32 | 8192 |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `attr_jump` | 0x6a000 | rw | 32 | 16 |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `status` | 0x6a040 | r | 32 |  |  | unknown | established | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe |
+| `numge` | 0x6a044 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fin1` | 0x6a048 | w | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fin2` | 0x6a04c | w | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `dmasync` | 0x6a050 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fifo_full_timeout` | 0x6a054 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fifo_empty_timeout` | 0x6a058 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fifo_full` | 0x6a05c | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fifo_empty` | 0x6a060 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `ge7_load_ucode` | 0x6a064 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `gedma` | 0x6a068 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `hq_gepc` | 0x6a06c | r | 32 |  |  | unknown | inferred | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `gepc` | 0x6a070 | w | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `intr` | 0x6a074 | rw | 32 |  |  | unknown | inferred | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `unstall` | 0x6a078 | w | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `probe_word` | 0x6a07c | r | 32 |  |  | 0xdeadbeef (inferred; Gr2Probe and the PROM probe read this before any initialisation of the registers on this page, so the constant is not an initialisation result; no source states it as a reset value) | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `refresh` | 0x6a080 | rw | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `fin3_netbsd` | 0x6a100 | rw | 32 |  |  | unknown | unknown | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
+| `finish3` | 0x6b000 | w | 32 |  |  | unknown | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so |
 
 ### Register `fifo_window`
 
@@ -62,17 +63,17 @@ Status word. The diagnostic program names it the HQ2 version register and prints
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:23 | `version` | inferred |  |  | ide HQ2 version: the diagnostic prints bits 31:23 under that name (established), the PROMs keep bits 30:23, so whether bit 31 belongs to the field is unknown. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public] |
-| 22:20 | `ge_ptr` | established |  |  | ide ge_ptr. Role unknown; three bits, wide enough to count eight engines. [binary] |
-| 19:16 | `ge_ctr` | established |  |  | ide ge_ctr. Role unknown; four bits. [binary] |
-| 15:14 | `zero` | established |  |  | ide zero. Printed as a field that reads zero. [binary] |
-| 13 | `fifo_lowater` | established |  |  | ide FIFO low water. Never read by IRIX. Its condition (against FIFO_EMPTY or FIFO_FULL) is unknown. [binary] |
-| 12:6 | `fifo_count` | established |  |  | ide FIFO count. Words in the FIFO. The kernel compares it with 35, 36, 40, 41 and 63. [binary] |
-| 5 | `fifo_overflow` | established |  |  | ide FIFO overflow. The kernel interrupt handler prints 'FIFO overflowed, data is destroyed - Reset graphics' when set, then calls gr2_error, which logs the low 16 bits of the hq_gepc register as the GE PC, flags the board, kills the graphics clients and resets the board (Gr2Reset, Gr2StartClock). No shipped code writes a clear for it, so the graphics reset is the inferred clear. [binary] Gr2FIFOHandler 0x2a0, gr2_error 0x0. |
-| 4:3 | `dma_sync_src` | established |  |  | ide dma_sync source: 0 vertical interrupt, 1 video sync, 2 clear, 3 set. A read-back of the DMASYNC register; the kernel stores 2 before every DMA and 0 at early init. [binary] |
-| 2 | `finish_flag1` | established |  |  | ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the pixel-DMA completion flag of the 4.0.5G PROM and of the R3000 Indigo PROM (slot 417); cleared by a store of 0 to the fin1 register. [binary] |
-| 1 | `finish_flag2` | established |  |  | ide finflag2. The kernel's microcode-ready and DMA-done flag: _Gr2UcodeReady and both DMA triggers poll it; cleared by a store of 0 to the fin2 register. [binary] |
-| 0 | `finish_flag3` | established |  |  | ide finflag3. Set by microcode on a finish command; read by Gr2SetMonitor, Gr2PcxSwap, Gr2DestroyDDRN and the X server image paths; cleared (or restored) by a store to the finish3 register. [binary] |
+| 31:23 | `version` | inferred |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide HQ2 version: the diagnostic prints bits 31:23 under that name (established), the PROMs keep bits 30:23, so whether bit 31 belongs to the field is unknown. Both PROMs store (word >> 23) through a byte store, so the byte holds bits 30:23. NetBSD masks 0xff000000 and then shifts by 23, a doubled value of bits 31:24 that leaves bit 23 out; the two agree only while the field is 0. The kernel fills the same probe-record byte from bits 23:16 of hq_gepc instead, and gfxinfo prints that byte: 0 is 'HQ2 rev A', 1 is 'HQ2.1 rev A' (gfxinit decode, read in full), so the kernel's register is the one users see; which of the two the hardware calls the revision is unsettled. Every captured Indigo reads 0. [binary][public] |
+| 22:20 | `ge_ptr` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide ge_ptr. Role unknown; three bits, wide enough to count eight engines. [binary] |
+| 19:16 | `ge_ctr` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide ge_ctr. Role unknown; four bits. [binary] |
+| 15:14 | `zero` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide zero. Printed as a field that reads zero. [binary] |
+| 13 | `fifo_lowater` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide FIFO low water. Never read by IRIX. Its condition (against FIFO_EMPTY or FIFO_FULL) is unknown. [binary] |
+| 12:6 | `fifo_count` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide FIFO count. Words in the FIFO. The kernel compares it with 35, 36, 40, 41 and 63. [binary] |
+| 5 | `fifo_overflow` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide FIFO overflow. The kernel interrupt handler prints 'FIFO overflowed, data is destroyed - Reset graphics' when set, then calls gr2_error, which logs the low 16 bits of the hq_gepc register as the GE PC, flags the board, kills the graphics clients and resets the board (Gr2Reset, Gr2StartClock). No shipped code writes a clear for it, so the graphics reset is the inferred clear. [binary] Gr2FIFOHandler 0x2a0, gr2_error 0x0. |
+| 4:3 | `dma_sync_src` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide dma_sync source: 0 vertical interrupt, 1 video sync, 2 clear, 3 set. A read-back of the DMASYNC register; the kernel stores 2 before every DMA and 0 at early init. [binary] |
+| 2 | `finish_flag1` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide finflag1. The diagnostic program's DMA-done flag (it prints hq_version_reg when it times out) and the pixel-DMA completion flag of the 4.0.5G PROM and of the R3000 Indigo PROM (slot 417); cleared by a store of 0 to the fin1 register. [binary] |
+| 1 | `finish_flag2` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide finflag2. The kernel's microcode-ready and DMA-done flag: _Gr2UcodeReady and both DMA triggers poll it; cleared by a store of 0 to the fin2 register. [binary] |
+| 0 | `finish_flag3` | established |  | ide.IP20 gr2_rdHQ2reg (prints every field, with its name); gr2.o Gr2FIFOHandler 0x2a0, Gr2FIFOPollLowater 0x158, _Gr2UcodeReady 0xb64; gr2_dma.o _Gr2MCDMAtrigger; PROM 4.0.5D 0xbfc0ecec and 4.0.5G probe | ide finflag3. Set by microcode on a finish command; read by Gr2SetMonitor, Gr2PcxSwap, Gr2DestroyDDRN and the X server image paths; cleared (or restored) by a store to the finish3 register. [binary] |
 
 ### Register `numge`
 
@@ -150,7 +151,7 @@ Finish flag 3 write port (ide Finish Flag 3). The kernel and X server store 0 to
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `FIFO_DEPTH_LIMIT` | 0x3f | software expectation |  | FIFO depth. The developer header of the IRIX 5.3 and 6.2 discs defines the maximum depth as 63, commented as the hardware limit (40 high water, 35 low water), and the kernel clamps a raised FIFO_FULL threshold to 63 (Gr2FIFOHandler). The count field is seven bits wide, so the field would hold more; no measurement shows the real depth. [binary] |
-| `FIFO_FULL_INIT` | 0x28 | established |  | Value both PROMs and the kernel write to FIFO_FULL at initialisation; the kernel writes it again when it waits for the FIFO to drain. [binary] _Gr2HQ2RegInit, Gr2FIFOPollLowater. |
-| `FIFO_SPACE_CHECK` | 0x23 | established |  | Fill level below which the kernel treats the FIFO as having room (Gr2FIFOPollLowater answers yes and re-arms FIFO_FULL only below 35, and no at 35 or more). [binary] Gr2FIFOPollLowater. |
-| `PROBE_WORD` | 0xdeadbeef | established |  | Value every probe expects at the probe_word register. [binary] Gr2Probe, PROM probe. |
+| `FIFO_DEPTH_LIMIT` | 0x3f | software expectation | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so | FIFO depth. The developer header of the IRIX 5.3 and 6.2 discs defines the maximum depth as 63, commented as the hardware limit (40 high water, 35 low water), and the kernel clamps a raised FIFO_FULL threshold to 63 (Gr2FIFOHandler). The count field is seven bits wide, so the field would hold more; no measurement shows the real depth. [binary] |
+| `FIFO_FULL_INIT` | 0x28 | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so | Value both PROMs and the kernel write to FIFO_FULL at initialisation; the kernel writes it again when it waits for the FIFO to drain. [binary] _Gr2HQ2RegInit, Gr2FIFOPollLowater. |
+| `FIFO_SPACE_CHECK` | 0x23 | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so | Fill level below which the kernel treats the FIFO as having room (Gr2FIFOPollLowater answers yes and re-arms FIFO_FULL only below 35, and no at 35 or more). [binary] Gr2FIFOPollLowater. |
+| `PROBE_WORD` | 0xdeadbeef | established | IRIX IP20 kernel driver (gr2.a), IP20 PROMs 4.0.5D and 4.0.5G, IRIX diagnostic program ide.IP20, X server driver gr2.so | Value every probe expects at the probe_word register. [binary] Gr2Probe, PROM probe. |

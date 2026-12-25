@@ -16,7 +16,7 @@ Every item has a grade: established, software expectation, inferred or unknown. 
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `revision_word` | 0x1ffe0 | r | 32 |  |  | unknown | established |  |
+| `revision_word` | 0x1ffe0 | r | 32 |  |  | unknown | established | gr2.o Gr2Start and gr2_earlyinit |
 | `bank_27bit` | 0x6c200 | rw | 32 |  |  | unknown | unknown | NetBSD sgimips public driver memory map comment |
 | `bank_24bit` | 0x6c280 | rw | 32 |  |  | unknown | unknown | NetBSD sgimips public driver memory map comment |
 | `bank_32bit` | 0x6c600 | rw | 32 |  |  | unknown | unknown | NetBSD sgimips public driver memory map comment |
@@ -27,8 +27,8 @@ Not an RE3 register: a word of the GE7 shared RAM (the geometry page's shared_ra
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `upper` | unknown |  |  | Not decoded by gfxinfo; nothing shipped reads them separately. |
-| 3:0 | `revision` | established |  |  |  |
+| 7:4 | `upper` | unknown |  | gr2.o Gr2Start and gr2_earlyinit | Not decoded by gfxinfo; nothing shipped reads them separately. |
+| 3:0 | `revision` | established |  | gr2.o Gr2Start and gr2_earlyinit |  |
 
 ### Register `bank_27bit`
 

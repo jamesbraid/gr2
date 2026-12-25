@@ -8,6 +8,7 @@
 Per-pixel window-mode and colour-index mapper between the VC1 and the DACs. Five identical chips each handle one pixel in five; software addresses chip 0 to 4 through five 32-byte windows and all five at once through a broadcast window one step after chip 4 (addresses in the README), with the same eight-register layout in each window. Offsets here are within one window. Each register is one byte (the mode port is a word) on a 4-byte stride; a big-endian CPU addresses the first byte of the stride, so the data sits in the most significant lane. Grades: established means read in full in the shipped Indigo driver archive or PROM, or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. [binary] marks a software expectation from a shipped binary, [public] a published document or public driver, [vendor-derived] a fact that rests on the upstream headers and never supports an established grade. Nothing was read on a board. Prose in devices/xmap5/README.md.
 
 Unit `xmap5`, macro prefix `XMAP5`.
+Default source: Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D).
 
 Every item has a grade: established, software expectation, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,14 +16,14 @@ Every item has a grade: established, software expectation, inferred or unknown. 
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `misc` | 0x0 | rw | 8 |  |  | unknown | inferred |  |
-| `mode` | 0x4 | rw | 32 |  |  | unknown | established |  |
-| `clut` | 0x8 | rw | 8 |  |  | unknown | established |  |
-| `crc` | 0xc | r | 8 |  |  | unknown | unknown |  |
-| `addrlo` | 0x10 | rw | 8 |  |  | unknown | established |  |
-| `addrhi` | 0x14 | rw | 8 |  |  | unknown | established |  |
-| `bytecount` | 0x18 | r | 8 |  |  | unknown | unknown |  |
-| `fifostatus` | 0x1c | r | 8 |  |  | unknown | established |  |
+| `misc` | 0x0 | rw | 8 |  |  | unknown | inferred | gr2_init.o _Gr2XMAPInit1 (five writes after address 0); PROM 4.0.5D 0xbfc0eafc |
+| `mode` | 0x4 | rw | 32 |  |  | unknown | established | gr2_init.o _Gr2XMAPInit1 (word store of 0x82000000); gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode (word store after address = 4 * ID) |
+| `clut` | 0x8 | rw | 8 |  |  | unknown | established | gr2_init.o _Gr2XMAPInit2 and 3, gr2_tport.o Gr2TpMapcolor; PROM 0xbfc2cce8 |
+| `crc` | 0xc | r | 8 |  |  | unknown | unknown | no shipped code in the driver or PROM touches it; [public] NetBSD names it XMAP5_CRC |
+| `addrlo` | 0x10 | rw | 8 |  |  | unknown | established | gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler (save from chip 0, restore to the broadcast window); NetBSD places the broadcast copy at 0x6c190, which is chip 4's window, so this layout disagrees |
+| `addrhi` | 0x14 | rw | 8 |  |  | unknown | established | as addrlo |
+| `bytecount` | 0x18 | r | 8 |  |  | unknown | unknown | no shipped code touches it; NetBSD names it XMAP5_BYTECOUNT [public] |
+| `fifostatus` | 0x1c | r | 8 |  |  | unknown | established | gr2_init.o _Gr2XMAPInit3 and Gr2BlankScreen, gr2_retrace.o Gr2RetraceHandler and Gr2SetGammaRamp; only chip 0's copy is ever read |
 
 ### Register `misc`
 
@@ -58,15 +59,15 @@ Status of the write FIFO in front of the chip (name from NetBSD [public]). Bit 0
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 2 | `no_overflow` | inferred |  |  |  |
-| 1 | `room` | inferred |  |  |  |
-| 0 | `busy` | inferred |  |  |  |
+| 2 | `no_overflow` | inferred |  | gr2_init.o _Gr2XMAPInit3 and Gr2BlankScreen, gr2_retrace.o Gr2RetraceHandler and Gr2SetGammaRamp; only chip 0's copy is ever read |  |
+| 1 | `room` | inferred |  | gr2_init.o _Gr2XMAPInit3 and Gr2BlankScreen, gr2_retrace.o Gr2RetraceHandler and Gr2SetGammaRamp; only chip 0's copy is ever read |  |
+| 0 | `busy` | inferred |  | gr2_init.o _Gr2XMAPInit3 and Gr2BlankScreen, gr2_retrace.o Gr2RetraceHandler and Gr2SetGammaRamp; only chip 0's copy is ever read |  |
 
 ## Words
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `MODE_WORD` | 32 | established |  |
+| `MODE_WORD` | 32 | established | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) |
 
 ### Word `MODE_WORD`
 
@@ -74,24 +75,24 @@ Mode table word, one per display ID, written through the mode port at byte addre
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:27 | `pix_page` | established |  |  | Pixel page: CLUT page of 256 entries used by colour-index pixels; page 16 is the text port. [source] field; [binary] boot word and X server. |
-| 26:24 | `pix_mode` | established |  |  | Pixel mode: 0 and 1 four-bit bank 0 and 1, 2 and 3 eight-bit, 4 and 5 twelve-bit, 6 sixteen-bit, 7 twenty-four-bit. [source] codes; the low bit is the bank, which the X server flips for the second buffer of a double-buffered window ([binary]). |
-| 23:20 | `overlay_enable` | established |  |  | Overlay enables, four bits. [source] field; [binary] the X server sets all four (0xf00000) when underlay (bit 8) is clear. Which plane each bit enables is inferred. |
-| 19:18 | `alt_video` | established |  |  | Alternate video mode: 0 off, 1 over, 2 under, 3 replace. [source] field and codes; the diagnostic defines the field but writes it zero in every word it composes, and no shipped X driver code read here sets it. |
-| 17:16 | `pd_mode` | established |  |  | Pixel data format: 0 colour index, 1 direct RGB, 2 colour-index multimode (the diagnostic pairs it with the two four-bit pixel modes only), 3 blackout. [source] field and codes for 0 to 2; 3 is inferred, as the only source for it is a header constant's name. |
-| 15:14 | `popup_flags` | inferred |  |  | Two popup bits named for a popup pixel (bit 15) and a popup override (bit 14). [source] field names only; nothing read sets them. |
-| 13:9 | `aux_page` | established |  |  | Auxiliary colour page, five bits. [source] field; [binary] the X server always ORs 0x800, which is page 4. |
-| 8 | `underlay_enable` | established |  |  | Underlay enable. [source] field; [binary] the X server forces the four overlay enables on when this bit is clear. The diagnostic header also defines a popup field that spans bits 8:7; it overlaps this bit and the diagnostic never uses it, so that field is inferred to belong to a different view of the word. |
-| 6:5 | `popup_mode` | inferred |  |  | Popup mode in bits 6:5 (codes off, eight-bit, four-bit bank 0 and 1). [source] field names and codes; the diagnostic never sets a mode, and no shipped code read sets one. |
-| 4:0 | `popup_page` | inferred |  |  | Popup page in bits 4:0, five bits. [source] field name; the diagnostic writes a page in its mode words, and no shipped code read sets one. |
+| 31:27 | `pix_page` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Pixel page: CLUT page of 256 entries used by colour-index pixels; page 16 is the text port. [source] field; [binary] boot word and X server. |
+| 26:24 | `pix_mode` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Pixel mode: 0 and 1 four-bit bank 0 and 1, 2 and 3 eight-bit, 4 and 5 twelve-bit, 6 sixteen-bit, 7 twenty-four-bit. [source] codes; the low bit is the bank, which the X server flips for the second buffer of a double-buffered window ([binary]). |
+| 23:20 | `overlay_enable` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Overlay enables, four bits. [source] field; [binary] the X server sets all four (0xf00000) when underlay (bit 8) is clear. Which plane each bit enables is inferred. |
+| 19:18 | `alt_video` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Alternate video mode: 0 off, 1 over, 2 under, 3 replace. [source] field and codes; the diagnostic defines the field but writes it zero in every word it composes, and no shipped X driver code read here sets it. |
+| 17:16 | `pd_mode` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Pixel data format: 0 colour index, 1 direct RGB, 2 colour-index multimode (the diagnostic pairs it with the two four-bit pixel modes only), 3 blackout. [source] field and codes for 0 to 2; 3 is inferred, as the only source for it is a header constant's name. |
+| 15:14 | `popup_flags` | inferred |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Two popup bits named for a popup pixel (bit 15) and a popup override (bit 14). [source] field names only; nothing read sets them. |
+| 13:9 | `aux_page` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Auxiliary colour page, five bits. [source] field; [binary] the X server always ORs 0x800, which is page 4. |
+| 8 | `underlay_enable` | established |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Underlay enable. [source] field; [binary] the X server forces the four overlay enables on when this bit is clear. The diagnostic header also defines a popup field that spans bits 8:7; it overlaps this bit and the diagnostic never uses it, so that field is inferred to belong to a different view of the word. |
+| 6:5 | `popup_mode` | inferred |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Popup mode in bits 6:5 (codes off, eight-bit, four-bit bank 0 and 1). [source] field names and codes; the diagnostic never sets a mode, and no shipped code read sets one. |
+| 4:0 | `popup_page` | inferred |  | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Popup page in bits 4:0, five bits. [source] field name; the diagnostic writes a page in its mode words, and no shipped code read sets one. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BOOT_MODE_WORD_DID0` | 0x82000000 | established |  | Mode word written for display ID 0 at init. [binary] _Gr2XMAPInit1 and the PROM. Read with the page field at bits 31:27 it selects CLUT page 16, matching the text port base (inferred reading, see MODE_WORD). |
-| `CHIP_COUNT` | 0x5 | established |  | Five XMAP5 chips per board. [public] Elan Graphics Technical Report 4.4.2 and the NetBSD memory map comment; [binary] the driver addresses only chip 0 and the broadcast window. |
-| `CLUT_ENTRIES` | 0x2000 | established |  | Colour table entries: 13 address bits, high byte masked with 0x1f. [binary] _Gr2XMAPInit3 clears entries 256 to 8191; Gr2TpMapcolor masks the index to the same five high bits. [public] NetBSD masks the same way. 24 bits per entry written as three bytes. |
-| `MODE_ENTRIES` | 0x20 | established |  | Mode table entries, one per display ID. [binary] the retrace handler walks 32 entries and addresses entry n at byte address 4 * n. [public] Elan TR 4.4.1: up to 32 window styles. |
-| `TEXTPORT_CLUT_BASE` | 0x1000 | established |  | CLUT index of the text port's eight colours: 4096 plus the colour number. [binary] Gr2TpMapcolor adds 4096; _Gr2XMAPInit2 loads eight defaults at address 4096, which _Gr2XMAPInit3 then clears (the text port reloads through Gr2TpMapcolor). |
-| `WINDOW_SIZE` | 0x20 | inferred |  | Bytes per chip window; chip n sits n windows after chip 0 and the broadcast window one step after chip 4. [public] The NetBSD memory map comment gives one span for the five chips. [binary] consistent: the retrace handler saves chip 0's address from its window and restores it through the broadcast window at the same register offsets, and chip 0's status is read at window offset 0x1c. |
+| `BOOT_MODE_WORD_DID0` | 0x82000000 | established | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Mode word written for display ID 0 at init. [binary] _Gr2XMAPInit1 and the PROM. Read with the page field at bits 31:27 it selects CLUT page 16, matching the text port base (inferred reading, see MODE_WORD). |
+| `CHIP_COUNT` | 0x5 | established | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Five XMAP5 chips per board. [public] Elan Graphics Technical Report 4.4.2 and the NetBSD memory map comment; [binary] the driver addresses only chip 0 and the broadcast window. |
+| `CLUT_ENTRIES` | 0x2000 | established | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Colour table entries: 13 address bits, high byte masked with 0x1f. [binary] _Gr2XMAPInit3 clears entries 256 to 8191; Gr2TpMapcolor masks the index to the same five high bits. [public] NetBSD masks the same way. 24 bits per entry written as three bytes. |
+| `MODE_ENTRIES` | 0x20 | established | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Mode table entries, one per display ID. [binary] the retrace handler walks 32 entries and addresses entry n at byte address 4 * n. [public] Elan TR 4.4.1: up to 32 window styles. |
+| `TEXTPORT_CLUT_BASE` | 0x1000 | established | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | CLUT index of the text port's eight colours: 4096 plus the colour number. [binary] Gr2TpMapcolor adds 4096; _Gr2XMAPInit2 loads eight defaults at address 4096, which _Gr2XMAPInit3 then clears (the text port reloads through Gr2TpMapcolor). |
+| `WINDOW_SIZE` | 0x20 | inferred | Indigo driver archive gr2.a: gr2_init.o _Gr2XMAPInit1 to 3, gr2_retrace.o Gr2RetraceHandler and Gr2SetDisplayMode, gr2_tport.o Gr2TpMapcolor; PROM 070-8116-004 (4.0.5D) | Bytes per chip window; chip n sits n windows after chip 0 and the broadcast window one step after chip 4. [public] The NetBSD memory map comment gives one span for the five chips. [binary] consistent: the retrace handler saves chip 0's address from its window and restores it through the broadcast window at the same register offsets, and chip 0's status is read at window offset 0x1c. |
