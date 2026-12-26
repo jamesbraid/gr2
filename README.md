@@ -30,7 +30,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | ucode | 662 | 181 | 196 | 285 | 43.1 | - |
 | spec-registers | 0 | 0 | 0 | 0 | 0.0 | - |
 
-Checklist key `2e08dbe96985` (42 files in scope); cross-workspace check: kona 4f7b988ce39e, newport 99a085c15f09.
+Checklist key `3d265c57479a` (42 files in scope); cross-workspace check: kona 4f7b988ce39e, newport 99a085c15f09.
 <!-- re-status:end -->
 
 This is the `origami-re` branch of techomancer's [gr2](https://github.com/techomancer/gr2). His headers, `docs/`
