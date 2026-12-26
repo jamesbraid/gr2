@@ -46,14 +46,16 @@ The rest of `Gr2Probe`'s record (HQ2 and GE7 revisions) is in [hq2](../hq2/READM
 ## Write side: clock select and load
 
 [binary] Start of the sequence in `gr2_earlyinit`/`Gr2Initialize` (`gr2.o` `0x59c`, `0x1988`): `Gr2Reset`, `Gr2StartClock`, `Gr2Init`;
-`Gr2SetMonitor` repeats the clock load for a new timing file. Two protocols, chosen by board revision:
+`Gr2SetMonitor` repeats the clock load for a new timing file. Two protocols, chosen by board revision, which is `~port0 & 0xf`, kept in byte 46 of the board record (established):
+`Gr2StartClock` tests it for below 4 (`gr2_init.o` `0x460`), as do `Gr2SetMonitor` (`gr2.o` `0x29f0`) and the 4.0.5G PROM
+(`0xbfc115a8`). The 4.0.5D PROM's clock routine (`0xbfc0e91c`) has no such test and always sends 17 bytes.
 
 **Below revision 4** (`Gr2StartClock` `gr2_init.o` `0x454`): `port0` = 2 for monitor code 1, 1 for other codes (code 6 writes neither
-`port0` nor the 17 bytes; the 4.0.5D PROM writes 4 instead when the backend revision byte is 1); `port1 = 0`; then the 17 command bytes of the table to `data`; `port1 = 0x40`. `Gr2SetMonitor` writes the
+`port0` nor the 17 bytes; the 4.0.5D PROM, `0xbfc0e958` to `0xbfc0e970`, then writes 4 as well when the backend revision is 1, for any monitor code; the 4.0.5G PROM does not); `port1 = 0`; then the 17 command bytes of the table to `data`; `port1 = 0x40`. `Gr2SetMonitor` writes the
 timing file's selector (1, 2 or 4) to `port0` first, then the file's 17 bytes, writes `port1 = 0`, waits 1 ms, then writes `0x40` (`0x41` for an
 interlaced file), and at the very end writes `0xa5` to `data`. The 17 bytes of the built-in table (`gr2_init.o` `.data+0x788`, also in the
-4.0.5D PROM at `0xbfc4cea4`) are `c4 0f 15 20 30 4c 50 60 70 80 91 a5 b6 d1 e0 f0 c4`. They have a visible shape: the high nibble steps 0 to
-f and the low nibble carries a value, one command per nibble of a register file. The Entry board's two clock tables (newport
+4.0.5D PROM at `0xbfc4cea4` and the 4.0.5G PROM at `0xbfc508d8`) are `c4 0f 15 20 30 4c 50 60 70 80 91 a5 b6 d1 e0 f0 c4`. Each byte is a register number in the high nibble and its
+value in the low one ([the 17-byte load](#the-17-byte-load-below-revision-4)). The Entry board's two clock tables (newport
 `devices/vc1/timing-tables.md`) have the same shape and the same tail `b6 d1 e0 f0 c4` but different values in several bytes (1 to 3, 5, 6, 8, 10, 11), so
 they are the same family of command stream, not the same table (inferred). The 17-byte table is identical in the 60 Hz and 72 Hz
 files; the difference between them is the `port0` selector (1 versus 2), so below revision 4 the pixel frequency is chosen by
@@ -78,14 +80,55 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 | `+0x6c004` | byte write | Board configuration register (the diagnostics' name is the HI1 configuration register; bit roles in [port bit roles](#port-bit-roles)). Below revision 4 bit 6 low holds the VC1 in reset, so `0` and then `0x40` is a VC1 reset pulse around the clock load, not a clock strobe. Below revision 4: `0` before the 17 clock bytes (`Gr2StartClock` at `0x494`), then `0x40` to latch them (`0x4d0`); `Gr2SetMonitor` writes `0`, waits 1 ms, then writes `0x41` for an interlaced timing file or `0x40` (`0x2aa4`, `0x2ac4`, `0x2ec0`). Revision 4 and up: `0`, a 3 microsecond wait, then `1` (`0x4e0`, `0x4ec`); `Gr2SetMonitor` writes `0`, waits 1 ms, then `5` for an interlaced file or `1` (`0x2acc`, `0x2ae4`, `0x2ecc`). | `gr2_init.o`, `gr2.o` | established for the values and their order; the VC1 reset role below revision 4 is a software expectation [source] (the diagnostics' own comment; inferred as hardware behaviour, like the table's `LOAD_REV3`); the role of the same writes at revision 4 and up is inferred (the same shape, reset then run) |
 | `+0x6c008` | byte read | Below revision 4 only. Bits 3:2 inverted are the backend revision and zero fails the probe (`Gr2Probe` at `0x224`); bits 1:0 shifted left one are monitor code bits 2:1 (`0x2cc`); bits 5:4 inverted are the option-board revision (`0x2ec`). Revision 4 and up never reads it. | `gr2_init.o` | established |
 | `+0x6c00c` | byte read | Below revision 4 only. Bits 1:0, 3:2 and 5:4 are the presence fields of frame-buffer slots A, B and C, empty when both bits of a field are set (`Gr2Probe` at `0x264`, `0x27c`, `0x294`): all three present gives 24 bit colour, A and B give 16, anything else 8. | `gr2_init.o` | established |
-| `+0x6c020` | byte write | The clock data port. Below revision 4 it takes the 17 bytes of the clock table, one store each (`Gr2StartClock` loop at `0x4b8` to `0x4c4`; `Gr2SetMonitor` stores the timing file's 17 bytes at `0x2a98`), and `0xa5` after a timing change (`0x2d24`). Revision 4 and up it takes seven bytes as 56 single bit stores, low bit first, with bit 1 also set on the last bit (`0x558`, `0x588`; `Gr2SetMonitor` `0x2a3c`, `0x2a70`). | `gr2_init.o`, `gr2.o` | established for the stores; what the bytes program is inferred |
+| `+0x6c020` | byte write | The clock data port. Below revision 4 it takes the 17 bytes of the clock table, one store each (`Gr2StartClock` loop at `0x4b8` to `0x4c4`; `Gr2SetMonitor` stores the timing file's 17 bytes at `0x2a98`), and `0xa5` after a timing change (`0x2d24`). Revision 4 and up it takes seven bytes as 56 single bit stores, low bit first, with bit 1 also set on the last bit (`0x558`, `0x588`; `Gr2SetMonitor` `0x2a3c`, `0x2a70`). | `gr2_init.o`, `gr2.o` | established for the stores; what the bytes program is inferred ([the 17-byte load](#the-17-byte-load-below-revision-4)) |
 | `+0x6c020` | byte write, genlock | `Gr2AdjGenlock`. Below revision 4 it stores only single command bytes: `0xa5` (`0x30c8` on the short reload, `0x3248` before the image loads) and `0xa6` (`0x35bc`, and `0x3504` last). Revision 4 and up it stores the first ten bytes of the 17-byte genlock clock table, then `0x94` for timing id 2 or `0x93` for id 9 in place of the eleventh byte (other ids send none), then the last six (`0x3158` to `0x3190`, `0x32d4` to `0x331c`, `0x3574` to `0x35a0`), followed by seven bytes bit by bit (`0x31d4`, `0x3358`). | `gr2.o` | inferred (the flag word that selects each path is only partly traced) |
+
+## The 17-byte load below revision 4
+
+**Order** (established): 17 byte stores, table index 0 first, with no other access to the window between them and no latch
+write of their own. `Gr2StartClock` and both PROMs store `port1 = 0` before the bytes and `0x40` after; `Gr2SetMonitor`
+stores the bytes first, then `port1 = 0`, a 1 ms wait and `0x40` or `0x41` (`gr2.o` `0x2a74` to `0x2ac4`).
+
+**Format** (inferred: every timing file fits it): high nibble register number, low nibble value. The order of register
+numbers is the same in all 14 files held: `c`, `0` to `b`, `d`, `e`, `f`, `c`, with `c` set to 4 both times (why it is
+written twice is unknown). The fields that vary between files:
+
+| Field | Registers, low nibble first | Bytes (from 0) |
+|---|---|---|
+| feedback divider N | 0, 1, 2, 3 | 1 to 4 |
+| reference divider R | 4, 5, 6 | 5 to 7 |
+| post-divider exponent P | 9 | 10 |
+
+The pixel clock is `27 MHz * N / R / 2^P` (inferred). The formula and the 27 MHz reference are a fit, not read from a
+document or a board. It gives 12.2727 MHz for `ntsc.u` (square-pixel NTSC), 15.0 MHz for `pal.u` (780 active pixels in
+52 us) and 53.676 MHz, exactly half the 107.352 MHz crystal, for the interlaced `30hz.u`.
+
+| File (in `usr/gfx/ucode/GR2/vof/`, bytes at `0x84c`) | `port0` (`0x848`) | N | R | P | Formula, MHz |
+|---|---|---|---|---|---|
+| `60hz.u`, `72hz.u`, built-in table | 1, 2 | 95 | 12 | 1 | 106.875, not on screen: a crystal is selected |
+| `presenter1280.u` (same bytes) | 4 | 95 | 12 | 1 | 106.875 |
+| `30hz.u` | 4 | 994 | 125 | 2 | 53.676 |
+| `50hz.u` | 4 | 497 | 75 | 1 | 89.460 |
+| `ntsc.u` | 4 | 560 | 77 | 4 | 12.273 |
+| `pal.u` | 4 | 280 | 63 | 3 | 15.000 |
+| `iris3k.u`, `presenter.u` | 4 | 218 | 46 | 1 | 63.978 |
+| `rs343a.u` | 4 | 1591 | 216 | 2 | 49.719 |
+| `ccir50.u` | 4 | 782 | 108 | 1 | 97.750 |
+
+So 60 Hz and 72 Hz differ only in the `port0` byte (established): 1 selects the 107.352 MHz crystal and 2 the faster one,
+132 MHz by name and 130 MHz by the marking on one board ([pixel clock sources](#pixel-clock-sources)). A model can take
+the pixel clock from `port0` for values 1 and 2 and needs the 17 bytes only for value 4. With value 4 and the built-in
+table, which is what the 4.0.5D PROM sets up on backend revision 1, the formula gives 106.875 MHz.
+
+Registers `a` and `b` are 5 and 6 in every file. The single byte `0xa5` that ends `Gr2SetMonitor` therefore rewrites
+register `a` with its table value, and the genlock-on byte `0xa6` changes it to 6; that register `a` picks the reference
+source is inferred from those two commands ([genlock](#genlock)).
 
 ## Which part
 
-Unknown for revision below 4: no source, binary or held photograph names the programmable clock generator that the 17 bytes configure ([pixel clock sources](#pixel-clock-sources)). The photographed VB1 revision D carries a Bt438 (U31, marked Bt438KPJ), but that is the RAMDAC clock and load generator, not the programmable part: the Brooktree databook entry (Library
-`graphics/brooktree-1991-product-databook.pdf`, PDF pages 979 to 982) describes it as taking an ECL oscillator and dividing it by 3, 4, 5 or 8 for the load signals through two TTL divide pins, with no serial or byte-wide programming port. A divide by 5 would match the Bt457's 5:1 multiplexing (inferred). The programmable part would be settled by the photograph of a back end that has it
-(VB1.1 is not held) or the Indigo back end schematics (not held).
+Below revision 4 the programmable part is **inferred** to be a National DP8531. No source, binary or held photograph on the Indigo names it. Three things point to it. The VB-3 schematic draws one (not fitted) with the address and data nibbles on the same display bus bits. US patent 5,402,148 describes the DP8531 as 16 four-bit registers behind one byte port, register number in the top four bits. US patent 5,325,195 prints DP8531 settings in which registers 0 to 3 make up the feedback divider, low nibble first, and register 9 = 1 goes with a divide by 2 (its figures are not all consistent: one column disagrees with the rest). The DP8531 datasheet is not held; it would settle the reference divider, the other registers and the formula. The photographed VB1 revision D carries a Bt438 (U31, marked Bt438KPJ), but that is the RAMDAC clock and load generator, not the programmable part: the Brooktree databook entry (Library
+`graphics/brooktree-1991-product-databook.pdf`, PDF pages 979 to 982) describes it as taking an ECL oscillator and dividing it by 3, 4, 5 or 8 for the load signals through two TTL divide pins, with no serial or byte-wide programming port. A divide by 5 would match the Bt457's 5:1 multiplexing (inferred). A photograph of a back end that has the programmable part
+(VB1.1 is not held) or the Indigo back end schematics (not held) would confirm it.
 For revision 4 and up a 56-bit serial load into what is **inferred** to be an ICS1562 (serial variant, ICS1562B-201 or its predecessor). Three things agree. Sheet 20 of the Indy XZ video board schematic (`VB-3_Schematic.pdf`, "Pixel Clock: ICS1562") wires an ICS1562 with its DATA pin on display bus bit 0 and HOLD on bit 1, the two bits the driver stores, and clocks it from a 22.75 MHz oscillator (Y1). The part takes 56 bits shifted in first bit first, with HOLD high on the last (ICS1562B datasheet, Integrated Circuit Systems, pages 3, 6 and 11 to 14, from the Internet Archive's 2019-08-24 copy of `idt.com/document/dst/1562b-datasheet`, sha256 `95cd9722...72b5b6`; not in the Library). And the driver's two words decode into its fields with every reserved bit zero. That board is the Indy XZ (GR4 plus VB3), not the Indigo's; board revision 4 and up is only the driver's name for a later generation of the Express back end.
 
 Datasheet bit 1 is bit 0 of the first byte. The output is `22.75 MHz * N / (R + 1) / post`, where `N = (M + 1) * 6 + A`, or `(M + 1) * 7` when `A` is 0.
@@ -104,7 +147,7 @@ Datasheet bit 1 is bit 0 of the first byte. The output is `22.75 MHz * N / (R + 
 
 Both VCO frequencies (130 and 214.7 MHz) are a little above the datasheet's limit for their gain code (120 and 200 MHz). The public Linux TGA driver (`drivers/video/fbdev/tgafb.c`, `tgafb_set_pll`, Linux commit db2ddb871435) builds the same 56-bit layout for its ICS1562 with bit 1 also set on the last store, against a 14.318 MHz reference.
 
-The same sheet also draws, marked not fitted, a National DP8531 clock generator with address inputs A0 to A3 on display bus bits 4 to 7 and data inputs D0 to D3 on bits 0 to 3. The 17-byte stream below revision 4 (address in the high nibble, value in the low) fits that port: **inferred**, on the port shape alone.
+The same sheet also draws, marked not fitted, a National DP8531 clock generator with address inputs A0 to A3 on display bus bits 4 to 7 and data inputs D0 to D3 on bits 0 to 3. The 17-byte stream below revision 4 fits that port ([the 17-byte load](#the-17-byte-load-below-revision-4)).
 
 ## Port bit roles
 
@@ -171,7 +214,7 @@ Software expectation [source]: the programmable clock must always be loaded (abo
 Partly known, mechanism unknown. [source] The standalone diagnostics switch genlock with two fixed commands. Below revision 4 they clear `sysctl` bit 6 (the VC1 genlock-sync bit, [vc1-express](../vc1-express/README.md#ports-established)), send a single command byte to the programmable clock's data port (`0xa6` turns genlock on, `0xa5` off) and then set bit 6 again when it is on. `Gr2SetMonitor` ends every timing change with `0xa5`, so it leaves genlock off (inferred from those labels). At revision 4 and up the diagnostics write `port0` = `0xc2` and `port1` = `5` to turn it on, and `port0` = `0xc7` and `port1` = `5` to turn it off (the diagnostic's own labels; what the upper `port0` bits mean is unknown). What the command byte does inside the clock, and the flags word that selects each path in the kernel, are not decoded. `Gr2AdjGenlock` (`gr2.o`) reprograms the clock the same way as `Gr2StartClock`, loads two SRAM images of half-words at VC1 SRAM `0` and `0x800` with `sysctl = 3` (as `Gr2SetMonitor` loads timing), restores `sysctl` with bit 6 set, and at revision 4 and up
 writes other values to `port0` and `port1`; the flags word that selects each path is only partly decoded. In the listing (`gr2.c`, from line 2523) both traced bits split by revision. Bit 0x10 is a short reload: below revision 4, `clock` = `0xa5` with `sysctl` bit 6 clear, `port1` = `0x41` only when bit 0x40 is set, a 15 microsecond wait, then `sysctl` restored; at revision 4 and up it writes `port0` instead (`0x01` on the first graphics board, `0x41` on another, each ORed with `0x82` when bit 0x40 is set) with the same wait. Bit 0x01: below revision 4 it sends `0xa6` the same way; at revision 4 and up it is the long reload, with `port1` = `0x15` (line 2557), the clock bytes, then `port0` = `0x82` on the first graphics board or `0xc2` on another (lines 2627 and 2630). The two SRAM images are loaded when the ioctl passes a length for them. Which ioctl field carries the flags word is not established (the decompiler left that register unset), so the bit-to-path mapping is **inferred**.
 
-`adjntsc.bin` and `adjpal.bin` are not binary images: each is ASCII text, a list of comma-separated hexadecimal byte constants in the style of a C array initialiser (`0x04, 0x70, 0xcd, ...`), 760 bytes for NTSC and 866 for PAL, ending `0xff, 0xff`. The byte values (`0x2c`, `0xb7`, `0x84`, runs of zeros and the same shape of line program) look like the VC1 line programs in the timing files ([vc1-express](../vc1-express/README.md)), **inferred**; the kernel takes a byte buffer and a length from the ioctl, so a user program must turn the text into bytes first, and no such program is in the shipped tree read. Would be settled by that program, or by running `Gr2AdjGenlock` on a board, and by the programmable clock part's data sheet (the part is unnamed).
+`adjntsc.bin` and `adjpal.bin` are not binary images: each is ASCII text, a list of comma-separated hexadecimal byte constants in the style of a C array initialiser (`0x04, 0x70, 0xcd, ...`), 760 bytes for NTSC and 866 for PAL, ending `0xff, 0xff`. The byte values (`0x2c`, `0xb7`, `0x84`, runs of zeros and the same shape of line program) look like the VC1 line programs in the timing files ([vc1-express](../vc1-express/README.md)), **inferred**; the kernel takes a byte buffer and a length from the ioctl, so a user program must turn the text into bytes first, and no such program is in the shipped tree read. Would be settled by that program, or by running `Gr2AdjGenlock` on a board, and by the DP8531 datasheet (not held).
 
 ## What revision 4 and up is
 
@@ -186,7 +229,7 @@ way ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-
 ## Qtests
 
 (a) A byte read at `port0` returns the complemented board revision in its low nibble; (b) a clock load below revision 4 is 17 `data`
-writes, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z and monitor as configured.
+writes per load, at revision 4 and up 56; (c) `Gr2Probe` against the model reads depth, Z and monitor as configured.
 
 ## Behaviour checklist
 

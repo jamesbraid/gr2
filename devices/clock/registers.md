@@ -1,7 +1,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 95122ab72ca77505a5537b33d6d84f09fb759ee33f6d03a802a6a1963b028cf9 -->
+<!-- input sha256 62d1d672814873e44ea797beec08b5a4267d4be3fd17b95b77f95f37149f318f -->
 
 # Express board configuration ports and pixel clock control
 
@@ -64,7 +64,7 @@ Board revision below 4 only: frame-buffer memory slot presence; a slot is empty 
 
 ### Register `data`
 
-Pixel clock serial or command port. Board revision below 4: 17 command bytes. Revision 4 and up: 56 single-bit writes (bit 0 is the data bit, bit 1 set on the last). The chip is not identified. [binary] A qtest can discriminate: count the writes between a port1 write of 0 and the next port1 write (17 or 56).
+Pixel clock serial or command port. Board revision below 4: 17 command bytes, each a clock register number in bits 7:4 and its value in bits 3:0 (inferred). Revision 4 and up: 56 single-bit writes (bit 0 is the data bit, bit 1 set on the last). The chips are not named by any binary; fields and formula in README.md. [binary] A qtest can discriminate: count the writes of one clock load (17 or 56).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

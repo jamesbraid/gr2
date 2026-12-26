@@ -82,7 +82,7 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "gr2_init.o Gr2StartClock 0x454; gr2.o Gr2SetMonitor 0x2860 and Gr2AdjGenlock 0x3050"
-doc = "Pixel clock serial or command port. Board revision below 4: 17 command bytes. Revision 4 and up: 56 single-bit writes (bit 0 is the data bit, bit 1 set on the last). The chip is not identified. [binary] A qtest can discriminate: count the writes between a port1 write of 0 and the next port1 write (17 or 56)."
+doc = "Pixel clock serial or command port. Board revision below 4: 17 command bytes, each a clock register number in bits 7:4 and its value in bits 3:0 (inferred). Revision 4 and up: 56 single-bit writes (bit 0 is the data bit, bit 1 set on the last). The chips are not named by any binary; fields and formula in README.md. [binary] A qtest can discriminate: count the writes of one clock load (17 or 56)."
 
 [registers.data.fields]
 bit = { bits = [0, 0], grade = "established" }
