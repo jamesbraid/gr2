@@ -35,13 +35,13 @@
 {"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":34,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":35,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":36,"section":"Constant words the host stores to each address","state":"Done"}
-{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":37,"section":"Constant words the host stores to each address","state":"Done"}
-{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":38,"section":"Constant words the host stores to each address","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":39,"section":"What the kernel stores to the FIFO window","state":"Done"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":37,"section":"w4=0x0, 2 sites","state":"Partial"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":38,"section":"w4=0x0, 2 sites","state":"Partial"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":39,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":40,"section":"Constant words the host stores to each address","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":41,"section":"What the kernel stores to the FIFO window","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":42,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":43,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"platforms/express/pipeline.md#constant-words-the-host-stores-to-each-address","grade":"understood","row":42,"section":"Constant words the host stores to each address","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-the-kernel-stores-to-the-fifo-window","grade":"understood","row":43,"section":"What the kernel stores to the FIFO window","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":44,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":45,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":46,"section":"What each address carries in the GL core","state":"Done"}
@@ -64,9 +64,9 @@
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":63,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":64,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":65,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"platforms/express/fog.md#answer","grade":"understood","row":66,"section":"Answer","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":66,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":67,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":68,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"platforms/express/fog.md#answer","grade":"understood","row":68,"section":"Answer","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":69,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":70,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":71,"section":"What each address carries in the GL core","state":"Done"}
@@ -150,9 +150,9 @@
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":149,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":150,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":151,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":152,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":153,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":154,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":152,"section":"w4=0x1, 12 sites","state":"Partial"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":153,"section":"w4=0x1, 12 sites","state":"Partial"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":154,"section":"w4=0x1, 12 sites","state":"Partial"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":155,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":156,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":157,"section":"What each address carries in the GL core","state":"Done"}
@@ -180,39 +180,45 @@
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":179,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":180,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":181,"section":"What each address carries in the GL core","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":182,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":183,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":184,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":185,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#ge7-slots-0x68000","grade":"understood","row":186,"section":"GE7 slots (`+0x68000`)","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":182,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":183,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":184,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":185,"section":"What each address carries in the GL core","state":"Done"}
+{"doc":"platforms/express/pipeline.md#what-each-address-carries-in-the-gl-core","grade":"understood","row":186,"section":"What each address carries in the GL core","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":187,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":188,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":189,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":190,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":191,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":192,"section":"Shared data RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#ge7-slots-0x68000","grade":"understood","row":191,"section":"GE7 slots (`+0x68000`)","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":192,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":193,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":194,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":195,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":195,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":196,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":197,"section":"What the context operands are","state":"Done"}
+{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":197,"section":"Shared data RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":198,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":199,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":200,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":200,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":201,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":202,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":203,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":202,"section":"What the context operands are","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":203,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":204,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":205,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":206,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":207,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":208,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#hq2-registers-0x6a000","grade":"understood","row":208,"section":"HQ2 registers (`+0x6a000`)","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":209,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":210,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":211,"section":"Shared data RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":211,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":212,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":213,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":214,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
-{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":215,"section":"What the context operands are","state":"Done"}
-{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":216,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":215,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/ge7/README.md#shared-data-ram","grade":"understood","row":216,"section":"Shared data RAM","state":"Done"}
 {"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":217,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":218,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":219,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"platforms/express/host-contract.md#what-the-context-operands-are","grade":"understood","row":220,"section":"What the context operands are","state":"Done"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":221,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
+{"doc":"generated/inventory/access.jsonl","grade":"located","row":222,"section":"r4, 2 sites","state":"Partial"}
+{"doc":"devices/hq2/README.md#every-host-access-to-the-hq2-registers-ge7-slots-and-shared-ram","grade":"understood","row":223,"section":"Every host access to the HQ2 registers, GE7 slots and shared RAM","state":"Done"}
