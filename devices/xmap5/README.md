@@ -9,7 +9,7 @@ Elan Graphics Technical Report, the public NetBSD `grtwo.c` and `grtworeg.h`), *
 established fact, not cited from QEMU pages). Offsets are from the graphics window base (physical `0x1f000000` on the
 Indigo). Nothing was read on a board.
 
-Also searched as: XMAP5, XMAP, XMAP7 (the later part on the Indy and Indigo2 video boards), Multimode Graphics Processor, MGP, window mapper, mode table, display mode word, colour lookup table, CLUT, colour map, `xmap[]`, `xmapall`, `GR2_XMAP`, `_Gr2XMAPInit1`, `Gr2SetDisplayMode`, `Gr2TpMapcolor`, `fifostatus`, `addrlo`, `addrhi`, `bytecnt`, `crc`, `xmaptest1`.
+Also searched as: XMAP5, XMAP, XMAP7 (the later part on the Indy and Indigo2 video boards), Multimode Graphics Processor, MGP, window mapper, mode table, display mode word, colour lookup table, CLUT, colour map, `xmap[]`, `xmapall`, `GR2_XMAP`, `_Gr2XMAPInit1`, `Gr2SetDisplayMode`, `Gr2TpMapcolor`, `fifostatus`, `addrlo`, `addrhi`, `bytecnt`, `crc`, `xmaptest1`, overlay, underlay, pop-up and auxiliary planes, blackout, `expInstallOverlayMap`, `expInstallPupMap`, `expReadConvertPixels`.
 
 ## What it is
 
@@ -74,6 +74,8 @@ The pair (addrhi, addrlo) is a 13-bit pointer into whichever table the next data
 - **Misc** (`misc`, bytes): after `addrhi = addrlo = 0`, `_Gr2XMAPInit1` writes five bytes `0, 0, 0, 14, 0` to the one port, so it
   auto-increments through at least five internal registers (inferred). The IRIX diagnostic's XMAP5 test and header name them (blackout colour R, G, B, a popup page value, a cursor value) [source]; the upstream header agrees. The names are a software expectation and the roles are inferred; the only shipped reader or writer after init found is the 4.0.5G PROM's [XMAP5 test](#initialisation-as-shipped).
 
+Writing either address byte restarts the next colour entry at red. That is **inferred**: every shipped stream begins with an address write and none stops inside an entry, so no program shows what a partial triple does.
+
 All three tables share the one pointer, so a write sequence must set the pair first. A qtest can discriminate: after a CLUT write
 the pointer reads back advanced by one entry; the mode and misc increments are the diagnostic's expectation (inferred; see [Open items](#open-items)).
 
@@ -105,9 +107,10 @@ full, so established as a sequence of stores:
 
 PROM 4.0.5D does only the first step (`0xbfc0ea9c` to `0xbfc0eb74`, the same ten stores; on a board whose backend revision byte is 1 it first
 waits up to 20000 microseconds for the retrace status bit, see the [platform page](../../platforms/express/display.md)). It
-has no routine that clears or loads the CLUT in bulk: the only CLUT writer in the image is its text port's mapcolor at `0xbfc2cce8`,
-which adds 4096 to the colour number exactly as `Gr2TpMapcolor` does. So after the PROM only mode entry 0 is written and the colour table is
-whatever the power-on state was, plus the text port's colours. Mode entries 1 to 31 and CLUT entries below 4096 are unspecified
+has no routine that clears or loads the CLUT in bulk: the only CLUT writer in the image is the routine at `0xbfc2cce8`,
+which adds 4096 to the index it is given. Its two callers pass 3073 and 3074, so it loads the cursor colours at `0x1c01` and
+`0x1c02` ([Mode word](#mode-word)). So after the PROM only mode entry 0 is written and the colour table is
+whatever the power-on state was, plus those two entries. Mode entries 1 to 31 and the other CLUT entries are unspecified
 after either path.
 
 The 4.0.5G image also has an XMAP5 test, the routine at `0xbfc0687c` that polls the status ([binary], read in full). It writes through
@@ -166,12 +169,55 @@ What this answers for a driver or model:
 
 - **Eight-bit colour index:** pixel mode 2 (bank 0) or 3 (bank 1), format 0, page in bits 31:27. The boot word is exactly this with page 16 and every other field zero (its low 24 bits are zero).
 - **Twenty-four-bit RGB:** pixel mode 7, format 1; the page is ignored for direct pixels (inferred: the diagnostic writes it zero for RGB). **Twelve-bit double-buffered RGB** is pixel mode 4 or 5 with format 1, the bank being the buffer; **twelve-bit colour index** is the same modes with format 0 and a page.
-- **Which CLUT page the default window reads:** whatever page its mode word names. The text port uses page 16 (index 4096 to 4103); the kernel's `Gr2TpMapcolor` writes `4096 + n`; the 4.0.5D PROM loads its two console colours at 3073 and 3074, which lie in page 12 (entries 1 and 2 of 3072 to 3327), not in the page 16 its own boot word selects: nothing read says what selects page 12, so which window those two colours serve is unknown.
-- **Cursor colours:** not in the mode word. The X server writes the cursor's colours as three ordinary colour-table entries at **CLUT indices `0x1c01`, `0x1c02` and `0x1c03`** (`expDisplayCursor`, `gr2.so` `0x5ef6115c`: it builds a three-entry write record, indices at `0x5ef612cc`, `0x5ef612d8` and `0x5ef612dc`, and the first two entries take the cursor's two colours; the third takes a further colour or zero). The first entry (`0x1c01`) takes the X cursor's foreground colour and the second (`0x1c02`) its background colour (`exp_cursor.s` lines 156 to 208 build the record, lines 259 to 277 write it; index words at stack offsets 2, 8 and 14, foreground RGB at 4 to 6, background RGB at 10 to 12; established [binary] for what is written). Which cursor pixels use which entry is inferred (see the [VC1 page](../vc1-express/README.md#cursor)). Established [binary] for the indices and the byte order of the record; that these entries are the XMAP's cursor colour table is inferred from the number and the TR's three-entry cursor table. The X server's pixel-read conversion (`expReadConvertPixels`, `0x5ef63574`) looks overlay pixels up at `0x1c00` ORed with the pixel and a page term (`0x5ef637a8`, `0x5ef637e4`, `0x5ef63818`; the term was not traced), so CLUT page 28 (`0x1c00` to `0x1cff`) holds the overlay and cursor colours; that agrees with the vendor-derived note that the auxiliary block sits at `0x1c00 + 16 * aux page`, which stays a hypothesis for the block's exact layout.
+- **Which CLUT page the default window reads:** whatever page its mode word names. The text port uses page 16 (index 4096 to 4103); the kernel's `Gr2TpMapcolor` writes `4096 + n`.
+- **Twelve-bit colour index:** the entry is bits 11:0 of the displayed buffer, plus 4096 when bit 31 of the mode word (the top bit of the pixel page) is set. Eight-bit indexes are `page * 256 + pixel`, four-bit `page * 256 + (pixel & 0xf)`. Established [binary] for the X server's screen read-back, which reproduces the display (`expReadConvertPixels`, `gr2.so` `0x5ef63574`, shift by 31 then by 12); inferred for the chip.
+- **Cursor colours:** not in the mode word. They are ordinary colour-table entries at **CLUT indices `0x1c01`, `0x1c02` and `0x1c03`**. The X server writes all three (`expDisplayCursor`, `gr2.so` `0x5ef6115c`; index words at stack offsets 2, 8 and 14; `0x1c01` takes the X foreground colour, `0x1c02` the background, the third a further colour or zero). The 4.0.5D PROM writes the first two as red (255, 0, 0) and white: its routine at `0xbfc0f590` passes 3073 and 3074 to the colour writer at `0xbfc2cce8`, which adds 4096. Established [binary] for the stores; that the XMAP5 takes cursor pixel values 1 to 3 from these entries is inferred (the number, and the Technical Report's three-entry cursor table). Which cursor pixels use which entry: [VC1 page](../vc1-express/README.md#cursor).
+- **Screen read-back of overlay pixels** in the same X routine looks up `0x1c00 | pixel` with no page term, unlike the overlay map stores below (inferred to be a shortcut of that read path; it is not display evidence).
 - **Display IDs and clip IDs:** the per-pixel 5-bit display ID comes from the VC1's line tables and selects the mode-table entry ([VC1](../vc1-express/README.md#display-ids)); the XMAP5 mode word has no clip-ID field. Clip IDs are a separate four-bit plane set that the X server draws into with rectangle tokens ([x-server-tokens.md](../../platforms/express/x-server-tokens.md#clip-id-draw)), so the XMAP does not see them.
 - **Writing a window's word at run time:** the X server's `expValidateMode` assembles the word and asks the kernel to apply it (`ioctl` request 1017, `RRM_LOADDISPLAYMODE` in the shipped `sys/rrm.h`, with a five-word record: a context word, the X window id, the display ID, the mode word and the flags); `Gr2SetDisplayMode` writes `addrlo = ID << 2`, `addrhi = 0`, then the word; that the request reaches it through the resource manager is inferred. The kernel's `RRM_LoadDisplayMode` (`rrm.o`) was read: it range-checks the display ID from word 2 of the request against a per-board count and applies the mode word through the board's load-mode entry, and does not choose the ID ([open question 8](../../questions/vc1-express.md)). A double-buffer swap rewrites the word for the window at the next retrace (below).
 
 The `misc` bytes: the same diagnostic names the first three blackout red, green and blue, the fourth a popup page value and the fifth a cursor value, and sizes the file at six bytes [source]. Init writes `0, 0, 0, 14, 0`, so it sets the popup page value to 14 and the cursor value to 0 where the diagnostic uses 0 and 15. Inferred roles; no shipped code but the 4.0.5G PROM's test reads them back.
+
+## Pixel layout in the frame buffer
+
+The 24 image planes hold one buffer of the full depth or two buffers of half that: buffer 0 is bits `depth-1:0` and buffer 1 the `depth` bits above, so 7:4 for four-bit, 15:8 for eight-bit and 23:12 for twelve-bit. Established [binary] for the software: the GL core's `__glExpSetPixWritemask` (`libGLcore.so`, IP12GR232 build, `0xda58b58`) shifts its plane mask left by the colour depth for the second buffer. The X server's mode word selects the buffer with bit 24.
+
+Direct-colour fields within one buffer:
+
+| Depth | Red | Green | Blue | Grade and basis |
+|---|---|---|---|---|
+| 4 | bit 3 | bits 2:1 | bit 0 | established [binary] for both the GL write mask and `expReadConvertPixels` |
+| 8 | bits 7:5 | bits 2:0 | bits 4:3 | established [binary] for both |
+| 12 | bits 3:0 | bits 7:4 | bits 11:8 | inferred: `expReadConvertPixels` and the X image writes use this order, the GL write mask puts red at 7:4 and green at 3:0 (it only matters when one channel is masked off) |
+| 16 | bits 15:11 | bits 10:5 | bits 4:0 | inferred from the GL write mask's generic 16-bit case; no 16-bit window is made by any program read |
+| 24 | bits 7:0 | bits 15:8 | bits 23:16 | established [binary] for both |
+
+The DACs take eight bits per channel. The X server's read-back widens a narrower field by repeating its bits (one bit to 0 or 255, two bits times `0x55`, four bits times `0x11`, three bits as `v<<5 | v<<2 | v>>1`); that the chip widens the same way is inferred.
+
+## Overlay, underlay and pop-up planes
+
+Each pixel has four auxiliary planes beside the image planes. Their value `n` is looked up at **`0x1c00 + 16 * auxiliary page + n`** (mode word bits 13:9). The X server always sets page 4, and its overlay maps are stored from `0x1c40`, so the two agree (inferred for the chip).
+
+- **Pop-up and overlay split.** `expInstallPupMap` (`0x5ef37878`) and `expStorePupColors` (`0x5ef36bd0`) write pop-up colour `j` at `0x1c40 + j`, `0x1c44 + j`, `0x1c48 + j` and `0x1c4c + j`. `expInstallOverlayMap` (`0x5ef37d48`) and `expStoreOverlayColors` (`0x5ef37020`) write overlay colour `i` at `0x1c40 + 4 * i`. The four-bit form (`expInstallOverlay4Map`, `0x5ef38154`) writes colour `n` at `0x1c40 + n`. So pop-up is planes 1:0 and wins over overlay, which is planes 3:2. Established [binary] for the stores; the precedence it produces follows from them (inferred).
+- **Transparency.** An auxiliary value of 0 shows the image pixel. Published for SGI's GL: overlay value 0 is transparent, and underlay planes show only where the image planes hold 0, where underlay value 0 is itself a colour (Graphics Library Programming Guide, 007-1210-060, sections 10.1 and 10.1.3 and the notes to table 10-1). That the XMAP5 does this is inferred.
+- **The enables.** With underlay enable (bit 8) clear the X server sets all four overlay enables. That each enable gates one plane (`n & enables`) is inferred: no program sets fewer than four. With bit 8 set the planes act as underlay: they show where the displayed image buffer is 0 (inferred, from the guide above and the bit's name).
+- **The pop-up mode field** (bits 6:5) is never set, so pop-up colours reach the screen through the four-bit lookup above.
+
+## Routines that reach the colour tables
+
+| Routine | What it does | Grade |
+|---|---|---|
+| `sub_bfc0ea9c` | 4.0.5D PROM, `0xbfc0ea9c` to `0xbfc0eb74`: clears the broadcast address bytes at `+0x6c1b0`, stores the boot mode word `0x82000000` and then five miscellaneous bytes `0, 0, 0, 14, 0`. | Established [binary] |
+| `_Gr2XMAPInit2` | Kernel: points the broadcast pair at entry 4096 (high byte 16 to `+0x6c1b4`) and streams eight red, green, blue triples from a data table to `+0x6c1a8`, the text port's eight colours. Same stores in `IP20boot/gr2.a` (`0x690`) and `IP22boot/gr2.a` (`0xa78`). | Established [binary] |
+| `Gr2SetDisplayMode` | Kernel: writes `4 * ID` and 0 to the address bytes at `+0x6c1b0` and `+0x6c1b4`, then the window's 32-bit mode word to the mode port. | Established [binary] |
+| `Gr2TpMapcolor` | Kernel: writes one text colour at index `4096 + n` through `+0x6c1a8`. The `IP22boot/gr2.a` form (`0x5c`) first waits out the retrace bit and then chip 0 status bit 0, up to 1000 polls of 1 microsecond before and after the address write; the `IP20boot/gr2.a` form (`0x8`) waits for nothing. | Established [binary] |
+| `expValidateMode` | X server, `0x5ef52fe8`: builds a window's mode word as `page << 27` ORed with `0x800`, forces `0xf00000` when bit 8 is clear and sets or clears bit 24 for the buffer, then asks the kernel to load it by calling `ioctl` with request 1017. | Established [binary] |
+| `expReadConvertPixels` | X server, `0x5ef63574`: converts frame-buffer pixels read back into 24-bit colour, using the display ID's saved mode word for the depth, bank page and direct or indexed path (indexed values go through a copy of the colour table); it calls `Xalloc` for a buffer of the source pixels. | Established [binary] |
+| `expInstallOverlayMap` | X server, `0x5ef37d48`: for each changed colormap cell `i`, stores its colour at CLUT `0x1c40 + 4 * i` with one 32-bit store to `+0x6c1a8` after waiting on status bit 1. | Established [binary] |
+| `expInstallPupMap` | X server, `0x5ef37878`: replicates each pop-up colour `j` to the four entries `0x1c40 + j + 4 * k`, so pop-up planes win whatever the overlay planes hold; each store to `+0x6c1a8` follows a wait on `+0x6c11c` bit 1. | Established [binary] |
+| `expStorePupColors` | X server, `0x5ef36bd0`: for each pop-up colour `j` that differs from its saved copy, writes the four entries `0x1c40`, `0x1c44`, `0x1c48` and `0x1c4c` plus `j` with 32-bit stores to `+0x6c1a8`. | Established [binary] |
+| `expStoreOverlayColors` | X server, `0x5ef37020`: writes each changed overlay colour `i` to the single entry `0x1c40 + 4 * i`, setting the address bytes at `+0x6c1b0` and `+0x6c1b4` before every 32-bit store. | Established [binary] |
+| `expInstallOverlay4Map` | X server, `0x5ef38154`: the four-bit form, which puts colormap cell `n` at `0x1c40 + n` so all sixteen auxiliary values get their own colour; waits on `+0x6c11c` between stores. | Established [binary] |
 
 ## Double-buffer swap
 
@@ -182,7 +228,7 @@ therefore one mode-word write per window, applied at retrace.
 
 ## What a model needs
 
-Per chip: 32 mode words, 8192 CLUT entries of 3 bytes (a 32-bit store to the CLUT port is one entry, see [the X server's store](#every-access-to-the-status-address-data-and-mode-ports)), a misc register file, an address pointer that advances after a CLUT triple and after a mode word access, and a status register (`0x06` idle, `0x02` also passes the kernel). Broadcast writes fan out to all five chips. The diagnostic reads misc, mode, CLUT and the address pair back from each chip window ([Software expectations](#software-expectations)), so per-chip reads must return what was written. For scan-out the model needs the mode word interpretation (the table above) and the per-pixel display ID from the [VC1](../vc1-express/README.md). Discriminating qtests: (a) broadcast write of `0x82000000` at address 0, then read it back from each chip's `mode` port; (b) a CLUT three-byte write increments the pointer and reads back as three bytes; (c) status reads `0x06` idle.
+Per chip: 32 mode words, 8192 CLUT entries of 3 bytes (a 32-bit store to the CLUT port is one entry, see [the X server's store](#every-access-to-the-status-address-data-and-mode-ports)), a misc register file, an address pointer that advances after a CLUT triple and after a mode word access, and a status register (`0x06` idle, `0x02` also passes the kernel). Broadcast writes fan out to all five chips. The diagnostic reads misc, mode, CLUT and the address pair back from each chip window ([Software expectations](#software-expectations)), so per-chip reads must return what was written. For scan-out the model needs the mode word interpretation, the [pixel layout](#pixel-layout-in-the-frame-buffer), the [auxiliary planes](#overlay-underlay-and-pop-up-planes) and the per-pixel display ID from the [VC1](../vc1-express/README.md). Discriminating qtests: (a) broadcast write of `0x82000000` at address 0, then read it back from each chip's `mode` port; (b) a CLUT three-byte write increments the pointer and reads back as three bytes; (c) status reads `0x06` idle.
 
 Open items: [questions/xmap5.md](../../questions/xmap5.md).
 
@@ -204,7 +250,7 @@ The `mode` port takes a 32-bit word, and the X server also stores a 32-bit word 
 
 ## Error behaviour
 
-- **Write FIFO overflow.** The status bit 2 reads 0 after an overflow (the diagnostic prints "Overflow" then). What the chip does with a write while the FIFO is full (stall the bus, drop the write or overwrite) is unknown; the retrace handler, the blanking routine, the gamma writer and the CLUT clear wait on bit 0 or bit 1 first, while `_Gr2XMAPInit1`, `_Gr2XMAPInit2` and `Gr2TpMapcolor` write without any wait, and the diagnostic waits on bit 0. Would be settled by writing a burst beyond 512 entries on a board; marked unknown (a model that never sets overflow is an approximation).
+- **Write FIFO overflow.** The status bit 2 reads 0 after an overflow (the diagnostic prints "Overflow" then). What the chip does with a write while the FIFO is full (stall the bus, drop the write or overwrite) is unknown; the retrace handler, the blanking routine, the gamma writer and the CLUT clear wait on bit 0 or bit 1 first, while `_Gr2XMAPInit1`, `_Gr2XMAPInit2` and the IP20 `Gr2TpMapcolor` write without any wait (the IP22 one waits on bit 0), and the diagnostic waits on bit 0. Would be settled by writing a burst beyond 512 entries on a board; marked unknown (a model that never sets overflow is an approximation).
 - **Out-of-range pointers.** Address bytes are masked by the drivers (`addrhi` to five bits). The diagnostic reports a write past the misc range (0 to 6), the mode range (0 to `0x7f` as a byte address) or the CLUT range (0 to `0x1fff`) as a test error; what the chip does with such a write is unknown.
 - **Read-only registers.** The diagnostic refuses writes to `fifostatus`, `bytecount` and `crc` ("read only"). A model should ignore them.
 - **Reads of the broadcast window** are never made by any shipped program; the result is unknown.
@@ -228,7 +274,7 @@ The `mode` port takes a 32-bit word, and the X server also stores a 32-bit word 
 ## Software expectations
 
 - **IRIX kernel:** broadcast-window writes only; chip 0's status polled; chip 0's address pair saved and restored around the retrace handler; mode, CLUT and address as in [Every access](#every-access-to-the-status-address-data-and-mode-ports).
-- **PROMs:** the same three-step init (4.0.5D only the first step) plus the text port's two console colours.
+- **PROMs:** the same three-step init (4.0.5D only the first step) plus, in 4.0.5D, the two cursor colours.
 - **X server:** builds mode words from window records and asks the kernel to apply them; writes colour table entries itself, one 32-bit store each through the broadcast `clut` port, and cursor and overlay colours as ordinary entries ([Mode word](#mode-word); [the store](#every-access-to-the-status-address-data-and-mode-ports)).
 - **Diagnostic program** (with the 4.0.5G PROM's [XMAP5 test](#initialisation-as-shipped), which reads chip 0 only, the only reader of the data ports) expects, per chip and also through the broadcast window: the address pair reads back what was written (low byte 0 to 255, high byte 0 to 31); the pointer advances by 4 after each `mode` access and by one after each three CLUT bytes (reading `mode` 64 times carries the low byte into the high byte); misc takes 6 bytes where byte index 3 keeps 4 bits and index 4 keeps 5 bits (the popup page and cursor value, read back masked) and the rest all 8 bits; each of the 32 mode words reads back what was written; each CLUT entry reads back three equal bytes written; `fifostatus`, `bytecount` and `crc` are read-only. [source] the test file and its header; established as the diagnostic's expectation, **inferred** as hardware behaviour. Whether a read of `mode` also advances the pointer is inferred from the loop that carries the high byte by reading it.
 - **NetBSD:** loads colours 0 to 7 via the pointer; not evidence for the other behaviour.
@@ -239,7 +285,7 @@ The mode word fields and pixel modes are in [Mode word](#mode-word): pixel modes
 
 ## Algorithms
 
-- **Precedence:** cursor over overlay and underlay over image planes, as stated by the Technical Report ([What it is](#what-it-is)). The finer rules (which overlay bit enables which plane, popup override, alternate video) are in [questions/xmap5.md](../../questions/xmap5.md).
+- **Precedence:** cursor over overlay and underlay over image planes, as stated by the Technical Report ([What it is](#what-it-is)). Which planes are pop-up and overlay, and when underlay shows, is in [Overlay, underlay and pop-up planes](#overlay-underlay-and-pop-up-planes); the popup override bit and alternate video are in [questions/xmap5.md](../../questions/xmap5.md).
 - **CRC:** a `crc` port exists and is read-only per the diagnostic. Unknown: the polynomial, the data it covers (pixel stream, CLUT, or configuration) and when it is cleared; would be settled by the XMAP5 data sheet, or reading `crc` before and after a frame of known pixels on a board.
 - No hash, filter or other algorithm is documented.
 
@@ -274,9 +320,10 @@ Source: XMAP9 Specification, revision 2.1, 29 October 1993 (two copies in the Li
 
 ## Open items
 
-- **Pointer advance after a mode or misc access**: answered above: the diagnostic assumes a word access to `mode` advances the pointer by 4, and misc advances by one per byte; both are the diagnostic's expectation (inferred for hardware). The cursor colours' role (second half) stays open below.
-- **FIFO depth and write stalls**: the depth is the diagnostic's 512 entries; what a write to a full FIFO does is unknown with the route in [Error behaviour](#error-behaviour); no software route exists.
-- **`crc` port; the sixth misc byte**: the diagnostic sizes misc at six bytes and refuses writes past index 6, so a sixth byte exists (a seventh is unknown); no program names or uses them. Unknown; the diagnostic's misc test is the only code that names the size, nothing shipped that was read writes a sixth byte, and the XMAP5 data sheet is not held, which would settle it. The `crc` port is read-only; whether it holds a revision is unknown ([Revision differences](#revision-differences)).
+- **Pointer advance on a mode or misc access.** Software expectation: the diagnostic assumes a word access to `mode` advances by 4 (reads included, to carry into the high byte) and `misc` by 1. The chip's behaviour is unknown; would be settled by reading the pointer back after one access of each kind on a board (hardware only, not planned).
+- **FIFO depth and write stalls.** The depth is the diagnostic's 512 entries; what a write to a full FIFO does is unknown ([Error behaviour](#error-behaviour)).
+- **`crc` port and the sixth misc byte.** Both exist ([register map](registers.toml)); what they hold or do is unknown; would be settled by the XMAP5 data sheet, which is not held.
+- **Alternate video and popup override** (bits 19:18 and 15:14): no program sets them, so their effect is unknown; would be settled by the XMAP5 data sheet.
 
 ## Behaviour checklist
 
@@ -301,15 +348,26 @@ Checklist: complete
 
 ## Cold read
 
-Last read at a2c4472d5dba on 2026-12-24: 5 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+Last read at 87f22b6f75b6 on 2026-12-28: 8 gaps fixed, 10 hardware-only, 4 model approximations listed below.
 
-- Power-on values of the mode table, CLUT, misc bytes, pointer and status: model zeroes them and reads status `0x06` at reset.
-- Mode entries 1 to 31 and CLUT entries 0 to 255 before any write: model zeroes them.
-- Write FIFO overflow: model never sets status bit 2 and accepts every write.
-- Out-of-range pointers and port writes: model masks addrhi to five bits and ignores writes past the misc, mode and CLUT ranges.
+Read against QEMU `sgi-origami` `0adb7c17ae11` (`hw/display/sgi-gr2.c` and the engine it pins, `iris-gr2/src/xmap5.rs` and `gr2comp.rs` in the iris fork at `2ae6ead`).
+
+Where the model and this page differ (model work, not open questions):
+
+- Twelve-bit colour index ignores mode bit 31, so windows on the upper page read entries 0 to 4095.
+- Underlay is not drawn: with bit 8 set and the enables clear the auxiliary planes are ignored.
+- Idle status reads `0x02`, so the diagnostic would report a FIFO overflow; `0x06` passes it and the kernel.
+- Pixel mode 6 in direct colour is decoded as 24-bit, not 5-6-5 (no shipped program makes such a window).
+
+Gaps only hardware or the XMAP5 data sheet would close; the model's choice is an approximation:
+
+- Power-on values of the mode table, colour table, misc bytes, pointer and status: model zeroes them.
+- Write FIFO overflow: model accepts every write.
+- Out-of-range pointers and port writes: model masks the high byte to five bits and the misc index to eight.
 - Broadcast-window reads: model returns chip 0's value.
 - `crc`, `bytecount` and any revision read: model returns 0.
-- Alternate video (bits 19:18), popup bits and mode bit 7: model stores them and acts on none.
-- Mode and CLUT write timing: model applies a write at once, with no blanking queue. Partial: whether a mode write takes effect on the next pixel or the next line.
-- Pointer advance after a mode or misc access: model advances by 4 for mode and 1 per byte for misc, as the diagnostic expects. Partial: whether a read of the mode port advances the pointer.
-- Colour-index path: model uses the Technical Report's 12-bit-in, 24-bit-out lookup, cursor over overlay over image.
+- Alternate video, popup override and mode bit 7: model stores them and acts on none.
+- Mode and colour write timing, including whether a mode write takes effect on the next pixel or line: model applies it at once.
+- Pointer advance on mode and misc accesses, reads included: model follows the diagnostic.
+- Partial colour triples: model restarts at red on an address write.
+- Order of the 12-bit direct-colour fields: model follows the X server's read-back.

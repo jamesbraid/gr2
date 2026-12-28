@@ -1,5 +1,5 @@
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":222,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":227,"section":"Initialisation as shipped","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":227,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":230,"section":"Routines","state":"Done"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":238,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":1935,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
@@ -47,7 +47,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2026,"section":"Chips and what is known","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2027,"section":"Routines","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2028,"section":"Chips and what is known","state":"To do"}
-{"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":2029,"section":"Initialisation as shipped","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":2029,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2030,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2031,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2032,"section":"Chips and what is known","state":"To do"}
@@ -57,7 +57,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2037,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2038,"section":"Bring-up order as shipped (established)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2039,"section":"4. Swap, flush and finish","state":"To do"}
-{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2040,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":2040,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2042,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2045,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2047,"section":"Routines","state":"Done"}
@@ -65,7 +65,7 @@
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2051,"section":"Routines","state":"Done"}
 {"doc":"devices/bt457/README.md#the-gamma-ramp-loader","grade":"understood","row":2052,"section":"The gamma ramp loader","state":"Done"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2053,"section":"Routines","state":"Done"}
-{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2054,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":2054,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2055,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
 {"doc":"platforms/express/quick-answers.md#tokens-and-slots","grade":"named-only","row":2056,"section":"Tokens and slots","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2058,"section":"What the shipped software gives, and where","state":"To do"}
@@ -120,7 +120,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2193,"section":"Chips and what is known","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2194,"section":"Routines","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2195,"section":"Chips and what is known","state":"To do"}
-{"doc":"devices/xmap5/README.md#initialisation-as-shipped","grade":"named-only","row":2196,"section":"Initialisation as shipped","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":2196,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2197,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2198,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2199,"section":"Chips and what is known","state":"To do"}
@@ -130,7 +130,7 @@
 {"doc":"platforms/express/README.md#chips-and-what-is-known","grade":"named-only","row":2204,"section":"Chips and what is known","state":"To do"}
 {"doc":"platforms/express/display.md#bring-up-order-as-shipped-established","grade":"named-only","row":2205,"section":"Bring-up order as shipped (established)","state":"To do"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2206,"section":"4. Swap, flush and finish","state":"To do"}
-{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2207,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":2207,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/icd-sequences.md#4-swap-flush-and-finish","grade":"named-only","row":2209,"section":"4. Swap, flush and finish","state":"To do"}
 {"doc":"platforms/express/host-contract.md#a-per-board-at-kernel-start-up-gr2_earlyinit-gr2o","grade":"named-only","row":2212,"section":"A. Per board, at kernel start-up (`gr2_earlyinit`, `gr2.o`)","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2214,"section":"Routines","state":"Done"}
@@ -138,7 +138,7 @@
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2218,"section":"Routines","state":"Done"}
 {"doc":"devices/bt457/README.md#the-gamma-ramp-loader","grade":"understood","row":2219,"section":"The gamma ramp loader","state":"Done"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":2220,"section":"Routines","state":"Done"}
-{"doc":"devices/xmap5/README.md#xmap5-window-and-colour-mapper-five-per-express-board","grade":"named-only","row":2221,"section":"XMAP5: window and colour mapper (five per Express board)","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":2221,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/host-contract.md#c-console-images-gr2tpsetup-gr2_tporto-and-gr2_tpucodeo","grade":"named-only","row":2222,"section":"C. Console images (`Gr2TpSetup`, `gr2_tport.o` and `gr2_tpucode.o`)","state":"To do"}
 {"doc":"platforms/express/quick-answers.md#tokens-and-slots","grade":"named-only","row":2223,"section":"Tokens and slots","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":2225,"section":"What the shipped software gives, and where","state":"To do"}
@@ -592,8 +592,11 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16742,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16744,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":16748,"section":"The routines those slots start","state":"To do"}
-{"doc":"questions/xmap5.md#1-mode-word-what-the-alternate-video-popup-and-overlay-bits-do","grade":"named-only","row":16752,"section":"1. Mode word: what the alternate-video, popup and overlay bits do","state":"To do"}
-{"doc":"questions/xmap5.md#1-mode-word-what-the-alternate-video-popup-and-overlay-bits-do","grade":"named-only","row":16753,"section":"1. Mode word: what the alternate-video, popup and overlay bits do","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16749,"section":"Routines that reach the colour tables","state":"Done"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16750,"section":"Routines that reach the colour tables","state":"Done"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16752,"section":"Routines that reach the colour tables","state":"Done"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16753,"section":"Routines that reach the colour tables","state":"Done"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16754,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16758,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16759,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16760,"section":"X driver tokens","state":"To do"}
@@ -613,7 +616,7 @@
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16782,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16783,"section":"X driver tokens","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":16786,"section":"Routines","state":"Done"}
-{"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":16787,"section":"Mode word","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16787,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16792,"section":"X driver tokens","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":16796,"section":"Routines","state":"Done"}
 {"doc":"platforms/express/flat-primitives.md#what-each-routine-can-write","grade":"named-only","row":16798,"section":"What each routine can write","state":"To do"}
@@ -627,7 +630,7 @@
 {"doc":"devices/vc1-express/README.md#routines","grade":"understood","row":16822,"section":"Routines","state":"Done"}
 {"doc":"platforms/express/pipeline.md#the-routines-those-slots-start","grade":"named-only","row":16826,"section":"The routines those slots start","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16827,"section":"X driver tokens","state":"To do"}
-{"doc":"devices/xmap5/README.md#mode-word","grade":"named-only","row":16828,"section":"Mode word","state":"To do"}
+{"doc":"devices/xmap5/README.md#routines-that-reach-the-colour-tables","grade":"understood","row":16828,"section":"Routines that reach the colour tables","state":"Done"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16829,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16830,"section":"X driver tokens","state":"To do"}
 {"doc":"platforms/express/host-contract.md#x-driver-tokens","grade":"named-only","row":16831,"section":"X driver tokens","state":"To do"}
