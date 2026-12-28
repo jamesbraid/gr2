@@ -1,11 +1,11 @@
 # Bt457: the three colour DACs on the Express board
 
 Three Brooktree Bt457 RAMDACs, one per colour, take the five XMAP5 pixel streams multiplexed 5:1 and produce the analogue video.
-Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph) and **software expectation** (what shipped software does, not what the hardware does). Source classes: **[public]**
+Registers: [registers.toml](registers.toml). Labels: **established**, **inferred**, **unknown**. A [binary] or [source] fact is what shipped software does, not what the hardware does. Source classes: **[public]**
 (the Brooktree Bt457/Bt458 datasheet, `docs/Bt457.pdf`; NetBSD `grtworeg.h`), **[binary]** (shipped IRIX 6.5 `gr2.a` and the PROMs),
-**[vendor-derived]** (vendor schematics and headers from the Library, used only for board wiring), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
+**[vendor-derived]** (vendor schematics, parts lists and headers, used only for board wiring), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
 
-Also searched as: Bt457, BT457, Brooktree RAMDAC, colour DAC, RAMDAC, gamma table, colour palette, palette RAM, read mask, `reddac`, `grndac`, `bluedac`, `paltram`, `cmd2`, `ovrlay`, `_Gr2DacInit`, `Gr2SetGammaRamp`, `Gr2BlankScreen`, the three DACs at `+0x6c0a0`, `+0x6c0c0`, `+0x6c0e0`.
+Also searched as: Bt457, BT457, Brooktree RAMDAC, colour DAC, RAMDAC, gamma table, colour palette, palette RAM, read mask, `reddac`, `grndac`, `bluedac`, `paltram`, `cmd2`, `ovrlay`, `_Gr2DacInit`, `Gr2SetGammaRamp`, `Gr2BlankScreen`, sync on green, composite sync, SOG, `setmon -s`, `Gr2AdjGenlock`, `SYNC_ON_GREEN_N`, the three DACs at `+0x6c0a0`, `+0x6c0c0`, `+0x6c0e0`.
 
 ## Identity and count
 
@@ -85,10 +85,14 @@ Datasheet [public], established. Bit 0 red enable, bit 1 green enable, bit 2 blu
 
 Colour index and RGB pixels do not go through the Bt457 palette in the default state: the XMAP5 chips already produce 24 bits per
 pixel (the XMAP5's own 8192-entry colour table does the indexing, see [xmap5](../xmap5/README.md)), and the DAC's palette holds the
-identity ramp, so it is transparent. The driver changes the ramp only in `Gr2SetGammaRamp` (`gr2_retrace.o` `0xfe8`): `addr = 0` on
-each chip, then for i in 0 to 255 one byte to each chip's `palette` from three 256-byte arrays (red, green, blue), checking
-`fifostatus` bit 0 and re-raising the interrupt level every 100 entries. Established. That is the TR's "RAMDAC gamma correction under
+identity ramp, so it is transparent. The driver changes the ramp only through [the gamma ramp loader](#the-gamma-ramp-loader). That is the TR's "RAMDAC gamma correction under
 application control" ([public]).
+
+## The gamma ramp loader
+
+`Gr2SetGammaRamp` (`gr2_retrace.o` `0xfe8`) replaces the three palettes with the caller's three 256-byte tables, red, green and blue. It waits with no time limit for bit 0 of the byte at `+0x6c11c` to clear, writes 0 to the three address registers, then stores 256 bytes to each palette port. Established [binary], whole routine read.
+
+The wait is on XMAP5 chip 0 `fifostatus`. The routine runs at raised interrupt level; after entries 0, 100 and 200 it restores the level, raises it again and repeats the wait. It writes no control or overlay register and returns 0. The IP22 kernel's copy at `0x1098` is the same code, and the caller is private graphics ioctl 15006 ([who writes the DAC](#who-writes-the-dac)).
 
 ## Reset state
 
@@ -108,7 +112,7 @@ is the open byte-lane question of the whole port block ([host contract](../../pl
 Established [binary] [source]: the IP20 kernel (`_Gr2DacInit`, `Gr2BlankScreen`, `Gr2SetGammaRamp`), both PROMs and the PROM library's
 textport (`Gr2DacInit` and `Gr2TpBlankscreen`: read mask 0 to blank, `0xff` to show) write the chips; the PROM's console textport leaves the identity ramp alone.
 
-**The X server reaches the DAC through the kernel (software expectation).** No store to the DAC windows was found in the Express X server driver (`gr2.so`; a text search of its listing for the window offsets, so an address built from a base register would not show). At screen start it builds a 256-entry table with an
+**The X server reaches the DAC through the kernel** ([binary]). No store to the DAC windows was found in the Express X server driver (`gr2.so`; a text search of its listing for the window offsets, so an address built from a base register would not show). At screen start it builds a 256-entry table with an
 exponent taken from the server's gamma option (the same table for red, green and blue), and when a 24-bit colour map is installed or removed it packs that map's
 red, green and blue bytes into three 256-byte tables. Both cases send one 768-byte block (red, then green, then blue) with ioctl request 15006 (`0x3a9e`), which the kernel
 hands to `Gr2SetGammaRamp`; removing a 24-bit map sends the screen's default table again (`gr2.c` ioctl switch; `exp_init.c` and `exp_cmap.c` of the driver listing). Established as the call chain [binary]; that the first
@@ -147,7 +151,7 @@ waited on is not stated; the wait fits keeping DAC writes from racing pixels sti
 
 The Bt457 is the single-channel part of the Bt457/Bt458 pair, pin and software compatible with the triple-channel Bt458 (datasheet [public]). It differs in its control/test register:
 with the three enable bits clear the part loads one byte per cycle ("normal mode", which this board uses) and with one set it takes only its own colour out of a red-green-blue cycle
-("RGB mode"). The 1991 Brooktree product databook's entry (Library `graphics/brooktree-1991-product-databook.pdf`, PDF pages 305 to 337) agrees on every register and port statement used here and lists only the 165, 125, 110 and 80 MHz grades, so the 135 MHz grade came later. Datasheet revisions I to N (Revision History, `docs/Bt457_Bt458.pdf` section 5.5) change only speed grades (80, 110, 125, 135, 165 MHz), layout advice, supply-current limits, PLL feedback circuitry and timing numbers, not registers. Which speed grade a board fits (established, [vendor-derived], the parts lists cited under [identity](#identity-and-count)): **110 MHz** on the first VB1 (`030-8061-001`), **135 MHz** on VB1.1, VB1.2, VB2, VB2-XSM and VB3. Observed: the held photograph of one Express video board (assembly `030-8093-002` revision D, which the parts list names VB1.1; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three chips marked `Bt457KPJ135 RAMDAC 01 572 9239` (date code 1992 week 39). In the Bt457 ordering information `KPJ` is the 84-pin plastic J-lead package and `135` the 135 MHz speed grade (`docs/Bt457_Bt458.pdf`).
+("RGB mode"). The 1991 Brooktree product databook's entry (Library `graphics/brooktree-1991-product-databook.pdf`, PDF pages 305 to 337) agrees on every register and port statement used here and lists only the 165, 125, 110 and 80 MHz grades, so the 135 MHz grade came later. Datasheet revisions I to N (Revision History, `docs/Bt457_Bt458.pdf` section 5.5) change only speed grades (80, 110, 125, 135, 165 MHz), layout advice, supply-current limits, PLL feedback circuitry and timing numbers, not registers. Which speed grade a board fits (established, [vendor-derived], the parts lists cited under [identity](#identity-and-count)): **110 MHz** on the first VB1 (`030-8061-001`), **135 MHz** on VB1.1, VB1.2, VB2, VB2-XSM and VB3. Established (photograph): the held photograph of one Express video board (assembly `030-8093-002` revision D, which the parts list names VB1.1; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three chips marked `Bt457KPJ135 RAMDAC 01 572 9239` (date code 1992 week 39). In the Bt457 ordering information `KPJ` is the 84-pin plastic J-lead package and `135` the 135 MHz speed grade (`docs/Bt457_Bt458.pdf`).
 
 ## Pixel formats and arithmetic
 
@@ -165,11 +169,11 @@ palette (a power-up value is unspecified); keep the blink mask 0 and overlay bli
 
 ## Board wiring
 
-Software expectation [binary]: the drivers address three byte windows, red `+0x6c0a0`, green `+0x6c0c0`, blue `+0x6c0e0`, with the datasheet's C0 and C1 select inputs taken from window offset bits 2 and 3 (inferred from the stride and the datasheet's port table; the board decode is not held) ([windows and ports](#windows-and-ports)).
-Observed on the VB1.1 (`030-8093-002` revision D) photograph: three Bt457 (red, green, blue by the windows) sit beside the five LSI XMAP5 chips, one Bt438 clock generator (U31) and two crystal oscillators ([clock](../clock/README.md#pixel-clock-sources)).
+[binary] The drivers address three byte windows, red `+0x6c0a0`, green `+0x6c0c0`, blue `+0x6c0e0`, with the datasheet's C0 and C1 select inputs taken from window offset bits 2 and 3 (inferred from the stride and the datasheet's port table; the board decode is not held) ([windows and ports](#windows-and-ports)).
+A photograph of the VB1.1 (`030-8093-002` revision D) shows that three Bt457 (red, green, blue by the windows) sit beside the five LSI XMAP5 chips, one Bt438 clock generator (U31) and two crystal oscillators ([clock](../clock/README.md#pixel-clock-sources)).
 [vendor-derived] the VB-3 schematic of the Indy XZ video board (a different board, its sheets 14 to 16 hold the three Bt457) decodes the red, green and blue strobes as display-bus
 devices 5, 6 and 7, ([host contract](../../platforms/express/host-contract.md#what-the-vb-3-and-gr-4-port-sheets-show)); the topology does not transfer. The same board carries a
-Bt438 clock generator, the part the datasheet recommends for the clock and load signals and the fixed pipeline delay (Brooktree 1991 databook, PDF pages 979 to 982); the Indigo VB1.1 revision D photograph has one too (observed, U31), so the Bt438 feeds the Bt457 clock and load pins by inference.
+Bt438 clock generator, the part the datasheet recommends for the clock and load signals and the fixed pipeline delay (Brooktree 1991 databook, PDF pages 979 to 982); the Indigo VB1.1 revision D photograph has one too (U31), so the Bt438 feeds the Bt457 clock and load pins by inference.
 
 **The DAC pins on the Indy XZ video board** (established for that board, [vendor-derived]: `docs/VB-3_Schematic.pdf` sheets 14 to 16, 18, 22, 23 and 25; it is not the Indigo's board):
 
@@ -179,7 +183,7 @@ Bt438 clock generator, the part the datasheet recommends for the clock and load 
 | pixel inputs P0 to P7, phases A to E | the five XMAP channels' colour buses: bits 7:0 to red, 15:8 to green, 23:16 to blue |
 | CLOCK, CLOCK*, LD* | the Bt438 clock section (sheet 22) |
 | BLANK* | the VC1 composite blank |
-| SYNC* | the VC1 composite sync, gated per channel by a sync-on-red, -green or -blue enable held in a display-bus latch (sheet 23) |
+| SYNC* | the VC1 composite sync, gated per channel by a sync-on-red, -green or -blue enable held in a display-bus latch (sheet 23; [sync on the video outputs](#sync-on-the-video-outputs)) |
 | PLL | ground |
 | CE*, R/W, C0, C1, D0 to D7 | that chip's strobe from the display decoder, the display-bus read/write line, command bits 1:0 and the display data bus |
 
@@ -191,7 +195,21 @@ Bt438 clock generator, the part the datasheet recommends for the clock and load 
 | BLANK* | driven from the VC1's video timing, possibly through board logic (inferred: the VB1.1 photograph shows no VC1 on the video board, the VC1 is on the graphics board ([vc1-express](../vc1-express/README.md#revision-differences)), and no other timing generator is seen) |
 | OL0, OL1 | OL0 stays low during normal display (inferred: init's command byte `0xc1` enables OL0, so a high OL0 would replace the pixel with overlay colour 1, which init loads with the near-black value 1). The same byte masks OL1 to 0, so its level is not seen. Whether the pins are grounded or driven by a source that stays idle does not change what software sees |
 | PLL | unused (inferred: the output only serves subpixel synchronisation through an external PLL and the datasheet says to ground it otherwise, `docs/Bt457.pdf`, PLL pin description; the VB1.1 photograph shows a Bt438 and no PLL part for it) |
-| SYNC* | Unknown: whether composite sync reaches it (sync on green), on which channel, and whether it is switchable. No DAC access in the table above selects it, so the DAC's register model does not depend on it. It would be settled by the VB1 schematics (for VB1.1, `032-8093-002` in its parts list; not held) or a measurement on a board |
+| SYNC* | composite sync most likely reaches the green output and software cannot move it (inferred, [sync on the video outputs](#sync-on-the-video-outputs)). Unknown: whether the green chip's SYNC* pin is what carries it, and whether the red and blue chips' pins carry it too. The DAC's register model does not depend on it. It would be settled by the VB1 schematics (for VB1.1, `032-8093-002` in its parts list; not held) or a measurement of the three outputs on a board |
+
+## Sync on the video outputs
+
+[public] The `setmon(1G)` manual page shipped with IRIX 6.4 takes `-s` followed by any of `r`, `g`, `b` and `a` to choose which video cables carry sync, or `n` for the separate sync cable, and says sync goes on green when `-s` is not given. The SGI Hardware Developer's Handbook 2.0 (pages 4-71 to 4-75) gives the Indigo's 13W3 connector a composite sync output on pin 3 as well as the three colours, and says all the monitors it lists can take sync on green.
+
+No Bt457 register selects sync: SYNC* is a pin, and the board drives it. What the software does depends on the board revision (established [binary]):
+
+- `setmon` (IRIX 6.4 `/usr/gfx/setmon`, `gr2_setmon` at `0x1000ab94`, SHA-256 `8a28c9b2...dd941`) builds a flags byte: 2 sync on red, 4 on green, 8 on blue, `0x20` none (1 is genlock). Green is preset. It passes the byte at offset 20 of a 24-byte argument to private ioctl 15017.
+- The kernel's `Gr2AdjGenlock` (IP20 `gr2.o` `0x3050`) acts on the sync flags only when the board revision is 4 or more. It refuses `0x20` together with a colour (it logs a warning), and writes `+0x6c004` with bit 5 set when red is not selected, bit 6 when green is not, bit 7 when blue is not, plus the low bits 1 or 5 and sometimes 8.
+- A monitor timing change (`Gr2SetMonitor`) writes `+0x6c004` as 0, then 1 or 5 ([clock](../clock/README.md#every-access-to-ports-1-to-3-and-the-clock-data-port)), which leaves bits 5 to 7 clear until the next ioctl.
+
+On the Indy XZ video board (established [vendor-derived], VB-3 sheet 23) an 8-bit latch on the display bus drives VC1RESET_N from bit 0 and SYNC_ON_RED_N, SYNC_ON_GREEN_N and SYNC_ON_BLUE_N from bits 5, 6 and 7. That the latch is the one at `+0x6c004` is inferred: the kernel's bit 0 reset pulse and its active-low colour bits both fit. So on a revision 4 board sync is selectable per channel, and all three channels carry it after a timing change until `setmon` or another caller of the ioctl narrows it (inferred).
+
+The Indigo boards are below revision 4, so the kernel drops the sync flags and `+0x6c004` has other bit roles ([clock](../clock/README.md#port-bit-roles)): the selection cannot be changed by software (established [binary]). Sync on green by default is what the manual page and the SGI monitors expect, so the Indigo's green output most likely carries composite sync, fixed (inferred). The wiring that would settle it is under [board wiring](#board-wiring).
 
 ## Qtests
 
@@ -216,10 +234,15 @@ ramp loaded by init leaves colours unchanged.
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Board wiring](#board-wiring) |
+| board wiring | [Board wiring](#board-wiring), [sync on the video outputs](#sync-on-the-video-outputs) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 8f49b1f2b349 on 2026-12-24: 3 gaps fixed, 3 hardware-only, 0 model approximations listed below. Partial: whether composite sync reaches the SYNC* pins on the Indigo boards (VB1, VB1.1, VB1.2), on which channel, and whether it is switchable.
+Last read at d26bef2537b8 on 2026-12-28: 3 gaps fixed, 3 hardware-only, 2 model approximations listed below. Partial: whether composite sync reaches the SYNC* pins on the Indigo boards and on which of red and blue besides green; whether a real chip echoes a control write at an address other than 4 to 7; which byte lane a little-endian CPU must use.
+
+The model read is the DAC in the GR2 engine QEMU builds (`iris-gr2/src/bt457.rs`, iris fork at `2ae6ead2513c`):
+
+- It picks the control register from the address register's low three bits, so address `0x0c` reaches the read mask where the datasheet says only 4 to 7 decode. A read at an address whose low bits are 0 to 3 gives 0, so the diagnostics' full test would not get its echo ([error behaviour](#error-behaviour)).
+- Its pixel path is the read mask then the palette. It stores the command, blink mask, test and overlay values without using them, which shows the same picture for the values shipped software writes.
