@@ -1,12 +1,11 @@
 # Open questions: VC1 on the Express board
 
-## 1. Line-program encoding and the frame table's line counts
+## 1. Line-program state bits and the `ccir60.u` rate
 
-The 237-half-word images and the frame table's records decode to a shape (header, `lines, address` pairs, `ff ff`) but the record counts
-sum to 1105 (60 Hz) and 1101 (72 Hz) lines against a conventional 1066 or 1072, and the line-program words are not decoded. Routes tried:
-byte dumps of every shipped file; Entry board tables (newport), which use a different shape. Next: the LSI Logic VC1 data sheet (not
-held, searched `VC1`), `ide.IP20` video-timing diagnostics, the `*.u` names that look like annotated listings (`vof` files are
-binary here).
+The frame table and line-program layout are decoded ([VC1 page](../devices/vc1-express/README.md#frame-table-and-line-programs)). Open:
+what each bit of the state bytes drives, and why `ccir60.u` works out to 54.5 Hz. Routes tried: parsing all 14 held files; the VC2
+specification (different state words). Next: the LSI Logic VC1 data sheet (not held, searched `VC1`), or correlating states with pixel
+positions across files.
 
 ## 3. Monitor code meaning
 

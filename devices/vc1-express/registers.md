@@ -1,7 +1,7 @@
 <!-- generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1c3e3da1241aae877dcd4c39af169e25e8a2207bf00214a484dcc7b8e96e2f7e -->
+<!-- input sha256 6678e2d4cbe642315e9f5cb37d87128e26b822a47944b41c184515256263de34 -->
 
 # VC1 video timing, cursor and display-ID controller on the Express board
 
@@ -34,7 +34,7 @@ Window to the VC1's display-ID mode registers: 32 even and 32 odd 16-bit entries
 
 ### Register `sram`
 
-External SRAM data port. The SRAM is addressed by byte; each half-word transfer advances the address pair by two. Written from timing images and display-ID tables; read back by the dummy-ID builder and Gr2SetMonitor. [binary]
+External SRAM data port. The SRAM is addressed by byte; each half-word transfer, write or read, advances the address pair by two (inferred from the access sequences). Written from timing images and display-ID tables; read back by the dummy-ID builder and Gr2SetMonitor. [binary]
 
 ### Register `testreg`
 
@@ -54,7 +54,7 @@ High byte of the address pair. Readable. [binary]
 
 ### Register `sysctl`
 
-System control byte; readable (read-modify-write by the retrace handler and Gr2SetMonitor). Bit roles are NetBSD names [public] except as noted: 0 interrupt, 1 timing generator, 2 VC1 core, 3 display IDs, 4 cursor logic, 5 cursor display (established: toggled at retrace), 6 genlock (inferred), 7 video. Values seen: 1 at start, 3 during table loads, 0x0c final in the kernel, 0x3c final in the PROM. Bit 0 is the vertical-interrupt disable: set blocks the retrace latch, clear lets it set (the final values clear it; a comment on the value 1 in the IRIX source says it disables the interrupt) [binary][source]. qtest: with bit 0 set no retrace latch sets over a frame, with it clear one does.
+System control byte; readable (read-modify-write by the retrace handler and Gr2SetMonitor). Bit roles are NetBSD names [public] except as noted: 0 interrupt, 1 timing generator, 2 VC1 core, 3 display IDs, 4 cursor logic, 5 cursor display (established: toggled at retrace), 6 genlock (inferred), 7 video. Values seen: 1 at start, 3 during table loads, 0x0c final in the kernel, 0x3c final in the PROM. Bit 0 is inferred to be the vertical-interrupt disable: set blocks the retrace latch, clear lets it set (the final values clear it; a comment on the value 1 in the IRIX source says it disables the interrupt) [binary][source]. qtest: with bit 0 set no retrace latch sets over a frame, with it clear one does.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

@@ -1,7 +1,7 @@
 // @generated from devices/vc1-express/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1c3e3da1241aae877dcd4c39af169e25e8a2207bf00214a484dcc7b8e96e2f7e
+// input sha256 6678e2d4cbe642315e9f5cb37d87128e26b822a47944b41c184515256263de34
 // VC1 video timing, cursor and display-ID controller on the Express board
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -17,7 +17,7 @@ pub mod xmapmode {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x6c044;
 }
-/// External SRAM data port. The SRAM is addressed by byte; each half-word transfer advances the address pair by two. Written from timing images and displ (established)
+/// External SRAM data port. The SRAM is addressed by byte; each half-word transfer, write or read, advances the address pair by two (inferred from the ac (established)
 pub mod sram {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x6c048;

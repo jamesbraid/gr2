@@ -28,7 +28,8 @@ window display ID per pixel in a run-length table, up to 32 window styles, and t
 Seven ports on a 4-byte stride from `+0x6c040`: `command` (half-word), `xmapmode` (not touched by the kernel or PROM; the standalone diagnostics use it, see [`xmapmode`](#xmapmode-is-the-display-id-mode-register-file)), `sram` (half-word),
 `testreg` (byte, `+0x6c04c`; read-only except at address 3, [internal registers](#internal-registers)), `addrlo`, `addrhi`, `sysctl` (bytes). `command` and `sram` auto-advance the 16-bit address pair by 2 per
 half-word (inferred from sequences: `Gr2LoadVC1SRAM` sets the pair once and streams up to 1024 half-words; the cursor x then y
-writes land at 0x22 then 0x24 with one address set). `addrlo`, `addrhi` and `sysctl` read back what was written (the retrace
+writes land at 0x22 then 0x24 with one address set; reads advance too, since `_Gr2CreateDummyDID` reads a count and then that many
+entries from one address). `addrlo`, `addrhi` and `sysctl` read back what was written (the retrace
 shadow reads all three, `Gr2FillVc1Shadow`). The pair addresses either an internal register (small numbers, through `command`) or the
 external SRAM (through `sram`); they are different windows selected by which port is used, not by the address.
 
@@ -122,6 +123,18 @@ in [references/binaries.md](../../references/binaries.md)):
 | `pal.u` | 780x575 | yes | 90 / 20 | 9 | 4 | `00 20 00 04 18 03 39` |
 | `rs343a.u` | 1280x960 | yes | 150 / 26 | 14 | 4 | `00 20 00 15 2c 01 1e` |
 
+Three files are told apart only by their bytes, since no code names them:
+
+- `48hz.u` in `usr/gfx/ucode/GR2/vof/48hz.u`
+  **Established** as bytes. A progressive 1280 by 1024 timing: frame table at file offset `0x3bc` totals 1331 lines of 336 ticks,
+  format id 30 at `0x874`, clock selector 1 at `0x848`, cursor adjustments 250 and 168 at `0x86c`, giving 48.01 Hz.
+- `ccir60.u` in `usr/gfx/ucode/GR2/vof/ccir60.u`
+  **Established** as bytes. A progressive 1280 by 1024 timing whose line lists differ from `60hz.u`: 370 ticks per line over 1065
+  lines, format id 1 at `0x874`, clock selector 1 at `0x848`, revision 4 clock bytes `00 00 00 05 27 05 2e` at `0x878`.
+- `st492.u` in `usr/gfx/ucode/GR2/vof/st492.u`
+  **Established** as bytes. A progressive 1280 by 1024 timing of 1064 lines of 336 ticks, format id 15 at `0x874`, selector 1, the
+  same seven clock bytes as `60hz.u`, cursor adjustments 250 and 34 at `0x86c`.
+
 (All established as bytes, read in full. A 1024-wide mode is stored in the timing file with width 1025; the probe's own width for monitor code 6 is 1024. The `00 10`/`00 20` leading bytes of the
 revision 4 clock stream track progressive versus interlaced; meaning inferred.) 120 Hz stereo and the 1024 by 768 60 and 72 Hz
 files named in the TR are not among the files held; the held `iris3k.u` and `presenter.u` are 1024-class.
@@ -135,14 +148,46 @@ or interlaced file) then width at `0x9f2`; rebuild the display-ID tables; restor
 
 ### Frame table and line programs
 
-Frame table entries, established as bytes and as a shape: a header byte (4 for the 1280 files), then 3-byte records
-(line count, 16-bit line-program address in the first list), ending with `ff ff`. The 60 Hz table decodes as 41 lines at `0x5c`, 3 at `0x0`,
-2 at `0x2f`, 1 at `0x5c`, 34 at `0xbe`, 1 at `0xf1`, eight records of 126 lines at `0xf1`, 15 at `0x185`; the program addresses fall on
-line-program boundaries. A reading that fits the numbers (inferred, from arithmetic on the decoded records, not from a source): the table opens with a 16-bit total line count, so the 60 Hz file's `04` and first count 41 are the two bytes of `0x0429` = 1065, and the records are then a 16-bit line-program address followed by a repeat count, which re-reads the records above as repeats of 3, 2, 1, 34, 1, 126 (eight times) and 15, 1064 in all, one short of 1065 (so a last record would carry the final line); that is a conventional frame length. The VC2 specification's note that the VC1 frame table carried a line count per entry ([below](#what-the-vc2-specification-says-about-the-vc1)) fits a repeat count. What stays unestablished: the final record, the shift of each address by one record, and how the total ends the table, and whether the same split holds for the 72 Hz file. Re-decoding the 60 and 72 Hz files from their first words and their last records, with the held `60hz.u` and `72hz.u`, would settle it. **Unestablished** under the first decode above: the line-count total (1105 for 60 Hz; 72 Hz sums to 1101 up to the 15-line record and 1103 with its two trailing one-line records) does not match a conventional
-1066 or 1072 line total, so whether the field is a count, a count minus one or a repeat is unknown, and the line-program word
-encoding (the images are 237 and 200 half-words) is **unknown**; it would be settled by the LSI Logic VC1 data sheet (not held) or by decoding a held image against the known line and pixel counts of its monitor mode. [vendor-derived] `VC1.h` proposes a word layout (duration, sync bits,
-end-of-line flag); no binary evidence confirms it. A model can skip the timing programs: pick width and height from the loaded
-file or monitor code and generate frames at the nominal rate (an approximation).
+Decoded from the 14 held timing files (bytes read in full; every line list parses to its end with the rule below, every next-line
+pointer lands on a line-program start). The layout is established as bytes; what the fields do in the chip is **inferred** from the
+arithmetic that follows.
+
+- **Frame table.** A 16-bit total line count, then 3-byte records (16-bit SRAM address of a line program, 8-bit number of lines), then
+  `ff ff` (some files carry one `00` before it). In every file the record counts add up to the total: 1065 for `60hz.u`, 525 for
+  `ntsc.u`, 625 for `pal.u`, 813 for `iris3k.u`.
+- **Line program.** A string of tokens. A byte with bit 7 clear is one byte long and sets state without taking time. A byte with bit 7
+  set is followed by a count: bits 6:0 are a duration in ticks and bit 7 marks the last token of the line. Then come a `00` byte and the
+  16-bit address of the next line's program (usually its own; two-line chains give alternate lines), then usually four `00` bytes.
+- **Line length.** All programs a file uses add up to the same number of ticks. A tick is five pixels (**inferred**): with the pixel
+  clocks on the [clock page](../clock/README.md#pixel-clock-sources) the frame rate comes out at the file's name.
+
+| File | Ticks per line | Pixels per line | Lines per frame | Lines beyond the picture height | Pixel clock, MHz | Frame rate, Hz |
+|---|---|---|---|---|---|---|
+| `30hz.u` | 316 | 1580 | 1131 | 107 | 53.676 | 30.04 |
+| `48hz.u` | 336 | 1680 | 1331 | 307 | 107.352 | 48.01 |
+| `50hz.u` | 336 | 1680 | 1065 | 41 | 89.460 | 50.00 |
+| `60hz.u` | 336 | 1680 | 1065 | 41 | 107.352 | 60.00 |
+| `72hz.u` | 338 | 1690 | 1064 | 40 | 130 | 72.30 |
+| `ccir50.u` | 336 | 1680 | 1164 | 140 | 97.750 | 49.99 |
+| `ccir60.u` | 370 | 1850 | 1065 | 41 | 107.352 | 54.49 |
+| `iris3k.u` | 264 | 1320 | 813 | 45 | 63.978 | 59.62 |
+| `ntsc.u` | 156 | 780 | 525 | 40 | 12.273 | 29.97 |
+| `pal.u` | 192 | 960 | 625 | 50 | 15.000 | 25.00 |
+| `presenter.u` | 264 | 1320 | 803 | 35 | 63.978 | 60.36 |
+| `presenter1280.u` | 336 | 1680 | 1063 | 39 | 106.875 | 59.85 |
+| `rs343a.u` | 324 | 1620 | 1023 | 63 | 49.719 | 30.00 |
+| `st492.u` | 336 | 1680 | 1064 | 40 | 107.352 | 60.06 |
+
+`ccir60.u` is the one that misses: its name suggests 60 Hz and its selector picks the 107.352 MHz crystal, which gives 54.5 Hz
+(**unknown** why; decoding its seven revision-4 clock bytes, or finding what outputs it serves, would settle it). The lines beyond the
+picture are the frame table's blanking and sync lines; in `60hz.u` the 1024 picture lines are the records for `0xf1` (1023 lines) and
+`0x185` (one), and the other 41 are the rest of the table. The line counts are whole frames, so an interlaced file's records cover both
+fields. The Entry board's 1024 by 768 tables (the newport repository's `devices/vc1` timing-tables page) parse by the same rule: 813
+lines, 264 ticks on every line, the figures of `iris3k.u`.
+
+What the state bytes' bits mean (which drive sync, blanking and cursor timing) is **unknown**; the LSI Logic VC1 data sheet, or a
+correlation of the states with the pixel positions of every file, would settle it. A model needs only the frame period
+(total lines times ticks per line times five, over the pixel clock) and the number of non-picture lines.
 
 ## Display IDs
 
@@ -302,8 +347,8 @@ A qtest can write `sysctl = 1`, confirm no latch sets across a frame, write `0x0
 
 Established: ports and offsets, address-pair behaviour, SRAM map for the loaded images, init and `Gr2SetMonitor` sequences, the
 two built-in images, the timing-file layout and contents of the 14 held files, DID table shapes, cursor register sequence.
-Inferred: monitor code meaning, sysctl bit roles other than bit 5 (the polarity of bit 0 and the meaning of bit 6 included), offsets of the internal registers that no software writes, what
-the chip does with the four trailing display-ID entries. Unknown: line-program format, line-count semantics, reset values, SRAM size,
+Inferred: the line-program and frame-table field meanings, the five-pixel tick, monitor code meaning, sysctl bit roles other than bit 5 (the polarity of bit 0 and the meaning of bit 6 included), offsets of the internal registers that no software writes, what
+the chip does with the four trailing display-ID entries. Unknown: line-program state bits, reset values, SRAM size,
 what the VC1 returns on a read of a register it does not implement.
 
 ## Internal registers
@@ -400,9 +445,9 @@ everything here is a lead for the VC1, **inferred**, never established. It says 
 - The VC2's external RAM grew to 64 K bytes (32 K by 16 bits); the VC1's was smaller (its size is not given), its table entries sat on byte rather than 16-bit boundaries, and its host registers had other addresses and formats.
 - The VC1 had a "special cursor mode", dropped in the VC2: this agrees with the diagnostics' special-pattern cursor mode and the `CUR_MODE` register above.
 - The VC1's display-ID frame table carried a line repeat count and its scan-line table a word count, and the frame table was ended by a pointer to its end (the VC2 replaced them with line pointers, end-of-line and end-of-frame flags). That agrees with the `DID_END_EP` register and the count-first line tables here.
-- The VC1's video-timing frame table carried a line count per entry (the VC2 uses an end-of-frame flag), which agrees with the `lines, address` records of the frame table above.
+- The VC1's video-timing frame table carried a line count per entry (the VC2 uses an end-of-frame flag), which agrees with the `address, lines` records of the frame table above.
 - The VC1 cursor position was not relative to a point 31 pixels above and left of the visible area as the VC2's is (the page lists this as a change): so the timing file's x and y cursor adjustments are the VC1's way of doing it.
-- Page 17: in VC1 timing tables "a line is always followed by a pointer to itself", so a line-program run holds one line repeated. It does not give the VC1's word encoding (the VC2's state words differ), so the line-program encoding stays Unknown.
+- Page 17: in VC1 timing tables "a line is always followed by a pointer to itself". The held files agree: each line program ends in the address of the next line's program ([frame table and line programs](#frame-table-and-line-programs)). The VC2's state words differ, so it gives no meaning for the VC1's state bits.
 
 Reset state: the VC2 text does not describe the VC1's, so the reset row stays Unknown.
 
@@ -427,7 +472,9 @@ Arithmetic with fixed answers ([binary] and [source]): the display-ID column div
 - **Standalone diagnostics** ([source]): read every internal register back through the width masks, test the SRAM by half-word patterns (0, 0x5555, 0xaaaa, 0xffff; the full test walks addresses 0 to 0xffff, the short test starts at
   0x8000), and load the timing and display-ID tables for a high-resolution, low-resolution and interlaced mode. Those tables point every line at the default line table and give the last visible line (and, interlaced,
   the one before it) the dummy-ID table.
-- **Linux and NetBSD**: NetBSD's `grtworeg.h` names the ports (`VC1_XMAPMODE` among them); whether its driver programs the VC1 was not checked, and Linux was not searched.
+- **Linux and NetBSD**: NetBSD's `grtwo.c` touches the VC1 only for the console cursor: it writes the position registers through
+  `command` and toggles the cursor-display bit of `sysctl`; its glyph set-up is compiled out and its revision read is commented out,
+  so it relies on the PROM's init ([public]). Linux only identifies the board (`ip22-gio.c`) and has no Express display driver.
 - **gfxinfo**: its decode of the revision and monitor names is the only other reader known.
 
 ## Errata and driver workarounds
@@ -446,6 +493,84 @@ All [source] or [binary]; the cause in each case is the vendor's comment only, n
 XMAP5 chips ([xmap5](../xmap5/README.md)); the cursor reaches them as a code that picks one of their cursor colour entries (inferred from the colour-table writes above, not read from a schematic). The pixel clock is on the [clock](../clock/README.md) page.
 Observed on the held photograph of the graphics board (030-8117-001 revision A): next to the VC1 sits one Paradigm `PDM41256LA15SO` static RAM (U2), the only SRAM beside it, so that is the VC1 SRAM (inferred; the traces are not followed). The part number says 256 kilobits, which would be 32 K bytes (organisation not checked against a datasheet); the VC2 specification says the VC1's RAM was below 64 K bytes (above), consistent with that. The X server's second display-ID table area is placed downward from `0x8000`, which is consistent with 32 K bytes (inferred). Unknown: the exact size and which address lines are wired; would be settled by the part's datasheet and the Express board schematic, neither held. The ports sit at `+0x6c040` to `+0x6c058` in the graphics window, 4-byte stride, set by the board's decode
 ([host contract](../../platforms/express/host-contract.md)).
+
+## Routines
+
+Each routine is from the IRIX 6.5 base set or the 4.0.5D PROM; all offsets are in the named object. The IP22 copies of
+`Gr2LoadVC1SRAM` and `Gr2FillVc1Shadow` are the same code as the IP20 ones.
+
+- `sub_bfc0ed5c` in `firmware/ip20prom-070-8116-004-4.0.5D.bin()` at 0xbfc0ed5c
+  **Established.** The PROM's register init. It pulses INT2 `0xbfb801df` bit 3, calls `0xbfc0e9d4` for the DACs at `+0x6c0a0`,
+  `0x6c0c0` and `0x6c0e0`, writes 1 to `sysctl`, loads the four timing images by the monitor code's low three bits (1: 122, 25, 128,
+  25 half-words; 6: none; others: 165, 24, 163, 24), builds 1024 display-ID frame entries of `0x1400` (the last `0x1404`), sets
+  registers `0x00` = `0x900`, `0x14` = 0, `0x40` = `0xb00`, `0x42` = `0x1300`, `0x44` = `0xff04`, `0x60` = 0, loads 256 half-words of
+  glyph at `0x200` and ends with `sysctl` = `0x3c` (`0xbfc0f140`).
+- `_Gr2CreateDummyDID` in `usr/cpu/sysgen/IP20boot/gr2.a(gr2.o)` at 0x2630
+  **Established.** Reads the line table at the given SRAM address (count, then that many entries, through the data port at `0x2674`
+  and `0x26b8`), cuts the list before the first later entry whose x is 0 or not below the screen width, appends four zero entries,
+  adds 4 to the count, stores the table with `Gr2LoadVC1SRAM` at the requested place (or computed from a negative argument; if it
+  would pass `0x8000` or fall below `0x1400` it keeps the table address found at `0x12fe`) and writes that address into the caller's
+  frame-table slot.
+- `_Gr2CreateDummyDID` in `usr/cpu/sysgen/IP22boot/gr2.a(gr2.o)` at 0x2b50
+  **Established.** The IP22 copy of the same builder, with one addition: when board-record byte 45 is `0x82` (flat panel) it takes
+  768 rather than 1024 lines, so the fallback slot read at `0x2ccc` and `0x2d70` is `2 * 768 + 2814` = `0x10fe` instead of `0x12fe`.
+- `Gr2LoadVC1SRAM` in `usr/cpu/sysgen/IP20boot/gr2.a(gr2_init.o)` at 0x614
+  **Established.** Writes the high byte of the SRAM address to `+0x6c054` and the low byte to `+0x6c050`, then stores the given count
+  of half-words from the source buffer, one per store, to the data port `+0x6c048` (`0x630` to `0x648`).
+- `Gr2FillVc1Shadow` in `usr/cpu/sysgen/IP20boot/gr2.a(gr2_retrace.o)` at 0x8e0
+  **Established.** With interrupts masked (`splhi` to `splx`) it reads `addrlo` and writes it straight back (`0x914`, `0x91c`), reads
+  `addrhi` and stores the joined 16-bit pair at shadow offset 4, the `sysctl` byte at offset 6 and its second argument at offset 8.
+- `Gr2SetCursorHotspot` in `usr/cpu/sysgen/IP20boot/gr2.a(gr2_retrace.o)` at 0xce4
+  **Established.** Stores the hot spot at board-record offsets `0x8c` and `0x90`, recomputes the position (y gains the clamped
+  `pointer y + height - 1024` term at `0xd34`) and, unless a crossing of the 32-pixel threshold on a screen over 1025 wide must wait
+  for retrace (pending flag at offset `0x314`), writes registers `0x22` and `0x24` from address `0x22` and restores the address pair.
+- `Gr2SetCursorHotspot` in `usr/cpu/sysgen/IP22boot/gr2.a(gr2_retrace.o)` at 0xd7c
+  **Established.** As the IP20 routine, except that for monitor code `0x82` (byte 45 of the board record, test at `0xdd0`) the y
+  correction is the pointer y itself, clamped at 0 (`0x1040`).
+- `Gr2TpInit` in `usr/cpu/sysgen/IP20boot/gr2.a(gr2_tport.o)` at 0x0
+  **Established.** An empty routine, two instructions (`jr ra`, `nop` at `0x4`): the IP20 text port has no panel set-up and no
+  VC1 access.
+- `Gr2TpInit` in `usr/cpu/sysgen/IP22boot/gr2.a(gr2_tport.o)` at 0x0
+  **Established.** Finds the board record through `gr2_base2index` and, when its byte 45 is `0x82` (`0x3c` to `0x44`), sets the
+  flag byte that makes the text port add 256 to y. It touches no VC1 port.
+- `Gr2TpCmov2i` in `usr/cpu/sysgen/IP20boot/gr2.a(gr2_tport.o)` at 0x2ec
+  **Established.** Spins while bit 0 of INT2 `0xbfb801c3` is set (FIFO level), then stores x at window offset `0x40658` and y at
+  `0x4077c`: a current-position FIFO command, no VC1 access.
+- `Gr2TpCmov2i` in `usr/cpu/sysgen/IP22boot/gr2.a(gr2_tport.o)` at 0x800
+  **Established.** The IP20 routine with 256 added to y when the panel flag is set (`0x820`) and the FIFO level read from the INT2
+  copy chosen by `is_ioc1` (`0x1fbd9880` or `0x1fbd9000`).
+- `GfxProto` in `usr/cpu/sysgen/IP20boot/gfx.o` at 0x1610
+  **Established.** Dispatches a stream message by its first word: type 102 or `0x53485149` calls board-table slot `+0x18` with
+  message words 1 and 2 (`0x16a4`) and replies with byte 138 set when it returns nonzero; `0x53484d51` stores two half-words at the
+  screen record's offsets 24 and 26 and replies `0x514d4853`; anything else is logged and freed.
+- `RRM_LoadDisplayMode` in `usr/cpu/sysgen/IP20boot/rrm.o` at 0x2d40
+  **Established.** Returns 22 when the pane has flag bit 3 set or the display ID is negative or not below the count at board offset
+  52. Otherwise calls the board's slot `+0x50` with the ID and mode word (`0x2dd4`), keeps the request's flags word in the per-ID
+  table at offset 56, and on a result of 1 invalidates the pane's rendering node, calling slot `+0x4c` if that returns 0. It writes no VC1 port.
+- `rrmAllocPcxid` in `usr/cpu/sysgen/IP20boot/rrm.o` at 0x2fbc
+  **Established.** Hands out a rendering-context slot, not a display ID: with one slot it returns the word at offset 4; else it moves
+  the context to the tail of a least-recently-used list (links at `+0x40` and `+0x44`) or takes a free slot from the array at offset
+  16, stealing the oldest when none is free (`0x30f4`). The slot number is kept at context offset `0x38`.
+- `expValidateSwapbuf` in `usr/lib/X11/dyDDX/gr2.so` at 0x5ef52ed4
+  **Established.** Sends ioctl 1012 with three words from the window (`0x5ef52f20`), bumps `globalSerialNumber` (wrapping above
+  `0x10000000`) into the window at offset `0x14`, and on first use sets bit 3 of the window record's byte 4 and clears bit 3 of byte
+  5. It reads and writes no VC1 port.
+- `expBlankScreen` in `usr/lib/X11/dyDDX/gr2.so` at 0x5ef56594
+  **Established.** With a zero argument it writes `0xff` to register 4 (read mask) of all three Bt457s and sets `sysctl` bits 5:4
+  (`0x5ef56638`); with a nonzero one it clears those bits (`0x5ef565ec`) and writes read mask 0. It does nothing if a screen-private
+  flag is already set.
+- `expvc1ComputeDIDTable` in `usr/lib/X11/dyDDX/gr2.so` at 0x5ef583b8
+  **Inferred.** Reads SRAM `0x9f0` and `0x9f2` (interlace bit `0x10` at `0x5ef58418`, width), turns the window records' box lists into
+  per-band line tables of `(x << 5) | id` with four extra entries in the count, and writes their addresses into the frame table at
+  `0xb00 + 2 * y`. It alternates between an area growing up from `0x1400` and one growing down from `0x8000` on a flag at
+  screen-private offset `0x350` (`0x5ef58ac4`). Reviewed to these points only; the loops between them were not traced.
+- `expRealizeCursor` in `usr/lib/X11/dyDDX/gr2.so` at 0x5ef60be4
+  **Established.** Builds the 256-byte two-plane glyph from the X source and mask bitmaps (`source & mask` at offset 0,
+  `~source & mask` at 128), as described under [Cursor](#cursor); it allocates with 16 and 256 byte requests at `0x5ef60c24` and
+  `0x5ef60c48` and touches no port.
+- `expInstallCursor` in `usr/lib/X11/dyDDX/gr2.so` at 0x5ef60e70
+  **Established.** Sets the address pair to `0x0a00`, streams 128 half-words of the glyph to the data port, writes register `0x26` = 0
+  and register `0x20` = `0x0a00` through the command port, then issues ioctl 15003 (`0x5ef60f48`) with the two hot spot half-words.
 
 ## Behaviour checklist
 
@@ -470,11 +595,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 8f49b1f2b349 on 2026-12-24: 3 gaps fixed, 2 hardware-only, 6 model approximations listed below. Partial: the `sysctl` description in registers.toml still states the bit 0 polarity without "inferred" (the field table in registers.md grades `interrupt` inferred; rewording needs `defs-gen`, which also rewrites files under `generated/`).
+Last read at d26bef2537b8 on 2026-12-28, against `hw/display/sgi-gr2.c` and the GR2 QEMU manual page: the frame period and retrace share
+are answered above; 2 hardware-only items remain.
 
-- Once a built-in timing is programmed, the retrace period is 60 or 72 Hz by monitor code (`monitor-type`), not read from the loaded tables (engine `refresh_hz`, QEMU `gr2_follow_timing`).
-- The retrace status is held high for a fixed 40/1065 of the frame period whatever the timing and `sysctl` (`GR2_BLANK_LINES`, `GR2_FRAME_LINES`); this page gives no source for the 40.
-- The shell fires the retrace pulse without reading `sysctl` bit 0 (`gr2_retrace`), where this page says the latch is gated.
-- Before a built-in timing is programmed the period is 60 Hz (`GR2_DEFAULT_HZ`); this page gives that value no source.
-- Timing line programs and loaded timing files are not decoded; an interlaced mode or a loaded file keeps the previous period.
-- A board reset or power-on clears the VC1's registers, `sysctl`, address pair and SRAM to zero; the real power-on contents are unknown.
+Hardware-only:
+
+- The VC1's power-on contents (registers, `sysctl`, address pair, SRAM).
+- Whether the retrace status and pulse run before software loads timing tables, and while `sysctl` bit 0 is set. The model's 60 Hz
+  default before a table is loaded is an approximation.
+
+Also open, and not needed to model the chip: what the line-program state bits drive, the `ccir60.u` rate, the registers no
+software writes, and which display ID the X server gives each window ([open questions](../../questions/vc1-express.md)).
+
+Where the model differs from this page (model work, not open questions):
+
+- The retrace period comes from the monitor code, and an interlaced or loaded file keeps the previous one. The
+  [timing tables](#frame-table-and-line-programs) give it for any file.
+- The retrace status is high for 40 of 1065 lines whatever the timing; `60hz.u` has 41 lines outside the picture, `72hz.u` 40.
+- The retrace pulse ignores `sysctl` bit 0 ([retrace interrupt](#retrace-interrupt)).
