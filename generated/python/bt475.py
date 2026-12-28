@@ -1,7 +1,7 @@
 """generated from devices/bt475/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 c69aca56d2ab12d6042e6586ff2fc4c6c949ef0db7824df179dbce401f4bd249
+input sha256 21dc4911f0ec92d94b5d45f4a6f3edf2b4a93b3a5edb0dfd27925af3fce76064
 Brooktree Bt475 and Bt477 RAMDAC: datasheet port map only, no Express use found"""
 
 UNIT = 'bt475'

@@ -8,13 +8,13 @@ documented in the newport repository's `devices/bt479`. SGI's parts lists for th
 Also searched as: Bt475, Bt477, BT475, BT477, Brooktree RAMDAC, PS/2 power-down RAMDAC, triple DAC, Bt471-compatible, Bt479 (NetBSD's name for the
 triple DAC at `+0x6c060` and `+0x6c080`; the Bt479 itself is a different part, see the newport repository).
 
-Labels: **established**, **inferred**, **unknown**, plus **observed** (a held photograph). **[public]** is the datasheet; **[vendor-derived]** is a vendor parts list or a schematic of another board. Nothing was read on a board.
+Labels: **established**, **inferred**, **unknown**. **[public]** is the datasheet; **[vendor-derived]** is a vendor parts list or a schematic of another board. Nothing was read on a board.
 
 ## Is it on an Express board
 
 **No, on every Express video board in SGI's parts lists** (established, [vendor-derived]). The lists for VB1 (`030-8061-001`), VB1.1 (`030-8093-001` and `-002`), VB1.2 (`030-8113-001`), VB2 (`030-8105-001` to `-006`), VB2-XSM (`030-8125-001` and `-002`) and VB3 (`030-8235-001` and `-002`) each name three Bt457 RAMDACs, one Bt438 clock generator and no other RAMDAC, and no parts list on the same CD names a Bt475, Bt477 or Bt479 (OASIS III 2.1.1 CD, March 1995, `parts/boms/<part number>`; Library `irix-mirrors`, `jrra.zone/sgi/tar/`). A board revision issued after that CD is not covered.
 
-Other evidence agrees. No IP20 driver object or PROM image stores to `+0x6c060` or `+0x6c080`, which NetBSD's map gives to a Bt479 pair; the IRIX Express standalone code and diagnostics name only the Bt457; the Indy XZ schematic shows no such part. A photograph of a VB1.1 board (`030-8093-002` revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three Bt457KPJ135, one Bt438KPJ and no other DAC (observed).
+Other evidence agrees. No IP20 driver object or PROM image stores to `+0x6c060` or `+0x6c080`, which NetBSD's map gives to a Bt479 pair; the IRIX Express standalone code and diagnostics name only the Bt457; the Indy XZ schematic shows no such part. A photograph of a VB1.1 board (`030-8093-002` revision D; Library `photos/bukosek-indigo/express/indigo_express_vb1_front.jpg`, read 2026-12-13) shows three Bt457KPJ135, one Bt438KPJ and no other DAC (established for that board).
 
 ## Bt479 and the windows NetBSD gives it
 
@@ -32,7 +32,7 @@ extra "control registers" selection (110), and with its 479/471 pin low it acts 
 
 - Triple 6-bit DAC (Bt475, 256 x 18 palette, 15 overlay colours) or triple 8-bit DAC (Bt477, 256 x 24). The MPU port has three select inputs RS2 to RS0 and an eight-bit data bus, D0 least significant. Table 1:
   000 address register (write mode), 001 palette data, 010 pixel read mask, 011 address register (read mode), 100 address register (overlay write mode), 101 overlay data, 110 command register, 111 address register (overlay read mode).
-- One palette or overlay access is three byte cycles, red then green then blue; the entry is written on the blue cycle and the address then advances. A read copies the entry into the RGB registers and advances after the blue cycle. The address register
+- One palette or overlay access is three byte cycles, red then green then blue; the entry is written on the blue cycle and the address then advances. Writing the address register in a read mode copies that entry into the RGB registers and increments the address; after each blue read cycle the next entry is copied and the address increments again, so the register reads back one ahead of the entry being read (inferred from that sequence). The MPU may read the address register at any time without changing its contents or the read or write mode, and may access the pixel read mask at any time. The address register
   has two hidden modulo-three counter bits, cleared by a write to the address register but not by a read. Palette addresses wrap 255 to 0; overlay addresses ignore the upper four bits (colours 1 to 15, address 0 reserved). A Bt475 or Bt477 with the 475/471 pin low
   behaves as a Bt471: six-bit data on D5:0, command register disabled; with it high the command register is available. In six-bit mode D7:6 read as zero.
 - The Bt457's scheme is different (two selects C1 and C0 plus an in-chip control register address, one byte per colour chip): do not substitute one for the other.
@@ -63,6 +63,10 @@ Eight-bit data bus, one byte per cycle, no multi-byte field; six-bit values sit 
 ## Error behaviour
 
 Datasheet [public]: in six-bit mode D7:6 of every colour read are zero and D7:6 of a write are ignored; the upper four bits of an overlay address are ignored. SENSE* is a comparator output (monitor present or load check), not an error flag.
+
+Inferred: an entry is written only on the blue cycle and an address write clears the colour counter, so an address write after one or two colour bytes discards them.
+
+Unknown: the datasheet does not say what a data read does after a write-mode address (or a data write after a read-mode address), what a read or write of overlay address 0 does, what select 110 returns with the 475/471 pin low, or how a Bt477 entry written in one data width reads back in the other; a test of each on a part would settle them.
 
 ## Timing and ordering
 
@@ -129,9 +133,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 8f49b1f2b349 on 2026-12-24: 6 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: power-up values of COMMAND, the address register, palette RAM and the pixel read mask; read-back of reserved COMMAND bits 7 and 6; whether the SETUP pin affects the pedestal while the command register operates; what a palette access does with the pixel clock stopped.
+Last read at d0f12d810609 on 2026-12-28: 4 gaps fixed, 5 hardware-only, 0 model approximations listed below. No emulator model of the part exists: QEMU's GR2 page lists no register at `+0x6c060` or `+0x6c080`, so no model picks a value for any of these.
 
-- Power-up values of COMMAND, the address register, palette RAM and pixel read mask: a model would start all at zero.
-- Reserved COMMAND bits 7 and 6 on read: a model would return the written value.
-- SETUP pin while the command register operates: a model would follow the command register and ignore the pin.
-- Palette access with the pixel clock stopped: a model would let it proceed.
+Hardware-only gaps:
+
+- Power-up values of COMMAND, the address register and its colour counter, palette and overlay RAM and the pixel read mask.
+- What the reserved COMMAND bits 7 and 6 read back.
+- Whether the SETUP pin affects the pedestal while the command register operates.
+- What a palette access does with the pixel clock stopped.
+- The access cases the datasheet does not describe: data access against the address mode, overlay address 0, select 110 with the 475/471 pin low, and reading a Bt477 entry in the other data width.
