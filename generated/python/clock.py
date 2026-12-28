@@ -1,7 +1,7 @@
 """generated from devices/clock/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 62d1d672814873e44ea797beec08b5a4267d4be3fd17b95b77f95f37149f318f
+input sha256 c4a35f8b4dcf5d782d54295c095b07b10053637439161cdd9147297c09548438
 Express board configuration ports and pixel clock control"""
 
 UNIT = 'clock'

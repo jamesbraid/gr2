@@ -1,7 +1,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 62d1d672814873e44ea797beec08b5a4267d4be3fd17b95b77f95f37149f318f -->
+<!-- input sha256 c4a35f8b4dcf5d782d54295c095b07b10053637439161cdd9147297c09548438 -->
 
 # Express board configuration ports and pixel clock control
 
@@ -91,7 +91,7 @@ The port1 read-side fields at board revision 4 and up, which differ from the fie
 
 ### Word `PORT1_WRITE_REV3`
 
-The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit but 6 and 0 is always 0 in shipped software. A separate word because the read side of the same port has other fields.
+The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement). Gr2StartClock and Gr2SetMonitor write only 0, 0x40 and 0x41; Gr2AdjGenlock also writes 0x41 ORed with a 3-bit select in bits 3:1 [binary]. A separate word because the read side of the same port has other fields.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -99,8 +99,8 @@ The port1 write-side configuration register below board revision 4, bit by bit. 
 | 6 | `vc1_run` | inferred |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | 0 holds the VC1 in reset, 1 releases it. The driver writes 0, loads the clock, then 0x40 (0x41 interlaced). The same shape at revision 4 and up (0 then 1) is inferred. |
 | 5 | `backend_absent` | inferred |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | 0 means the expanded back end is installed, 1 not installed. The driver always writes 0. |
 | 4 | `video_tx_off` | inferred |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | 0 means video transmit active, 1 inactive. The driver always writes 0. |
-| 3:1 | `shiftreg_sel` | unknown |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | The diagnostics name the field shift-register select; the driver always writes 0 and no shipped code sets it. |
-| 0 | `sgi_monitor_off` | inferred |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | 0 means SGI monitor active, 1 inactive [source]. The driver writes 1 exactly for an interlaced timing file (0x41), so an interlaced file declares the SGI-monitor mode off; that it selects a sync mode is inferred. |
+| 3:1 | `shiftreg_sel` | unknown |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | The diagnostics name the field shift-register select. Gr2AdjGenlock writes the low three bits of its request's first word here when that word is not negative [binary]; setmon passes -1, so it stays 0. What the field selects is unknown. |
+| 0 | `sgi_monitor_off` | inferred |  | Indigo driver archive gr2.a: gr2_init.o Gr2Probe, Gr2StartClock; gr2.o Gr2SetMonitor, Gr2AdjGenlock; PROM 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G) | 0 means SGI monitor active, 1 inactive [source]. Gr2SetMonitor writes 1 exactly for an interlaced timing file (0x41; Gr2AdjGenlock sets it for any file), so an interlaced file declares the SGI-monitor mode off; that it selects a sync mode is inferred. |
 
 ## Constants
 

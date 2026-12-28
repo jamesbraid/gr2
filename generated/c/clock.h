@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 62d1d672814873e44ea797beec08b5a4267d4be3fd17b95b77f95f37149f318f */
+/* input sha256 c4a35f8b4dcf5d782d54295c095b07b10053637439161cdd9147297c09548438 */
 /* Express board configuration ports and pixel clock control */
 #ifndef GR2_CLK_GEN_H
 #define GR2_CLK_GEN_H
@@ -136,9 +136,9 @@
  * The port1 write-side configuration register below board revision 4, bit by
  * bit. The names and polarities are the IDE diagnostics' own comment on the
  * configuration register [source] (software expectation, not a hardware
- * measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit
- * but 6 and 0 is always 0 in shipped software. A separate word because the read
- * side of the same port has other fields.
+ * measurement). Gr2StartClock and Gr2SetMonitor write only 0, 0x40 and 0x41;
+ * Gr2AdjGenlock also writes 0x41 ORed with a 3-bit select in bits 3:1 [binary].
+ * A separate word because the read side of the same port has other fields.
  */
 /* word PORT1_WRITE_REV3: 8 bits */
 #define GR2_CLK_PORT1_WRITE_REV3_WIDTH               8 /* inferred */

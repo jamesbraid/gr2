@@ -3,10 +3,10 @@
 The four byte-wide ports at `+0x6c000` to `+0x6c00c` and the clock data port at `+0x6c020` of the Express graphics window. Read side:
 board revision, backend revision, monitor code, frame-buffer slots, Z buffer, colour depth. Write side: pixel clock select and
 load. Registers: [registers.toml](registers.toml). Labels follow [AGENTS.md](../../AGENTS.md); source classes: **[public]**
-(NetBSD `grtworeg.h`, `grtwo.c`), **[binary]** (IRIX 6.5 IP20boot `gr2.a` and PROMs
-`070-8116-004` 4.0.5D and `070-8116-005` 4.0.5G), **[vendor-derived]** (the Indy XZ board schematic `VB-3_Schematic.pdf`, another board's), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
+(NetBSD `grtworeg.h`, `grtwo.c` at `0747dc05`; OpenBSD `sys/arch/sgi/gio/grtwo.c` at `e0c3e559`), **[binary]** (IRIX 6.5 IP20boot `gr2.a`, PROMs
+`070-8116-004` 4.0.5D and `070-8116-005` 4.0.5G, and `setmon`, sha256 `a59868a5...98f`), **[vendor-derived]** (the Indy XZ board schematic `VB-3_Schematic.pdf`, another board's), **[source]** (IRIX 6.5.7 standalone PROM library and diagnostics, read in own words). Nothing was read on a board.
 
-Also searched as: board version register, `bdvers`, `rd0`, `rd1`, `rd2`, `rd3` (the four ports), HI1 (the diagnostics' name for the gate array behind them), board revision, GR2 version, monitor ID, monitor type, `GfxBoardRev`, `MonitorType`, pixel clock, video clock select, programmable clock, `clock.write`, `Gr2StartClock`, `Gr2Probe`, 107.352 MHz crystal, 132 MHz crystal, ICS1562, `+0x6c000`, `+0x6c020`.
+Also searched as: board version register, `bdvers`, `rd0`, `rd1`, `rd2`, `rd3` (the four ports), HI1 (the diagnostics' name for the gate array behind them), board revision, GR2 version, monitor ID, monitor type, `GfxBoardRev`, `MonitorType`, pixel clock, video clock select, programmable clock, `clock.write`, `Gr2StartClock`, `Gr2Probe`, genlock, sync select, framelock, `setmon`, `Gr2AdjGenlock`, `Gr2GetMonitor`, 107.352 MHz crystal, 132 MHz crystal, ICS1562, `+0x6c000`, `+0x6c020`.
 
 ## Read side: the byte lane the shipped software reads
 
@@ -14,8 +14,8 @@ Also searched as: board version register, `bdvers`, `rd0`, `rd1`, `rd2`, `rd3` (
 `+0x6c004`, `+0x6c008`, `+0x6c00c`) and the PROM probe (`0xbfc0e720`, `lbu` at `+0x6c000`). On the big-endian host that is bits 31:24 of the
 word. NetBSD [public] reads the word and masks low bits of the same registers (`bus_space_read_4`; for example board revision =
 `~word & 0xf`), which on the same host is the opposite lane. Both cannot see the same value unless the gate array drives every byte
-lane the same. A faithful model for the shipped drivers returns the value in the most significant lane; replicating the byte across all four lanes also satisfies
-NetBSD. The IRIX software's lane is established; which lane the hardware drives is **unknown** and stays open; the model rule and the full list of byte accesses are in the [host contract](../../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant). Do not rely on the NetBSD behaviour as evidence.
+lane the same. OpenBSD [public] reads `rd0` to `rd3` as bytes at the same first-byte offsets (`grtwo_setup_hw`), and a comment there says its author ran it on a revision 2 board, so a byte read of the first byte returns the board's configuration on hardware (**inferred**, from that comment). A faithful model for the shipped drivers returns the value in the most significant lane; replicating the byte across all four lanes also satisfies
+NetBSD. What the other three lanes return is **unknown** and stays open; the model rule and the full list of byte accesses are in the [host contract](../../platforms/express/host-contract.md#4-probe-answers-per-indigo-variant). Do not rely on the NetBSD behaviour as evidence.
 
 ## Decoding (established as software expectation)
 
@@ -30,7 +30,7 @@ NetBSD. The IRIX software's lane is established; which lane the hardware drives 
 | Screen | 1280 by 1024, or 1024 by 768 when monitor code is 6 | same |
 
 NetBSD agrees on the slot fields and, for the three populations the board has (A; A and B; A, B and C), on the depth [public] (it multiplies the populated count by 8), but treats the Z buffer as present only when both of `port1` bits 3:2 are
-clear (`!(rd1 & 0xc)`), the opposite polarity of the binary. The kernel, both PROMs and the diagnostic program all use both-set as
+clear (`!(rd1 & 0xc)`), the opposite polarity of the binary. The kernel, both PROMs, the diagnostic program and OpenBSD [public] all use both-set as
 absent (the IRIX source's diagnostic decode labels a field value of 3 "not installed" for every board slot), so for software the
 polarity is settled; NetBSD's reading is the odd one and is unexplained. The option-board field, the record byte at offset 56, is the
 inverted two-bit revision of an optional video board: `~(port2 >> 4) & 3` below revision 4 and `~(port1 >> 2) & 3` from
@@ -77,7 +77,7 @@ re-read per row here. A store that sits in the delay slot of `us_delay` runs bef
 | Offset | Access | What is read or written, and when | Source | Grade |
 |---|---|---|---|---|
 | `+0x6c004` | byte read | Revisions below 4: bit 0 is monitor code bit 0 (`Gr2Probe` at `0x2c8`) and bits 3:2 both set mean no Z board (`0x248`). Revision 4 and up: bits 1:0 are the backend revision and both set fail the probe (`0x3ec`), bits 3:2 inverted are the option-board revision (`0x3a8`), bit 4 picks 24 or 8 bit colour (`0x374`), bit 5 means a Z board is fitted (`0x358`). | `gr2_init.o` | established |
-| `+0x6c004` | byte write | Board configuration register (the diagnostics' name is the HI1 configuration register; bit roles in [port bit roles](#port-bit-roles)). Below revision 4 bit 6 low holds the VC1 in reset, so `0` and then `0x40` is a VC1 reset pulse around the clock load, not a clock strobe. Below revision 4: `0` before the 17 clock bytes (`Gr2StartClock` at `0x494`), then `0x40` to latch them (`0x4d0`); `Gr2SetMonitor` writes `0`, waits 1 ms, then writes `0x41` for an interlaced timing file or `0x40` (`0x2aa4`, `0x2ac4`, `0x2ec0`). Revision 4 and up: `0`, a 3 microsecond wait, then `1` (`0x4e0`, `0x4ec`); `Gr2SetMonitor` writes `0`, waits 1 ms, then `5` for an interlaced file or `1` (`0x2acc`, `0x2ae4`, `0x2ecc`). | `gr2_init.o`, `gr2.o` | established for the values and their order; the VC1 reset role below revision 4 is a software expectation [source] (the diagnostics' own comment; inferred as hardware behaviour, like the table's `LOAD_REV3`); the role of the same writes at revision 4 and up is inferred (the same shape, reset then run) |
+| `+0x6c004` | byte write | Board configuration register (the diagnostics' name is the HI1 configuration register; bit roles in [port bit roles](#port-bit-roles)). Below revision 4 bit 6 low holds the VC1 in reset, so `0` and then `0x40` is a VC1 reset pulse around the clock load, not a clock strobe. Below revision 4: `0` before the 17 clock bytes (`Gr2StartClock` at `0x494`), then `0x40` to latch them (`0x4d0`); `Gr2SetMonitor` writes `0`, waits 1 ms, then writes `0x41` for an interlaced timing file or `0x40` (`0x2aa4`, `0x2ac4`, `0x2ec0`). Revision 4 and up: `0`, a 3 microsecond wait, then `1` (`0x4e0`, `0x4ec`); `Gr2SetMonitor` writes `0`, waits 1 ms, then `5` for an interlaced file or `1` (`0x2acc`, `0x2ae4`, `0x2ecc`). `Gr2AdjGenlock` also writes this port ([genlock](#genlock)). | `gr2_init.o`, `gr2.o` | established for the values and their order; the VC1 reset role below revision 4 is a software expectation [source] (the diagnostics' own comment; inferred as hardware behaviour, like the table's `LOAD_REV3`); the role of the same writes at revision 4 and up is inferred (the same shape, reset then run) |
 | `+0x6c008` | byte read | Below revision 4 only. Bits 3:2 inverted are the backend revision and zero fails the probe (`Gr2Probe` at `0x224`); bits 1:0 shifted left one are monitor code bits 2:1 (`0x2cc`); bits 5:4 inverted are the option-board revision (`0x2ec`). Revision 4 and up never reads it. | `gr2_init.o` | established |
 | `+0x6c00c` | byte read | Below revision 4 only. Bits 1:0, 3:2 and 5:4 are the presence fields of frame-buffer slots A, B and C, empty when both bits of a field are set (`Gr2Probe` at `0x264`, `0x27c`, `0x294`): all three present gives 24 bit colour, A and B give 16, anything else 8. | `gr2_init.o` | established |
 | `+0x6c020` | byte write | The clock data port. Below revision 4 it takes the 17 bytes of the clock table, one store each (`Gr2StartClock` loop at `0x4b8` to `0x4c4`; `Gr2SetMonitor` stores the timing file's 17 bytes at `0x2a98`), and `0xa5` after a timing change (`0x2d24`). Revision 4 and up it takes seven bytes as 56 single bit stores, low bit first, with bit 1 also set on the last bit (`0x558`, `0x588`; `Gr2SetMonitor` `0x2a3c`, `0x2a70`). | `gr2_init.o`, `gr2.o` | established for the stores; what the bytes program is inferred ([the 17-byte load](#the-17-byte-load-below-revision-4)) |
@@ -103,22 +103,31 @@ The pixel clock is `27 MHz * N / R / 2^P` (inferred). The formula and the 27 MHz
 document or a board. It gives 12.2727 MHz for `ntsc.u` (square-pixel NTSC), 15.0 MHz for `pal.u` (780 active pixels in
 52 us) and 53.676 MHz, exactly half the 107.352 MHz crystal, for the interlaced `30hz.u`.
 
-| File (in `usr/gfx/ucode/GR2/vof/`, bytes at `0x84c`) | `port0` (`0x848`) | N | R | P | Formula, MHz |
-|---|---|---|---|---|---|
-| `60hz.u`, `72hz.u`, built-in table | 1, 2 | 95 | 12 | 1 | 106.875, not on screen: a crystal is selected |
-| `presenter1280.u` (same bytes) | 4 | 95 | 12 | 1 | 106.875 |
-| `30hz.u` | 4 | 994 | 125 | 2 | 53.676 |
-| `50hz.u` | 4 | 497 | 75 | 1 | 89.460 |
-| `ntsc.u` | 4 | 560 | 77 | 4 | 12.273 |
-| `pal.u` | 4 | 280 | 63 | 3 | 15.000 |
-| `iris3k.u`, `presenter.u` | 4 | 218 | 46 | 1 | 63.978 |
-| `rs343a.u` | 4 | 1591 | 216 | 2 | 49.719 |
-| `ccir50.u` | 4 | 782 | 108 | 1 | 97.750 |
+`Gr2SetMonitor` writes each file's selector at `0x848` to `port0` and its 17 bytes to `data` (`gr2.o` `0x2a98`); the bytes are established, the frequencies inferred.
+
+| File (in `usr/gfx/ucode/GR2/vof/`, bytes at `0x84c`) | `port0` (`0x848`) | N | R | P | Formula, MHz | What the load does |
+|---|---|---|---|---|---|---|
+| `60hz.u`, built-in table | 1 | 95 | 12 | 1 | 106.875 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 at 60 Hz; the screen runs from the 107.352 MHz crystal and the loaded clock is unused |
+| `72hz.u` | 2 | 95 | 12 | 1 | 106.875 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 at 72 Hz; the screen runs from the faster crystal and the loaded clock is unused |
+| `48hz.u` | 1 | 95 | 12 | 1 | 106.875 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 at 48 Hz on the 107.352 MHz crystal, the loaded clock unused |
+| `st492.u` | 1 | 95 | 12 | 1 | 106.875 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 for the st492 format on the 107.352 MHz crystal, the loaded clock unused |
+| `ccir60.u` | 1 | 787 | 180 | 0 | 118.050 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 ccir60 format on the 107.352 MHz crystal; this 118 MHz clock is loaded and never on screen |
+| `presenter1280.u` | 4 | 95 | 12 | 1 | 106.875 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 presenter format, pixels from the programmable clock |
+| `30hz.u` | 4 | 994 | 125 | 2 | 53.676 | Inferred, store `gr2.o` `+0x2a98`: interlaced 1280 by 1024 at 30 Hz, pixels from the programmable clock |
+| `50hz.u` | 4 | 497 | 75 | 1 | 89.460 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 at 50 Hz, pixels from the programmable clock |
+| `ccir50.u` | 4 | 782 | 108 | 1 | 97.750 | Inferred, store `gr2.o` `+0x2a98`: 1280 by 1024 ccir50 format, pixels from the programmable clock |
+| `ntsc.u` | 4 | 560 | 77 | 4 | 12.273 | Inferred, store `gr2.o` `+0x2a98`: interlaced 640 by 485 NTSC, pixels from the programmable clock |
+| `pal.u` | 4 | 280 | 63 | 3 | 15.000 | Inferred, store `gr2.o` `+0x2a98`: interlaced 780 by 575 PAL, pixels from the programmable clock |
+| `iris3k.u` | 4 | 218 | 46 | 1 | 63.978 | Inferred, store `gr2.o` `+0x2a98`: 1025 by 768 IRIS 3000 format, pixels from the programmable clock |
+| `presenter.u` | 4 | 218 | 46 | 1 | 63.978 | Inferred, store `gr2.o` `+0x2a98`: 1025 by 768 presenter format, pixels from the programmable clock |
+| `rs343a.u` | 4 | 1591 | 216 | 2 | 49.719 | Inferred, store `gr2.o` `+0x2a98`: interlaced 1280 by 960 RS-343A, pixels from the programmable clock |
 
 So 60 Hz and 72 Hz differ only in the `port0` byte (established): 1 selects the 107.352 MHz crystal and 2 the faster one,
 132 MHz by name and 130 MHz by the marking on one board ([pixel clock sources](#pixel-clock-sources)). A model can take
 the pixel clock from `port0` for values 1 and 2 and needs the 17 bytes only for value 4. With value 4 and the built-in
-table, which is what the 4.0.5D PROM sets up on backend revision 1, the formula gives 106.875 MHz.
+table, which is what the 4.0.5D PROM sets up on backend revision 1, the formula gives 106.875 MHz. Each byte names its own
+register, so a model can latch every byte written to `data` into one of 16 four-bit registers, with no count and no
+sequence state; the single command bytes `0xa5` and `0xa6` then need no special case (inferred).
 
 Registers `a` and `b` are 5 and 6 in every file. The single byte `0xa5` that ends `Gr2SetMonitor` therefore rewrites
 register `a` with its table value, and the genlock-on byte `0xa6` changes it to 6; that register `a` picks the reference
@@ -156,8 +165,8 @@ names in the last column are the IDE diagnostics' own comment for the configurat
 
 | Port | Read | Write, revision below 4 | Write, revision 4 and up |
 |---|---|---|---|
-| `port0` `+0x6c000` | bits 3:0 inverted board revision; revision 4 and up bits 7:4 monitor code; below revision 4 bit 5 is read only by the diagnostic program, which takes it as "two render engines" ([RE3 count](../re3/README.md#how-many-per-board)): no kernel or PROM code reads it, and what the board drives on it is unknown (inferred only to be a strap) | pixel clock source: `1` 107.352 MHz crystal, `2` 132 MHz crystal, `4` programmable clock (the selector in a timing file; none for monitor code 6). The diagnostics' menu offers `0`, `2` and `4`; bit 0 of the `1` the driver writes is unexplained | `7`, or `0x47` on a board that is not the first graphics board (the PROM library writes `0x47` for every board); the genlock code writes `0x82`, `0xc2` or `((n & 7) * 8) \| 0x82` with `0x40` for a second board. Bit roles unknown |
-| `port1` `+0x6c004` | below 4: bit 0 monitor code bit 0, bits 3:2 Z board; 4 and up: bits 1:0 backend revision, bit 4 depth, bit 5 Z board | configuration register (word `PORT1_WRITE_REV3` in registers.toml): bit 7 soft reset (1 = reset), **bit 6 VC1 reset (0 = in reset, 1 = running)**, bit 5 expanded back end (0 = installed), bit 4 video transmit (0 = active), bits 3:1 shift-register select, bit 0 SGI monitor (0 = active). The driver stores `0` (VC1 held in reset), loads the clock, then `0x40`; `0x41` for an interlaced file, the driver sets bit 0 exactly for an interlaced file (`0x41`): the diagnostic's comment gives it as "SGI monitor", 0 active and 1 inactive, so an interlaced (video-rate) timing declares the SGI-monitor mode off (software expectation [source]; that the pin selects a sync mode is inferred). | `0`, wait 3 microseconds, `1` (`5` for an interlaced file); genlock writes `0x15` and others. Roles unknown (the same reset-then-run shape, inferred) |
+| `port0` `+0x6c000` | bits 3:0 inverted board revision; revision 4 and up bits 7:4 monitor code; below revision 4 bit 5 is read only by the diagnostic program, which takes it as "two render engines" ([RE3 count](../re3/README.md#how-many-per-board)): no kernel or PROM code reads it, and what the board drives on it is unknown (inferred only to be a strap) | pixel clock source: `1` 107.352 MHz crystal, `2` 132 MHz crystal, `4` programmable clock (the selector in a timing file; none for monitor code 6). The diagnostics' menu offers `0`, `2` and `4`; bit 0 of the `1` the driver writes is unexplained | `7`, or `0x47` on a board that is not the first graphics board (the PROM library writes `0x47` for every board); the genlock code of the IP20 archive writes `0x01`, `0x83`, `0x82` or `((n & 7) * 8) \| 0x82`, `n` being the request's first word; the IP22 archive ORs in `0x40` for a second board. Bit roles unknown |
+| `port1` `+0x6c004` | below 4: bit 0 monitor code bit 0, bits 3:2 Z board; 4 and up: bits 1:0 backend revision, bit 4 depth, bit 5 Z board | configuration register (word `PORT1_WRITE_REV3` in registers.toml): bit 7 soft reset (1 = reset), **bit 6 VC1 reset (0 = in reset, 1 = running)**, bit 5 expanded back end (0 = installed), bit 4 video transmit (0 = active), bits 3:1 shift-register select, bit 0 SGI monitor (0 = active). The driver stores `0` (VC1 held in reset), loads the clock, then `0x40`; `0x41` for an interlaced file, the driver sets bit 0 exactly for an interlaced file (`0x41`): the diagnostic's comment gives it as "SGI monitor", 0 active and 1 inactive, so an interlaced (video-rate) timing declares the SGI-monitor mode off (software expectation [source]; that the pin selects a sync mode is inferred). `Gr2AdjGenlock` writes `0x41 \| (n & 7) << 1`, `n` being the request's first word, when `n` is not negative, so it drives the shift-register select field. | `0`, wait 3 microseconds, `1` (`5` for an interlaced file). Genlock writes `0x15`, then bits 7:5 as inverted sync selects ([genlock](#genlock)); the roles of bits 4:0 are unknown (the same reset-then-run shape, inferred) |
 | `port2` `+0x6c008` | below 4: backend revision, monitor code bits 2:1, option-board revision; revision 4 and up never read | never written | never written |
 | `port3` `+0x6c00c` | below 4: frame-buffer slot presence; revision 4 and up never read | never written | never written |
 | data `+0x6c020` | never read | the 17 command bytes, `0xa5` tail | seven bytes as 56 serial bits: bit 0 data, bit 1 set on the last (HOLD, **inferred**, [which part](#which-part)) |
@@ -202,24 +211,36 @@ immediately. The clock bytes go out one store each in order, bit 0 first at revi
 ## Software expectations
 
 The IRIX kernel (`Gr2Probe`, `Gr2StartClock`, `Gr2SetMonitor`, `Gr2AdjGenlock`, `Gr2GetMonitor`), both Indigo PROMs, the PROM library's own copy of the probe and clock code [source], the IDE diagnostics (`hwinv` prints the decoded fields, a clock-select
-command writes `port0`, a configuration command writes `port1`) and `gfxinfo` and `hinv` (through the board record) use these ports. Every shipped access is a byte at the first byte of the word. NetBSD [public] reads the same ports as words and masks low bits, which does not agree with the IRIX byte lane (see above); whether NetBSD or OpenBSD ever programs the clock was not checked.
+command writes `port0`, a configuration command writes `port1`) and `gfxinfo` and `hinv` (through the board record) use these ports. Every shipped access is a byte at the first byte of the word. NetBSD [public] reads the same ports as words and masks low bits, which does not agree with the IRIX byte lane (see above). OpenBSD [public] reads them as bytes. Neither driver writes `port0`, `port1` or `data`, so both rely on the PROM to have started the clock (established, both `grtwo.c` files).
+
+`Gr2GetMonitor` (`usr/cpu/sysgen/IP20boot/gr2.a(gr2.o)` `0x2f8c`; `usr/cpu/sysgen/IP22boot/gr2.a(gr2.o)` `0x3640`, the same code): answers private ioctl `0x3aa0` of the IP20 driver. It copies out 8 bytes for a user program: the format id from byte 55 of the board record, then a flags byte. Bit 0 is bit 6 of the VC1 system control byte at `+0x6c058`, the genlock state. Bits 3:1 are the sync-select flags `0x02`, `0x04` and `0x08` that the last genlock request left in a driver word, and all read set below revision 4 or when no request has stored one. Established [binary], read from the instructions at `0x2fa0` to `0x3020`, the flag word loaded at `0x2fc4`.
 
 ## Errata and driver workarounds
 
-Software expectation [source]: the programmable clock must always be loaded (above). The diagnostics' configuration command writes `0x40` as the default "take the VC1 out of reset, expanded back end" value. NetBSD tests the Z buffer with the opposite polarity to every IRIX program
+Software expectation [source]: the programmable clock must always be loaded (above). The diagnostics' configuration command writes `0x40` as the default "take the VC1 out of reset, expanded back end" value. NetBSD tests the Z buffer with the opposite polarity to OpenBSD and every IRIX program
 (unexplained, see the decoding table). No hardware erratum for the board or the ports is named in the source or binaries read.
 
 ## Genlock
 
-Partly known, mechanism unknown. [source] The standalone diagnostics switch genlock with two fixed commands. Below revision 4 they clear `sysctl` bit 6 (the VC1 genlock-sync bit, [vc1-express](../vc1-express/README.md#ports-established)), send a single command byte to the programmable clock's data port (`0xa6` turns genlock on, `0xa5` off) and then set bit 6 again when it is on. `Gr2SetMonitor` ends every timing change with `0xa5`, so it leaves genlock off (inferred from those labels). At revision 4 and up the diagnostics write `port0` = `0xc2` and `port1` = `5` to turn it on, and `port0` = `0xc7` and `port1` = `5` to turn it off (the diagnostic's own labels; what the upper `port0` bits mean is unknown). What the command byte does inside the clock, and the flags word that selects each path in the kernel, are not decoded. `Gr2AdjGenlock` (`gr2.o`) reprograms the clock the same way as `Gr2StartClock`, loads two SRAM images of half-words at VC1 SRAM `0` and `0x800` with `sysctl = 3` (as `Gr2SetMonitor` loads timing), restores `sysctl` with bit 6 set, and at revision 4 and up
-writes other values to `port0` and `port1`; the flags word that selects each path is only partly decoded. In the listing (`gr2.c`, from line 2523) both traced bits split by revision. Bit 0x10 is a short reload: below revision 4, `clock` = `0xa5` with `sysctl` bit 6 clear, `port1` = `0x41` only when bit 0x40 is set, a 15 microsecond wait, then `sysctl` restored; at revision 4 and up it writes `port0` instead (`0x01` on the first graphics board, `0x41` on another, each ORed with `0x82` when bit 0x40 is set) with the same wait. Bit 0x01: below revision 4 it sends `0xa6` the same way; at revision 4 and up it is the long reload, with `port1` = `0x15` (line 2557), the clock bytes, then `port0` = `0x82` on the first graphics board or `0xc2` on another (lines 2627 and 2630). The two SRAM images are loaded when the ioctl passes a length for them. Which ioctl field carries the flags word is not established (the decompiler left that register unset), so the bit-to-path mapping is **inferred**.
+The driver side is read; what the command bytes do inside the clock is unknown. [source] The standalone diagnostics switch genlock with two fixed commands. Below revision 4 they clear `sysctl` bit 6 (the VC1 genlock-sync bit, [vc1-express](../vc1-express/README.md#ports-established)), send a single command byte to the programmable clock's data port (`0xa6` turns genlock on, `0xa5` off) and then set bit 6 again when it is on. `Gr2SetMonitor` ends every timing change with `0xa5`, so it leaves genlock off (inferred from those labels). At revision 4 and up the diagnostics write `port0` = `0xc2` and `port1` = `5` to turn it on, and `port0` = `0xc7` and `port1` = `5` to turn it off (the diagnostic's own labels). What the command bytes do inside the clock would be settled by the DP8531 datasheet (not held); what the upper `port0` bits, `port1` bits 4:0 and the select field drive would be settled by the back end schematics (not held).
 
-`adjntsc.bin` and `adjpal.bin` are not binary images: each is ASCII text, a list of comma-separated hexadecimal byte constants in the style of a C array initialiser (`0x04, 0x70, 0xcd, ...`), 760 bytes for NTSC and 866 for PAL, ending `0xff, 0xff`. The byte values (`0x2c`, `0xb7`, `0x84`, runs of zeros and the same shape of line program) look like the VC1 line programs in the timing files ([vc1-express](../vc1-express/README.md)), **inferred**; the kernel takes a byte buffer and a length from the ioctl, so a user program must turn the text into bytes first, and no such program is in the shipped tree read. Would be settled by that program, or by running `Gr2AdjGenlock` on a board, and by the DP8531 datasheet (not held).
+**The request** [binary]. `Gr2AdjGenlock` (`gr2.o` `0x3050`) is private ioctl `0x3aa8` in the IP20 archive and `0x3aa9` in the IP22 one (`Gr2Private`). The 24-byte argument holds a select word at 0, a length and pointer for the VC1 SRAM `0x0000` image at 4 and 8, the same for the `0x0800` image at 12 and 16, and a flags byte at 20. Images are copied only for a positive length. Established, IP20 archive:
+
+| Flag | Effect |
+|---|---|
+| `0x10` | Short reload. Clears `sysctl` bit 6, writes `0xa5` to `data` below revision 4 (`port1` = `0x41` too when `0x40` is set) or `port0` = `0x01` at revision 4 and up (`0x83` with `0x40`), waits 15 microseconds, sets bit 6 |
+| `0x01` | Genlock on. Below revision 4, sends `0xa6` with `sysctl` bit 6 clear around it. At revision 4 and up, the long reload: `port1` = `0x15`, ten clock bytes, `0x94` for format id 2 or `0x93` for 9, the last six, the stored flags ORed with `0x0d` to `port1`, seven serial bytes, `port0` = `0x82` |
+| `0x02`, `0x04`, `0x08`, `0x20` | Revision 4 and up only, at the end of the call: `port1` = bits 5, 6 and 7 set for each of `0x02`, `0x04` and `0x08` that is **clear**, ORed with 1 (5 for format id 2 or 9) and with 8 once the long reload has run since the last mode set. `0x20` alone leaves all three bits set; with any of the others the driver also logs a message |
+
+With a positive first length the call also loads both images with `sysctl` = 3, after `0xa5` below revision 4. It then reloads the clock: below revision 4, when the select word `n` is not negative, `port1` = `0x41 | (n & 7) << 1` and `0xa6` to `data`; at revision 4 and up the long sequence again, ending `port0` = `0x82 | (n & 7) << 3` (`0x82` for `n` of 0 or less).
+
+**Who sets the flags** [binary]. `setmon` builds them in its Express routine (`0x1000bec0`, ioctl `0x3aa9`): `-s r`, `g` and `b` give `0x02`, `0x04` and `0x08`, `-s n` gives `0x20`, `-F n` (framelock) gives `0x10` and `-F i` gives `0x50` (established). `-G` sets `0x01` and the green select, and `0x01` is left off when a genlock delay is given (inferred: the option letters come from the getopt handlers and the usage string). So `port1` bits 5, 6 and 7 are active-low selects of red, green and blue as the sync input (inferred). `setmon` passes a select word of -1 and both lengths -1, so it never loads an SRAM image and never drives the select field.
+
+`adjntsc.bin` and `adjpal.bin` are not binary images: each is ASCII text, a list of comma-separated hexadecimal byte constants in the style of a C array initialiser (`0x04, 0x70, 0xcd, ...`), 760 bytes for NTSC and 866 for PAL, ending `0xff, 0xff`. The byte values (`0x2c`, `0xb7`, `0x84`, runs of zeros and the same shape of line program) look like the VC1 line programs in the timing files ([vc1-express](../vc1-express/README.md)), **inferred**; the driver takes a byte buffer and a length, so a program would have to turn the text into bytes first. Neither `setmon` nor any other binary held for this driver set names the two files, and `setmon` passes no image, so no shipped software found depends on their content.
 
 ## What revision 4 and up is
 
-Unknown as a product. Its two clock words decode cleanly for the ICS1562 and 22.75 MHz oscillator of the Indy XZ's VB3 ([which part](#which-part)), which fits that back end (**inferred**). The driver treats it as a later back end with four monitor-code bits, a serial clock word and (in the IP22 kernel) two flat-panel byte sets ([IP22 start-up](../../platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code)). Every Indigo report seen reads revision 2, so revision 4 and up is **inferred** to be another product (an absence of reports, not a measurement).
-Whether it is the back end the Indy XZ and Indigo2 boards share is unproved, since topology does not transfer. Would be settled by the IP22 and IP24 PROMs' start-up code and a `gfxinfo` capture from an Indy or Indigo2 with Express graphics.
+A later Express back end that Indigo does not ship. [source] The PROM library names the board to ARCS from the revision on builds other than IP20: 0 to 3 `SGI-GR2`, 4 `SGI-GR3`, 9 to 11 `SGI-GR5`, anything else `SGI-GU1`; IP20 builds call every board `SGI-GR2` (established as software naming). Its two clock words decode cleanly for the ICS1562 and 22.75 MHz oscillator of the Indy XZ's VB3 ([which part](#which-part)), which fits that back end (**inferred**). The driver treats it as a back end with four monitor-code bits, a serial clock word and (in the IP22 kernel) two flat-panel byte sets ([IP22 start-up](../../platforms/express/ip22-startup.md#clock-and-timing-tables-per-monitor-code)). Every Indigo report seen reads revision 2 [public].
 
 ## Board wiring
 
@@ -254,8 +275,18 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 8f49b1f2b349 on 2026-12-24: 1 gaps fixed, 2 hardware-only, 3 model approximations listed below.
+Last read at d0f12d810609 on 2026-12-28 against the QEMU model (`hw/display/sgi-gr2.c`, `sgi-origami` at `0adb7c17ae11`): 8 gaps fixed, 5 hardware-only, 3 model approximations listed below.
 
-- Clock port `+0x6c020`: the model accepts the bytes and does not decode them, so the port0 selector and the clock load do not change the pixel rate.
-- Byte lane: the model answers a byte read at any offset in a port's word with the port value, and a word read carries it in the low byte; the hardware's lane is unknown.
+Hardware-only, or waiting on a document not held:
+
+- Power-up and post-reset values of the write-side ports, and whether a read after a write still returns the strap bits.
+- Byte lanes 1 to 3 of each port word.
+- Interrupts, mid-load reads and bus errors at the addresses between the ports.
+- What the programmable part is, what its command bytes do beyond the divider fit, and its pins (DP8531 datasheet, back end schematics).
+- What the `port0` upper bits, `port1` bits 4:0 at revision 4 and up, and the select field drive.
+
+Model approximations:
+
+- Clock port `+0x6c020`: the model accepts the bytes and does not decode them, so the `port0` selector and the clock load do not change the pixel rate.
+- Byte lane: the model ignores the lane and answers any access in a port's word with the port value.
 - Probe ports 0 to 3 are fixed configuration values handed to the engine; writes to them are stored and never change a later read.

@@ -2,7 +2,7 @@
 <!-- generated from devices/clock/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 62d1d672814873e44ea797beec08b5a4267d4be3fd17b95b77f95f37149f318f -->
+<!-- input sha256 c4a35f8b4dcf5d782d54295c095b07b10053637439161cdd9147297c09548438 -->
 <genxml unit="clock" prefix="GR2_CLK" title="Express board configuration ports and pixel clock control">
   <doc>The first ports of the display back end form one byte-wide gate-array block that the Indigo boot PROM and kernel driver read to learn the board revision, backend revision, memory slots, Z buffer, colour depth and monitor code, and write to select and load the pixel clock. The read and write sides of a port share one address. Offsets are from the graphics window base (physical 0x1f000000 on the Indigo) and name the byte a big-endian CPU addresses: every port is one byte at the first byte of a 4-byte stride (the most significant lane of the word), and every shipped access is a byte load or store. Grades: established means read in full in the shipped driver or PROM, or stated by a published document; inferred means a reasoned reading; unknown means nothing shipped settles it. [binary] marks a software expectation from a shipped binary, [public] a published document or public driver. Nothing was read on a board. Prose in devices/clock/README.md.</doc>
   <struct name="PORT0" size="1" grade="established" register="yes" offset="0x6c000" access="rw" reset="unknown">
@@ -42,7 +42,7 @@
     <field name="backend_rev" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="PORT1_WRITE_REV3" size="1" grade="inferred">
-    <doc>The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement); the shipped driver writes only 0, 0x40 and 0x41, so every bit but 6 and 0 is always 0 in shipped software. A separate word because the read side of the same port has other fields.</doc>
+    <doc>The port1 write-side configuration register below board revision 4, bit by bit. The names and polarities are the IDE diagnostics' own comment on the configuration register [source] (software expectation, not a hardware measurement). Gr2StartClock and Gr2SetMonitor write only 0, 0x40 and 0x41; Gr2AdjGenlock also writes 0x41 ORed with a 3-bit select in bits 3:1 [binary]. A separate word because the read side of the same port has other fields.</doc>
     <field name="soft_reset" start="7" size="1" type="uint" grade="inferred"/>
     <field name="vc1_run" start="6" size="1" type="uint" grade="inferred"/>
     <field name="backend_absent" start="5" size="1" type="uint" grade="inferred"/>

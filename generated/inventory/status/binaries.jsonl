@@ -1,11 +1,11 @@
 {"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":0,"section":"Routines","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#summary-by-topic","grade":"named-only","row":2,"section":"Summary by topic","state":"To do"}
-{"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":3,"section":"Routines","state":"To do"}
+{"doc":"devices/clock/README.md#software-expectations","grade":"named-only","row":3,"section":"Software expectations","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":5,"section":"Routines","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":6,"section":"Routines","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":7,"section":"Routines","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#summary-by-topic","grade":"named-only","row":9,"section":"Summary by topic","state":"To do"}
-{"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":10,"section":"Routines","state":"To do"}
+{"doc":"devices/clock/README.md#software-expectations","grade":"named-only","row":10,"section":"Software expectations","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":13,"section":"Routines","state":"To do"}
 {"doc":"devices/vc1-express/README.md#routines","grade":"named-only","row":14,"section":"Routines","state":"To do"}
 {"doc":"platforms/express/ip22-slot-comparison.md#what-does-differ","grade":"named-only","row":16,"section":"What does differ","state":"To do"}
@@ -14,22 +14,22 @@
 {"doc":"platforms/express/README.md#the-family","grade":"named-only","row":19,"section":"The family","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#what-bit-21-gates","grade":"named-only","row":20,"section":"What bit 21 gates","state":"To do"}
 {"doc":"platforms/express/arithmetic.md#summary-by-topic","grade":"named-only","row":21,"section":"Summary by topic","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":22,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/vc1-express/README.md#timing-image-format","grade":"understood","row":23,"section":"Timing image format","state":"Done"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":24,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"platforms/express/display.md#monitor-selection","grade":"named-only","row":25,"section":"Monitor selection","state":"To do"}
-{"doc":"platforms/express/display.md#monitor-selection","grade":"named-only","row":26,"section":"Monitor selection","state":"To do"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":22,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":23,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":24,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":25,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":26,"section":"The 17-byte load below revision 4","state":"Done"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":27,"section":"What the shipped software gives, and where","state":"To do"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"named-only","row":28,"section":"What the shipped software gives, and where","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":29,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/vc1-express/README.md#timing-image-format","grade":"understood","row":30,"section":"Timing image format","state":"Done"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":31,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":32,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":33,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":34,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":35,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"named-only","row":36,"section":"The 17-byte load below revision 4","state":"To do"}
-{"doc":"devices/vc1-express/README.md#timing-image-format","grade":"understood","row":37,"section":"Timing image format","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":29,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":30,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":31,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":32,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":33,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":34,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":35,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":36,"section":"The 17-byte load below revision 4","state":"Done"}
+{"doc":"devices/clock/README.md#the-17-byte-load-below-revision-4","grade":"understood","row":37,"section":"The 17-byte load below revision 4","state":"Done"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"understood","row":38,"section":"What the shipped software gives, and where","state":"Done"}
 {"doc":"platforms/express/README.md#what-the-shipped-software-gives-and-where","grade":"understood","row":39,"section":"What the shipped software gives, and where","state":"Done"}
 {"doc":"platforms/express/arithmetic.md#summary-by-topic","grade":"named-only","row":40,"section":"Summary by topic","state":"To do"}
