@@ -33,7 +33,7 @@ here, so none is given except the constant probe word. Per-register qtest discri
 | Offset | Name | Access seen in IRIX | Grade |
 |---|---|---|---|
 | `+0x6a000` to `+0x6a03c` | attribute jump table (NetBSD: `ATTRJUMP`) | the microcode loader writes 16 words from image offset `0xfc`, reads them back | established as a 16-word table (`Gr2DownloadHQ2`). Meaning inferred from NetBSD's name. |
-| `+0x6a040` | status (ide: "HQ2 version register"; NetBSD: `VERSION`) | read in `Gr2FIFOHandler` (`gr2.o` `0x2a0`), `Gr2FIFOPollLowater` (`0x158`), `Gr2FIFOTimeoutCallback` (`0x1f8`), `_Gr2UcodeReady`, the DMA triggers and `Gr2SetMonitor`. Decoded in full by the diagnostic program (`gr2_rdHQ2reg`): bit 0 finish flag 3, bit 1 finish flag 2, bit 2 finish flag 1, bits 4:3 DMA sync source, bit 5 FIFO overflow, bits 12:6 FIFO count, bit 13 FIFO low water, bits 15:14 zero, bits 19:16 `ge_ctr`, bits 22:20 `ge_ptr`, bits 31:23 HQ2 version. | established [binary] for the field names and boundaries of every field except the version, whose width is inferred (below); the roles of `ge_ctr`, `ge_ptr` and low water are unknown (the HQ2 ops are only partly decoded, [questions/hq2.md](../../questions/hq2.md)). The diagnostic prints bits 31:23 as the HQ2 version, so the field is nine bits wide; both PROMs store a byte of `word >> 23`, that is bits 30:23, and NetBSD's mask `0xff000000` with shift 23 selects bits 31:24, a different field that nothing else supports. For the value every Indigo shows (0) all three agree. Whether bit 31 belongs to the version is **unknown** (a board that reports a version of 256 or more, or the HQ2 data sheet, would settle it). |
+| `+0x6a040` | status (ide: "HQ2 version register"; NetBSD: `VERSION`) | read in `Gr2FIFOHandler` (`gr2.o` `0x2a0`), `Gr2FIFOPollLowater` (`0x158`), `Gr2FIFOTimeoutCallback` (`0x1f8`), `_Gr2UcodeReady`, the DMA triggers and `Gr2SetMonitor`. Decoded in full by the diagnostic program (`gr2_rdHQ2reg`): bit 0 finish flag 3, bit 1 finish flag 2, bit 2 finish flag 1, bits 4:3 DMA sync source, bit 5 FIFO overflow, bits 12:6 FIFO count, bit 13 FIFO low water, bits 15:14 zero, bits 19:16 `ge_ctr`, bits 22:20 `ge_ptr`, bits 31:23 HQ2 version. | established [binary] for the field names and boundaries of every field except the version, whose width is inferred (below); the roles of `ge_ctr`, `ge_ptr` and low water are unknown (the HQ2 ops are only partly decoded, [questions/hq2.md](../../questions/hq2.md)). The diagnostic prints bits 31:23 as the HQ2 version, so the field is nine bits wide; both PROMs store a byte of `word >> 23`, that is bits 30:23, and NetBSD's mask `0xff000000` with shift 23 selects bits 31:24, a different field that nothing else supports. That bits 4:3 read back the value last stored to `DMASYNC` is inferred from the shared field name and value range; no program compares the two. For the value every Indigo shows (0) all three agree. Whether bit 31 belongs to the version is **unknown** (a board that reports a version of 256 or more, or the HQ2 data sheet, would settle it). |
 | `+0x6a044` | `NUMGE` | write: GE count (from `_Gr2ProbeGEs`), or count with bit 4 set when it is 8 (`_Gr2HQ2RegInit` `0xb70`). The diagnostic program reads it back and compares ("HQ2: Wrong NUMGE") | established |
 | `+0x6a048` | `FIN1` (ide: Finish Flag 1) | write 0 by the diagnostic program, the 4.0.5G PROM and the R3000 Indigo PROM before a pixel DMA, which then poll status bit 2 | established [binary] for the stores; that the store clears status bit 2 is inferred (every writer clears and then polls; none reads the bit dropping) |
 | `+0x6a04c` | `FIN2` (ide: Finish Flag 2) | write 0 before every context switch, microcode start and DMA command; clears status bit 1 | established [binary] |
@@ -183,6 +183,11 @@ Every HQ2 register, the FIFO, the microstore and the GE7 slots are 32-bit word p
 - **Diagnostic program (`ide`):** names every register and status field and offers a write and read menu; it also writes `FIFO_FULL` 48 and `REFRESH` `0xf0`. Its tests expect: `NUMGE` reads back as written, each GE sees its own index and the engine count in its first RAM words, and the three finish flags and the DMA sync field behave as above.
 - **GL core and X server (user mapping):** poll status bit 0 and write the finish-3 port, read results from shared RAM, send tokens by CPU store; see [pipeline.md](../../platforms/express/pipeline.md).
 - **NetBSD:** a console driver that reads `VERSION` and writes the FIFO window; not evidence for hardware behaviour.
+- `var/sysgen/master.d/gr2`, the driver's kernel configuration: one line, flag `s`, prefix `gr2_`, dependency `gfx`.
+  It gives no major number and no device count. `lboot` reads `s` as a software driver (`SOFT`, `lboot/boothdr.h`), so
+  loading it needs no entry in the hardware inventory, it gets one controller when none was configured, and `gfx` is
+  loaded with it (`lboot/drivers.c`). Whether a board is present is left to the probe word at run time. Established
+  [binary] for the file and [source] for what `lboot` does with it.
 
 ## Errata and driver workarounds
 
@@ -225,12 +230,25 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 437f2683af01 on 2026-12-21: 6 gaps fixed, 5 hardware-only, 8 model approximations listed below.
+Last read at d0f12d810609 on 2026-12-28 against the QEMU `sgi-gr2` device and its engine: 2 gaps fixed (the `DMASYNC` read-back, the kernel configuration file).
 
-- Status bit 13 (low water) reads 1 from reset whatever the count; the page leaves the condition unknown.
-- The FIFO count drains one word every 121 ns of machine time; no source gives a drain rate ([timing and ordering](#timing-and-ordering)).
-- The FIFO line is held low while `FIFO_FULL` is 0, so a literal `>=` never asserts it at power-on ([interrupts](#interrupts)).
-- `+0x6a100` is decoded as the same finish flag as the port at `+0x6b000`; the page leaves the offset unknown.
+Hardware-only gaps left, each with what would settle it in the section named:
+
+- Power-on and reset values of the registers, finish flags and status word ([reset values](#reset-values)).
+- Whether the FIFO line compares greater-than or greater-or-equal, what the two timeouts do and what a write to a full FIFO does ([interrupts](#interrupts), [error behaviour](#error-behaviour)).
+- The condition for status bit 13 (low water), the meaning of `ge_ctr` and `ge_ptr`, and what raises `INTR` ([what would settle the unknowns](#what-would-settle-the-unknowns)).
+- The FIFO drain rate ([timing and ordering](#timing-and-ordering)).
+- Which register is the HQ2 revision and whether status bit 31 is part of it ([revision differences](#revision-differences)).
+- What `+0x6a100`, narrow accesses, FIFO window reads and undecoded offsets do ([regions](#regions), [byte order](#byte-order)).
+
+Where the model departs from this page or fills one of those gaps:
+
+- Status bit 13 reads 1 from reset whatever the count.
+- Status bits 4:3, 19:16 and 22:20 read 0, and bit 5 is never set: the count is held at 63.
+- The FIFO count drains one word every 121 ns of machine time.
+- The FIFO line is held low while `FIFO_FULL` is 0, so a literal `>=` never asserts it at power-on.
+- A status read can wait up to 2 s for a finish flag 2 the driver is polling for, and flag 3 reads clear while a finish token is still queued.
+- `+0x6a100` is decoded as the same finish flag as the port at `+0x6b000`.
 - Both revision words return 0 (the status field and `HQ_GEPC` bits 23:16), and the GE7 revision at `+0x683f4` reads revision A although every capture held prints B ([the GE7 page](../ge7/README.md)).
 - 8, 16 and 64-bit accesses are accepted, and a 64-bit store is taken as two words; shipped software uses only byte probe loads and 32-bit accesses.
 - Reads of the FIFO window and of offsets no register decodes answer 0 and stray stores are dropped.

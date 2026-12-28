@@ -590,25 +590,25 @@
   "schema": 1,
   "tables": [
     {
-      "done": 2,
+      "done": 3,
       "grades": {
         "located": 0,
-        "named-only": 26,
+        "named-only": 25,
         "no-software-dependency": 0,
-        "understood": 2,
+        "understood": 3,
         "undocumented": 14
       },
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "4.8",
+      "pct_done": "7.1",
       "pct_mentioned": "66.7",
-      "pct_partial_or_done": "4.8",
+      "pct_partial_or_done": "7.1",
       "reused": 0,
       "rows": 42,
       "table": "binaries",
       "templated": 0,
-      "to_do": 40,
-      "understood_distinct": 2,
+      "to_do": 39,
+      "understood_distinct": 3,
       "understood_with_open": 0
     },
     {
