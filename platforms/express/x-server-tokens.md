@@ -97,7 +97,7 @@ Words per row is `(width + 3) >> 2` for depths 2, 4 and 8, `(width + 1) >> 1` fo
 (the depth-2 and depth-4 cases share the 8-bit value). This is the same layout as the console `RECTCOPY` token ([pipeline.md](pipeline.md#the-console-tokens)), including the
 budget of 4864 words, so slot 340 is the full image's version of the copy the full `hq2.bin` lacks at slot 409. Established for the stores. Unlike the console token, the X path
 passes y unchanged: there is no `1024 - y - height` flip in `expCopyRect`, `expDrawSolidRects`, `expSolidSpans`, `expDrawImage` or `expReadImage`. Inferred: for these tokens the
-board's y runs down the screen as X's does (the shipped server draws correctly sending it so); the console copy and the GL clip words ([below](#per-window-clip-words)) are the bottom-origin ones.
+board's y runs down the screen as X's does (the shipped server draws correctly sending it so); the console copy runs the same way ([pipeline.md](pipeline.md#the-console-tokens)); the GL clip words ([below](#per-window-clip-words)) are bottom-origin.
 
 ## Image write
 

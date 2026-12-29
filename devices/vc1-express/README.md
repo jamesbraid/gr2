@@ -303,10 +303,10 @@ and in `Gr2SetMonitor` (`0x2bdc`) the 769 test at `0x3164`, height plus 255 at `
   at 0 for a pointer above the picture. So **pointer y is top-origin and counted in the 1024-line space**, and the term is the conversion to the
   VC1's per-picture line count (register `0x40` starts the line table at the picture's first line in both cases). Each constant above is established; that they
   mean this is a reading, and the X server's input code, which fills the queue (`Xsgi`), was not traced to confirm the pointer space.
-- **A datum that does not fit.** The IP22 PROM's RECTCOPY (`0xbfc3e1a0`) flips y with 768 on a panel and with 1024 otherwise and adds no 256; if the
-  panel picture is rows 256 to 1023 the copy routine must add the offset itself, and for a short CRT the PROM's 1024 would be wrong. Whether the GE7 routine does (routine 201 in the Indigo PROM's image, 208 in the IP22 pair, 44 words) is **unknown**: the microword layout is not known, so neither was stepped. Decoding those words once the layout is known, or running them in a model, settles it.
-  The PROM does not use the cursor term at all (its cursor routine `0xbfc3e0cc` only adds the timing file's adjustments). A model that supports
-  only the 1280 by 1024 modes is unaffected.
+- **The console copy fits this frame.** RECTCOPY's y runs down from the top of the 1024-line space
+  ([pipeline.md](../../platforms/express/pipeline.md#the-console-tokens)). On a 768-line panel the IP22 PROM (`0xbfc3e1a0`) sends `768 - y - height`
+  and adds no 256, which equals `1024 - (y + 256) - height`, the row the other tokens reach with the offset. On a short CRT, whose picture is the
+  bottom rows, `1024 - y - height` needs no offset. **Inferred** (arithmetic on the established constants).
 
 ## Retrace interrupt
 

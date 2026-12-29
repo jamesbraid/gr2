@@ -86,5 +86,5 @@ HQ2 slot 409: jump to 629, call the subroutine at 601, one flag word, read-ahead
 ## What would settle the rest
 
 - How the IP22 and IP24 PROM text port finds its images: read the PROM's text-port setup (the routine that stores the board class to `+0x4077c` after both downloads) in a disassembly of the 5.3 images. Not done here.
-- Whether `RECTCOPY` runs correctly from the IP22 pair on silicon (the y origin runs from the bottom, `1024 - y - height`, per [microcode.md](microcode.md)): a model that runs GE7 words, or a board.
+- Whether `RECTCOPY` runs correctly from the IP22 pair on silicon (its y runs down from the top, so a bottom-origin caller sends `1024 - y - height`, per [pipeline.md](pipeline.md#the-console-tokens)): a model that runs GE7 words, or a board.
 - What the 26 bytes after the kernel GE7 image are: not needed by any loader; settled by finding a reader, or by the producer's tools.
